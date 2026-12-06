@@ -19,8 +19,9 @@
   --good:light-dark(#15803d,#4ade80);--goodbg:light-dark(#e8f6ed,#0f2a1a);
   --bad:light-dark(#dc2626,#f87171);--badbg:light-dark(#fdecec,#2d1414);
   --gold:light-dark(#b7791f,#f6c453);
-  --j-need:light-dark(#0a0a0a,#f5f5f5);--j-give:light-dark(#3d3d40,#cfcfd3);--j-learn:light-dark(#66666b,#a7a7ac);
-  --j-save:light-dark(#8f8f94,#7c7c81);--j-invest:light-dark(#b6b6ba,#55555a);--j-fun:light-dark(#d9d9dc,#38383b);
+  --acc:light-dark(#16a34a,#22c55e);--accbg:light-dark(#e8f7ee,#0d2618);--accink:light-dark(#15803d,#86efac);--acc2:light-dark(#bbf7d0,#14532d);
+  --j-need:light-dark(#14532d,#bbf7d0);--j-give:light-dark(#15803d,#86efac);--j-learn:light-dark(#16a34a,#4ade80);
+  --j-save:light-dark(#22c55e,#22c55e);--j-invest:light-dark(#4ade80,#16a34a);--j-fun:light-dark(#86efac,#166534);
   --f:"Anuphan","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -280,6 +281,91 @@ label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .legend i{width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
 .legend span{flex:1}
 canvas.chart{display:block;width:100%}
+
+/* ===== v5: green accents + characters ===== */
+.mark{background:var(--acc);color:#fff}
+.hero-auth .mark{background:var(--acc);color:#fff}
+.bar i{background:var(--acc)}
+.flame{background:var(--acc);color:#fff}
+.bdg .coin{background:var(--acc);color:#fff;box-shadow:inset 0 0 0 3px var(--acc),inset 0 0 0 5px #fff}
+.bigcoin{background:var(--acc);color:#fff;box-shadow:inset 0 0 0 6px var(--acc),inset 0 0 0 9px #fff}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.link{color:var(--accink)}
+.nav button.on{color:var(--acc)}
+.nav .fab{background:var(--acc);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 45%,transparent)}
+.bal::after{border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.bal .row>div:first-child{background:var(--acc);color:#fff}
+.bal .row>div:first-child span{opacity:.85}
+.week .on i{background:var(--acc)}
+.pill i{background:var(--acc)}
+.jpick button.on{border-color:var(--acc);background:var(--accbg)}
+.jic{background:var(--bg)}
+.btn.acc{background:var(--acc);color:#fff}
+.tag.acc{background:var(--accbg);color:var(--accink)}
+.daily{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.masc{display:block;flex:none;overflow:visible;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.masc .coin-drop{animation:drop 2.4s ease-in infinite}
+@keyframes drop{0%,40%{transform:translateY(-6px);opacity:0}55%{opacity:1}85%{transform:translateY(16px);opacity:1}100%{transform:translateY(20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.masc,.masc .coin-drop{animation:none}}
+.say{display:flex;gap:10px;align-items:flex-end}
+.say .bub{flex:1;background:var(--accbg);color:var(--ink);border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14.5px}
+.say .bub b{display:block;color:var(--accink);margin-bottom:2px}
+.tip.daily{display:block;padding:12px}
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hero-auth .pal{position:absolute;right:12px;top:10px}
+.loading .masc{margin:0 auto 10px}
+.dq{display:flex;gap:12px;align-items:center}
+.dq .mid{flex:1}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.minis span{font-size:12px;background:var(--bg);border-radius:99px;padding:4px 10px;color:var(--mute)}
+.minis b{color:var(--ink)}
+.lvls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.lvb{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:18px;padding:14px 6px;background:var(--bg);text-align:center}
+.lvb b{font-size:18px}.lvb em{font-style:normal;font-size:12px;color:var(--mute)}
+.lvb .stars{color:var(--gold);letter-spacing:1px;font-size:14px}
+.lvb.l1{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.lvb.l2{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 65%,transparent)}
+.lvb.l3{box-shadow:inset 0 0 0 2px var(--acc)}
+.qhost{display:flex;gap:12px;align-items:flex-start;margin:4px 0 6px}
+.qhost h2{font-size:18px}
+.qopt:disabled{cursor:default;color:var(--ink)}
+.qopt.pick{border-color:var(--acc);background:var(--accbg)}
+.qstat{display:flex;align-items:center;gap:14px;font-size:14px}
+.hearts{display:flex;gap:2px}
+.hearts i{color:var(--line)}.hearts i.on{color:#ef4444}
+.hearts .ic{width:20px;height:20px}.hearts i.on .ic{fill:#ef4444}
+.combo{display:inline-flex;align-items:center;gap:2px;padding:3px 9px;border-radius:99px;background:var(--card)}
+.combo .ic{width:16px;height:16px}
+.combo.hot{background:var(--acc);color:#fff}
+.lbr{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.lbr:last-child{border-bottom:0}
+.lbr.me{background:var(--accbg);border-radius:14px;padding:10px;margin:2px -6px}
+.lbr .mid{flex:1}.lbr .mid b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--bg);flex:none}
+.rk.m1{background:#facc15;color:#422006}.rk.m2{background:#d4d4d8;color:#18181b}.rk.m3{background:#f59e0b;color:#451a03}
+.lvls{display:flex;gap:4px;margin-top:3px}
+.lvls i{font-style:normal;font-size:10.5px;padding:1px 7px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.lvls i.on{background:var(--acc);color:#fff}
+.sc{text-align:right}.sc b{display:block;font-size:18px}.sc em{font-style:normal;font-size:11.5px;color:var(--mute)}
+.lbsep{text-align:center;color:var(--mute)}
+.simst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.simst div{background:var(--card);border-radius:12px;padding:8px}
+.simst span{display:block;font-size:11px;color:var(--mute)}.simst b{font-size:14px}
+.simst .neg b{color:var(--bad)}
+.happy{display:flex;align-items:center;gap:10px;font-size:13px;margin:10px 0}
+.happy .bar{flex:1;margin:0}
+.evc{display:flex;gap:12px;align-items:center;margin:6px 0 4px}
+.grade{font-size:80px;font-weight:700;line-height:1}
+.grade.gA{color:var(--acc)}.grade.gB{color:var(--accink)}.grade.gD{color:var(--bad)}
+.taxbig{background:var(--acc);color:#fff;border-radius:16px;padding:14px;margin-top:10px;text-align:center}
+.taxbig span{display:block;font-size:13px;opacity:.85}.taxbig b{display:block;font-size:28px}.taxbig em{font-style:normal;font-size:12.5px;opacity:.9}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.celebpic{position:relative;width:150px;margin:6px auto 12px}
+.celebpic .bigcoin{position:absolute;right:-12px;bottom:-4px;width:64px;height:64px;margin:0}
+.celebpic .bigcoin .ic{width:30px;height:30px}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--card);border-radius:99px;padding:7px 12px 7px 8px;font-size:14px}
+.back .ic{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -320,15 +406,21 @@ canvas.chart{display:block;width:100%}
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4l-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-12 0z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M11 2v3M14 2v3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
 </svg>
 
-<div class="loading on" id="loading"><div><div class="mark">W</div><p id="loadMsg">กำลังเปิด WAWA Pha Aom…</p></div></div>
+<div class="loading on" id="loading"><div><div id="loadPal"><div class="mark" style="margin:0 auto 16px">W</div></div><p id="loadMsg">กำลังเปิด WAWA Pha Aom…</p></div></div>
 
 <!-- sign in / sign up -->
 <section class="auth" id="auth" aria-label="เข้าสู่ระบบ">
   <div class="box">
     <div class="hero-auth">
+      <div class="pal" id="authPal"></div>
       <div class="mark">W</div>
       <h1>WAWA <span>Pha Aom</span></h1>
       <p>วาวาพาออม<br>แบ่งเงิน 6 กระปุก ให้ทุกบาทมีหน้าที่</p>
@@ -371,7 +463,7 @@ canvas.chart{display:block;width:100%}
       <button class="pill" id="sync"><i></i><span id="syncTxt">พร้อม</span></button>
       <button class="av" id="av" aria-label="บัญชีของฉัน">?</button>
     </div>
-    <div class="hello"><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1></div>
+    <div class="hello"><div><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1></div><span id="hiPal"></span></div>
     <div class="bal">
       <div class="mnav">
         <button class="arr" id="mPrev" aria-label="เดือนก่อน"><svg class="ic"><use href="#i-left"/></svg></button>
@@ -388,21 +480,24 @@ canvas.chart{display:block;width:100%}
       </div>
     </div>
     <div class="card streak" id="streakCard" style="margin-top:12px"></div>
+    <div id="homeDaily"></div>
     <div id="homeTips" style="margin-top:12px"></div>
     <div class="sec"><h2>กระปุก 6 ใบ</h2><button class="link" id="editPct">ปรับสัดส่วน</button></div>
     <div class="jars" id="jars"></div>
+    <div class="sec"><h2>รายการล่าสุด</h2><button class="link" id="seeAll">ดูทั้งหมด</button></div>
+    <div id="recent"></div>
     <div class="tip daily" id="dailyTip" style="margin-top:14px"></div>
   </section>
 
   <!-- GOALS -->
   <section class="page" id="p-goals">
-    <div class="top"><div class="grow"><h1>เป้าหมาย</h1><p class="sm mute">แตะ "แก้ไข" เปลี่ยนตัวเลขได้ทุกช่อง</p></div></div>
+    <div class="top"><div class="grow"><h1>เป้าหมาย</h1><p class="sm mute">แตะ "แก้ไข" เปลี่ยนตัวเลขได้ทุกช่อง</p></div><span id="goalsPal"></span></div>
     <div id="goalsBox"></div>
   </section>
 
   <!-- HISTORY -->
   <section class="page" id="p-hist">
-    <div class="top"><div class="grow"><h1>รายการ</h1><p class="sm mute">แตะรายการเพื่อแก้ไขหรือลบ</p></div></div>
+    <div class="top"><button class="back" id="histBack"><svg class="ic"><use href="#i-left"/></svg>กลับ</button><div class="grow"><h1>รายการ</h1><p class="sm mute">แตะรายการเพื่อแก้ไขหรือลบ</p></div></div>
     <div class="card" style="padding:12px">
       <div class="mnav">
         <button class="x" id="hPrev" aria-label="เดือนก่อน" style="background:var(--bg)"><svg class="ic"><use href="#i-left"/></svg></button>
@@ -414,6 +509,34 @@ canvas.chart{display:block;width:100%}
     <div id="histBox"></div>
   </section>
 
+  <!-- LEARN -->
+  <section class="page" id="p-learn">
+    <div class="top"><div class="grow"><h1>เรียนรู้</h1><p class="sm mute">ทายคำถาม แข่งอันดับ เล่นเกม เก่งเรื่องเงินทุกวัน</p></div></div>
+    <div id="lHero"></div>
+    <div id="lDaily" style="margin-top:12px"></div>
+    <div class="sec"><h2>สอบความรู้ 10 ข้อ</h2></div>
+    <div class="card">
+      <p class="sm">สุ่มคำถามไม่ซ้ำ ถูก <b>8 ข้อขึ้นไป</b> (เกิน 7 ข้อ) ถือว่าผ่าน</p>
+      <div class="chips" id="lTopic"></div>
+      <div class="lvls-grid" id="lLevels"></div>
+    </div>
+    <div class="sec"><h2>โหมดไม่สิ้นสุด</h2></div>
+    <div class="card" id="lEndless"></div>
+    <div class="sec"><h2 id="lbTitle">อันดับ</h2><span><button class="link" id="lbInvite">ชวนเพื่อน</button><button class="link" id="lbRefresh">รีเฟรช</button></span></div>
+    <div class="card" id="lbBox"></div>
+    <div class="sec"><h2>เกมจำลองชีวิต</h2></div>
+    <div class="card" id="lSim"></div>
+    <div class="sec"><h2>เครื่องมือคำนวณ</h2></div>
+    <div class="list">
+      <button class="li" data-tool="tax"><span class="jic"><svg class="ic"><use href="#i-calc"/></svg></span><span class="mid"><b>คำนวณภาษีเงินได้</b><p>ใส่เงินเดือนและค่าลดหย่อน รู้ทันทีว่าต้องจ่ายเท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="latte"><span class="jic"><svg class="ic"><use href="#i-cup"/></svg></span><span class="mid"><b>ถ้าเลิกจ่ายสิ่งนี้</b><p>ค่ากาแฟวันละแก้ว ถ้าเก็บไว้ลงทุนจะได้เท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="debt"><span class="jic"><svg class="ic"><use href="#i-card"/></svg></span><span class="mid"><b>แผนปลดหนี้</b><p>คำนวณว่าหนี้จะหมดเมื่อไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="grow"><span class="jic"><svg class="ic"><use href="#i-invest"/></svg></span><span class="mid"><b>เงินงอกเงย</b><p>ลงทุนเดือนละนิด อนาคตได้เท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="rules"><span class="jic"><svg class="ic"><use href="#i-book"/></svg></span><span class="mid"><b>สูตร 6 ข้อ อิสรภาพการเงิน</b><p>อ่าน 2 นาที เข้าใจทุกกระปุก</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+    </div>
+    <p class="xs mute" style="text-align:center;margin:22px 0 8px">ข้อมูลภาษีและกฎหมายเป็นความรู้ทั่วไป อาจเปลี่ยนตามประกาศของรัฐ ตรวจสอบกับหน่วยงานทางการก่อนตัดสินใจ</p>
+  </section>
+
   <!-- ME -->
   <section class="page" id="p-me">
     <div class="top"><div class="av" id="av2" style="width:56px;height:56px;font-size:22px">?</div><div class="grow"><h1 id="meName"></h1><p class="sm mute" id="meUser"></p></div></div>
@@ -423,18 +546,13 @@ canvas.chart{display:block;width:100%}
     <div class="list">
       <button class="li" data-act="income"><span class="jic"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="mid"><b>รายได้</b><p id="meInc"></p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="pct"><span class="jic"><svg class="ic"><use href="#i-pie"/></svg></span><span class="mid"><b>สัดส่วนกระปุก</b><p id="mePct"></p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-act="debt"><span class="jic"><svg class="ic"><use href="#i-card"/></svg></span><span class="mid"><b>แผนปลดหนี้</b><p>คำนวณว่าหนี้จะหมดเมื่อไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-act="grow"><span class="jic"><svg class="ic"><use href="#i-invest"/></svg></span><span class="mid"><b>เงินงอกเงย</b><p>ลงทุนเดือนละนิด อนาคตได้เท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-    </div>
-    <div class="sec"><h2>เรียนรู้</h2></div>
-    <div class="list">
-      <button class="li" data-act="rules"><span class="jic"><svg class="ic"><use href="#i-book"/></svg></span><span class="mid"><b>สูตร 6 ข้อ อิสรภาพการเงิน</b><p>อ่าน 2 นาที เข้าใจทุกกระปุก</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-act="quiz"><span class="jic"><svg class="ic"><use href="#i-quiz"/></svg></span><span class="mid"><b>ทายคำถาม</b><p id="meQuiz">6 ข้อ ตอบถูกครบได้เหรียญ</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-act="hist"><span class="jic"><svg class="ic"><use href="#i-list"/></svg></span><span class="mid"><b>รายการทั้งหมด</b><p>ดูย้อนหลัง แก้ไข หรือลบรายการ</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
     <div class="sec"><h2>ตั้งค่า</h2></div>
     <div class="list">
       <div class="li"><span class="jic"><svg class="ic"><use href="#i-moon"/></svg></span><span class="mid"><b>หน้าตา</b></span></div>
       <div style="padding:0 16px 14px"><div class="seg" id="themeSeg"><button data-t="auto">ตามเครื่อง</button><button data-t="light">ขาว</button><button data-t="dark">ดำ</button></div></div>
+      <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="mid"><b>แสดงชื่อในตารางอันดับ</b><p>คนอื่นจะเห็นชื่อที่แสดงและคะแนนควิซ ไม่เห็นข้อมูลเงิน</p></span><input type="checkbox" id="lbShow" style="width:22px;height:22px;accent-color:var(--acc)"></label>
     </div>
     <div class="sec"><h2>บัญชี</h2></div>
     <div class="list">
@@ -452,7 +570,7 @@ canvas.chart{display:block;width:100%}
   <button data-tab="home" class="on"><svg class="ic"><use href="#i-home"/></svg>หน้าหลัก</button>
   <button data-tab="goals"><svg class="ic"><use href="#i-goal"/></svg>เป้าหมาย</button>
   <button id="fab" aria-label="บันทึกรายการ"><span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span></button>
-  <button data-tab="hist"><svg class="ic"><use href="#i-list"/></svg>รายการ</button>
+  <button data-tab="learn"><svg class="ic"><use href="#i-game"/></svg>เรียนรู้</button>
   <button data-tab="me"><svg class="ic"><use href="#i-user"/></svg>ฉัน</button>
 </div></nav>
 
@@ -487,14 +605,6 @@ const START = {need:55,give:5,learn:10,save:25,invest:0,fun:5};
 const PER = {day:"ต่อวัน",week:"ต่อสัปดาห์",month:"ต่อเดือน"};
 const TO_MONTH = {day:30,week:52/12,month:1};
 const QUICK = {day:[50,100,200,500],week:[300,500,1000,2000],month:[10000,15000,30000,50000]};
-const QUIZ = [
-  {q:"ได้เงิน 100 บาท ควรใส่กระปุกออม (15%) กี่บาท",o:["5 บาท","15 บาท","50 บาท"],a:1,w:"100 × 15% = 15 บาท"},
-  {q:"ค่าใช้จ่ายจำเป็น 55% หมายความว่าอะไร",o:["ต้องใช้ให้ครบ 55% ทุกเดือน","ใช้ได้ไม่เกิน 55% ใช้น้อยกว่าได้ยิ่งดี","ใช้กี่เปอร์เซ็นต์ก็ได้"],a:1,w:"55% คือเพดาน ไม่ใช่เป้า"},
-  {q:"ถ้าเงินค่าใช้จ่ายไม่พอ ควรทำอย่างไร",o:["ดึงเงินลงทุนมาใช้","ลดรายจ่าย หรือหารายได้เพิ่ม","ยืมเพื่อนไปเรื่อย ๆ"],a:1,w:"อย่าดึงเงินลงทุนมาโปะ"},
-  {q:"ควรมีเงินสำรองฉุกเฉินเท่าไร",o:["1 สัปดาห์ของรายจ่าย","3–6 เท่าของรายจ่ายต่อเดือน","ไม่ต้องมี"],a:1,w:"3–6 เดือนของรายจ่าย"},
-  {q:"กระปุกไหนใช้ซื้อหนังสือหรือลงคอร์สเรียน",o:["ความสุข","พัฒนาตัวเอง","ทำบุญ"],a:1,w:"พัฒนาตัวเอง 10%"},
-  {q:"มีหนี้บัตรเครดิตดอกเบี้ย 16% ควรทำอะไรก่อน",o:["รีบปิดหนี้ก่อนลงทุน","ลงทุนหุ้นให้ได้เยอะ ๆ","รูดบัตรซื้อของเพิ่ม"],a:0,w:"ปิดหนี้ดอกเบี้ยสูงก่อน เท่ากับได้ผลตอบแทนแน่นอน"}
-];
 const TIPS = [
   "ได้เงินมาปุ๊บ แบ่งเข้ากระปุกปั๊บ ก่อนจะเผลอใช้",
   "ก่อนซื้อของที่อยากได้ รอ 24 ชั่วโมง ถ้ายังอยากได้อยู่ค่อยซื้อ",
@@ -524,13 +634,21 @@ const BADGES = [
   {id:"em25",n:"มีเกราะ",d:"เงินฉุกเฉินถึง 25%",ic:"save"},
   {id:"em100",n:"เกราะเต็ม",d:"เงินฉุกเฉินครบเป้า",ic:"save"},
   {id:"inv",n:"นักลงทุน",d:"เริ่มมีเงินลงทุน",ic:"invest"},
-  {id:"quiz",n:"รู้จริง",d:"ทายคำถามถูกครบ 6 ข้อ",ic:"quiz"},
+  {id:"quiz",n:"รู้จริง",d:"สอบผ่าน 10 ข้อ ระดับใดก็ได้",ic:"quiz"},
+  {id:"quiz2",n:"หัวกะทิ",d:"สอบผ่านระดับกลาง",ic:"learn"},
+  {id:"quiz3",n:"ปรมาจารย์",d:"สอบผ่านระดับยาก",ic:"trophy"},
+  {id:"endless",n:"ไม่มีหยุด",d:"โหมดไม่สิ้นสุด ตอบถูก 20 ข้อ",ic:"flame"},
+  {id:"combo",n:"คอมโบ 10",d:"ตอบถูกติดกัน 10 ข้อ",ic:"star"},
+  {id:"daily",n:"ขยันทุกวัน",d:"คำถามประจำวันถูก 7 วัน",ic:"cal"},
+  {id:"sim",n:"นักวางแผน",d:"เกม 1 ปีของฉัน ได้เกรด A",ic:"pie"},
   {id:"budget",n:"คุมงบเก่ง",d:"จบเดือนโดยไม่ใช้เกินงบ",ic:"check"},
   {id:"extra",n:"หาเพิ่มได้",d:"บันทึกรายรับพิเศษ",ic:"inc"},
   {id:"level",n:"ดาวรุ่ง",d:"เก็บเหรียญได้ 10 เหรียญ",ic:"star"}
 ];
-const LEVELS = [[0,"มือใหม่หัดออม"],[2,"นักเก็บเล็กผสมน้อย"],[5,"นักออมตัวยง"],[8,"โปรด้านการเงิน"],[12,"เซียนอิสรภาพ"]];
-const DEFAULT = {v:4,name:"",income:0,period:"month",custom:null,incH:{},days:[],nospend:[],badges:{},quizBest:0,
+const LEVELS = [[0,"มือใหม่หัดออม"],[2,"นักเก็บเล็กผสมน้อย"],[5,"นักออมตัวยง"],[9,"โปรด้านการเงิน"],[14,"เซียนอิสรภาพ"]];
+const QDEF = {seen:{1:[],2:[],3:[]},best:{1:0,2:0,3:0},pass:{1:0,2:0,3:0},tests:0,endless:{best:0,combo:0,plays:0,answered:0,correct:0},daily:{}};
+const DEFAULT = {v:5,name:"",income:0,period:"month",custom:null,incH:{},days:[],nospend:[],badges:{},quizBest:0,
+  quiz:QDEF,sim:{best:"",plays:0},tax:{},lbHide:false,
   emer:{monthly:null,months:6,target:null,saved:0,contrib:null},
   free:{wr:4,target:null,have:0,monthly:null,rate:5},
   debt:{amt:0,rate:0,pay:null},grow:{monthly:null,rate:5,years:20},goals:[]};
@@ -588,6 +706,15 @@ function normalize(o){
   if(!Array.isArray(s.nospend)) s.nospend=[];
   if(!s.badges||typeof s.badges!=="object"||Array.isArray(s.badges)) s.badges={};
   if(!s.incH||typeof s.incH!=="object"||Array.isArray(s.incH)) s.incH={};
+  const q=(o&&o.quiz&&typeof o.quiz==="object")?o.quiz:{};
+  s.quiz=Object.assign(clone(QDEF),q);
+  ["seen","best","pass"].forEach(k=>{ s.quiz[k]=Object.assign(clone(QDEF[k]),q[k]&&typeof q[k]==="object"?q[k]:{}); });
+  [1,2,3].forEach(l=>{ if(!Array.isArray(s.quiz.seen[l])) s.quiz.seen[l]=[]; s.quiz.best[l]=+s.quiz.best[l]||0; s.quiz.pass[l]=+s.quiz.pass[l]||0; });
+  s.quiz.endless=Object.assign(clone(QDEF.endless),q.endless&&typeof q.endless==="object"?q.endless:{});
+  if(!q.daily||typeof q.daily!=="object"||Array.isArray(q.daily)) s.quiz.daily={};
+  s.sim=Object.assign({best:"",plays:0},(o&&o.sim)||{});
+  if(!s.tax||typeof s.tax!=="object") s.tax={};
+  s.lbHide=!!s.lbHide;
   if(!PER[s.period]) s.period="month";
   if(s.custom){ const t=JARS.reduce((a,j)=>a+(+s.custom[j.k]||0),0); if(Math.abs(t-100)>0.01) s.custom=null; }
   if(!s.custom && o && o.stage==="start") s.custom=clone(START);
@@ -644,7 +771,12 @@ function earned(){
   if(emTarget()>0&&S.emer.saved>=emTarget()*0.25) e.add("em25");
   if(emDone()) e.add("em100");
   if(S.free.have>0) e.add("inv");
-  if(S.quizBest>=QUIZ.length) e.add("quiz");
+  const Q=S.quiz;
+  if(S.quizBest>=6||[1,2,3].some(l=>Q.pass[l]>0)) e.add("quiz");
+  if(Q.pass[2]>0) e.add("quiz2"); if(Q.pass[3]>0) e.add("quiz3");
+  if(Q.endless.best>=20) e.add("endless"); if(Q.endless.combo>=10) e.add("combo");
+  if(Object.values(Q.daily).filter(x=>x===1).length>=7) e.add("daily");
+  if(S.sim.best==="A") e.add("sim");
   const pm=shiftM(curM(),-1);
   if(LOG[pm]&&LOG[pm].filter(x=>x.j!=="inc").length>=3){ const a=alloc(pm), sp=spentBy(pm); if(useJars.every(j=>sp[j.k]<=a[j.k])) e.add("budget"); }
   const have=new Set([...Object.keys(S.badges),...e]); if(have.size>=10) e.add("level");
@@ -669,7 +801,7 @@ function celebrate(ids){
   const b=list[0];
   sheet(`<div></div>`,`<div style="text-align:center;padding:6px 0 4px" id="celeb">
     <p class="xs b mute">ได้เหรียญใหม่${list.length>1?" "+list.length+" เหรียญ":""}</p>
-    <div class="bigcoin">${ic(b.ic)}</div>
+    <div class="celebpic">${wawa("cheer",140)}<div class="bigcoin">${ic(b.ic)}</div></div>
     <h1>${b.n}</h1><p class="mute" style="margin-top:4px">${b.d}</p>
     ${list.length>1?`<p class="sm" style="margin-top:12px">และ ${list.slice(1).map(x=>x.n).join(", ")}</p>`:""}
     <p class="sm" style="margin-top:14px">ระดับตอนนี้: <b>${level().name}</b></p>
@@ -932,11 +1064,11 @@ async function boot(){
       if(db){
         const can = user ? await user.can("data.write") : null;
         if(can===false) modeNote="ลิงก์นี้ให้สิทธิ์แค่ดู บัญชีจึงเก็บไว้ในเครื่องนี้เท่านั้น ถ้าอยากเข้าจากเครื่องอื่นได้ ขอให้เจ้าของแอปเพิ่มสิทธิ์ให้";
-        else { DB=db; MODE="cloud"; }
+        else { DB=db; MODE="cloud"; try{ LBID = user ? String(await user.id()||"") || null : null; }catch(e){ LBID=null; } }
       }
     }catch(e){}
   }
-  if(!DB){ DB=deviceDb(); MODE="device"; }
+  if(!DB){ DB=deviceDb(); MODE="device"; LBID="local"; }
   if(await resumeVault()) return;
   if(MODE==="device" && !lsGet("jar6db:seen")) authMode="up";
   showAuth();
@@ -1035,7 +1167,12 @@ function renderHome(){
   renderStreak();
   $("homeTips").innerHTML=tipsHtml(a,sp);
   const now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
-  $("dailyTip").innerHTML=ic("bulb")+`<div><b>เคล็ดลับวันนี้</b>${esc(TIPS[doy%TIPS.length])}</div>`;
+  $("dailyTip").innerHTML=say("wawa","happy",60,"วาวาบอกว่า",esc(TIPS[doy%TIPS.length]));
+  $("hiPal").innerHTML=wawa(left<0?"sad":"happy",58);
+  $("homeDaily").innerHTML = S.quiz.daily[today()]==null ? `<button class="card dq press" id="hDaily" style="margin-top:12px;width:100%;border:0;text-align:left">${wawa("think",48)}<span class="mid"><b>คำถามประจำวันจากวาวา</b><p class="xs mute">ตอบ 1 ข้อ ใช้เวลาไม่ถึงนาที</p></span><span class="tag acc">ตอบเลย</span></button>` : "";
+  const hd=$("hDaily"); if(hd) hd.onclick=()=>quizRun("daily");
+  const rec=items(viewM).slice().sort((x,y)=>y.d.localeCompare(x.d)||y.t-x.t).slice(0,3);
+  $("recent").innerHTML = rec.length ? `<div class="list">${rec.map(rowHtml).join("")}</div>` : `<div class="card">${say("wawa","think",52,"","ยังไม่มีรายการเดือนนี้ ใช้เงินเมื่อไรกดปุ่ม + สีเขียวด้านล่างได้เลย")}</div>`;
 }
 function renderStreak(){
   const n=streak(), set=new Set(S.days), t=today(), act=set.has(t), ns=S.nospend.includes(t);
@@ -1049,7 +1186,7 @@ function renderStreak(){
 }
 function tipsHtml(a,sp){
   const t=[];
-  if(!S.income) return `<div class="tip">${ic("bulb")}<div><b>เริ่มจากใส่รายได้</b>แตะ "รายได้" บนการ์ดสีดำ แอปจะแบ่งให้ 6 กระปุกทันที</div></div>`;
+  if(!S.income) return `<div class="tip">${ic("bulb")}<div><b>เริ่มจากใส่รายได้</b>แตะ "รายได้" บนการ์ดด้านบน แอปจะแบ่งให้ 6 กระปุกทันที</div></div>`;
   if(sp.need>a.need) t.push(`<div class="tip bad">${ic("alert")}<div><b>ค่าใช้จ่ายจำเป็นเกินแล้ว ${fmt(sp.need-a.need)} บาท</b>ลดรายจ่ายหรือหารายได้เพิ่ม ห้ามดึงเงินลงทุนมาโปะ</div></div>`);
   if(sp.fun>a.fun) t.push(`<div class="tip bad">${ic("alert")}<div><b>กระปุกความสุขเกินแล้ว</b>พักช้อปไว้ก่อน รอเดือนหน้านะ</div></div>`);
   if(S.debt.amt>0 && S.debt.rate>=8) t.push(`<div class="tip">${ic("card")}<div><b>มีหนี้ดอกเบี้ย ${S.debt.rate}% ต่อปี</b>เอาเงินกระปุกลงทุนไปปิดหนี้ก่อน คุ้มกว่าลงทุน</div></div>`);
@@ -1059,6 +1196,9 @@ function tipsHtml(a,sp){
   return t.join("");
 }
 $("jars").addEventListener("click",e=>{ const b=e.target.closest("[data-jar]"); if(b) jarSheet(b.dataset.jar); });
+$("recent").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
+$("seeAll").addEventListener("click",()=>{ histM=viewM; go("hist"); });
+$("histBack").addEventListener("click",()=>go("home"));
 
 function jarSheet(k){
   const j=jarBy(k), a=alloc(viewM), sp=spentBy(viewM), keep=KEEP.includes(k), left=a[k]-sp[k];
@@ -1164,7 +1304,7 @@ function incomeSheet(){
 function onboarding(){
   let per="month";
   sheet(`<div><p class="xs b mute">ขั้นที่ 1 จาก 2</p><h2>แต่ละเดือนได้เงินเท่าไร</h2></div>`,`
-    <p class="mute sm">ใส่เงินเดือน ค่าขนม หรือรายได้ประจำ ไม่ต้องเป๊ะ แก้ทีหลังได้</p>
+    ${say("wawa","cheer",66,"สวัสดี! เราชื่อ วาวา","ส่วนหมูน้อยสีชมพูชื่อ น้องออม เราจะช่วยแบ่งเงินให้ทุกบาทมีหน้าที่ ใส่รายได้ไม่ต้องเป๊ะ แก้ทีหลังได้")}
     <div class="seg" id="oPer" style="margin-top:14px">${Object.keys(PER).map(k=>`<button data-p="${k}">${PER[k]}</button>`).join("")}</div>
     <div class="amtbox"><input id="oA" inputmode="decimal" placeholder="0" aria-label="รายได้"><span>บาท</span></div>
     <div class="chips" id="oQ" style="justify-content:center"></div>
@@ -1183,7 +1323,7 @@ function onboarding2(){
   sheet(`<div><p class="xs b mute">ขั้นที่ 2 จาก 2</p><h2>เงินของคุณแบ่งแบบนี้</h2></div>`,`
     <p class="mute sm">ทุกครั้งที่ได้เงิน ให้แบ่งใส่ 6 กระปุกตามนี้</p>
     <div class="card" style="margin-top:14px">${donut(alloc())}</div>
-    <div class="tip" style="margin-top:12px">${ic("bulb")}<div>เวลาใช้เงิน กดปุ่ม <b style="display:inline">+</b> สีดำด้านล่าง แล้วเลือกว่าจ่ายจากกระปุกไหน ใช้ทุกวันจะได้เหรียญรางวัลด้วย</div></div>
+    <div class="tip" style="margin-top:12px">${ic("bulb")}<div>เวลาใช้เงิน กดปุ่ม <b style="display:inline">+</b> สีเขียวด้านล่าง แล้วเลือกว่าจ่ายจากกระปุกไหน ใช้ทุกวันจะได้เหรียญรางวัลด้วย</div></div>
     <button class="btn w" style="margin-top:16px" id="obDone">เริ่มใช้งาน</button>`,()=>{ $("obDone").onclick=()=>{ closeSheet(); checkBadges(); }; });
 }
 function donut(a){
@@ -1237,7 +1377,7 @@ function renderGoals(){
     <div class="acts"><button class="btn soft sm" data-g="frAdd">${ic("plus")} เพิ่มยอด</button><button class="btn line sm" data-g="frEdit">${ic("edit")} แก้ไข</button></div>
   </div>
   <div class="sec"><h2>เป้าหมายของฉัน</h2>${S.goals.length?`<button class="link" data-g="new">+ เพิ่มเป้าหมาย</button>`:""}</div>`;
-  if(!S.goals.length) h+=`<div class="card empty">${ic("flag")}<p>ยังไม่มีเป้าหมาย เช่น ซื้อจักรยาน ค่าเทอม เที่ยวญี่ปุ่น</p><button class="btn sm" style="margin-top:14px" data-g="new">${ic("plus")} ตั้งเป้าหมายแรก</button></div>`;
+  if(!S.goals.length) h+=`<div class="card empty">${aom("happy",90).replace('class="masc"','class="masc" style="margin:0 auto 6px"')}<p>น้องออมช่วยเก็บให้! ตั้งเป้าหมาย เช่น ซื้อจักรยาน ค่าเทอม เที่ยวญี่ปุ่น</p><button class="btn sm" style="margin-top:14px" data-g="new">${ic("plus")} ตั้งเป้าหมายแรก</button></div>`;
   S.goals.forEach((g,i)=>{ const pl=goalPlan(g), p=g.target?Math.min(100,g.saved/g.target*100):0;
     h+=`<div class="card goal">
       <div class="head">${jic(g.j||"fun")}<div class="mid"><h3 class="gname">${esc(g.n)}</h3><p class="xs mute">${pl}</p></div>${p>=100?`<span class="tag good">สำเร็จ</span>`:""}</div>
@@ -1245,7 +1385,7 @@ function renderGoals(){
       <div class="bar${p>=100?" done":""}"><i style="width:${p}%"></i></div>
       <div class="acts"><button class="btn soft sm" data-g="gAdd" data-i="${i}">${ic("plus")} เติมเงิน</button><button class="btn line sm" data-g="gEdit" data-i="${i}">${ic("edit")} แก้ไข</button></div>
     </div>`; });
-  $("goalsBox").innerHTML=h;
+  $("goalsBox").innerHTML=h; $("goalsPal").innerHTML=aom(emDone()?"cheer":"happy",62);
 }
 function goalPlan(g){
   const left=Math.max(0,g.target-g.saved);
@@ -1372,7 +1512,7 @@ function renderHist(){
   $("hChart").hidden=false;
   $("hChart").innerHTML=`<h3 style="margin-bottom:6px">ใช้ไปเทียบกับงบ</h3>`+JARS.map(j=>{ const p=a[j.k]?Math.min(100,sp[j.k]/a[j.k]*100):(sp[j.k]?100:0), over=!KEEP.includes(j.k)&&sp[j.k]>a[j.k];
     return `<div class="crow"><span>${j.s}</span><span class="bar${over?" over":""}"><i style="width:${p}%"></i></span><em>${fmt(sp[j.k])}/${fmt(a[j.k])}</em></div>`; }).join("");
-  if(!L.length){ $("histBox").innerHTML=`<div class="card empty" style="margin-top:12px">${ic("list")}<p>ยังไม่มีรายการเดือนนี้<br>กดปุ่ม + ด้านล่างเพื่อบันทึก</p></div>`; return; }
+  if(!L.length){ $("histBox").innerHTML=`<div class="card empty" style="margin-top:12px">${wawa("think",80).replace('class="masc"','class="masc" style="margin:0 auto 6px"')}<p>ยังไม่มีรายการเดือนนี้<br>กดปุ่ม + ด้านล่างเพื่อบันทึก</p></div>`; return; }
   let h="", cur="";
   L.forEach(x=>{ if(x.d!==cur){ if(cur) h+="</div>"; cur=x.d; const dt=L.filter(y=>y.d===cur&&!KEEP.includes(y.j)&&y.j!=="inc").reduce((t,y)=>t+y.a,0); h+=`<div class="day"><span>${dLabel(cur)}</span><span>${dt?"−"+fmt(dt):""}</span></div><div class="list">`; } h+=rowHtml(x); });
   $("histBox").innerHTML=h+"</div>";
@@ -1386,7 +1526,7 @@ function renderMe(){
   $("meUser").textContent=(acct.kind==="supabase"?"":"@")+acct.user;
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
-  $("meQuiz").textContent=S.quizBest?"คะแนนดีที่สุด "+S.quizBest+"/"+QUIZ.length:"6 ข้อ ตอบถูกครบได้เหรียญ";
+  $("lbShow").checked=!S.lbHide;
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
     <p class="xs mute">${lv.next?"อีก "+(lv.next[0]-lv.n)+" เหรียญถึงระดับ "+lv.next[1]:"ระดับสูงสุดแล้ว"}</p></div><b style="font-size:22px;white-space:nowrap">${lv.n}/${BADGES.length}</b></div>
@@ -1401,12 +1541,13 @@ $("lvlCard").addEventListener("click",e=>{ const b=e.target.closest("[data-b]");
   sheet(`<div></div>`,`<div style="text-align:center"><div class="bigcoin" style="${got?"":"background:var(--card2);color:var(--mute);box-shadow:none"}">${ic(got?x.ic:"lock")}</div><h2>${x.n}</h2><p class="mute" style="margin-top:4px">${x.d}</p><p class="sm" style="margin-top:12px">${got?"ได้เมื่อ "+dLabel(got):"ยังไม่ได้ ลองทำดูนะ"}</p></div>`); });
 $("p-me").addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b) return;
-  ({income:incomeSheet,pct:pctSheet,debt:debtSheet,grow:growSheet,rules:rulesSheet,quiz:quizSheet,
+  ({income:incomeSheet,pct:pctSheet,hist:()=>go("hist"),
     rename:renameSheet,pass:passSheet,backup:backup,logout:logout,wipe:wipeSheet})[b.dataset.act]();
 });
+$("lbShow").addEventListener("change",async()=>{ S.lbHide=!$("lbShow").checked; saveState(); await lbPush(); LBC.at=0; toast(S.lbHide?"ซ่อนชื่อจากตารางอันดับแล้ว":"แสดงชื่อในตารางอันดับแล้ว"); });
 function renameSheet(){
   sheet(`<h2>ชื่อที่แสดง</h2>`,`<label class="f" for="rn">ชื่อ</label><input class="in" id="rn" maxlength="30" value="${esc(S.name)}"><button class="btn w" id="rnGo" style="margin-top:16px">บันทึก</button>`,()=>{
-    $("rnGo").onclick=()=>{ S.name=$("rn").value.trim().slice(0,30); closeSheet(); changed(); toast("บันทึกแล้ว"); }; });
+    $("rnGo").onclick=()=>{ S.name=$("rn").value.trim().slice(0,30); closeSheet(); changed(); lbSoon(); toast("บันทึกแล้ว"); }; });
 }
 function passSheet(){
   if(acct.kind==="supabase"){ askNewEmailPass(); return; }
@@ -1445,7 +1586,8 @@ async function backup(){
 }
 async function logout(){
   closeSheet(); setLoading(true,"กำลังบันทึกและออกจากระบบ…");
-  await flushAll();
+  if(lbT){ clearTimeout(lbT); lbT=null; await lbPush(); }
+  await flushAll(); LBC={at:0,rows:null,err:false};
   lsDel(SESS+":"+MODE); lsKeys(cacheP()).forEach(lsDel);
   store=null; S=normalize(null); LOG={}; celebQ=[];
   if(acct.kind==="supabase"){ activeUid=null; await sb.auth.signOut(); }
@@ -1456,7 +1598,7 @@ function wipeSheet(){
     <button class="btn red w" id="wGo" style="margin-top:16px">${ic("trash")} ลบบัญชีและข้อมูลทั้งหมด</button>`,()=>{
     twoTap($("wGo"),"แตะอีกครั้งเพื่อยืนยันลบ",async()=>{
       Object.keys(SV.timers).forEach(k=>{ clearTimeout(SV.timers[k]); delete SV.timers[k]; }); SV.dirty.clear();
-      try{ for(const k of await store.keys()) await store.del(k); if(acct.kind!=="supabase") await DB.doc("accounts/"+acct.id).delete(); }
+      try{ await lbPush(true); for(const k of await store.keys()) await store.del(k); if(acct.kind!=="supabase") await DB.doc("accounts/"+acct.id).delete(); }
       catch(e){ toast("ลบไม่สำเร็จ ลองใหม่อีกครั้ง"); return; }
       toast("ลบบัญชีแล้ว"); await logout(); });
   });
@@ -1508,28 +1650,577 @@ function rulesSheet(){
       <div class="kv"><span>รายได้ 30,000</span><b>16,500 / 1,500 / 3,000 / 4,500 / 3,000 / 1,500</b></div></div>
     <div class="tip" style="margin-top:12px">${ic("bulb")}<div><b>เริ่มต้นจริง ๆ</b>ออม 15% + ลงทุน 10% อาจหนักไป ให้สร้างเงินสำรองฉุกเฉิน 3–6 เท่าของรายจ่ายก่อน (ใช้สัดส่วน "มือใหม่") แล้วค่อยเริ่มลงทุน</div></div>`);
 }
-function quizSheet(){
-  let qi=0,score=0;
+/* ================== CHARACTERS ==================
+   วาวา (WAWA): a little green sprout-coin who hosts tips and quizzes.
+   น้องออม (Aom): a pink piggy bank who looks after savings and goals. */
+function eyesSvg(mood,y,l,r){
+  if(mood==="cheer") return `<path d="M${l-6} ${y}q6-7 12 0M${r-6} ${y}q6-7 12 0" stroke="#0a0a0a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  if(mood==="sad") return `<ellipse cx="${l}" cy="${y+1}" rx="4" ry="5" fill="#0a0a0a"/><ellipse cx="${r}" cy="${y+1}" rx="4" ry="5" fill="#0a0a0a"/><path d="M${l-7} ${y-8}l9 3M${r+7} ${y-8}l-9 3" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(mood==="think") return `<ellipse cx="${l}" cy="${y}" rx="4.5" ry="6" fill="#0a0a0a"/><circle cx="${l+1.5}" cy="${y-2.5}" r="1.6" fill="#fff"/><path d="M${r-5} ${y}h10" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/>`;
+  return `<ellipse cx="${l}" cy="${y}" rx="4.5" ry="6" fill="#0a0a0a"/><ellipse cx="${r}" cy="${y}" rx="4.5" ry="6" fill="#0a0a0a"/><circle cx="${l+1.5}" cy="${y-2.5}" r="1.6" fill="#fff"/><circle cx="${r+1.5}" cy="${y-2.5}" r="1.6" fill="#fff"/>`;
+}
+function wawa(mood,size){
+  mood=mood||"happy"; size=size||72;
+  const up=mood==="cheer";
+  const arms = up ? `<ellipse cx="24" cy="42" rx="7" ry="12" transform="rotate(-35 24 42)" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><ellipse cx="96" cy="42" rx="7" ry="12" transform="rotate(35 96 42)" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>`
+    : `<ellipse cx="25" cy="78" rx="7" ry="11" transform="rotate(25 25 78)" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><ellipse cx="95" cy="78" rx="7" ry="11" transform="rotate(-25 95 78)" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>`;
+  const mouth = mood==="sad" ? `<path d="M53 81q7-6 14 0" stroke="#0a0a0a" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : mood==="wow" ? `<ellipse cx="60" cy="79" rx="5" ry="6" fill="#7f1d1d" stroke="#0a0a0a" stroke-width="2"/>`
+    : mood==="think" ? `<path d="M54 78h11" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>`
+    : `<path d="M51 73q9 11 18 0z" fill="#7f1d1d" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const extra = mood==="sad" ? `<path d="M88 46q5 8 0 10q-5-2 0-10z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>`
+    : mood==="think" ? `<circle cx="100" cy="30" r="11" fill="#fff" stroke="#14532d" stroke-width="2.5"/><path d="M96.5 27.5a3.6 3.6 0 1 1 5 3.3c-1 .5-1.5 1.2-1.5 2.2M100 37v.5" stroke="#14532d" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+    : up ? `<path d="M14 22l3 5M106 22l-3 5M60 4v6" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>` : "";
+  return `<svg class="masc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">
+  <ellipse cx="60" cy="113" rx="28" ry="4.5" fill="#000" opacity=".1"/>
+  <path d="M60 34C55 18 40 13 31 19c4 12 16 17 29 15z" fill="#22c55e" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M60 34c5-16 20-21 29-15-4 12-16 17-29 15z" fill="#4ade80" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/>
+  ${arms}
+  <ellipse cx="46" cy="106" rx="9" ry="6" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><ellipse cx="74" cy="106" rx="9" ry="6" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+  <circle cx="60" cy="70" r="37" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+  <ellipse cx="45" cy="48" rx="12" ry="6.5" fill="#fff" opacity=".4" transform="rotate(-28 45 48)"/>
+  <ellipse cx="60" cy="94" rx="17" ry="10" fill="#dcfce7"/>
+  <circle cx="60" cy="95" r="6.5" fill="#facc15" stroke="#a16207" stroke-width="2"/><path d="M60 92v6" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>
+  ${eyesSvg(mood,62,47,73)}
+  <ellipse cx="37" cy="74" rx="6" ry="3.5" fill="#fb7185" opacity=".6"/><ellipse cx="83" cy="74" rx="6" ry="3.5" fill="#fb7185" opacity=".6"/>
+  ${mouth}${extra}</svg>`;
+}
+function aom(mood,size){
+  mood=mood||"happy"; size=size||72;
+  const coin = mood==="sad" ? "" : `<g class="coin-drop"><circle cx="60" cy="14" r="8" fill="#facc15" stroke="#a16207" stroke-width="2"/><path d="M60 10.5v7" stroke="#a16207" stroke-width="2" stroke-linecap="round"/></g>`;
+  const mouth = mood==="sad" ? `<path d="M54 92q6-5 12 0" stroke="#831843" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : `<path d="M53 88q7 7 14 0" stroke="#831843" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  return `<svg class="masc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">
+  <ellipse cx="60" cy="113" rx="32" ry="4.5" fill="#000" opacity=".1"/>
+  <ellipse cx="40" cy="102" rx="8" ry="8" fill="#f472b6" stroke="#831843" stroke-width="2.5"/><ellipse cx="80" cy="102" rx="8" ry="8" fill="#f472b6" stroke="#831843" stroke-width="2.5"/>
+  <path d="M33 44L28 20l23 13z" fill="#f9a8d4" stroke="#831843" stroke-width="2.5" stroke-linejoin="round"/><path d="M87 44l5-24-23 13z" fill="#f9a8d4" stroke="#831843" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="66" rx="42" ry="37" fill="#f9a8d4" stroke="#831843" stroke-width="3"/>
+  <ellipse cx="42" cy="46" rx="11" ry="6" fill="#fff" opacity=".45" transform="rotate(-25 42 46)"/>
+  <rect x="50" y="31" width="20" height="5" rx="2.5" fill="#831843"/>
+  <path d="M76 30c4-9 13-10 17-6-3 7-10 9-17 6z" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+  ${coin}
+  ${eyesSvg(mood,57,45,75)}
+  <ellipse cx="60" cy="74" rx="14" ry="10" fill="#f472b6" stroke="#831843" stroke-width="2.5"/>
+  <ellipse cx="55" cy="74" rx="2.6" ry="3.6" fill="#831843"/><ellipse cx="65" cy="74" rx="2.6" ry="3.6" fill="#831843"/>
+  <ellipse cx="33" cy="72" rx="6" ry="3.5" fill="#fb7185" opacity=".7"/><ellipse cx="87" cy="72" rx="6" ry="3.5" fill="#fb7185" opacity=".7"/>
+  ${mouth}</svg>`;
+}
+const say = (who,mood,size,title,text) => `<div class="say">${(who==="aom"?aom:wawa)(mood,size)}<div class="bub">${title?`<b>${title}</b>`:""}${text}</div></div>`;
+
+/* ================== QUESTION BANK ==================
+   [category, question, options, index of the right option, why]. Append only: ids are level-index. */
+const CATS={save:"ออมเงิน",manage:"บริหารเงิน",tax:"ภาษี",deduct:"ลดหย่อนภาษี",law:"กฎหมาย",debt:"หนี้สิน",invest:"ลงทุน",scam:"ภัยการเงิน",ins:"ประกัน"};
+const LV={1:"ง่าย",2:"กลาง",3:"ยาก"};
+const QRAW={
+1:[
+ ["save","ได้ค่าขนม 100 บาท ตามสูตรกระปุกเงินออม 15% ควรเก็บกี่บาท",["5 บาท","15 บาท","50 บาท"],1,"100 × 15% = 15 บาท"],
+ ["save","“ออมก่อนใช้” หมายถึงอะไร",["แบ่งเงินเก็บทันทีที่ได้รับเงิน","ใช้ให้หมดก่อน เหลือค่อยเก็บ","เก็บเฉพาะเดือนที่มีเงินเหลือ"],0,"ได้เงินปุ๊บ แบ่งเก็บปั๊บ จะไม่เผลอใช้หมด"],
+ ["manage","ข้อไหนเป็นค่าใช้จ่าย “จำเป็น”",["ค่าอาหาร ค่าเดินทาง ค่าที่พัก","เกมใหม่ล่าสุด","รองเท้าคู่ที่ 5"],0,"ของจำเป็นคือสิ่งที่ขาดไม่ได้ในการใช้ชีวิต"],
+ ["manage","ก่อนซื้อของที่อยากได้ ควรทำอะไร",["รอสักพัก แล้วถามตัวเองว่าจำเป็นไหม","ซื้อทันทีกลัวของหมด","ยืมเงินเพื่อนมาซื้อ"],0,"รอ 24 ชั่วโมง ถ้ายังอยากได้และมีงบ ค่อยซื้อ"],
+ ["save","เงินสำรองฉุกเฉิน ควรใช้ตอนไหน",["ตอนมีเรื่องด่วน เช่น ป่วย ตกงาน","ตอนของลดราคา","ตอนอยากไปเที่ยว"],0,"เงินฉุกเฉินมีไว้รับมือเรื่องไม่คาดคิดเท่านั้น"],
+ ["save","ฝากเงิน 1,000 บาท ดอกเบี้ย 1% ต่อปี ครบ 1 ปีได้ดอกเบี้ยเท่าไร",["1 บาท","10 บาท","100 บาท"],1,"1,000 × 1% = 10 บาท"],
+ ["manage","การจดรายรับรายจ่ายช่วยเรื่องอะไร",["รู้ว่าเงินหายไปไหน","ทำให้ได้เงินเพิ่มทันที","ไม่ช่วยอะไรเลย"],0,"เห็นจุดที่เงินรั่ว แล้วแก้ได้ตรงจุด"],
+ ["scam","ได้ SMS ให้กดลิงก์ยืนยันบัญชีธนาคาร ควรทำอย่างไร",["ไม่กด แล้วติดต่อธนาคารทางเบอร์ทางการเอง","กดเลยเพราะดูเหมือนของจริง","ส่งต่อให้เพื่อนช่วยดู"],0,"ธนาคารไม่ส่งลิงก์ให้กรอกข้อมูลทาง SMS"],
+ ["scam","รหัส OTP ควรบอกใคร",["ไม่บอกใครเลย","เจ้าหน้าที่ธนาคารที่โทรมา","เพื่อนสนิท"],0,"OTP คือกุญแจบัญชี ห้ามบอกใครเด็ดขาด"],
+ ["debt","ยืมเงินเพื่อนมา 500 บาท ควรทำอย่างไร",["คืนตามที่สัญญาไว้","ทำเป็นลืม","ขอยืมเพิ่มอีก"],0,"รักษาคำพูด รักษาเครดิต และรักษาเพื่อน"],
+ ["invest","“ดอกเบี้ยทบต้น” คืออะไร",["ดอกเบี้ยที่ได้ถูกนำไปคิดดอกเบี้ยต่อ","ค่าปรับเมื่อจ่ายช้า","ดอกเบี้ยที่คิดครั้งเดียว"],0,"ดอกงอกดอก ยิ่งนานยิ่งโต"],
+ ["manage","ข้อไหนเป็น “ความอยาก” ไม่ใช่ความจำเป็น",["ชานมแก้วที่ 3 ของวัน","ค่าไฟ","ค่าข้าวกลางวัน"],0,"ความอยากใช้ได้ แต่ควรอยู่ในงบกระปุกความสุข"],
+ ["save","เก็บวันละ 10 บาท ครบ 1 ปี (365 วัน) ได้กี่บาท",["365 บาท","1,000 บาท","3,650 บาท"],2,"10 × 365 = 3,650 บาท"],
+ ["tax","ภาษีมูลค่าเพิ่ม (VAT) ที่เก็บในไทยตอนนี้คือกี่เปอร์เซ็นต์",["7%","10%","15%"],0,"VAT ที่จัดเก็บจริงอยู่ที่ 7%"],
+ ["scam","มีคนชวนลงทุน “กำไรเดือนละ 30% การันตี ไม่มีความเสี่ยง” ควรคิดว่าอะไร",["น่าจะเป็นการหลอกลวง","รีบลงทุนเลย","ชวนครอบครัวลงด้วย"],0,"ผลตอบแทนสูงเกินจริงและการันตี คือสัญญาณอันตราย"],
+ ["invest","ความเสี่ยงกับผลตอบแทนเกี่ยวกันอย่างไร",["ผลตอบแทนสูงมักมาพร้อมความเสี่ยงสูง","ผลตอบแทนสูงไม่มีความเสี่ยง","ไม่เกี่ยวกันเลย"],0,"อยากได้มาก ต้องยอมรับความผันผวนได้มาก"],
+ ["manage","ของลด 50% แต่เราไม่ได้ต้องการ ถ้าซื้อจะเป็นอย่างไร",["เสียเงินโดยไม่จำเป็น","ประหยัดได้ 50%","ได้กำไร"],0,"ไม่ซื้อ ประหยัด 100%"],
+ ["save","เป้าหมายการออมที่ดีควรเป็นแบบไหน",["ชัดเจน มีจำนวนเงินและเวลา","แค่อยากรวย","ไม่ต้องตั้งก็ได้"],0,"เช่น เก็บ 6,000 บาท ภายใน 6 เดือน เพื่อซื้อจักรยาน"],
+ ["debt","บัตรเครดิตคืออะไร",["การยืมเงินมาใช้ก่อน แล้วต้องจ่ายคืน","เงินฟรีจากธนาคาร","บัตรเงินฝาก"],0,"จ่ายไม่เต็มจำนวนจะโดนดอกเบี้ยสูง"],
+ ["law","ตามกฎหมายไทย คนจะบรรลุนิติภาวะเมื่ออายุเท่าไร",["18 ปี","20 ปีบริบูรณ์","25 ปี"],1,"บรรลุนิติภาวะเมื่ออายุ 20 ปีบริบูรณ์ หรือเมื่อสมรสตามกฎหมาย"],
+ ["tax","ภาษีที่เราจ่าย รัฐนำไปใช้ทำอะไร",["สร้างถนน โรงเรียน โรงพยาบาล","แจกให้คนรวย","ไม่ได้ใช้ทำอะไร"],0,"ภาษีคือเงินที่ทุกคนช่วยกันพัฒนาประเทศ"],
+ ["save","วิธีไหนช่วยให้ออมได้สม่ำเสมอที่สุด",["ตั้งโอนเงินออมอัตโนมัติทุกเดือน","ออมเฉพาะตอนนึกได้","รอรวยก่อนค่อยออม"],0,"ให้ระบบทำงานแทน ไม่ต้องใช้ความจำ"],
+ ["manage","มีเงิน 300 บาท ใช้ไป 120 บาท เหลือเท่าไร",["180 บาท","200 บาท","220 บาท"],0,"300 − 120 = 180 บาท"],
+ ["invest","“อย่าใส่ไข่ทั้งหมดไว้ในตะกร้าใบเดียว” หมายถึงอะไร",["กระจายความเสี่ยง","ซื้อไข่ทีละเยอะ ๆ","เก็บเงินไว้ที่เดียว"],0,"ลงทุนหลายอย่าง ถ้าอันหนึ่งพัง ยังมีอันอื่น"],
+ ["scam","แอปเงินกู้ที่ขอเข้าถึงรายชื่อในมือถือทั้งหมด ควรทำอย่างไร",["ระวัง อาจเป็นเงินกู้นอกระบบ","กดยอมรับเพราะสะดวก","แนะนำให้เพื่อนใช้"],0,"แอปเงินกู้นอกระบบมักเอารายชื่อไปทวงหนี้ประจาน"],
+ ["manage","“เงินเฟ้อ” ทำให้เกิดอะไร",["เงินเท่าเดิมซื้อของได้น้อยลง","ของถูกลง","เงินในบัญชีเพิ่มขึ้นเอง"],0,"ราคาของแพงขึ้นเรื่อย ๆ จึงต้องให้เงินงอกเงยด้วย"],
+ ["save","กระปุก “ทำบุญ/แบ่งปัน” 5% ใช้ทำอะไร",["บริจาค ช่วยเหลือคนอื่น","ซื้อขนม","จ่ายค่าเช่าห้อง"],0,"การให้ทำให้เห็นคุณค่าของเงิน"],
+ ["debt","ผ่อน 0% 10 เดือน ซื้อของที่ไม่จำเป็น มีปัญหาอะไร",["กลายเป็นรายจ่ายผูกพันหลายเดือน","ไม่มีปัญหาเพราะ 0%","ได้ของฟรี"],0,"0% ไม่ใช่ฟรี เงินเดือนหน้าถูกจองไว้แล้ว"],
+ ["save","ตามสูตร 6 กระปุก ค่าใช้จ่ายจำเป็น 55% หมายความว่าอะไร",["ใช้ได้ไม่เกิน 55% ใช้น้อยกว่าได้ยิ่งดี","ต้องใช้ให้ครบ 55%","ใช้กี่เปอร์เซ็นต์ก็ได้"],0,"55% คือเพดาน ไม่ใช่เป้า"],
+ ["save","กระปุกไหนใช้ซื้อหนังสือหรือลงคอร์สเรียน",["ความสุข","พัฒนาตัวเอง","ทำบุญ"],1,"พัฒนาตัวเอง 10% ลงทุนกับสมองตัวเอง"]
+],
+2:[
+ ["manage","สูตร 50/30/20 แบ่งเงินอย่างไร",["จำเป็น 50 อยากได้ 30 ออม/ลงทุน 20","ออม 50 ใช้ 30 ทำบุญ 20","ลงทุน 50 จำเป็น 30 ความสุข 20"],0,"เป็นอีกสูตรยอดนิยม ใช้คู่กับ 6 กระปุกได้"],
+ ["save","เงินสำรองฉุกเฉินควรมีกี่เท่าของรายจ่ายต่อเดือน",["1 เท่า","3–6 เท่า","24 เท่า"],1,"ถ้างานไม่มั่นคง ควรมีมากกว่า 6 เท่า"],
+ ["debt","ดอกเบี้ยบัตรเครดิตในไทยสูงสุดไม่เกินกี่เปอร์เซ็นต์ต่อปี",["16%","25%","36%"],0,"เพดานตามประกาศธนาคารแห่งประเทศไทยคือ 16% ต่อปี"],
+ ["debt","จ่ายบัตรเครดิตแค่ “ขั้นต่ำ” ทุกเดือน ผลคืออะไร",["หนี้หมดช้าและเสียดอกเบี้ยมาก","หนี้หมดเร็วขึ้น","ไม่เสียดอกเบี้ย"],0,"ส่วนที่ค้างโดนดอกเบี้ยทุกเดือน จ่ายเต็มจำนวนดีที่สุด"],
+ ["tax","ดอกเบี้ยเงินฝากออมทรัพย์รวมทุกบัญชี ได้รับยกเว้นภาษีถ้าทั้งปีไม่เกินเท่าไร",["5,000 บาท","20,000 บาท","100,000 บาท"],1,"เกิน 20,000 บาท ธนาคารจะหักภาษี 15%"],
+ ["tax","ดอกเบี้ยเงินฝากประจำทั่วไป ถูกหักภาษี ณ ที่จ่ายกี่เปอร์เซ็นต์",["1%","15%","35%"],1,"ยกเว้นบัญชีฝากประจำปลอดภาษีที่เข้าเงื่อนไข"],
+ ["tax","เงินปันผลจากหุ้นไทย ถูกหักภาษี ณ ที่จ่ายกี่เปอร์เซ็นต์",["0%","10%","15%"],1,"หัก 10% เลือกไม่นำไปรวมคำนวณภาษีได้"],
+ ["tax","ยื่นแบบภาษีเงินได้บุคคลธรรมดาแบบกระดาษ ต้องยื่นภายในวันไหนของปีถัดไป",["31 มีนาคม","31 ธันวาคม","1 มกราคม"],0,"ยื่นออนไลน์มักได้ขยายเวลาเพิ่มอีกเล็กน้อย"],
+ ["tax","คนที่มีรายได้จากเงินเดือนอย่างเดียว ใช้แบบยื่นภาษีอะไร",["ภ.ง.ด.91","ภ.ง.ด.90","ภ.ง.ด.50"],0,"ภ.ง.ด.90 สำหรับรายได้หลายประเภท ภ.ง.ด.50 สำหรับบริษัท"],
+ ["deduct","ค่าลดหย่อนส่วนตัวของผู้มีเงินได้คือเท่าไร",["30,000 บาท","60,000 บาท","100,000 บาท"],1,"ทุกคนได้ลดหย่อนส่วนตัว 60,000 บาท"],
+ ["tax","เงินได้สุทธิส่วน 150,000 บาทแรก เสียภาษีกี่เปอร์เซ็นต์",["ได้รับยกเว้น","5%","10%"],0,"ขั้นแรก 0–150,000 บาท ยกเว้นภาษี"],
+ ["deduct","รายได้จากเงินเดือน หักค่าใช้จ่ายได้เท่าไร",["50% แต่ไม่เกิน 100,000 บาท","30% ไม่เกิน 60,000 บาท","หักไม่ได้"],0,"เงินได้ 40(1) และ 40(2) รวมกันหักได้ 50% ไม่เกิน 100,000"],
+ ["law","กู้ยืมเงินกันเกินกี่บาท ต้องมีหลักฐานเป็นหนังสือลงลายมือชื่อผู้ยืม จึงฟ้องร้องได้",["2,000 บาท","10,000 บาท","50,000 บาท"],0,"ตามประมวลกฎหมายแพ่งและพาณิชย์ มาตรา 653"],
+ ["law","กู้ยืมเงินระหว่างบุคคลทั่วไป ดอกเบี้ยห้ามเกินกี่เปอร์เซ็นต์ต่อปี",["15%","28%","36%"],0,"เกิน 15% ต่อปีผิดกฎหมาย"],
+ ["scam","จุดสังเกตของ “แชร์ลูกโซ่” คืออะไร",["เน้นหาสมาชิกใหม่ ผลตอบแทนสูงเกินจริง","มีใบอนุญาตและเปิดเผยความเสี่ยงชัดเจน","ผลตอบแทนพอสมควร ขึ้นลงตามตลาด"],0,"เอาเงินคนใหม่จ่ายคนเก่า สุดท้ายล้ม"],
+ ["invest","กฎ 72: ผลตอบแทน 6% ต่อปี เงินจะเพิ่มเป็น 2 เท่าในราวกี่ปี",["6 ปี","12 ปี","24 ปี"],1,"72 ÷ 6 = 12 ปี"],
+ ["save","สถาบันคุ้มครองเงินฝากคุ้มครองเงินฝากไม่เกินเท่าไรต่อผู้ฝากต่อธนาคาร",["1 ล้านบาท","5 ล้านบาท","ไม่จำกัด"],0,"เงินฝากเกินนี้ควรกระจายหลายธนาคาร"],
+ ["debt","ข้อไหนเป็น “หนี้ดี”",["กู้เรียนหรือกู้ทำธุรกิจที่วางแผนดี","ผ่อนมือถือรุ่นใหม่ทุกปี","รูดบัตรไปเที่ยว"],0,"หนี้ดีช่วยสร้างรายได้หรือมูลค่าเพิ่มในอนาคต"],
+ ["manage","เงินเดือน 20,000 บาท ค่าใช้จ่ายจำเป็น 55% คือเท่าไร",["10,000 บาท","11,000 บาท","12,500 บาท"],1,"20,000 × 55% = 11,000 บาท"],
+ ["invest","กองทุนรวมคืออะไร",["รวมเงินจากหลายคน ให้มืออาชีพบริหาร","เงินฝากประจำ","การกู้เงิน"],0,"เริ่มลงทุนได้ด้วยเงินไม่มาก และกระจายความเสี่ยงให้"],
+ ["scam","มีคนโทรมาอ้างเป็นตำรวจ บอกว่าบัญชีเราพัวพันคดี ให้โอนเงินไปตรวจสอบ ควรทำอย่างไร",["วางสาย แล้วโทรถามหน่วยงานจริงเอง","โอนเงินทันที","บอกเลขบัญชีและ OTP"],0,"เจ้าหน้าที่จริงไม่ให้โอนเงินไปตรวจสอบ"],
+ ["ins","ผู้ประกันตนประกันสังคม “มาตรา 33” คือใคร",["ลูกจ้างที่ทำงานในบริษัท","อาชีพอิสระที่สมัครเอง","ข้าราชการ"],0,"มาตรา 39 คือคนที่เคยเป็นลูกจ้าง มาตรา 40 คืออาชีพอิสระ"],
+ ["deduct","เงินสมทบประกันสังคม นำไปลดหย่อนภาษีได้ไหม",["ได้ ตามที่จ่ายจริง","ไม่ได้","ได้ 2 เท่า"],0,"ดูยอดได้จากสลิปเงินเดือน"],
+ ["deduct","ดอกเบี้ยเงินกู้ซื้อบ้าน ลดหย่อนภาษีได้สูงสุดเท่าไร",["50,000 บาท","100,000 บาท","300,000 บาท"],1,"ลดหย่อนตามดอกเบี้ยที่จ่ายจริง ไม่เกิน 100,000 บาท"],
+ ["debt","ตรวจข้อมูลเครดิตของตัวเองได้ที่ไหน",["บริษัทข้อมูลเครดิตแห่งชาติ (เครดิตบูโร)","กรมสรรพากร","ตลาดหลักทรัพย์"],0,"ประวัติชำระหนี้ดี ทำให้กู้ได้ง่ายและดอกเบี้ยถูกลง"],
+ ["manage","ข้อไหนเป็น “ค่าใช้จ่ายคงที่”",["ค่าเช่าห้อง","ค่าขนม","ค่าดูหนัง"],0,"จ่ายเท่ากันทุกเดือน วางแผนล่วงหน้าได้"],
+ ["invest","DCA คือการลงทุนแบบไหน",["ลงเงินเท่า ๆ กันทุกงวดสม่ำเสมอ","ลงก้อนเดียวครั้งเดียว","ซื้อขายทุกวัน"],0,"ช่วยเฉลี่ยต้นทุน ไม่ต้องเดาจังหวะตลาด"],
+ ["tax","รับงานฟรีแลนซ์ ผู้ว่าจ้างมักหักภาษี ณ ที่จ่ายกี่เปอร์เซ็นต์",["3%","7%","10%"],0,"เก็บหนังสือรับรองการหักภาษีไว้ ใช้ตอนยื่นภาษี"],
+ ["debt","มีหนี้บัตรเครดิตดอกเบี้ย 16% ควรทำอะไรก่อน",["รีบปิดหนี้ก่อนลงทุน","ลงทุนหุ้นให้ได้เยอะ ๆ","รูดบัตรซื้อของเพิ่ม"],0,"ปิดหนี้ดอกเบี้ยสูง เท่ากับได้ผลตอบแทน 16% แบบแน่นอน"],
+ ["save","ถ้าเงินค่าใช้จ่ายไม่พอ ควรทำอย่างไร",["ดึงเงินลงทุนมาใช้","ลดรายจ่าย หรือหารายได้เพิ่ม","ยืมคนอื่นไปเรื่อย ๆ"],1,"อย่าดึงเงินลงทุนมาโปะ"]
+],
+3:[
+ ["tax","เงินได้สุทธิ 400,000 บาท ต้องเสียภาษีเท่าไร",["17,500 บาท","20,000 บาท","40,000 บาท"],0,"150,000 แรกยกเว้น + 150,000 × 5% + 100,000 × 10% = 17,500"],
+ ["tax","เงินได้สุทธิ 300,000 บาท ต้องเสียภาษีเท่าไร",["0 บาท","7,500 บาท","15,000 บาท"],1,"(300,000 − 150,000) × 5% = 7,500"],
+ ["tax","เงินเดือน 30,000 บาท (ปีละ 360,000) หักค่าใช้จ่ายและลดหย่อนส่วนตัว ไม่มีลดหย่อนอื่น เสียภาษีเท่าไร",["0 บาท","2,500 บาท","7,500 บาท"],1,"360,000 − 100,000 − 60,000 = 200,000 → 50,000 × 5% = 2,500"],
+ ["tax","อัตราภาษีเงินได้บุคคลธรรมดาขั้นสูงสุดคือเท่าไร",["25%","35%","50%"],1,"35% สำหรับเงินได้สุทธิส่วนที่เกิน 5 ล้านบาท"],
+ ["tax","เงินได้สุทธิ 600,000 บาท ส่วนบนสุดเสียภาษีในอัตราเท่าไร",["10%","15%","20%"],1,"ขั้น 500,001–750,000 บาท เสีย 15%"],
+ ["deduct","อยู่ในขั้นภาษี 10% ลดหย่อนเพิ่ม 10,000 บาท จะประหยัดภาษีได้ราวเท่าไร",["100 บาท","1,000 บาท","10,000 บาท"],1,"10,000 × 10% = 1,000 บาท ยิ่งฐานภาษีสูง ยิ่งประหยัดมาก"],
+ ["deduct","เบี้ยประกันชีวิต (สัญญาตั้งแต่ 10 ปี) ลดหย่อนได้สูงสุดเท่าไร",["25,000 บาท","100,000 บาท","500,000 บาท"],1,"และเมื่อรวมกับเบี้ยประกันสุขภาพตัวเอง ต้องไม่เกิน 100,000"],
+ ["deduct","เบี้ยประกันสุขภาพของตัวเอง ลดหย่อนได้สูงสุดเท่าไร",["15,000 บาท","25,000 บาท","50,000 บาท"],1,"รวมกับประกันชีวิตแล้วไม่เกิน 100,000 บาท"],
+ ["deduct","เบี้ยประกันสุขภาพของพ่อแม่ ลดหย่อนได้สูงสุดเท่าไร",["15,000 บาท","25,000 บาท","30,000 บาท"],0,"รวมพ่อและแม่ไม่เกิน 15,000 บาท"],
+ ["deduct","ลดหย่อนเลี้ยงดูพ่อแม่ (อายุ 60 ปีขึ้นไป รายได้ไม่เกิน 30,000 บาทต่อปี) ได้คนละเท่าไร",["15,000 บาท","30,000 บาท","60,000 บาท"],1,"ได้สูงสุด 4 คน รวมพ่อแม่ของคู่สมรสที่ไม่มีเงินได้"],
+ ["deduct","RMF ต้องถือนานแค่ไหนจึงขายได้โดยไม่ผิดเงื่อนไข",["อย่างน้อย 5 ปี และอายุครบ 55 ปี","1 ปี","10 ปี และอายุครบ 60 ปี"],0,"ผิดเงื่อนไขต้องคืนภาษีที่เคยได้ลดหย่อน"],
+ ["deduct","กลุ่มลดหย่อนเพื่อการเกษียณ (เช่น RMF กองทุนสำรองเลี้ยงชีพ ประกันบำนาญ) รวมกันไม่เกินเท่าไร",["200,000 บาท","500,000 บาท","1,000,000 บาท"],1,"แต่ละตัวมีเพดานของตัวเองด้วย"],
+ ["deduct","เงินบริจาคทั่วไป หักลดหย่อนได้ไม่เกินเท่าไร",["10% ของเงินได้หลังหักค่าใช้จ่ายและค่าลดหย่อน","ไม่จำกัด","5,000 บาท"],0,"บริจาคให้หน่วยงานที่กฎหมายกำหนดเท่านั้น"],
+ ["deduct","บริจาคเพื่อการศึกษาหรือโรงพยาบาลรัฐตามที่กำหนด หักได้กี่เท่า",["1 เท่า","2 เท่า (รวมแล้วไม่เกิน 10%)","3 เท่า"],1,"ลดหย่อน 2 เท่าของที่จ่ายจริง ภายในเพดาน 10%"],
+ ["deduct","ลดหย่อนบุตรคนแรกได้เท่าไร",["15,000 บาท","30,000 บาท","60,000 บาท"],1,"บุตรคนที่ 2 ขึ้นไปที่เกิดตั้งแต่ปี 2561 ได้คนละ 60,000"],
+ ["deduct","คู่สมรสที่ไม่มีเงินได้ ลดหย่อนได้เท่าไร",["0 บาท","30,000 บาท","60,000 บาท"],2,"ต้องจดทะเบียนสมรสตามกฎหมาย"],
+ ["law","ถ้าผู้ให้กู้คิดดอกเบี้ยเกินที่กฎหมายกำหนด ผลทางกฎหมายคืออะไร",["ดอกเบี้ยเป็นโมฆะ เรียกได้แค่เงินต้น","คิดได้ตามสัญญา","ลดเหลือ 15% อัตโนมัติ"],0,"และอาจมีความผิดตามกฎหมายห้ามเรียกดอกเบี้ยเกินอัตรา"],
+ ["law","ดอกเบี้ยผิดนัดชำระหนี้ (กรณีไม่ได้ตกลงไว้) ตามกฎหมายแพ่งที่แก้ไขปี 2564 คือเท่าไร",["5% ต่อปี","7.5% ต่อปี","15% ต่อปี"],0,"อัตราตามกฎหมาย 3% บวกเพิ่ม 2% = 5% ต่อปี"],
+ ["debt","สินเชื่อส่วนบุคคลภายใต้การกำกับ คิดดอกเบี้ยรวมค่าธรรมเนียมได้ไม่เกินเท่าไร",["16% ต่อปี","25% ต่อปี","36% ต่อปี"],1,"บัตรเครดิต 16% สินเชื่อส่วนบุคคล 25%"],
+ ["invest","ลงทุนเดือนละ 1,000 บาท ผลตอบแทน 0% นาน 10 ปี จะมีเงินเท่าไร",["12,000 บาท","100,000 บาท","120,000 บาท"],2,"1,000 × 120 เดือน = 120,000 บาท ถ้ามีผลตอบแทนจะมากกว่านี้"],
+ ["invest","ผลตอบแทน 9% ต่อปี เงินจะเพิ่มเป็น 2 เท่าในราวกี่ปี (กฎ 72)",["4 ปี","8 ปี","9 ปี"],1,"72 ÷ 9 = 8 ปี"],
+ ["invest","เงินเฟ้อ 3% ฝากเงินได้ดอกเบี้ย 1% ผลตอบแทนที่แท้จริงประมาณเท่าไร",["−2%","+1%","+4%"],0,"1% − 3% = −2% เงินซื้อของได้น้อยลง"],
+ ["ins","บำนาญชราภาพประกันสังคม ได้รับเมื่อไร",["อายุ 55 ปีขึ้นไป และจ่ายสมทบครบ 180 เดือน","อายุ 60 ปี จ่ายครบ 12 เดือน","ทันทีที่ลาออก"],0,"ถ้าจ่ายไม่ครบ 180 เดือน จะได้เป็นเงินบำเหน็จก้อนเดียว"],
+ ["tax","ขายของออนไลน์มีรายได้ เป็นเงินได้ประเภทไหน",["40(8) เงินได้จากการค้าขาย","40(1) เงินเดือน","ไม่ต้องเสียภาษี"],0,"รายได้จากการขายของต้องนำมายื่นภาษีด้วย"],
+ ["tax","ผู้ประกอบการต้องจดทะเบียนภาษีมูลค่าเพิ่มเมื่อรายรับเกินปีละเท่าไร",["500,000 บาท","1.8 ล้านบาท","5 ล้านบาท"],1,"รายรับเกิน 1.8 ล้านบาทต่อปี ต้องจด VAT"],
+ ["debt","กู้ 100,000 บาท ดอกเบี้ย 12% ต่อปีแบบลดต้นลดดอก เดือนแรกเสียดอกเบี้ยประมาณเท่าไร",["100 บาท","1,000 บาท","12,000 บาท"],1,"100,000 × 12% ÷ 12 = 1,000 บาท"],
+ ["tax","กำไรจากการขายหุ้นในตลาดหลักทรัพย์ไทย (บุคคลธรรมดา) เสียภาษีเงินได้อย่างไร",["ได้รับยกเว้น","15%","10%"],0,"แต่เงินปันผลยังถูกหักภาษี 10%"],
+ ["deduct","วิธีวางแผนภาษีที่ถูกกฎหมายคือข้อไหน",["ใช้สิทธิลดหย่อนที่กฎหมายให้","ไม่แจ้งรายได้บางส่วน","ใช้ใบเสร็จปลอม"],0,"เลี่ยงภาษีผิดกฎหมาย มีทั้งเงินเพิ่มและเบี้ยปรับ"],
+ ["invest","ข้อไหนลดความเสี่ยงของพอร์ตลงทุนได้ดีที่สุด",["กระจายลงทุนหลายสินทรัพย์ และถือระยะยาว","ทุ่มหุ้นตัวเดียว","ซื้อตามข่าวลือ"],0,"กระจายความเสี่ยงและเวลา คือเพื่อนของนักลงทุน"],
+ ["ins","ทำไมควรมีประกันสุขภาพก่อนเริ่มลงทุนจริงจัง",["ป้องกันค่ารักษาก้อนใหญ่ทำลายเงินเก็บ","เพราะได้ผลตอบแทนสูงกว่าหุ้น","ไม่จำเป็นเลย"],0,"ประกันคือการโอนความเสี่ยง ไม่ใช่การลงทุน"]
+]};
+const QB=[]; [1,2,3].forEach(l=>QRAW[l].forEach((r,i)=>QB.push({id:l+"-"+i,l,c:r[0],q:r[1],o:r[2],a:r[3],w:r[4]})));
+const PASS=8, TESTN=10;
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+/* a test never repeats inside itself, and works through the whole level before showing an old question again */
+function pickTest(l,topic){
+  const seen=new Set(S.quiz.seen[l]||[]), lvl=QB.filter(q=>q.l===l), prim=topic?lvl.filter(q=>q.c===topic):lvl, rest=lvl.filter(q=>!prim.includes(q));
+  const fresh=a=>shuffle(a.filter(q=>!seen.has(q.id))), old=a=>shuffle(a.filter(q=>seen.has(q.id)));
+  const pick=[...fresh(prim),...old(prim),...fresh(rest),...old(rest)].slice(0,TESTN);
+  pick.forEach(q=>seen.add(q.id));
+  S.quiz.seen[l] = seen.size>=lvl.length ? pick.map(q=>q.id) : [...seen];
+  return pick;
+}
+function pickEndless(R){
+  const n=R.answered, r=Math.random();
+  const lv = n<5?1 : n<12?(r<.6?1:2) : n<25?(r<.3?1:r<.75?2:3) : (r<.15?1:r<.5?2:3);
+  let pool=QB.filter(q=>q.l===lv&&!R.used.has(q.id));
+  if(!pool.length) pool=QB.filter(q=>!R.used.has(q.id));
+  if(!pool.length){ R.used.clear(); pool=QB.slice(); }
+  const q=pool[Math.random()*pool.length|0]; R.used.add(q.id); return q;
+}
+const dailyQ = () => { const [y,m,d]=today().split("-").map(Number); const n=Math.floor(Date.UTC(y,m-1,d)/864e5); return QB[(n*31)%QB.length]; };
+
+function quizRun(mode,opt){
+  opt=opt||{};
+  const R={mode,l:opt.l||0,topic:opt.topic||"",i:0,score:0,combo:0,bestC:0,lives:3,answered:0,used:new Set(),newBest:false};
+  if(mode==="test"){ R.list=pickTest(R.l,R.topic); saveState(); }
+  if(mode==="daily"){ if(S.quiz.daily[today()]!=null) return; R.list=[dailyQ()]; }
+  const stat=()=>{ if(mode!=="endless") return;
+    $("qHearts").innerHTML=[0,1,2].map(k=>`<i class="${k<R.lives?"on":""}">${ic("give")}</i>`).join("");
+    $("qScore").textContent=R.score; $("qCombo").textContent="x"+R.combo; $("qComboBox").classList.toggle("hot",R.combo>=3); };
   const show=()=>{
-    if(qi>=QUIZ.length){
-      const best=score>S.quizBest; if(best) S.quizBest=score;
-      sheet(`<h2>ผลคะแนน</h2>`,`<div class="empty"><p style="font-size:48px;font-weight:700;color:var(--ink)">${score}/${QUIZ.length}</p><p>${score===QUIZ.length?"เก่งมาก เข้าใจครบทุกข้อ":score>=4?"ดีมาก เกือบครบแล้ว":"ลองอ่านสูตร 6 ข้ออีกรอบนะ"}</p></div><button class="btn w" id="qAgain">เล่นอีกครั้ง</button>`,()=>{ $("qAgain").onclick=()=>{ qi=0; score=0; show(); }; });
-      if(score===QUIZ.length) confetti();
-      markDay(); changed();
-      return; }
-    const q=QUIZ[qi];
-    sheet(`<div><p class="xs b mute">ข้อ ${qi+1} จาก ${QUIZ.length}</p><h2>${q.q}</h2></div>`,`<div id="qO">${q.o.map((o,i)=>`<button class="qopt" data-i="${i}">${o}</button>`).join("")}</div><p class="hint" id="qW" style="margin-top:12px"></p><button class="btn w" id="qN" style="margin-top:12px" hidden>${qi===QUIZ.length-1?"ดูคะแนน":"ข้อต่อไป"}</button>`,()=>{
-      $("qO").onclick=e=>{ const b=e.target.closest("[data-i]"); if(!b||$("qO").dataset.done) return; $("qO").dataset.done=1;
-        const i=+b.dataset.i; if(i===q.a) score++; b.classList.add(i===q.a?"right":"wrong"); $("qO").children[q.a].classList.add("right"); buzz();
-        $("qW").textContent=(i===q.a?"ถูกต้อง! ":"ยังไม่ใช่ ")+q.w; $("qN").hidden=false; };
-      $("qN").onclick=()=>{ qi++; show(); };
+    const q = mode==="endless" ? pickEndless(R) : R.list[R.i]; let done=false;
+    const ord=shuffle(q.o.map((_,i)=>i));
+    const head = mode==="test" ? `<div><p class="xs b mute">สอบระดับ${LV[R.l]} · ข้อ ${R.i+1} จาก ${TESTN}</p><div class="bar" style="margin-top:8px;height:6px"><i style="width:${R.i/TESTN*100}%"></i></div></div>`
+      : mode==="endless" ? `<div class="qstat"><span class="hearts" id="qHearts"></span><span><b id="qScore"></b> ถูก</span><span class="combo" id="qComboBox">${ic("flame")}<b id="qCombo"></b></span></div>`
+      : `<div><p class="xs b mute">คำถามประจำวัน · ${dLabel(today())}</p></div>`;
+    sheet(head,`<div class="qhost"><span id="qPal">${wawa("think",64)}</span><div><span class="tag">${LV[q.l]}</span> <span class="tag acc">${CATS[q.c]}</span><h2 style="margin-top:8px">${q.q}</h2></div></div>
+      <div id="qO">${ord.map(i=>`<button class="qopt" data-i="${i}">${q.o[i]}</button>`).join("")}</div>
+      <div class="tip" id="qW" hidden style="margin-top:12px"></div>
+      <button class="btn w" id="qN" style="margin-top:12px" hidden></button>`,()=>{
+      stat();
+      $("qO").onclick=e=>{
+        const b=e.target.closest("[data-i]"); if(!b||done) return; done=true;
+        const ok=+b.dataset.i===q.a; R.answered++;
+        b.classList.add(ok?"right":"wrong"); $("qO").querySelector(`[data-i="${q.a}"]`).classList.add("right");
+        [...$("qO").children].forEach(x=>x.disabled=true);
+        if(ok){ R.score++; R.combo++; R.bestC=Math.max(R.bestC,R.combo); } else { R.combo=0; if(mode==="endless") R.lives--; }
+        buzz(); $("qPal").innerHTML=wawa(ok?"cheer":"sad",64);
+        const W=$("qW"); W.hidden=false; W.className="tip "+(ok?"good":"bad");
+        W.innerHTML=ic(ok?"check":"alert")+`<div><b>${ok?"ถูกต้อง!":"ยังไม่ใช่"}</b>${q.w}</div>`;
+        if(mode==="endless"){ const E=S.quiz.endless; E.answered++; if(ok) E.correct++;
+          if(R.score>E.best){ E.best=R.score; R.newBest=true; } if(R.bestC>E.combo) E.combo=R.bestC; saveState(); if(R.newBest) lbSoon(); stat(); }
+        if(mode==="daily"){ S.quiz.daily[today()]=ok?1:0; const ks=Object.keys(S.quiz.daily).sort(); while(ks.length>120) delete S.quiz.daily[ks.shift()]; markDay(); saveState(); }
+        const N=$("qN"); N.hidden=false;
+        N.textContent = mode==="test" ? (R.i+1<TESTN?"ข้อต่อไป":"ดูผลสอบ") : mode==="endless" ? (R.lives>0?"ข้อต่อไป":"ดูผล") : "เสร็จแล้ว";
+        N.onclick=()=>{
+          if(mode==="test"){ R.i++; if(R.i<TESTN) show(); else finishTest(R); }
+          else if(mode==="endless"){ if(R.lives>0) show(); else finishEndless(R); }
+          else { closeSheet(); changed(); toast(ok?"เก่งมาก พรุ่งนี้มาตอบใหม่นะ":"ไม่เป็นไร พรุ่งนี้มาลองใหม่"); }
+        };
+        N.scrollIntoView({block:"nearest",behavior:"smooth"});
+      };
     });
   };
   show();
 }
+function finishTest(R){
+  const Q=S.quiz, pass=R.score>=PASS, l=R.l, wasBest=Q.best[l]||0;
+  Q.best[l]=Math.max(wasBest,R.score); if(pass) Q.pass[l]=(Q.pass[l]||0)+1; Q.tests=(Q.tests||0)+1; markDay();
+  sheet(`<div></div>`,`<div style="text-align:center">
+    ${(pass?wawa:aom)(pass?"cheer":"sad",120).replace('class="masc"','class="masc" style="margin:0 auto"')}
+    <p class="xs b mute" style="margin-top:6px">สอบระดับ${LV[l]}${R.topic?" · "+CATS[R.topic]:""}</p>
+    <p style="font-size:52px;font-weight:700;line-height:1.1;margin-top:4px">${R.score}<span style="font-size:24px;color:var(--mute)">/${TESTN}</span></p>
+    <span class="tag ${pass?"good":"bad"}" style="font-size:14px">${pass?"ผ่าน!":"ยังไม่ผ่าน"}</span>
+    <p class="mute" style="margin-top:10px">${pass?(R.score===TESTN?"เต็มสิบ! สุดยอดไปเลย":"เก่งมาก ลองระดับที่ยากขึ้นดูไหม"):"ต้องถูก "+PASS+" ข้อขึ้นไปถึงจะผ่าน อีก "+(PASS-R.score)+" ข้อเอง สู้ ๆ"}</p>
+    ${R.score>wasBest?`<p class="sm b" style="color:var(--accink);margin-top:6px">คะแนนดีที่สุดใหม่ของระดับนี้</p>`:""}
+  </div>
+  <div class="acts"><button class="btn soft" id="rShare">${ic("share")} แชร์ผล</button><button class="btn" id="rAgain">ทำชุดใหม่</button></div>`,()=>{
+    $("rAgain").onclick=()=>quizRun("test",{l,topic:R.topic});
+    $("rShare").onclick=()=>shareCard({mood:pass?"cheer":"happy",kicker:"สอบความรู้การเงิน ระดับ"+LV[l],big:R.score+"/"+TESTN,sub:pass?"สอบผ่านแล้ว!":"ครั้งหน้าต้องผ่าน!"});
+  });
+  if(pass) confetti();
+  changed(); lbSoon();
+}
+async function finishEndless(R){
+  const E=S.quiz.endless; E.plays++; saveState();
+  sheet(`<div></div>`,`<div style="text-align:center">
+    ${wawa(R.newBest?"cheer":"happy",110).replace('class="masc"','class="masc" style="margin:0 auto"')}
+    <p class="xs b mute" style="margin-top:6px">โหมดไม่สิ้นสุด · หัวใจหมดแล้ว</p>
+    <p style="font-size:52px;font-weight:700;line-height:1.1;margin-top:4px">${R.score}<span style="font-size:20px;color:var(--mute)"> ข้อถูก</span></p>
+    ${R.newBest?`<span class="tag good" style="font-size:14px">สถิติใหม่!</span>`:`<p class="sm mute">สถิติดีที่สุด ${E.best} ข้อ</p>`}
+  </div>
+  <div class="card" style="margin-top:14px"><div class="kv"><span>ตอบทั้งหมด</span><b>${R.answered} ข้อ</b></div><div class="kv"><span>ถูกติดกันมากสุด (คอมโบ)</span><b>${R.bestC} ข้อ</b></div><div class="kv"><span>อันดับของคุณ</span><b id="rRank">กำลังดู…</b></div></div>
+  <div class="acts"><button class="btn soft" id="rShare">${ic("share")} แชร์ผล</button><button class="btn" id="rAgain">เล่นอีกครั้ง</button></div>`,()=>{
+    $("rAgain").onclick=()=>quizRun("endless");
+    $("rShare").onclick=()=>shareCard({mood:"cheer",kicker:"โหมดไม่สิ้นสุด ตอบถูก",big:R.score+" ข้อ",sub:"คอมโบสูงสุด "+R.bestC+" · มาแข่งกันไหม?"});
+  });
+  if(R.newBest) confetti();
+  changed();
+  await lbPush(); const rows=await loadLB(true); const el=$("rRank");
+  if(el){ const i=rows?rows.findIndex(x=>x.me):-1; el.textContent = !lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+rows.length:"–"; }
+}
 
-function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderGoals(); if(tab==="hist") renderHist(); if(tab==="me") renderMe(); }
+/* ================== LEADERBOARD ==================
+   lb/<viewer id> = {entries:{<account id>:{n,e,c,p,at}}}. Only names and quiz scores, never money. */
+let LBID=null, lbQ=Promise.resolve(), lbT=null, LBC={at:0,rows:null,err:false};
+const lbOn = () => !!DB && !!LBID && acct.kind!=="supabase" && !!store;
+function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),at:Date.now()}; }
+function lbPush(remove){
+  if(!lbOn()) return Promise.resolve();
+  const id=acct.id, drop=remove||S.lbHide, ent=lbEntry();
+  lbQ=lbQ.then(async()=>{
+    const ref=DB.doc("lb/"+LBID), s=await withTimeout(ref.get(),10000), d=(s.exists&&s.data())||{}, en=Object.assign({},d.entries||{});
+    if(drop||(!ent.e&&!ent.p)) { if(!(id in en)) return; delete en[id]; } else en[id]=ent;
+    await withTimeout(ref.set({entries:en,at:Date.now()}),10000); LBC.at=0;
+  }).catch(e=>console.warn("lb",e));
+  return lbQ;
+}
+const lbSoon = () => { clearTimeout(lbT); lbT=setTimeout(()=>lbPush(),2000); };
+async function loadLB(force){
+  if(!DB||acct.kind==="supabase") return null;
+  if(!force&&LBC.rows&&Date.now()-LBC.at<30000) return LBC.rows;
+  try{
+    const q=await withTimeout(DB.collection("lb").get(),10000), rows=[];
+    q.docs.forEach(d=>{ const en=((d.data()||{}).entries)||{}; for(const k in en){ const x=en[k]; if(!x||typeof x!=="object") continue;
+      rows.push({me:d.id===LBID&&k===acct.id,n:String(x.n||"ไม่ระบุชื่อ").slice(0,30),e:Math.max(0,Math.min(9999,+x.e|0)),c:Math.max(0,Math.min(9999,+x.c|0)),p:String(x.p||"").replace(/[^123]/g,"").slice(0,3)}); } });
+    rows.sort((a,b)=>b.e-a.e||b.c-a.c||b.p.length-a.p.length||a.n.localeCompare(b.n));
+    LBC={at:Date.now(),rows,err:false}; return rows;
+  }catch(e){ LBC.err=true; return null; }
+}
+function lbRow(x,i){
+  const medal=i<3?` m${i+1}`:"";
+  return `<div class="lbr${x.me?" me":""}"><span class="rk${medal}">${i+1}</span><span class="mid"><b>${esc(x.n)}${x.me?" (คุณ)":""}</b><span class="lvls">${[1,2,3].map(l=>`<i class="${x.p.includes(l)?"on":""}">${LV[l]}</i>`).join("")}</span></span><span class="sc"><b>${x.e}</b><em>คอมโบ ${x.c}</em></span></div>`;
+}
+async function renderLB(){
+  const box=$("lbBox"); if(!box) return;
+  $("lbTitle").textContent = MODE==="cloud"?"อันดับออนไลน์":"อันดับในเครื่องนี้";
+  if(acct.kind==="supabase"||!DB){ box.innerHTML=`<p class="sm mute">ตารางอันดับใช้ได้เมื่อเปิดแอปบน claude.ai</p>`; return; }
+  if(!LBC.rows) box.innerHTML=`<p class="sm mute">กำลังโหลดอันดับ…</p>`;
+  const rows=await loadLB(); if(tab!=="learn") return;
+  if(!rows){ box.innerHTML=`<p class="sm mute">โหลดอันดับไม่สำเร็จ แตะ "รีเฟรช" เพื่อลองใหม่</p>`; return; }
+  if(!rows.length){ box.innerHTML=say("wawa","happy",56,"ยังไม่มีใครติดอันดับ","เล่นโหมดไม่สิ้นสุดเพื่อเป็นคนแรกบนตาราง"); return; }
+  const mi=rows.findIndex(x=>x.me);
+  box.innerHTML=`<p class="xs mute" style="margin-bottom:6px">เรียงตามจำนวนข้อที่ตอบถูกในโหมดไม่สิ้นสุด</p>`+rows.slice(0,20).map(lbRow).join("")+(mi>=20?`<div class="lbsep">…</div>`+lbRow(rows[mi],mi):"")+
+    (S.lbHide?`<p class="xs mute" style="margin-top:10px">คุณซ่อนชื่อจากตารางอยู่ เปิดได้ที่หน้า "ฉัน"</p>`:!LBID&&MODE==="cloud"?`<p class="xs mute" style="margin-top:10px">ดูอันดับได้ แต่ส่งคะแนนจากหน้านี้ไม่ได้</p>`:"");
+}
+
+/* ================== LEARN PAGE ================== */
+let lTopic="";
+function renderLearn(){
+  const Q=S.quiz, E=Q.endless, dAns=Q.daily[today()];
+  const right=Object.values(Q.daily).filter(x=>x===1).length;
+  $("lHero").innerHTML=say("wawa","happy",76,"มาเก่งเรื่องเงินด้วยกัน!",`ตอบถูกสะสม <b style="display:inline">${E.correct+[1,2,3].reduce((t,l)=>t+(Q.best[l]||0),0)}</b> ข้อ · สอบผ่าน ${[1,2,3].reduce((t,l)=>t+(Q.pass[l]||0),0)} ครั้ง · ถามประจำวันถูก ${right} วัน`);
+  $("lDaily").innerHTML = dAns==null
+    ? `<div class="card dq">${wawa("think",56)}<div class="mid"><b>คำถามประจำวัน</b><p class="xs mute">วันละ 1 ข้อ ตอบแล้วนับเป็นวันใช้แอปด้วย</p></div><button class="btn sm acc" id="dGo">ตอบเลย</button></div>`
+    : `<div class="card dq">${wawa(dAns?"cheer":"sad",56)}<div class="mid"><b>คำถามประจำวัน</b><p class="xs mute">${dAns?"วันนี้ตอบถูกแล้ว เก่งมาก":"วันนี้ตอบแล้ว พรุ่งนี้มาลองใหม่"}</p></div><span class="tag ${dAns?"good":""}">${dAns?"ถูก":"เสร็จแล้ว"}</span></div>`;
+  const dg=$("dGo"); if(dg) dg.onclick=()=>quizRun("daily");
+  $("lTopic").innerHTML=`<button class="chip${lTopic?"":" on"}" data-t="">ทุกหมวด</button>`+Object.keys(CATS).map(k=>`<button class="chip${lTopic===k?" on":""}" data-t="${k}">${CATS[k]}</button>`).join("");
+  $("lLevels").innerHTML=[1,2,3].map(l=>`<button class="lvb press l${l}" data-l="${l}"><span class="stars">${"★".repeat(l)}${"☆".repeat(3-l)}</span><b>${LV[l]}</b><em>${Q.best[l]?"ดีสุด "+Q.best[l]+"/10":"ยังไม่เคยสอบ"}</em>${Q.pass[l]?`<span class="tag good">ผ่านแล้ว</span>`:`<span class="tag">10 ข้อ</span>`}</button>`).join("");
+  $("lEndless").innerHTML=`<div class="dq">${wawa("cheer",64)}<div class="mid"><b>ตอบไปเรื่อย ๆ จนหัวใจหมด</b><p class="xs mute">มีหัวใจ 3 ดวง ตอบผิดเสีย 1 ดวง ยิ่งไปไกลยิ่งยาก</p>
+    <div class="minis"><span>สถิติ <b>${E.best}</b> ข้อ</span><span>คอมโบ <b>${E.combo}</b></span><span>เล่น <b>${E.plays}</b> รอบ</span></div></div></div>
+    <button class="btn w acc" id="eGoQ" style="margin-top:12px">${ic("flame")} เริ่มเล่น</button>`;
+  $("eGoQ").onclick=()=>quizRun("endless");
+  const sb=S.sim;
+  $("lSim").innerHTML=`<div class="dq">${aom("happy",64)}<div class="mid"><b>1 ปีของฉัน</b><p class="xs mute">เลือกทางเดินเงิน 12 เดือน เจอทั้งโบนัส ของลดราคา มิจฉาชีพ และเรื่องฉุกเฉิน</p>
+    <div class="minis"><span>เกรดดีสุด <b>${sb.best||"–"}</b></span><span>เล่น <b>${sb.plays}</b> รอบ</span></div></div></div>
+    <button class="btn w" id="simGo" style="margin-top:12px">เริ่มเกม</button>`;
+  $("simGo").onclick=simStart;
+  renderLB();
+}
+$("lTopic").addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(b){ lTopic=b.dataset.t; renderLearn(); } });
+$("lLevels").addEventListener("click",e=>{ const b=e.target.closest("[data-l]"); if(b) quizRun("test",{l:+b.dataset.l,topic:lTopic}); });
+$("lbRefresh").addEventListener("click",async()=>{ LBC.at=0; await renderLB(); toast("อัปเดตอันดับแล้ว"); });
+$("lbInvite").addEventListener("click",async()=>{
+  const t="มาแข่งตอบคำถามการเงินกับเราใน WAWA Pha Aom (วาวาพาออม) สถิติของเรา "+S.quiz.endless.best+" ข้อ ใครจะชนะ!";
+  try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(t); toast("คัดลอกข้อความชวนเพื่อนแล้ว"); }catch(e){ toast(t); }
+});
+$("p-learn").addEventListener("click",e=>{ const b=e.target.closest("[data-tool]"); if(!b) return;
+  ({tax:taxSheet,debt:debtSheet,grow:growSheet,latte:latteSheet,rules:rulesSheet})[b.dataset.tool](); });
+
+/* ================== SIMULATION: 1 year of money ================== */
+const SIM_P=[{n:"เด็กจบใหม่",s:15000},{n:"พนักงานออฟฟิศ",s:25000},{n:"หัวหน้างาน",s:45000}];
+function sPay(g,x){ if(g.cash>=x){ g.cash-=x; return; } x-=Math.max(0,g.cash); g.cash=0; if(g.save>=x){ g.save-=x; return; } x-=g.save; g.save=0; g.debt+=x; g.borrowed=1; }
+function sPayE(g,x){ if(g.save>=x){ g.save-=x; g.usedEm=1; return; } x-=g.save; g.save=0; sPay(g,x); }
+const SIM_EV=[
+ {t:"เพื่อนชวนกินบุฟเฟต์หรู",d:"มื้อนี้ 1,200 บาท เพื่อนทั้งกลุ่มไปกันหมด",ch:[
+  {l:"ไปเลย 1,200 บาท",f:g=>{sPay(g,1200);g.happy+=8},r:"อร่อยมาก ความสุขเพิ่ม แต่เงินหายไป 1,200"},
+  {l:"ชวนไปร้านที่ถูกกว่า 400 บาท",f:g=>{sPay(g,400);g.happy+=6},r:"ได้เจอเพื่อน แถมประหยัดไป 800 บาท ฉลาดมาก"},
+  {l:"ไม่ไปครั้งนี้",f:g=>{g.happy-=3},r:"ประหยัดเงิน แต่เหงานิดหน่อย"}]},
+ {t:"มือถือจอแตก!",d:"ทำมือถือหล่น จอแตกจนใช้ยาก",ch:[
+  {l:"ซ่อมจอ 2,500 บาท",f:g=>{sPayE(g,2500)},r:"ใช้เงินฉุกเฉินซ่อม นี่แหละประโยชน์ของเงินสำรอง"},
+  {l:"รูดบัตรเครื่องใหม่ 18,000",f:g=>{g.debt+=18000;g.happy+=6;g.borrowed=1},r:"ได้เครื่องใหม่ แต่มีหนี้ดอกเบี้ย 16% ต่อปีตามมา"},
+  {l:"ใช้ต่อไปก่อน",f:g=>{g.happy-=4},r:"ไม่เสียเงิน แต่ใช้งานลำบาก"}]},
+ {t:"คอร์สเพิ่มทักษะ",d:"คอร์สออนไลน์ 3,000 บาท ช่วยให้ทำงานเก่งขึ้น",ch:[
+  {l:"สมัครเรียน",f:g=>{sPay(g,3000);g.sal=Math.round(g.sal*1.06);g.happy+=2;g.learned=1},r:"เก่งขึ้นจนได้ขึ้นเงินเดือน 6%! ความรู้คือการลงทุนที่คุ้มที่สุด"},
+  {l:"ไว้ก่อน",f:()=>{},r:"ประหยัด 3,000 แต่พลาดโอกาสเติบโต"}]},
+ {t:"ได้โบนัส!",d:"บริษัทให้โบนัส 1 เท่าของเงินเดือน",ch:[
+  {l:"ซื้อของที่อยากได้ให้หมด",f:g=>{g.happy+=10},r:"สนุกมาก แต่โบนัสหมดเกลี้ยง"},
+  {l:"แบ่ง เก็บ ลงทุน และใช้นิดหน่อย",f:g=>{const b=g.sal;g.save+=b*.4;g.inv+=b*.3;g.cash+=b*.1;g.happy+=6},r:"ทั้งมีความสุขและมีเงินเติบโต สุดยอด"},
+  {l:"ปิดหนี้ก่อน ที่เหลือเก็บ",f:g=>{let b=g.sal;const p=Math.min(b,g.debt);g.debt-=p;b-=p;g.save+=b;g.happy+=3},r:"ไม่มีหนี้ค้าง สบายใจขึ้นเยอะ"}]},
+ {t:"ชวนลงทุนกำไร 20% ต่อเดือน",d:"คนรู้จักบอกว่าการันตีกำไร ไม่มีความเสี่ยง ลงขั้นต่ำ 10,000",ch:[
+  {l:"ลงทุน 10,000 บาท",f:g=>{sPay(g,10000);g.happy-=12;g.scammed=1},r:"สองสัปดาห์ต่อมา ติดต่อใครไม่ได้เลย เงินหายทั้งหมด นี่คือแชร์ลูกโซ่"},
+  {l:"ไม่ลง ตรวจสอบกับ ก.ล.ต. ก่อน",f:g=>{g.happy+=2;g.safe=1},r:"ถูกต้อง! การันตีผลตอบแทนสูงคือสัญญาณหลอกลวง"}]},
+ {t:"ป่วยต้องนอนโรงพยาบาล",d:"ค่ารักษา 8,000 บาท",ch:[
+  {l:"จ่ายค่ารักษา",f:g=>{ if(g.ins){ g.happy+=1; return "ประกันสุขภาพจ่ายให้ทั้งหมด ไม่ต้องควักเงินเก็บเลย"; } sPayE(g,8000); },r:"หายป่วยแล้ว ใช้เงินสำรองจ่ายค่ารักษา"}]},
+ {t:"ลดราคา 11.11",d:"รองเท้าคู่ใหม่ลดเหลือ 2,000 บาท (มีอยู่แล้ว 3 คู่)",ch:[
+  {l:"กดซื้อเลย",f:g=>{sPay(g,2000);g.happy+=4},r:"ได้รองเท้าคู่ที่ 4 ความสุขอยู่ได้ไม่นาน"},
+  {l:"ใส่ตะกร้า รอ 24 ชั่วโมง",f:g=>{g.happy+=1},r:"ผ่านไป 1 วัน ไม่อยากได้แล้ว ประหยัดไป 2,000"}]},
+ {t:"ญาติขอยืมเงิน",d:"ญาติขอยืม 5,000 บาท บอกว่าจะคืนเดือนหน้า",ch:[
+  {l:"ให้ยืม 5,000",f:g=>{ sPay(g,5000); if(Math.random()<.5){ g.cash+=5000; return "ญาติคืนเงินครบตามสัญญา โชคดีจัง"; } g.happy-=3; return "ผ่านไปหลายเดือน ยังไม่ได้คืน ให้ยืมเท่าที่เสียได้นะ"; },r:""},
+  {l:"ช่วยให้เลย 1,000 (จากกระปุกทำบุญ)",f:g=>{sPay(g,1000);g.happy+=5},r:"ช่วยได้โดยไม่เดือดร้อนตัวเอง ดีมาก"},
+  {l:"ปฏิเสธอย่างสุภาพ",f:g=>{g.happy-=2},r:"ไม่เสียเงิน แต่รู้สึกเกรงใจนิดหน่อย"}]},
+ {t:"กองทุนสำรองเลี้ยงชีพ",d:"บริษัทชวนเข้ากองทุน เราออม 3% บริษัทสมทบให้อีก 3%",ch:[
+  {l:"สมัครเลย",f:g=>{g.pvd=1},r:"ได้เงินจากบริษัทเพิ่มทุกเดือน แถมลดหย่อนภาษีได้"},
+  {l:"ไม่สมัคร",f:()=>{},r:"เงินในมือเยอะขึ้นนิด แต่พลาดเงินสมทบฟรีจากบริษัท"}]},
+ {t:"ตลาดหุ้นร่วง 15%",d:"ข่าวทุกช่องบอกว่าหุ้นตก เงินลงทุนของคุณลดลง",ch:[
+  {l:"ขายทิ้งทั้งหมด กลัวลงอีก",f:g=>{g.inv*=.85;g.cash+=g.inv;g.inv=0;g.happy-=2;g.panic=1},r:"ขายตอนขาดทุน ขาดทุนจึงเกิดขึ้นจริง"},
+  {l:"ถือต่อ และลงทุนต่อทุกเดือน",f:g=>{g.inv*=.85;g.rebound=1},r:"ใจเย็นไว้ ตลาดมักฟื้นตัวในระยะยาว"}]},
+ {t:"แอปเงินกู้ด่วน",d:"อนุมัติใน 5 นาที ไม่เช็กเครดิต แต่ขอเข้าถึงรายชื่อในมือถือ",ch:[
+  {l:"กู้ 5,000 บาท",f:g=>{g.cash+=5000;g.debt+=9000;g.happy-=8;g.borrowed=1;g.shark=1},r:"ต้องคืน 9,000 ในไม่กี่สัปดาห์ แถมโดนทวงหนี้หนัก นี่คือเงินกู้นอกระบบ"},
+  {l:"ไม่กู้",f:g=>{g.happy+=1;g.safe=1},r:"ปลอดภัย! แอปที่ขอรายชื่อติดต่อมักเป็นเงินกู้นอกระบบ"}]},
+ {t:"งานพิเศษวันหยุด",d:"ได้ค่าจ้าง 3,000 บาท แต่ต้องทำงาน 2 วันหยุด",ch:[
+  {l:"รับงาน",f:g=>{g.cash+=3000;g.happy-=3},r:"ได้เงินเพิ่ม 3,000 เหนื่อยหน่อยแต่คุ้ม"},
+  {l:"พักผ่อน",f:g=>{g.happy+=4},r:"ได้พักเต็มที่ พร้อมลุยงานสัปดาห์หน้า"}]},
+ {t:"ได้เงินคืนภาษี",d:"ยื่นภาษีและใช้สิทธิลดหย่อน ได้เงินคืน 2,000 บาท",ch:[
+  {l:"เก็บเข้าเงินออม",f:g=>{g.save+=2000;g.happy+=2},r:"เงินฉุกเฉินแข็งแรงขึ้น"},
+  {l:"ใช้ฉลองเลย",f:g=>{g.happy+=5},r:"ฉลองนิดหน่อยก็ได้ ไม่ผิด"}]},
+ {t:"อยากได้รถคันใหม่",d:"ผ่อนเดือนละ 6,000 บาท นาน 5 ปี",ch:[
+  {l:"ออกรถเลย",f:g=>{g.car=1;g.happy+=8},r:"รถใหม่สวยมาก แต่มีรายจ่ายเพิ่มทุกเดือน"},
+  {l:"ใช้รถเดิม/รถสาธารณะต่อ",f:g=>{g.happy-=1},r:"เงินเหลือเดือนละ 6,000 บาท"}]},
+ {t:"การ์ดแต่งงานเพื่อน",d:"เพื่อนสนิทแต่งงานเดือนนี้",ch:[
+  {l:"ใส่ซอง 1,000",f:g=>{sPay(g,1000);g.happy+=4},r:"เพื่อนดีใจมาก"},
+  {l:"ใส่ซอง 500",f:g=>{sPay(g,500);g.happy+=3},r:"ร่วมยินดีตามกำลัง ไม่มีใครว่า"},
+  {l:"ไม่ไป",f:g=>{g.happy-=4},r:"ประหยัด แต่เสียความรู้สึกเพื่อน"}]},
+ {t:"ประกันสุขภาพ",d:"เบี้ยปีละ 6,000 บาท คุ้มครองค่ารักษาพยาบาล",ch:[
+  {l:"ซื้อประกัน",f:g=>{sPay(g,6000);g.ins=1},r:"ถ้าป่วยไม่ต้องควักเงินเก็บ แถมลดหย่อนภาษีได้"},
+  {l:"ไม่ซื้อ",f:()=>{},r:"ประหยัดตอนนี้ แต่ถ้าป่วยต้องจ่ายเองทั้งหมด"}]},
+ {t:"SMS: บัญชีถูกระงับ",d:"ให้กดลิงก์และกรอกข้อมูลเพื่อยืนยันตัวตน",ch:[
+  {l:"กดลิงก์ กรอกข้อมูล",f:g=>{sPay(g,Math.min(Math.max(0,g.save+g.cash),6000));g.happy-=10;g.scammed=1},r:"เงินในบัญชีถูกโอนออก! ธนาคารไม่ส่งลิงก์ให้กรอกข้อมูล"},
+  {l:"ไม่กด โทรถามธนาคารเอง",f:g=>{g.happy+=2;g.safe=1},r:"ถูกต้อง! นี่คือ SMS หลอกลวง"}]},
+ {t:"วันเกิดแม่",d:"อยากพาแม่ไปฉลองวันเกิด",ch:[
+  {l:"พาไปร้านโปรด 1,500",f:g=>{sPay(g,1500);g.happy+=8},r:"แม่ยิ้มทั้งวัน ความสุขแบบนี้คุ้มค่า"},
+  {l:"ทำอาหารที่บ้าน 400",f:g=>{sPay(g,400);g.happy+=7},r:"อบอุ่นไม่แพ้กัน แถมประหยัด"}]},
+ {t:"รถเสีย",d:"รถจักรยานยนต์เสีย ค่าซ่อม 3,000 บาท",ch:[
+  {l:"ซ่อม",f:g=>{sPayE(g,3000)},r:"ใช้เงินสำรองซ่อม ชีวิตเดินต่อได้"}]}
+];
+const GR={A:4,B:3,C:2,D:1};
+function simTick(g){
+  const s=g.sal; g.m++;
+  g.cash+=s-s*.5;                                   // salary in, needs out
+  if(g.plan==="jar"){ g.save+=s*.15; g.inv+=s*.10; g.cash-=s*.40; g.happy+=2; }   // 15 save, 10 invest, 15 give/learn/fun spent
+  else { g.cash-=s*(.36+Math.random()*.12); g.happy+=3; }                          // spend first, keep what is left
+  if(g.pvd){ g.inv+=s*.06; g.cash-=s*.03; }
+  if(g.car){ g.cash-=6000; }
+  if(g.debt>0){ g.debt*=1+(g.shark?.2:.16/12); const p=Math.min(g.debt,Math.max(500,g.debt*.1)); g.cash-=p; g.debt-=p; }
+  g.inv*=1+(Math.random()*.05-.02)+(g.rebound?.18:0); g.rebound=0;
+  if(g.cash<0){ const x=-g.cash; g.cash=0; if(g.save>=x) g.save-=x; else { g.debt+=x-g.save; g.save=0; g.borrowed=1; } }
+  g.happy=Math.max(0,Math.min(100,g.happy));
+}
+function simStart(){
+  let p=1, plan="jar";
+  sheet(`<h2>เกม 1 ปีของฉัน</h2>`,`${say("aom","happy",64,"น้องออมชวนเล่น","เลือกตัวละครและวิธีใช้เงิน แล้วตัดสินใจทีละเดือน ดูว่าสิ้นปีจะมีเงินเหลือเท่าไรและมีความสุขแค่ไหน")}
+    <label class="f">เลือกตัวละคร</label><div class="chips" id="sP">${SIM_P.map((x,i)=>`<button class="chip" data-i="${i}">${x.n} · ${fmt(x.s)}</button>`).join("")}</div>
+    <label class="f">วิธีใช้เงิน</label><div class="seg" id="sPl"><button data-p="jar">แบ่ง 6 กระปุก</button><button data-p="free">ใช้ก่อน เหลือค่อยเก็บ</button></div>
+    <p class="hint" id="sPh"></p>
+    <button class="btn w" id="sGo" style="margin-top:16px">เริ่มปีใหม่</button>`,()=>{
+    const paint=()=>{ [...$("sP").children].forEach((b,i)=>b.classList.toggle("on",i===p)); [...$("sPl").children].forEach(b=>b.classList.toggle("on",b.dataset.p===plan));
+      $("sPh").textContent=plan==="jar"?"ทุกเดือนแบ่งออม 15% ลงทุน 10% อัตโนมัติ":"ใช้ตามใจก่อน เหลือเท่าไรค่อยเก็บ"; };
+    $("sP").onclick=e=>{ const b=e.target.closest("[data-i]"); if(b){ p=+b.dataset.i; paint(); } };
+    $("sPl").onclick=e=>{ const b=e.target.closest("[data-p]"); if(b){ plan=b.dataset.p; paint(); } };
+    paint();
+    $("sGo").onclick=()=>{ const g={who:SIM_P[p].n,sal:SIM_P[p].s,sal0:SIM_P[p].s,plan,m:0,cash:SIM_P[p].s*.5,save:0,inv:0,debt:0,happy:60,evs:shuffle(SIM_EV).slice(0,12)}; simMonth(g); };
+  });
+}
+function simStats(g){
+  return `<div class="simst"><div><span>เงินสด</span><b>${fmt(g.cash)}</b></div><div><span>เงินออม</span><b>${fmt(g.save)}</b></div><div><span>ลงทุน</span><b>${fmt(g.inv)}</b></div><div class="${g.debt>0?"neg":""}"><span>หนี้</span><b>${fmt(g.debt)}</b></div></div>
+  <div class="happy"><span>ความสุข</span><span class="bar"><i style="width:${g.happy}%"></i></span><b>${Math.round(g.happy)}</b></div>`;
+}
+function simMonth(g){
+  simTick(g); const ev=g.evs[g.m-1];
+  sheet(`<div><p class="xs b mute">เดือนที่ ${g.m} จาก 12 · ${TH_M[g.m-1]} · ${esc(g.who)}</p><div class="bar" style="margin-top:8px;height:6px"><i style="width:${(g.m-1)/12*100}%"></i></div></div>`,
+   `${simStats(g)}
+    <div class="card evc">${wawa("wow",56)}<div><b>${ev.t}</b><p class="sm mute">${ev.d}</p></div></div>
+    <div id="sCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${c.l}</button>`).join("")}</div>
+    <div class="tip" id="sR" hidden style="margin-top:12px"></div>
+    <button class="btn w" id="sN" hidden style="margin-top:12px">${g.m<12?"เดือนถัดไป":"ดูผลสิ้นปี"}</button>`,()=>{
+    let done=false;
+    $("sCh").onclick=e=>{ const b=e.target.closest("[data-i]"); if(!b||done) return; done=true;
+      const c=ev.ch[+b.dataset.i], out=c.f(g); g.happy=Math.max(0,Math.min(100,g.happy));
+      b.classList.add("pick"); [...$("sCh").children].forEach(x=>x.disabled=true); buzz();
+      const R=$("sR"); R.hidden=false; R.innerHTML=ic("bulb")+`<div>${out||c.r}</div>`;
+      $("sN").hidden=false; $("sN").onclick=()=>g.m<12?simMonth(g):simEnd(g);
+      const st=$("sheet").querySelector(".simst"); if(st){ st.parentNode.querySelector(".happy").remove(); st.outerHTML=simStats(g); }
+      $("sN").scrollIntoView({block:"nearest",behavior:"smooth"}); };
+  });
+}
+function simGrade(g){ const nw=g.cash+g.save+g.inv-g.debt, r=nw/g.sal0; return {nw,r,grade: r>=3&&g.happy>=45?"A": r>=1.5?"B": r>=0?"C":"D"}; }
+function simEnd(g){
+  const {nw,grade}=simGrade(g), sb=S.sim; sb.plays++; if(!sb.best||GR[grade]>GR[sb.best]) sb.best=grade; markDay();
+  const L=[];
+  if(g.plan==="jar") L.push("แบ่ง 6 กระปุกทุกเดือน ทำให้เงินออมและเงินลงทุนโตเองโดยไม่ต้องคิด");
+  else L.push("ใช้ก่อนเหลือค่อยเก็บ มักไม่ค่อยเหลือ ลองเล่นใหม่แบบแบ่ง 6 กระปุกแล้วเทียบดู");
+  if(g.scammed) L.push("โดนหลอกไป ครั้งหน้าจำไว้: การันตีกำไรสูงและลิงก์ใน SMS คือสัญญาณอันตราย");
+  else if(g.safe) L.push("รอดจากมิจฉาชีพได้ เก่งมาก");
+  if(g.borrowed) L.push("มีช่วงที่ต้องก่อหนี้ เงินฉุกเฉินช่วยไม่ให้ต้องกู้ตอนมีเรื่องด่วน");
+  if(g.learned) L.push("ลงทุนกับตัวเองแล้วได้ขึ้นเงินเดือน ความรู้คุ้มค่าเสมอ");
+  if(g.debt>0&&g.cash>=g.debt) L.push("มีเงินสดพอแต่ยังค้างหนี้ ควรปิดหนี้ดอกเบี้ยสูงก่อน จะประหยัดดอกเบี้ยได้มาก");
+  if(g.panic) L.push("ขายหุ้นตอนตลาดตก ทำให้ขาดทุนจริง การลงทุนระยะยาวต้องใจนิ่ง");
+  if(g.happy<35) L.push("ความสุขต่ำไป เงินเก็บสำคัญ แต่อย่าลืมดูแลใจตัวเองด้วย");
+  sheet(`<div></div>`,`<div style="text-align:center">${(grade<="B"?aom:wawa)(grade<="B"?"happy":"sad",110).replace('class="masc"','class="masc" style="margin:0 auto"')}
+    <p class="xs b mute">สรุปสิ้นปี · ${esc(g.who)}</p><p class="grade g${grade}">${grade}</p>
+    <p class="mute sm">ความมั่งคั่งสุทธิ ${fmt(nw)} บาท (${(nw/g.sal0).toFixed(1)} เท่าของเงินเดือน) · ความสุข ${Math.round(g.happy)}</p></div>
+    <div class="card" style="margin-top:14px;padding:6px 16px">${simStats(g)}</div>
+    <div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">บทเรียนจากปีนี้</h3>${L.map(x=>`<p class="sm" style="padding:6px 0;border-bottom:1px solid var(--line)">• ${x}</p>`).join("")}</div>
+    <div class="acts"><button class="btn soft" id="sShare">${ic("share")} แชร์ผล</button><button class="btn" id="sAgain">เล่นอีกครั้ง</button></div>`,()=>{
+    $("sAgain").onclick=simStart;
+    $("sShare").onclick=()=>shareCard({mood:"cheer",pal:"aom",kicker:"เกม 1 ปีของฉัน ได้เกรด",big:grade,sub:"เหลือเงิน "+fmt(nw)+" บาท · ลองเล่นแข่งกันไหม?"});
+  });
+  if(grade==="A") confetti();
+  changed();
+}
+
+/* ================== TAX ESTIMATE (Thai personal income tax) ================== */
+const BR=[[150000,0],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]];
+function taxOf(n){ let t=0,lo=0,m=0; for(const [hi,r] of BR){ if(n>lo){ t+=(Math.min(n,hi)-lo)*r; m=r; } lo=hi; } return {t:Math.round(t),m}; }
+function taxCalc(x){
+  const inc=x.m*12+x.bonus, exp=Math.min(inc*.5,100000);
+  const life=Math.min(x.life,100000), health=Math.min(x.health,25000);
+  const ded=60000+(x.spouse?60000:0)+x.kids*30000+Math.min(4,x.parents)*30000+x.ss+Math.min(life+health,100000)+Math.min(x.phealth,15000)+Math.min(x.retire,inc*.3,500000)+Math.min(x.home,100000);
+  const pre=Math.max(0,inc-exp-ded), don=Math.min(x.don+2*x.don2,pre*.1), net=Math.max(0,pre-don), r=taxOf(net);
+  return {inc,exp,ded:ded+don,net,tax:r.t,m:r.m};
+}
+function taxSheet(){
+  const T=S.tax;
+  sheet(`<h2>คำนวณภาษีเงินได้</h2>`,`
+    <p class="mute sm">ประมาณการภาษีเงินได้บุคคลธรรมดาทั้งปี สำหรับคนมีรายได้จากเงินเดือน ใส่เท่าที่มี ช่องว่างถือเป็น 0</p>
+    ${field("tM","เงินเดือนต่อเดือน",T.m||mIncome()||"","บาท")}
+    ${field("tB","โบนัสทั้งปี",T.bonus||"","บาท",'placeholder="0"')}
+    ${field("tSS","เงินสมทบประกันสังคมทั้งปี",T.ss??"","บาท",'placeholder="ดูจากสลิปเงินเดือน"')}
+    <label class="check"><input type="checkbox" id="tSp" ${T.spouse?"checked":""}> มีคู่สมรสจดทะเบียนที่ไม่มีเงินได้</label>
+    <div class="twin"><div>${field("tK","จำนวนบุตร",T.kids||"","คน",'placeholder="0"')}</div><div>${field("tP","พ่อแม่ที่เลี้ยงดู",T.parents||"","คน",'placeholder="0"')}</div></div>
+    ${field("tL","เบี้ยประกันชีวิต",T.life||"","บาท",'placeholder="0"')}
+    ${field("tH","เบี้ยประกันสุขภาพตัวเอง",T.health||"","บาท",'placeholder="0"')}
+    ${field("tPH","เบี้ยประกันสุขภาพพ่อแม่",T.phealth||"","บาท",'placeholder="0"')}
+    ${field("tR","RMF / กองทุนสำรองเลี้ยงชีพ / ประกันบำนาญ",T.retire||"","บาท",'placeholder="0"')}
+    ${field("tHo","ดอกเบี้ยกู้ซื้อบ้าน",T.home||"","บาท",'placeholder="0"')}
+    <div class="twin"><div>${field("tD","บริจาคทั่วไป",T.don||"","บาท",'placeholder="0"')}</div><div>${field("tD2","บริจาคการศึกษา/รพ.รัฐ",T.don2||"","บาท",'placeholder="0"')}</div></div>
+    <div class="card taxout" id="tOut" style="margin-top:16px"></div>
+    <p class="hint">คิดตามอัตราภาษีขั้นบันไดและเพดานลดหย่อนหลัก บุตรคิดคนละ 30,000 พ่อแม่คิดคนละ 30,000 (ไม่เกิน 4 คน) เป็นตัวเลขโดยประมาณเพื่อวางแผน ตรวจสิทธิจริงกับกรมสรรพากรก่อนยื่นภาษีทุกครั้ง</p>`,sh=>{
+    const read=()=>({m:v("tM"),bonus:v("tB"),ss:$("tSS").value.trim()===""?Math.min(v("tM"),15000)*.05*12:v("tSS"),spouse:$("tSp").checked,kids:Math.round(v("tK")),parents:Math.round(v("tP")),life:v("tL"),health:v("tH"),phealth:v("tPH"),retire:v("tR"),home:v("tHo"),don:v("tD"),don2:v("tD2")});
+    const paint=()=>{ const x=read(), r=taxCalc(x);
+      S.tax=Object.assign({},x,{ss:$("tSS").value.trim()===""?null:x.ss}); saveState();
+      const save10=Math.round(Math.min(10000,r.net)*r.m);
+      $("tOut").innerHTML=`<div class="kv"><span>รายได้ทั้งปี</span><b>${fmt(r.inc)}</b></div><div class="kv"><span>หักค่าใช้จ่าย</span><b>−${fmt(r.exp)}</b></div><div class="kv"><span>ลดหย่อนรวม${$("tSS").value.trim()===""?" (ประกันสังคมประมาณให้)":""}</span><b>−${fmt(r.ded)}</b></div><div class="kv"><span>เงินได้สุทธิ</span><b>${fmt(r.net)}</b></div>
+        <div class="taxbig"><span>ภาษีที่ต้องจ่ายทั้งปี</span><b>${fmt(r.tax)} บาท</b><em>${r.tax?"เฉลี่ยเดือนละ "+fmt(r.tax/12)+" · ขั้นภาษีสูงสุด "+Math.round(r.m*100)+"%":"ไม่ต้องเสียภาษี แต่ถ้ามีรายได้ถึงเกณฑ์ยังต้องยื่นแบบ"}</em></div>
+        ${r.m?`<div class="tip" style="margin-top:10px;background:var(--bg)">${ic("bulb")}<div>ลดหย่อนเพิ่มอีก 10,000 บาท จะประหยัดภาษีได้ราว <b style="display:inline">${fmt(save10)} บาท</b></div></div>`:""}`; };
+    sh.oninput=paint; sh.onchange=paint; paint();
+  });
+}
+function latteSheet(){
+  let per="day";
+  sheet(`<h2>ถ้าเลิกจ่ายสิ่งนี้</h2>`,`
+    <p class="mute sm">ค่ากาแฟ ชานม ค่าส่งอาหาร หรือแอปรายเดือน ถ้าเอาเงินนี้ไปลงทุนแทน จะได้เท่าไร</p>
+    <div class="seg" id="lPer" style="margin-top:12px"><button data-p="day">ต่อวัน</button><button data-p="week">ต่อสัปดาห์</button><button data-p="month">ต่อเดือน</button></div>
+    ${field("lA","จ่ายครั้งละ",60,"บาท")}${field("lY","ระยะเวลา",10,"ปี")}${field("lR","ผลตอบแทนต่อปี",5,"%")}
+    <div class="card" style="margin-top:16px" id="lOut"></div>`,sh=>{
+    const paint=()=>{ [...$("lPer").children].forEach(b=>b.classList.toggle("on",b.dataset.p===per));
+      const pm=v("lA")*TO_MONTH[per], y=Math.max(1,Math.min(60,Math.round(v("lY"))||1)), r=Math.min(30,v("lR")), tot=fv(pm,r,y*12);
+      $("lOut").innerHTML=`<div class="kv"><span>เดือนละ</span><b>${fmt(pm)} บาท</b></div><div class="kv"><span>ปีละ</span><b>${fmt(pm*12)} บาท</b></div><div class="kv"><span>${y} ปี จ่ายไปทั้งหมด</span><b>${fmt(pm*12*y)} บาท</b></div>
+        <div class="taxbig"><span>ถ้าลงทุนแทน ${y} ปี จะมี</span><b>${fmt(tot)} บาท</b><em>ไม่ได้ห้ามกิน แค่รู้ไว้ แล้วเลือกเองว่าคุ้มไหม</em></div>`; };
+    $("lPer").onclick=e=>{ const b=e.target.closest("[data-p]"); if(b){ per=b.dataset.p; paint(); } };
+    sh.oninput=paint; paint();
+  });
+}
+
+/* ================== SHARE CARD (image for social) ================== */
+async function shareCard(o){
+  const W=1080,H=1350, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
+  try{ await Promise.all([document.fonts.load("700 80px Anuphan"),document.fonts.load("400 40px Anuphan")]); }catch(e){}
+  const F=(w,s)=>`${w} ${s}px Anuphan, "Noto Sans Thai", sans-serif`;
+  c.fillStyle="#0a0a0a"; c.fillRect(0,0,W,H);
+  const g=c.createRadialGradient(W*.8,H*.2,40,W*.8,H*.2,700); g.addColorStop(0,"rgba(34,197,94,.45)"); g.addColorStop(1,"rgba(34,197,94,0)"); c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(255,255,255,.07)"; for(let y=30;y<H;y+=36) for(let x=30;x<W;x+=36){ c.beginPath(); c.arc(x,y,2.4,0,7); c.fill(); }
+  c.fillStyle="#22c55e"; c.beginPath(); c.roundRect(80,80,110,110,32); c.fill();
+  c.fillStyle="#fff"; c.font=F(700,62); c.textAlign="center"; c.textBaseline="middle"; c.fillText("W",135,138);
+  c.textAlign="left"; c.font=F(700,56); c.fillText("WAWA",220,122); const ww=c.measureText("WAWA ").width; c.font=F(300,56); c.fillText("Pha Aom",220+ww,122);
+  c.fillStyle="rgba(255,255,255,.6)"; c.font=F(400,32); c.fillText("วาวาพาออม · แบ่งเงิน 6 กระปุก",220,172);
+  try{ const svg=(o.pal==="aom"?aom:wawa)(o.mood||"cheer",460), img=new Image(); img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); await img.decode(); c.drawImage(img,W/2-230,250,460,460); }catch(e){}
+  c.textAlign="center"; c.fillStyle="rgba(255,255,255,.75)"; c.font=F(500,44); c.fillText(o.kicker||"",W/2,790);
+  c.fillStyle="#4ade80"; c.font=F(700,190); c.fillText(o.big||"",W/2,930);
+  c.fillStyle="#fff"; c.font=F(500,46); c.fillText(o.sub||"",W/2,1080);
+  c.fillStyle="rgba(255,255,255,.12)"; c.beginPath(); c.roundRect(160,1170,W-320,96,48); c.fill();
+  c.fillStyle="#fff"; c.font=F(600,38); c.fillText("มาเก่งเรื่องเงินไปด้วยกันที่ WAWA Pha Aom",W/2,1219);
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png")); if(!blob){ toast("สร้างรูปไม่สำเร็จ"); return; }
+  const url=URL.createObjectURL(blob), file=new File([blob],"wawa-pha-aom.png",{type:"image/png"});
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  sheet(`<h2>แชร์ผลของคุณ</h2>`,`<img src="${url}" alt="รูปผลคะแนน" style="width:100%;border-radius:20px;display:block">
+    <p class="hint" style="text-align:center">กดค้างที่รูปเพื่อบันทึก หรือใช้ปุ่มด้านล่าง</p>
+    <div class="acts">${canShare?`<button class="btn" id="shGo">${ic("share")} แชร์</button>`:""}<button class="btn soft" id="shSave" hidden>บันทึกรูป</button></div>`,async()=>{
+    const b=$("shGo"); if(b) b.onclick=async()=>{ try{ await navigator.share({files:[file],text:"มาเก่งเรื่องเงินไปด้วยกันที่ WAWA Pha Aom"}); }catch(e){} };
+    let dl=null; try{ dl=window.claude&&window.claude.use ? await withTimeout(window.claude.use("downloads"),5000) : null; }catch(e){}
+    const sv=$("shSave"); if(!sv||!dl) return; sv.hidden=false;
+    sv.onclick=async()=>{ try{ await dl.save({filename:"wawa-pha-aom.png",data:blob}); toast("บันทึกรูปแล้ว"); }
+      catch(e){ const c=e&&e.code; if(c==="declined") return; if(c==="rate_limited") return toast("รอสักครู่แล้วลองใหม่"); sv.hidden=true; toast("บันทึกจากหน้านี้ไม่ได้ กดค้างที่รูปเพื่อบันทึกแทน"); } };
+  });
+}
+
+function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderGoals(); if(tab==="hist") renderHist(); if(tab==="learn") renderLearn(); if(tab==="me") renderMe(); }
 window.addEventListener("pageshow",()=>{ if(store) renderAll(); });
+$("loadPal").innerHTML=wawa("happy",90); $("authPal").innerHTML=wawa("happy",84);
+if(!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){ this.rect(x,y,w,h); };
 boot();
 </script>
 </body>
