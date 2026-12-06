@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กระปุก 6 ใบ — อิสรภาพการเงิน</title>
+<meta name="description" content="แอปแบ่งเงินรายได้ 6 กระปุก ใช้ง่ายแม้เด็กประถม: แบ่งเงิน เช็กรายจ่าย เงินฉุกเฉิน ลงทุน บันทึกรายจ่าย และแบบทดสอบ">
+<meta name="theme-color" content="#2f9e6e">
+<style>
+:root{
+  --bg:#fffaf0; --card:#ffffff; --ink:#2b2b2b; --muted:#6b6b6b; --line:#eee3cf;
+  --green:#2f9e6e; --green-soft:#e3f6ec; --yellow:#f4b400; --yellow-soft:#fff4cf;
+  --red:#e0504a; --red-soft:#fde6e4; --blue:#3a7bd5;
+  --need:#ff8a5b; --give:#f2c14e; --learn:#5b8def; --save:#ec6fa8; --invest:#3fb37f; --fun:#a46be8;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:18px; line-height:1.55;
+  padding-bottom:96px;
+}
+header{
+  background:linear-gradient(135deg,#2f9e6e,#3fb37f 60%,#7ccf9f);
+  color:#fff; padding:18px 18px 54px; text-align:center; position:relative;
+}
+header h1{margin:0;font-size:26px;letter-spacing:.2px}
+header p{margin:4px 0 0;opacity:.95;font-size:16px}
+main{max-width:720px;margin:-38px auto 0;padding:0 14px;position:relative}
+.card{
+  background:var(--card); border-radius:var(--radius); padding:18px;
+  box-shadow:0 4px 18px rgba(80,60,20,.08); margin-bottom:16px; border:1px solid var(--line);
+}
+h2{font-size:22px;margin:0 0 10px}
+h3{font-size:19px;margin:14px 0 6px}
+.muted{color:var(--muted);font-size:15px}
+.small{font-size:14px}
+label{font-weight:700;display:block;margin-bottom:6px}
+.money-input{
+  display:flex;align-items:center;gap:8px;background:#fff7e6;border:3px solid var(--yellow);
+  border-radius:16px;padding:6px 14px;
+}
+.money-input input{
+  border:0;background:transparent;font-size:34px;font-weight:800;width:100%;color:var(--ink);
+  font-family:inherit;outline:none;min-width:0;
+}
+.money-input span{font-size:22px;font-weight:700;color:#a07400}
+input[type=number],input[type=text],select{
+  font-family:inherit;font-size:20px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);
+  width:100%;background:#fff;color:var(--ink);
+}
+input:focus,select:focus{outline:3px solid #bfe7d2;border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{
+  border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:16px;
+  font-family:inherit;cursor:pointer;color:var(--ink);font-weight:600;
+}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:0;border-radius:16px;padding:14px 18px;font-size:18px;font-weight:800;font-family:inherit;
+  background:var(--green);color:#fff;cursor:pointer;min-height:52px;
+}
+.btn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn.warn{background:var(--red)}
+.btn.block{width:100%}
+.btn:active{transform:scale(.98)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1 1 140px}
+
+/* stage switch */
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.stage button{
+  border:3px solid var(--line);border-radius:16px;background:#fff;padding:10px;font-family:inherit;
+  font-size:16px;cursor:pointer;text-align:left;color:var(--ink);
+}
+.stage button b{display:block;font-size:17px}
+.stage button.on{border-color:var(--green);background:var(--green-soft)}
+
+/* jars */
+.jars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.jars{grid-template-columns:repeat(3,1fr)}}
+.jar{
+  border-radius:18px;padding:14px 12px 12px;color:#fff;position:relative;cursor:pointer;
+  box-shadow:0 3px 0 rgba(0,0,0,.12);border:0;text-align:left;font-family:inherit;
+  display:flex;flex-direction:column;gap:2px;min-height:150px;
+}
+.jar .emo{font-size:36px;line-height:1}
+.jar .name{font-weight:800;font-size:17px;line-height:1.25}
+.jar .amt{font-size:26px;font-weight:900;margin-top:auto}
+.jar .pct{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 9px;font-weight:800;font-size:15px}
+.jar .q{font-size:13px;opacity:.95}
+.jar.zero{opacity:.55}
+
+/* bar */
+.stackbar{display:flex;height:26px;border-radius:999px;overflow:hidden;margin:12px 0 4px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.stackbar div{height:100%}
+.progress{height:22px;background:#f1ebe0;border-radius:999px;overflow:hidden;position:relative}
+.progress > div{height:100%;border-radius:999px;background:var(--green);transition:width .4s}
+.progress.over > div{background:var(--red)}
+.light{display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px;font-weight:700;font-size:18px}
+.light .dot{font-size:38px;line-height:1}
+.light.g{background:var(--green-soft);color:#1d6b49}
+.light.y{background:var(--yellow-soft);color:#7a5a00}
+.light.r{background:var(--red-soft);color:#9b2520}
+.tip{background:#f3f8ff;border-left:6px solid var(--blue);padding:12px 14px;border-radius:12px;margin:10px 0;font-size:16px}
+.warnbox{background:var(--red-soft);border-left:6px solid var(--red);padding:12px 14px;border-radius:12px;margin:10px 0;font-size:16px}
+.okbox{background:var(--green-soft);border-left:6px solid var(--green);padding:12px 14px;border-radius:12px;margin:10px 0;font-size:16px}
+ul.clean{padding-left:20px;margin:6px 0}
+ul.clean li{margin:4px 0}
+.big-num{font-size:34px;font-weight:900;color:var(--green);line-height:1.15}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv b{white-space:nowrap}
+
+/* sliders */
+.sl{display:grid;grid-template-columns:34px 1fr 64px;align-items:center;gap:8px;margin:8px 0}
+.sl .e{font-size:26px}
+.sl input[type=range]{width:100%;accent-color:var(--green);height:30px}
+.sl .v{font-weight:800;text-align:right}
+.total-ok{color:var(--green);font-weight:800}
+.total-bad{color:var(--red);font-weight:800}
+
+/* tracker */
+.jarpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jarpick button{
+  border:3px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;font-family:inherit;
+  font-size:14px;cursor:pointer;color:var(--ink);font-weight:700;
+}
+.jarpick button .emo{font-size:28px;display:block}
+.jarpick button.on{border-color:var(--green);background:var(--green-soft)}
+.trk{margin:12px 0}
+.trk .top{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:4px;gap:8px}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hist li .emo{font-size:24px}
+.hist li .grow{flex:1;min-width:0}
+.hist li button{border:0;background:#f6efe2;border-radius:10px;padding:6px 10px;font-size:16px;cursor:pointer}
+
+/* chart */
+svg text{font-family:inherit}
+
+/* nav */
+nav{
+  position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  z-index:20;box-shadow:0 -4px 16px rgba(0,0,0,.05);
+}
+nav button{
+  border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:700;color:#8a8a8a;
+  display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 0;border-radius:12px;
+}
+nav button .i{font-size:24px;line-height:1.1}
+nav button.on{color:var(--green);background:var(--green-soft)}
+.tab{display:none}
+.tab.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:24px 24px 0 0;max-width:720px;width:100%;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.sheet .emo{font-size:56px;text-align:center}
+.sheet h2{text-align:center}
+
+/* quiz */
+.qopt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:17px;cursor:pointer;color:var(--ink)}
+.qopt.right{border-color:var(--green);background:var(--green-soft)}
+.qopt.wrong{border-color:var(--red);background:var(--red-soft)}
+.stars{font-size:34px;text-align:center;letter-spacing:4px}
+details{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{font-weight:800;cursor:pointer;font-size:17px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#2b2b2b;color:#fff;padding:10px 18px;border-radius:999px;font-size:16px;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:.92}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐷 กระปุก 6 ใบ</h1>
+  <p>แบ่งเงินง่าย ๆ ทางไปสู่อิสรภาพการเงิน</p>
+</header>
+
+<main>
+
+<!-- ============ TAB 1: แบ่งเงิน ============ -->
+<section class="tab on" id="tab-split">
+  <div class="card">
+    <label for="income">💰 ได้เงินมาเท่าไหร่?</label>
+    <div class="money-input">
+      <input id="income" inputmode="numeric" type="text" autocomplete="off" placeholder="0">
+      <span>บาท</span>
+    </div>
+    <div class="chips" id="periodChips" aria-label="ได้เงินแบบไหน">
+      <button class="chip" data-p="day">ต่อวัน</button>
+      <button class="chip" data-p="week">ต่อสัปดาห์</button>
+      <button class="chip on" data-p="month">ต่อเดือน</button>
+    </div>
+    <div class="chips" id="quickChips"></div>
+  </div>
+
+  <div class="card">
+    <h2>ตอนนี้อยู่ขั้นไหน?</h2>
+    <div class="stage" id="stageBox">
+      <button data-s="start"><b>🐣 ขั้นเริ่มต้น</b><span class="small">ยังไม่มีเงินสำรองฉุกเฉิน → เก็บก่อน ยังไม่ลงทุน</span></button>
+      <button data-s="normal"><b>🦅 ขั้นปกติ</b><span class="small">มีเงินฉุกเฉินครบแล้ว → แบ่งไปลงทุนได้</span></button>
+    </div>
+    <p class="muted small" id="stageNote"></p>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h2 style="margin:0">แบ่งใส่กระปุกแบบนี้</h2>
+      <button class="chip" id="speakBtn" title="อ่านออกเสียง">🔊 ฟัง</button>
+    </div>
+    <p class="muted small" style="margin:4px 0 10px">แตะที่กระปุกเพื่อดูว่าใช้ทำอะไร</p>
+    <div class="stackbar" id="stackbar"></div>
+    <div class="jars" id="jars"></div>
+    <p class="muted small" id="roundNote" style="margin-top:10px"></p>
+    <div class="row" style="margin-top:6px">
+      <button class="btn alt" id="copyBtn">📋 คัดลอกผลลัพธ์</button>
+      <button class="btn alt" id="customBtn">🎚️ ปรับสัดส่วนเอง</button>
+    </div>
+  </div>
+
+  <div class="card" id="customCard" style="display:none">
+    <h2>🎚️ ปรับสัดส่วนเอง</h2>
+    <p class="muted small">รวมกันต้องได้ 100% พอดี</p>
+    <div id="sliders"></div>
+    <p id="totalLine"></p>
+    <div class="row">
+      <button class="btn alt" id="resetPct">↩️ กลับเป็นสูตรมาตรฐาน</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 จำไว้ 3 ข้อ</h2>
+    <ul class="clean">
+      <li><b>แบ่งก่อนใช้</b> — ได้เงินปุ๊บ แบ่งใส่กระปุกปั๊บ ค่อยใช้จากกระปุก</li>
+      <li><b>กระปุกจำเป็น 55% คือ "เพดาน"</b> — ใช้น้อยกว่านี้ยิ่งดี ที่เหลือย้ายไปออม/ลงทุน</li>
+      <li><b>ห้ามแอบหยิบเงินลงทุนมาใช้</b> — ถ้าเงินไม่พอ ให้ลดรายจ่ายหรือหารายได้เพิ่ม</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAB 2: เช็กรายจ่าย ============ -->
+<section class="tab" id="tab-check">
+  <div class="card">
+    <h2>🔍 เช็กรายจ่ายจำเป็น</h2>
+    <p class="muted small">ใส่รายจ่ายที่ <b>ขาดไม่ได้</b> ต่อเดือน (ไม่ต้องครบทุกช่อง)</p>
+    <div id="needItems"></div>
+    <div class="kv" style="margin-top:8px"><span>รวมรายจ่ายจำเป็น</span><b id="needTotal">0 บาท</b></div>
+    <div class="kv"><span>รายได้ต่อเดือน</span><b id="incomeMonthShow">0 บาท</b></div>
+    <div class="kv"><span>เพดาน 55%</span><b id="needCap">0 บาท</b></div>
+  </div>
+  <div class="card">
+    <h2>ผลตรวจ</h2>
+    <div id="needResult"></div>
+  </div>
+  <div class="card">
+    <h2>💳 มีหนี้ไหม?</h2>
+    <div class="row">
+      <div><label for="debtAmt">ยอดหนี้รวม (บาท)</label><input id="debtAmt" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+      <div><label for="debtRate">ดอกเบี้ยต่อปี (%)</label><input id="debtRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="เช่น 16"></div>
+    </div>
+    <div id="debtResult" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- ============ TAB 3: เงินฉุกเฉิน ============ -->
+<section class="tab" id="tab-emer">
+  <div class="card">
+    <h2>🛟 เงินสำรองฉุกเฉิน</h2>
+    <p class="muted small">เงินก้อนไว้ใช้ตอนเจ็บป่วย ตกงาน ของพัง — ควรมี <b>3–6 เท่า</b> ของรายจ่ายต่อเดือน</p>
+    <label for="emMonthly">รายจ่ายต่อเดือน (บาท)</label>
+    <input id="emMonthly" type="number" min="0" inputmode="numeric">
+    <p class="muted small" id="emMonthlyHint"></p>
+    <label style="margin-top:10px">อยากมีเงินสำรองกี่เดือน?</label>
+    <div class="chips" id="emMonthsChips"></div>
+    <label for="emSaved" style="margin-top:12px">ตอนนี้เก็บได้แล้ว (บาท)</label>
+    <input id="emSaved" type="number" min="0" inputmode="numeric" placeholder="0">
+  </div>
+  <div class="card">
+    <h2>เป้าหมาย</h2>
+    <div class="big-num" id="emGoal">0 บาท</div>
+    <div class="progress" style="margin:12px 0 6px"><div id="emBar" style="width:0"></div></div>
+    <div id="emPigs" style="font-size:26px;letter-spacing:2px"></div>
+    <div id="emResult"></div>
+  </div>
+</section>
+
+<!-- ============ TAB 4: ลงทุนโต ============ -->
+<section class="tab" id="tab-grow">
+  <div class="card">
+    <h2>🌱 เงินลงทุนจะโตแค่ไหน?</h2>
+    <label for="gMonthly">ลงทุนเดือนละ (บาท)</label>
+    <input id="gMonthly" type="number" min="0" inputmode="numeric">
+    <p class="muted small" id="gHint"></p>
+    <label style="margin-top:10px">ลงทุนในอะไร (ผลตอบแทนเฉลี่ยโดยประมาณ)</label>
+    <div class="chips" id="rateChips"></div>
+    <label for="gYears" style="margin-top:12px">ลงทุนต่อเนื่องกี่ปี? <b id="gYearsV"></b></label>
+    <input id="gYears" type="range" min="1" max="40" value="20" style="width:100%;accent-color:var(--green)">
+  </div>
+  <div class="card">
+    <div class="kv"><span>เงินที่ใส่ไปเอง</span><b id="gPrin">0</b></div>
+    <div class="kv"><span>ดอกผลที่งอกเพิ่ม 🌳</span><b id="gGain" style="color:var(--green)">0</b></div>
+    <div class="kv"><span>รวมทั้งหมด</span><b id="gTotal" class="big-num" style="font-size:26px">0</b></div>
+    <div id="gChart" style="margin-top:12px"></div>
+    <p class="muted small">* เป็นการคาดการณ์คร่าว ๆ ผลตอบแทนจริงขึ้นลงได้ ไม่มีใครรับประกัน ยิ่งผลตอบแทนสูง ยิ่งเสี่ยงสูง</p>
+  </div>
+  <div class="card">
+    <h2>🏁 ตัวเลขอิสรภาพ</h2>
+    <p class="muted small">ถ้ามีเงินก้อนนี้ แล้วถอนใช้ปีละ 4% ก็น่าจะพอใช้ไปได้ยาว ๆ โดยไม่ต้องทำงาน (กฎ 4% — เป็นค่าประมาณ)</p>
+    <div class="big-num" id="fNum">0 บาท</div>
+    <p class="small" id="fExplain"></p>
+    <div id="fYears"></div>
+  </div>
+</section>
+
+<!-- ============ TAB 5: บันทึก ============ -->
+<section class="tab" id="tab-track">
+  <div class="card">
+    <h2>📝 จดว่าใช้เงินไป</h2>
+    <p class="muted small" id="trkMonth"></p>
+    <label>ใช้จากกระปุกไหน?</label>
+    <div class="jarpick" id="jarPick"></div>
+    <div class="row" style="margin-top:10px">
+      <div><label for="tAmt">กี่บาท</label><input id="tAmt" type="number" min="0" inputmode="decimal" placeholder="0"></div>
+      <div><label for="tNote">ซื้ออะไร</label><input id="tNote" type="text" placeholder="เช่น ข้าวกลางวัน"></div>
+    </div>
+    <button class="btn block" id="tAdd" style="margin-top:12px">➕ บันทึก</button>
+  </div>
+  <div class="card">
+    <h2>เหลือใช้ได้อีกเท่าไหร่</h2>
+    <div id="trkBars"></div>
+  </div>
+  <div class="card">
+    <h2>รายการเดือนนี้</h2>
+    <ul class="hist" id="hist"></ul>
+    <button class="btn warn block" id="tClear" style="margin-top:12px">🗑️ ล้างรายการเดือนนี้</button>
+  </div>
+</section>
+
+<!-- ============ TAB 6: เรียนรู้ ============ -->
+<section class="tab" id="tab-learn">
+  <div class="card">
+    <h2>📖 อิสรภาพการเงิน จบใน 6 ข้อ</h2>
+    <div id="learnJars"></div>
+  </div>
+  <div class="card">
+    <h2>⚠️ ข้อควรรู้</h2>
+    <ul class="clean">
+      <li>ถ้าค่าใช้จ่ายจำเป็น <b>เกิน 55%</b> → ต้อง <b>ลดรายจ่าย</b> หรือ <b>เพิ่มรายได้</b> ไม่ใช่ดึงเงินลงทุนมาโปะ</li>
+      <li>ออม 15% + ลงทุน 10% = 25% ถือว่าหนัก ถ้าช่วงแรกทำไม่ไหว ให้เก็บ <b>เงินสำรองฉุกเฉิน 3–6 เท่า</b> ของรายจ่ายต่อเดือนให้ครบก่อน แล้วค่อยขยับไปลงทุน (กดเลือก "🐣 ขั้นเริ่มต้น" ในหน้าแบ่งเงิน)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>🧠 วิเคราะห์สูตร: จุดดี & สิ่งที่แอปเพิ่มให้</h2>
+    <details open><summary>👍 จุดดีของสูตรนี้</summary>
+      <ul class="clean">
+        <li>ง่าย จำได้ แบ่งครบ 100% ทุกบาทมีหน้าที่</li>
+        <li>บังคับ "ออมก่อนใช้" ไม่ใช่ "เหลือค่อยออม"</li>
+        <li>มีเงินพัฒนาตัวเอง = ช่องทางเพิ่มรายได้ระยะยาว</li>
+        <li>มีเงินความสุข 5% ทำให้ไม่อึดอัดจนเลิกทำกลางทาง</li>
+      </ul>
+    </details>
+    <details><summary>🔧 จุดที่ควรปรับ (แอปทำให้แล้ว)</summary>
+      <ul class="clean">
+        <li><b>ชื่อกระปุก 4 สับสน</b> — สูตรเขียน "ออมระยะยาว" แต่ใส่ว่า "เงินสำรองฉุกเฉิน" ซึ่งเป็นเงินระยะสั้น แอปจึงแยกเป็น: เก็บฉุกเฉินให้ครบก่อน → ครบแล้วกระปุกนี้กลายเป็น "ออมระยะยาว/เกษียณ"</li>
+        <li><b>ไม่มีลำดับขั้น</b> — แอปเพิ่ม "ขั้นเริ่มต้น" ย้าย 10% ของลงทุนมารวมกับออมฉุกเฉิน (= 25%) จนกว่าจะครบ ตามข้อควรรู้</li>
+        <li><b>ไม่ได้พูดถึงหนี้</b> — ถ้ามีหนี้ดอกเบี้ยสูง (บัตรเครดิต/สินเชื่อบุคคล 16–25%) การจ่ายหนี้ให้หมดคือ "การลงทุนที่ได้ผลตอบแทนแน่นอนที่สุด" แอปมีตัวเช็กหนี้ให้</li>
+        <li><b>รายได้น้อย 55% ไม่พอ</b> — เป็นเรื่องจริงของหลายคน แอปบอกว่าเกินเท่าไหร่ และควรลด/หาเพิ่มเท่าไหร่ เป็นตัวเลขชัด ๆ</li>
+        <li><b>ใช้ไม่ถึง 55%</b> — สูตรบอกว่าเป็นเพดาน แต่ไม่บอกว่าส่วนที่เหลือไปไหน แอปแนะนำให้ย้ายไปออม/ลงทุนเพิ่ม</li>
+        <li><b>ไม่มีปลายทาง</b> — แอปคำนวณ "ตัวเลขอิสรภาพ" (รายจ่ายต่อปี × 25) และพยากรณ์ดอกเบี้ยทบต้น ให้เห็นภาพว่าจะถึงเมื่อไหร่</li>
+        <li><b>รู้แค่แบ่ง แต่ไม่รู้ว่าทำได้จริงไหม</b> — แอปมีหน้า "บันทึก" ไว้จดว่าใช้จากกระปุกไหน เหลือเท่าไหร่</li>
+        <li><b>เด็ก ๆ ได้เงินเป็นรายวัน</b> — แอปเลือกได้ว่าเป็นเงินต่อวัน/สัปดาห์/เดือน</li>
+      </ul>
+    </details>
+    <details><summary>💡 เคล็ดลับเพิ่มเติม</summary>
+      <ul class="clean">
+        <li>เปิดบัญชีแยกตามกระปุก (หรือใช้ "กระเป๋าย่อย" ในแอปธนาคาร) แล้วตั้งโอนอัตโนมัติวันเงินเดือนออก</li>
+        <li>เงินฉุกเฉินควรอยู่ที่ถอนง่าย ปลอดภัย เช่น ออมทรัพย์ดอกเบี้ยสูง ไม่ใช่หุ้น</li>
+        <li>ทำบุญ 5% ไม่จำเป็นต้องเป็นเงิน — ถ้าช่วงไหนลำบาก แบ่งเวลาช่วยคนอื่นก็ได้</li>
+        <li>เงินเดือนขึ้นเมื่อไหร่ อย่าเพิ่มรายจ่ายตาม ให้เพิ่มส่วนออม/ลงทุนแทน</li>
+        <li>ประกันสุขภาพเป็นเกราะคุ้มกันเงินฉุกเฉินไม่ให้หมดในครั้งเดียว</li>
+        <li>เด็ก ๆ: ฝึกจดว่าใช้เงินไปกับอะไรทุกวัน แค่นี้ก็เก่งกว่าผู้ใหญ่หลายคนแล้ว</li>
+      </ul>
+    </details>
+  </div>
+  <div class="card">
+    <h2>🎮 แบบทดสอบ</h2>
+    <div id="quiz"></div>
+  </div>
+  <div class="card">
+    <h2>⚙️ ข้อมูลของฉัน</h2>
+    <p class="muted small">ข้อมูลทั้งหมดเก็บในเครื่องนี้เท่านั้น ไม่ส่งไปไหน</p>
+    <button class="btn warn block" id="wipeAll">ลบข้อมูลทั้งหมด เริ่มใหม่</button>
+  </div>
+</section>
+
+</main>
+
+<nav id="nav">
+  <button class="on" data-t="split"><span class="i">🐷</span>แบ่งเงิน</button>
+  <button data-t="check"><span class="i">🔍</span>เช็ก</button>
+  <button data-t="emer"><span class="i">🛟</span>ฉุกเฉิน</button>
+  <button data-t="grow"><span class="i">🌱</span>ลงทุน</button>
+  <button data-t="track"><span class="i">📝</span>บันทึก</button>
+  <button data-t="learn"><span class="i">📖</span>เรียนรู้</button>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- data ---------------- */
+var JARS = [
+  {k:"need",  e:"🏠", n:"ค่าใช้จ่ายจำเป็น", short:"จำเป็น", pct:55, c:"var(--need)",
+   kid:"ของที่ขาดไม่ได้ เช่น ข้าว ค่าบ้าน/ค่าหอ ค่ารถไปโรงเรียน/ทำงาน ค่าน้ำค่าไฟ",
+   tip:"55% คือ <b>เพดานสูงสุด</b> ไม่ใช่เป้าที่ต้องใช้ให้หมด ใช้น้อยกว่านี้ได้ยิ่งดี ส่วนที่เหลือย้ายไปออมหรือลงทุน"},
+  {k:"give",  e:"🙏", n:"บริจาค / ทำบุญ", short:"ทำบุญ", pct:5, c:"var(--give)",
+   kid:"แบ่งให้คนอื่น ทำบุญ ช่วยเพื่อนหรือสัตว์ที่ลำบาก",
+   tip:"การให้ทำให้ใจดีและเห็นคุณค่าของเงิน ช่วงที่ลำบากจะให้เป็นเวลาหรือแรงแทนเงินก็ได้"},
+  {k:"learn", e:"📚", n:"พัฒนาตัวเอง", short:"พัฒนาตัวเอง", pct:10, c:"var(--learn)",
+   kid:"ซื้อหนังสือ เรียนพิเศษ คอร์สเรียน อุปกรณ์ฝึกทักษะ",
+   tip:"ความรู้คือการลงทุนที่ไม่มีใครขโมยได้ ยิ่งเก่งขึ้น รายได้ก็มีโอกาสเพิ่มขึ้น"},
+  {k:"save",  e:"🐷", n:"ออมฉุกเฉิน / ระยะยาว", short:"ออม", pct:15, c:"var(--save)",
+   kid:"เงินเก็บไว้ใช้ตอนมีเรื่องด่วน เช่น ป่วย ของพัง ตกงาน",
+   tip:"เก็บให้ครบ <b>3–6 เท่าของรายจ่ายต่อเดือน</b>ก่อน พอครบแล้วกระปุกนี้เปลี่ยนเป็นเงินออมระยะยาว/เกษียณ"},
+  {k:"invest",e:"🌱", n:"ลงทุน", short:"ลงทุน", pct:10, c:"var(--invest)",
+   kid:"เงินที่ปลูกไว้ให้งอกเป็นเงินเพิ่ม เหมือนปลูกต้นไม้ให้ออกผล",
+   tip:"ซื้อสินทรัพย์ที่สร้างกระแสเงินสด เช่น กองทุน หุ้นปันผล พันธบัตร <b>ห้ามดึงมาใช้จ่าย</b> ถ้ามีหนี้ดอกเบี้ยสูง ให้ใช้กระปุกนี้โปะหนี้ก่อน"},
+  {k:"fun",   e:"🎈", n:"ช้อปปิ้ง / ความสุข", short:"ความสุข", pct:5, c:"var(--fun)",
+   kid:"ของเล่น ขนม เที่ยว ของที่อยากได้ — ใช้ได้เลยไม่ต้องรู้สึกผิด!",
+   tip:"ให้รางวัลตัวเองบ้าง จะได้ทำต่อได้นาน ๆ แต่ใช้เกินกระปุกนี้ไม่ได้นะ"}
+];
+var STD = {need:55,give:5,learn:10,save:15,invest:10,fun:5};
+var START = {need:55,give:5,learn:10,save:25,invest:0,fun:5};
+var PERIOD_LABEL = {day:"ต่อวัน",week:"ต่อสัปดาห์",month:"ต่อเดือน"};
+var TO_MONTH = {day:30,week:52/12,month:1};
+var QUICK = {day:[20,50,100,200],week:[100,300,500,1000],month:[10000,15000,30000,50000]};
+var NEED_ITEMS = [
+  {k:"food",e:"🍚",n:"ค่าอาหาร"},
+  {k:"home",e:"🏠",n:"ค่าหอ / ค่าบ้าน"},
+  {k:"travel",e:"🚌",n:"ค่าเดินทาง"},
+  {k:"bill",e:"💡",n:"ค่าน้ำ ไฟ โทรศัพท์ เน็ต"},
+  {k:"debt",e:"💳",n:"ผ่อนหนี้ขั้นต่ำ"},
+  {k:"other",e:"🧴",n:"อื่น ๆ ที่จำเป็น (ของใช้ ค่าเทอม ยา)"}
+];
+var RATES = [
+  {r:1.5,n:"🏦 เงินฝาก ~1.5%"},
+  {r:4,n:"📄 กองทุนตราสารหนี้/ผสม ~4%"},
+  {r:7,n:"📈 กองทุนหุ้นระยะยาว ~7%"}
+];
+
+/* ---------------- state ---------------- */
+var KEY = "jar6-money-v1";
+var state = {
+  income:30000, period:"month", stage:"normal", custom:null,
+  need:{}, debtAmt:0, debtRate:0,
+  emMonthly:null, emMonths:6, emSaved:0,
+  gMonthly:null, gRate:4, gYears:20,
+  log:{}, pickJar:"need"
+};
+try{ var saved = JSON.parse(localStorage.getItem(KEY)||"null"); if(saved) for(var s in saved) state[s]=saved[s]; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------------- helpers ---------------- */
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return Math.round(n).toLocaleString("th-TH"); }
+function baht(n){ return fmt(n)+" บาท"; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function num(v){ v=parseFloat(String(v).replace(/[^0-9.]/g,"")); return isFinite(v)&&v>0?v:0; }
+function pcts(){ return state.custom || (state.stage==="start"?START:STD); }
+function monthIncome(){ return state.income*TO_MONTH[state.period]; }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},1800); }
+function jarBy(k){ for(var i=0;i<JARS.length;i++) if(JARS[i].k===k) return JARS[i]; }
+
+/* Split income: floor each jar, leftover baht go to "save" so the total is exact */
+function split(amount){
+  var p=pcts(), out={}, used=0;
+  JARS.forEach(function(j){ out[j.k]=Math.floor(amount*p[j.k]/100); used+=out[j.k]; });
+  var left=Math.round(amount)-used;
+  if(left>0){ out[p.save>0?"save":"need"]+=left; }
+  return {amt:out,left:left};
+}
+
+/* ---------------- TAB nav ---------------- */
+$("nav").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});
+  [].forEach.call(document.querySelectorAll(".tab"),function(t){t.classList.toggle("on",t.id==="tab-"+b.dataset.t);});
+  window.scrollTo({top:0,behavior:"smooth"});
+  renderAll();
+});
+
+/* ---------------- TAB 1: split ---------------- */
+var incomeEl=$("income");
+function showIncome(){ incomeEl.value = state.income? fmt(state.income):""; }
+incomeEl.addEventListener("input",function(){
+  state.income=num(this.value);
+  var pos=this.value.length-this.selectionStart;
+  this.value=state.income?fmt(state.income):"";
+  try{ var p=Math.max(0,this.value.length-pos); this.setSelectionRange(p,p);}catch(e){}
+  save(); renderSplit();
+});
+$("periodChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return;
+  state.period=b.dataset.p; save(); renderSplit();
+});
+$("quickChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return;
+  state.income=+b.dataset.v; showIncome(); save(); renderSplit();
+});
+$("stageBox").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  state.stage=b.dataset.s; state.custom=null; save(); renderSplit();
+});
+$("jars").addEventListener("click",function(e){
+  var b=e.target.closest(".jar"); if(b) openJar(b.dataset.k);
+});
+$("customBtn").addEventListener("click",function(){
+  var c=$("customCard"); var show=c.style.display==="none";
+  c.style.display=show?"block":"none";
+  if(show){ if(!state.custom) state.custom=Object.assign({},pcts()); renderSliders(); c.scrollIntoView({behavior:"smooth"}); }
+});
+$("resetPct").addEventListener("click",function(){ state.custom=null; save(); renderSliders(); renderSplit(); toast("กลับเป็นสูตรมาตรฐานแล้ว"); });
+$("copyBtn").addEventListener("click",function(){
+  var txt=summaryText();
+  var done=function(){toast("คัดลอกแล้ว ✅");};
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt);done();}); }
+  else { fallbackCopy(txt); done(); }
+});
+function fallbackCopy(t){ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); }
+function summaryText(){
+  var r=split(state.income), p=pcts();
+  var lines=["🐷 แบ่งเงิน 6 กระปุก — รายได้ "+baht(state.income)+" "+PERIOD_LABEL[state.period]];
+  JARS.forEach(function(j){ lines.push(j.e+" "+j.n+" ("+p[j.k]+"%) = "+baht(r.amt[j.k])); });
+  return lines.join("\n");
+}
+$("speakBtn").addEventListener("click",function(){
+  if(!("speechSynthesis" in window)){ toast("เครื่องนี้อ่านออกเสียงไม่ได้"); return; }
+  speechSynthesis.cancel();
+  var r=split(state.income), p=pcts();
+  var t="ได้เงิน "+fmt(state.income)+" บาท. ";
+  JARS.forEach(function(j){ if(p[j.k]>0) t+=j.short+" "+fmt(r.amt[j.k])+" บาท. "; });
+  var u=new SpeechSynthesisUtterance(t); u.lang="th-TH"; u.rate=0.9; speechSynthesis.speak(u);
+});
+
+function renderSplit(){
+  [].forEach.call($("periodChips").children,function(c){c.classList.toggle("on",c.dataset.p===state.period);});
+  $("quickChips").innerHTML=QUICK[state.period].map(function(v){return '<button class="chip" data-v="'+v+'">'+fmt(v)+'</button>';}).join("");
+  [].forEach.call($("stageBox").children,function(c){c.classList.toggle("on",!state.custom&&c.dataset.s===state.stage);});
+  $("stageNote").innerHTML = state.custom ? "🎚️ กำลังใช้สัดส่วนที่ปรับเอง" :
+    state.stage==="start" ? "🐣 ย้ายเงินลงทุน 10% มารวมกับกระปุกออม = <b>ออม 25%</b> จนกว่าเงินฉุกเฉินจะครบ (ดูหน้า 🛟 ฉุกเฉิน)" :
+    "🦅 ใช้สูตรมาตรฐาน 55 / 5 / 10 / 15 / 10 / 5";
+  var r=split(state.income), p=pcts();
+  $("stackbar").innerHTML=JARS.map(function(j){return p[j.k]?'<div title="'+j.n+'" style="width:'+p[j.k]+'%;background:'+j.c+'"></div>':"";}).join("");
+  $("jars").innerHTML=JARS.map(function(j){
+    return '<button class="jar'+(p[j.k]?"":" zero")+'" data-k="'+j.k+'" style="background:'+j.c+'">'+
+      '<span class="pct">'+p[j.k]+'%</span><span class="emo">'+j.e+'</span>'+
+      '<span class="name">'+j.n+'</span>'+
+      '<span class="amt">'+fmt(r.amt[j.k])+'</span><span class="q">บาท '+PERIOD_LABEL[state.period]+' · แตะดู ❓</span></button>';
+  }).join("");
+  $("roundNote").textContent = r.left>0 ? "เศษ "+r.left+" บาทจากการปัดเศษ ใส่ไว้ในกระปุก"+(p.save>0?"ออม 🐷":"จำเป็น 🏠")+" ให้แล้ว" : "";
+}
+
+function openJar(k){
+  var j=jarBy(k), p=pcts(), r=split(state.income);
+  var extra="";
+  if(k==="need") extra='<div class="tip">อยากรู้ว่ารายจ่ายจริงเกิน 55% ไหม? ไปที่แท็บ <b>🔍 เช็ก</b></div>';
+  if(k==="save") extra='<div class="tip">ดูว่าต้องเก็บอีกนานแค่ไหน ไปที่แท็บ <b>🛟 ฉุกเฉิน</b></div>';
+  if(k==="invest") extra='<div class="tip">ดูว่าเงินจะโตแค่ไหน ไปที่แท็บ <b>🌱 ลงทุน</b></div>';
+  $("sheet").innerHTML='<div class="emo">'+j.e+'</div><h2>'+j.n+'</h2>'+
+    '<p style="text-align:center" class="big-num">'+baht(r.amt[k])+'</p>'+
+    '<p style="text-align:center" class="muted">'+p[k]+'% ของรายได้ '+PERIOD_LABEL[state.period]+'</p>'+
+    '<h3>👦 ใช้ทำอะไร</h3><p>'+j.kid+'</p><h3>💡 เคล็ดลับ</h3><p>'+j.tip+'</p>'+extra+
+    '<button class="btn block" id="closeSheet">เข้าใจแล้ว 👍</button>';
+  $("modal").classList.add("on");
+  $("closeSheet").onclick=closeModal;
+}
+function closeModal(){ $("modal").classList.remove("on"); }
+$("modal").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
+
+function renderSliders(){
+  var c=state.custom||pcts();
+  $("sliders").innerHTML=JARS.map(function(j){
+    return '<div class="sl"><span class="e" title="'+j.n+'">'+j.e+'</span>'+
+      '<input type="range" min="0" max="80" step="1" value="'+c[j.k]+'" data-k="'+j.k+'" aria-label="'+j.n+'">'+
+      '<span class="v" id="sv-'+j.k+'">'+c[j.k]+'%</span></div>';
+  }).join("");
+  totalLine();
+}
+$("sliders").addEventListener("input",function(e){
+  var k=e.target.dataset.k; if(!k) return;
+  if(!state.custom) state.custom=Object.assign({},pcts());
+  state.custom[k]=+e.target.value;
+  $("sv-"+k).textContent=e.target.value+"%";
+  totalLine();
+});
+function totalLine(){
+  var c=state.custom||pcts(), t=0; for(var k in c) t+=c[k];
+  var el=$("totalLine");
+  if(t===100){ el.className="total-ok"; el.textContent="รวม 100% ✅ ใช้ได้เลย"; save(); renderSplit(); }
+  else { el.className="total-bad"; el.textContent="รวม "+t+"% "+(t>100?"(เกินไป "+(t-100)+"%)":"(ขาดอีก "+(100-t)+"%)")+" — ยังไม่นำไปใช้"; }
+  if(c.need>55 && t===100) el.textContent+=" · ⚠️ จำเป็นเกิน 55% แล้วนะ";
+  if((c.save+c.invest)<10 && t===100) el.textContent+=" · ⚠️ ออม+ลงทุนน้อยกว่า 10% ลองเพิ่มอีกนิด";
+}
+
+/* ---------------- TAB 2: check ---------------- */
+$("needItems").innerHTML=NEED_ITEMS.map(function(it){
+  return '<div class="sl" style="grid-template-columns:34px 1fr 1fr"><span class="e">'+it.e+'</span><label for="ni-'+it.k+'" style="margin:0;font-weight:600;font-size:16px">'+it.n+'</label>'+
+  '<input id="ni-'+it.k+'" data-k="'+it.k+'" type="number" min="0" inputmode="numeric" placeholder="0"></div>';
+}).join("");
+$("needItems").addEventListener("input",function(e){ var k=e.target.dataset.k; if(!k) return; state.need[k]=num(e.target.value); save(); renderCheck(); renderEmer(); });
+$("debtAmt").addEventListener("input",function(){ state.debtAmt=num(this.value); save(); renderCheck(); });
+$("debtRate").addEventListener("input",function(){ state.debtRate=num(this.value); save(); renderCheck(); });
+function needTotal(){ var t=0; for(var k in state.need) t+=state.need[k]||0; return t; }
+
+function renderCheck(){
+  NEED_ITEMS.forEach(function(it){ var el=$("ni-"+it.k); if(document.activeElement!==el) el.value=state.need[it.k]||""; });
+  var inc=monthIncome(), tot=needTotal(), cap=inc*0.55;
+  $("needTotal").textContent=baht(tot);
+  $("incomeMonthShow").textContent=baht(inc)+(state.period!=="month"?" (คิดจาก"+PERIOD_LABEL[state.period]+")":"");
+  $("needCap").textContent=baht(cap);
+  var out="";
+  if(!inc){ out='<div class="tip">ใส่รายได้ในหน้า 🐷 แบ่งเงิน ก่อนนะ</div>'; }
+  else if(!tot){ out='<div class="tip">ลองใส่รายจ่ายจำเป็นด้านบน แล้วแอปจะตรวจให้</div>'; }
+  else{
+    var pct=tot/inc*100;
+    var bar='<div class="progress'+(pct>55?" over":"")+'" style="margin:10px 0"><div style="width:'+Math.min(100,pct)+'%"></div></div>';
+    if(pct<=55){
+      var spare=cap-tot;
+      out='<div class="light g"><span class="dot">🟢</span><span>เยี่ยม! ใช้ไป '+pct.toFixed(1)+'% ไม่เกิน 55%</span></div>'+bar+
+        (spare>=1?'<div class="okbox">เหลือจากเพดาน <b>'+baht(spare)+'</b> ต่อเดือน 👉 แนะนำให้ย้ายไป<ul class="clean">'+
+        '<li>🐷 ออมฉุกเฉิน (ถ้ายังไม่ครบ)</li><li>🌱 ลงทุน (ถ้าเงินฉุกเฉินครบแล้ว)</li><li>💳 โปะหนี้ดอกเบี้ยสูง (ถ้ามี)</li></ul>'+
+        'ไม่ต้องใช้ให้ครบ 55% นะ เพราะ 55% คือเพดาน ไม่ใช่เป้าหมาย</div>':"");
+    }else{
+      var over=tot-cap;
+      var lvl=pct<=70?"y":"r";
+      out='<div class="light '+lvl+'"><span class="dot">'+(lvl==="y"?"🟡":"🔴")+'</span><span>ใช้ไป '+pct.toFixed(1)+'% เกิน 55% อยู่ '+baht(over)+'</span></div>'+bar+
+        '<div class="warnbox"><b>ต้องแก้ 1 ใน 2 ทาง (หรือทั้งสองทาง)</b><ul class="clean">'+
+        '<li>✂️ ลดรายจ่ายจำเป็นลง <b>'+baht(over)+'</b> ต่อเดือน</li>'+
+        '<li>💼 หรือเพิ่มรายได้ให้ถึง <b>'+baht(tot/0.55)+'</b> ต่อเดือน (เพิ่มอีก '+baht(tot/0.55-inc)+')</li></ul>'+
+        '❌ อย่าดึงเงินลงทุน/เงินออมมาโปะ</div>'+
+        '<h3>ไอเดียลดรายจ่าย</h3><ul class="clean">'+biggestTips()+'</ul>';
+    }
+  }
+  $("needResult").innerHTML=out;
+
+  // debt
+  var d=state.debtAmt, r=state.debtRate, dOut="";
+  if(d>0){
+    var mInt=d*r/100/12;
+    if(r>=8){
+      var payInv=split(monthIncome()).amt.invest;
+      var payTot=Math.max(payInv,0)+(state.need.debt||0);
+      dOut='<div class="warnbox">🔥 <b>หนี้ดอกเบี้ยสูง ('+r+'%)</b> — เสียดอกเบี้ยประมาณ <b>'+baht(mInt)+'/เดือน</b><br>'+
+        'จ่ายหนี้นี้ให้หมด = ได้ผลตอบแทน '+r+'% แบบแน่นอน ซึ่งสูงกว่าการลงทุนส่วนใหญ่<br>👉 แนะนำ: <b>ใช้กระปุก 🌱 ลงทุนมาโปะหนี้ก่อน</b> (ยังเก็บเงินฉุกเฉินต่อ แม้น้อย ๆ ก็ได้)</div>'+
+        (payTot>mInt?'<div class="tip">ถ้าจ่ายเดือนละ '+baht(payTot)+' (ผ่อนขั้นต่ำ + กระปุกลงทุน) จะหมดหนี้ในประมาณ <b>'+monthsToPay(d,r,payTot)+'</b></div>':
+        '<div class="warnbox">⚠️ เงินที่จ่ายต่อเดือนยังน้อยกว่าดอกเบี้ย หนี้จะไม่ลดเลย ต้องเพิ่มยอดจ่าย หรือติดต่อเจ้าหนี้/ธนาคารขอปรับโครงสร้างหนี้</div>');
+    }else{
+      dOut='<div class="okbox">หนี้ดอกเบี้ยต่ำ ('+(r||0)+'%) เช่น ผ่อนบ้าน — จ่ายตามงวดปกติได้ ไม่ต้องรีบโปะ และแบ่งเงินลงทุนตามสูตรต่อได้</div>';
+    }
+  }else{
+    dOut='<div class="tip">ไม่มีหนี้? เยี่ยมมาก 🎉 ถ้ามี ใส่ยอดและดอกเบี้ยเพื่อดูคำแนะนำ</div>';
+  }
+  $("debtResult").innerHTML=dOut;
+}
+function monthsToPay(P,rate,pay){
+  var i=rate/100/12, n=0, b=P;
+  while(b>0&&n<600){ b=b*(1+i)-pay; n++; }
+  if(n>=600) return "นานมาก";
+  var y=Math.floor(n/12), m=n%12;
+  return (y?y+" ปี ":"")+(m?m+" เดือน":"");
+}
+function biggestTips(){
+  var tips={food:"🍚 ทำกับข้าวเอง/ห่อข้าว ลดกินนอก ลดชานมกาแฟ",home:"🏠 หาที่พักถูกลง หารค่าห้องกับเพื่อน หรืออยู่ใกล้ที่ทำงาน",travel:"🚌 ใช้ขนส่งสาธารณะ ปั่นจักรยาน รวมรถไปกับเพื่อน",bill:"💡 ลดแพ็กเกจมือถือ/เน็ต ยกเลิกแอปรายเดือนที่ไม่ใช้ ปิดไฟ-แอร์",debt:"💳 รวมหนี้/รีไฟแนนซ์ให้ดอกเบี้ยต่ำลง",other:"🧴 ซื้อของใช้แบบแพ็กใหญ่ เทียบราคาก่อนซื้อ"};
+  var arr=NEED_ITEMS.map(function(i){return {k:i.k,v:state.need[i.k]||0};}).filter(function(x){return x.v>0;}).sort(function(a,b){return b.v-a.v;});
+  var html=arr.slice(0,3).map(function(x){return "<li>"+tips[x.k]+" <span class='muted'>(ตอนนี้ "+baht(x.v)+")</span></li>";}).join("");
+  return html+"<li>💼 หารายได้เสริมจากทักษะที่มี — ใช้กระปุก 📚 พัฒนาตัวเองช่วย</li>";
+}
+
+/* ---------------- TAB 3: emergency ---------------- */
+function emMonthly(){
+  if(state.emMonthly) return state.emMonthly;
+  var t=needTotal(); return t||Math.round(monthIncome()*0.55);
+}
+$("emMonthly").addEventListener("input",function(){ state.emMonthly=num(this.value)||null; save(); renderEmer(); });
+$("emSaved").addEventListener("input",function(){ state.emSaved=num(this.value); save(); renderEmer(); });
+$("emMonthsChips").addEventListener("click",function(e){ var b=e.target.closest(".chip"); if(!b) return; state.emMonths=+b.dataset.m; save(); renderEmer(); });
+function renderEmer(){
+  var mon=emMonthly();
+  var el=$("emMonthly"); if(document.activeElement!==el) el.value=mon||"";
+  $("emMonthlyHint").textContent=state.emMonthly?"":(needTotal()?"ใช้ตัวเลขจากหน้า 🔍 เช็ก — แก้ได้":"ประมาณจาก 55% ของรายได้ — แก้ได้");
+  $("emMonthsChips").innerHTML=[3,4,5,6].map(function(m){return '<button class="chip'+(m===state.emMonths?" on":"")+'" data-m="'+m+'">'+m+' เดือน</button>';}).join("");
+  var es=$("emSaved"); if(document.activeElement!==es) es.value=state.emSaved||"";
+  var goal=mon*state.emMonths;
+  var savedAmt=state.emSaved||0, pct=goal?Math.min(100,savedAmt/goal*100):0;
+  $("emGoal").textContent=baht(goal);
+  $("emBar").style.width=pct+"%";
+  var pigs=""; for(var i=0;i<10;i++) pigs+= i<Math.round(pct/10)?"🐷":"⚪";
+  $("emPigs").textContent=pigs;
+  var perMonth=split(monthIncome()).amt.save; // monthly save jar
+  var out="";
+  if(!goal){ out='<div class="tip">ใส่รายจ่ายต่อเดือนก่อนนะ</div>'; }
+  else if(savedAmt>=goal){
+    out='<div class="okbox">🎉 <b>ครบแล้ว!</b> เงินฉุกเฉินพร้อม ไปเลือก "🦅 ขั้นปกติ" ในหน้าแบ่งเงิน แล้วเริ่มลงทุนได้เลย<br>ต่อจากนี้กระปุก 🐷 ออม 15% = เงินออมระยะยาว/เกษียณ</div>';
+  }else{
+    var need=goal-savedAmt;
+    out='<p>เก็บได้แล้ว <b>'+pct.toFixed(0)+'%</b> · ขาดอีก <b>'+baht(need)+'</b></p>';
+    if(perMonth>0){
+      var m=Math.ceil(need/perMonth);
+      out+='<div class="tip">ถ้าใส่กระปุกออมเดือนละ <b>'+baht(perMonth)+'</b> ('+pcts().save+'%) จะครบในอีก <b>'+(m>=12?Math.floor(m/12)+" ปี "+(m%12?m%12+" เดือน":""):m+" เดือน")+'</b></div>';
+      if(state.stage!=="start"&&!state.custom){
+        var m2=Math.ceil(need/split(monthIncome()).amt.save*15/25);
+        out+='<div class="tip">💡 ถ้าเปลี่ยนเป็น "🐣 ขั้นเริ่มต้น" (ออม 25%) จะครบเร็วขึ้นเหลือประมาณ <b>'+m2+' เดือน</b></div>';
+      }
+    }
+    out+='<p class="muted small">เก็บเงินนี้ไว้ในบัญชีออมทรัพย์ที่ถอนง่าย แยกจากบัญชีใช้จ่าย ห้ามเอาไปเสี่ยงลงทุน</p>';
+  }
+  $("emResult").innerHTML=out;
+}
+
+/* ---------------- TAB 4: grow ---------------- */
+$("gMonthly").addEventListener("input",function(){ state.gMonthly=num(this.value)||null; save(); renderGrow(); });
+$("rateChips").addEventListener("click",function(e){ var b=e.target.closest(".chip"); if(!b) return; state.gRate=+b.dataset.r; save(); renderGrow(); });
+$("gYears").addEventListener("input",function(){ state.gYears=+this.value; save(); renderGrow(); });
+function gMonthly(){
+  if(state.gMonthly) return state.gMonthly;
+  var a=split(monthIncome()).amt; return a.invest||Math.round(monthIncome()*0.10);
+}
+function fv(pm,rate,months){ var i=rate/100/12; return i? pm*((Math.pow(1+i,months)-1)/i):pm*months; }
+function renderGrow(){
+  var pm=gMonthly(), y=state.gYears, r=state.gRate;
+  var el=$("gMonthly"); if(document.activeElement!==el) el.value=pm||"";
+  $("gHint").textContent=state.gMonthly?"":"ดึงจากกระปุก 🌱 ลงทุน"+(state.stage==="start"?" (ขั้นเริ่มต้นยังไม่ลงทุน จึงใช้ 10% ของรายได้เป็นตัวอย่าง)":"")+" — แก้ได้";
+  $("rateChips").innerHTML=RATES.map(function(x){return '<button class="chip'+(x.r===r?" on":"")+'" data-r="'+x.r+'">'+x.n+'</button>';}).join("");
+  $("gYears").value=y; $("gYearsV").textContent=y+" ปี";
+  var tot=fv(pm,r,y*12), prin=pm*12*y;
+  $("gPrin").textContent=baht(prin); $("gGain").textContent=baht(tot-prin); $("gTotal").textContent=baht(tot);
+  // chart
+  var W=640,H=230,pad=36,bars=Math.min(y,20),step=Math.ceil(y/bars),pts=[];
+  for(var yr=step;yr<=y;yr+=step) pts.push(yr);
+  if(pts[pts.length-1]!==y) pts.push(y);
+  var maxV=fv(pm,r,y*12)||1, bw=(W-pad*2)/pts.length;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="กราฟเงินลงทุนเติบโต">';
+  pts.forEach(function(yr,i){
+    var t=fv(pm,r,yr*12), p=pm*12*yr, x=pad+i*bw+bw*0.15, w=bw*0.7;
+    var ht=(H-pad*2)*t/maxV, hp=(H-pad*2)*p/maxV;
+    svg+='<rect x="'+x+'" y="'+(H-pad-ht)+'" width="'+w+'" height="'+(ht-hp)+'" fill="#3fb37f" rx="3"/>';
+    svg+='<rect x="'+x+'" y="'+(H-pad-hp)+'" width="'+w+'" height="'+hp+'" fill="#f2c14e" rx="3"/>';
+    if(pts.length<=10||i%2===(pts.length-1)%2||i===pts.length-1) svg+='<text x="'+(x+w/2)+'" y="'+(H-pad+26)+'" font-size="22" text-anchor="middle" fill="#6b6b6b">'+yr+'</text>';
+  });
+  svg+='<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#ccc"/>';
+  svg+='</svg>';
+  $("gChart").innerHTML='<p class="small" style="margin:0 0 4px">🟨 เงินที่ใส่เอง &nbsp; 🟩 ดอกผลที่งอก &nbsp; <span class="muted">(ตัวเลขล่าง = ปีที่)</span></p>'+svg;
+
+  // freedom number
+  var mon=emMonthly(), target=mon*12*25;
+  $("fNum").textContent=baht(target);
+  $("fExplain").innerHTML="คิดจากรายจ่าย "+baht(mon)+"/เดือน × 12 เดือน × 25";
+  var inv=split(monthIncome()).amt, pmAll=(state.stage==="start"?0:inv.invest)+(state.emSaved>=mon*state.emMonths?inv.save:0);
+  if(!pmAll) pmAll=pm;
+  var yrs=0, bal=0, i=r/100/12;
+  for(var m=1;m<=1200;m++){ bal=bal*(1+i)+pmAll; if(bal>=target){yrs=m;break;} }
+  $("fYears").innerHTML= !target?"":
+    (yrs? '<div class="tip">ถ้าลงทุนเดือนละ <b>'+baht(pmAll)+'</b> ที่ผลตอบแทน '+r+'% ต่อปี จะถึงตัวเลขนี้ในประมาณ <b>'+(yrs/12).toFixed(1)+' ปี</b><br>อยากถึงเร็วขึ้น? 1) ลดรายจ่าย (ตัวเลขเป้าจะเล็กลงด้วย!) 2) เพิ่มรายได้ 3) เริ่มให้เร็วที่สุด</div>'
+         : '<div class="warnbox">ด้วยเงินลงทุนตอนนี้ ใช้เวลาเกิน 100 ปี ลองเพิ่มเงินลงทุน หรือลดรายจ่ายต่อเดือน</div>');
+}
+
+/* ---------------- TAB 5: tracker ---------------- */
+function mKey(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1); }
+function logs(){ var k=mKey(); if(!state.log[k]) state.log[k]=[]; return state.log[k]; }
+$("jarPick").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; state.pickJar=b.dataset.k; save(); renderTrack(); });
+$("tAdd").addEventListener("click",function(){
+  var a=num($("tAmt").value); if(!a){ toast("ใส่จำนวนเงินก่อนนะ"); $("tAmt").focus(); return; }
+  logs().unshift({j:state.pickJar,a:a,n:$("tNote").value.trim().slice(0,60),t:Date.now()});
+  $("tAmt").value=""; $("tNote").value=""; save(); renderTrack(); toast("บันทึกแล้ว ✅");
+});
+$("tAmt").addEventListener("keydown",function(e){ if(e.key==="Enter") $("tAdd").click(); });
+$("tNote").addEventListener("keydown",function(e){ if(e.key==="Enter") $("tAdd").click(); });
+$("hist").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; logs().splice(+b.dataset.i,1); save(); renderTrack(); });
+$("tClear").addEventListener("click",function(){ if(confirm("ล้างรายการของเดือนนี้ทั้งหมด?")){ state.log[mKey()]=[]; save(); renderTrack(); } });
+function renderTrack(){
+  var months=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+  var d=new Date(); $("trkMonth").textContent="เดือน"+months[d.getMonth()]+" "+(d.getFullYear()+543)+" · งบคิดจากรายได้ "+baht(monthIncome())+"/เดือน";
+  $("jarPick").innerHTML=JARS.map(function(j){return '<button class="'+(j.k===state.pickJar?"on":"")+'" data-k="'+j.k+'"><span class="emo">'+j.e+'</span>'+j.short+'</button>';}).join("");
+  var budget=split(monthIncome()).amt, used={}, L=logs();
+  JARS.forEach(function(j){used[j.k]=0;});
+  L.forEach(function(x){ used[x.j]=(used[x.j]||0)+x.a; });
+  $("trkBars").innerHTML=JARS.map(function(j){
+    var b=budget[j.k], u=used[j.k], left=b-u, pct=b?Math.min(100,u/b*100):(u?100:0);
+    var note = (j.k==="save"||j.k==="invest") ? (u? "ใส่แล้ว "+baht(u)+" / เป้า "+baht(b) : "เป้า "+baht(b)+" — จดตอนโอนเข้าไปเก็บ") :
+      (left>=0? "เหลือ "+baht(left) : "เกินไป "+baht(-left)+" 😱");
+    var over=(j.k!=="save"&&j.k!=="invest"&&left<0);
+    return '<div class="trk"><div class="top"><span>'+j.e+" "+j.short+'</span><span style="color:'+(over?"var(--red)":"inherit")+'">'+note+'</span></div>'+
+      '<div class="progress'+(over?" over":"")+'"><div style="width:'+pct+'%;background:'+(over?"var(--red)":j.c)+'"></div></div></div>';
+  }).join("");
+  $("hist").innerHTML= L.length? L.map(function(x,i){
+    var j=jarBy(x.j)||JARS[0], dt=new Date(x.t);
+    return '<li><span class="emo">'+j.e+'</span><span class="grow"><b>'+baht(x.a)+'</b> '+esc(x.n||j.short)+'<br><span class="muted small">'+dt.getDate()+"/"+(dt.getMonth()+1)+" "+String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0")+'</span></span><button data-i="'+i+'" aria-label="ลบ">✖</button></li>';
+  }).join("") : '<li class="muted">ยังไม่มีรายการ ลองจดรายการแรกดูสิ ✏️</li>';
+}
+
+/* ---------------- TAB 6: learn + quiz ---------------- */
+function renderLearn(){
+  $("learnJars").innerHTML=JARS.map(function(j,i){
+    return '<details><summary>'+(i+1)+") "+j.e+" "+j.n+" — "+STD[j.k]+'%</summary><p>'+j.kid+'</p><p class="small">'+j.tip+'</p>'+
+      '<p class="small muted">ตัวอย่าง: รายได้ 50,000 → '+fmt(50000*STD[j.k]/100)+' บาท · รายได้ 30,000 → '+fmt(30000*STD[j.k]/100)+' บาท</p></details>';
+  }).join("");
+}
+var QUIZ=[
+  {q:"ได้เงินค่าขนม 100 บาท ควรแบ่งใส่กระปุก 🐷 ออม กี่บาท (15%)?",o:["5 บาท","15 บาท","50 บาท"],a:1,w:"100 × 0.15 = 15 บาท"},
+  {q:"ค่าใช้จ่ายจำเป็น 55% หมายความว่าอะไร?",o:["ต้องใช้ให้ครบ 55% ทุกเดือน","ใช้ได้ไม่เกิน 55% ใช้น้อยกว่าได้ยิ่งดี","ใช้กี่ % ก็ได้"],a:1,w:"55% คือเพดานสูงสุด ไม่ใช่เป้า"},
+  {q:"ถ้าเงินค่าใช้จ่ายไม่พอ ควรทำอย่างไร?",o:["ดึงเงินลงทุนมาใช้","ลดรายจ่าย หรือหารายได้เพิ่ม","ยืมเพื่อนไปเรื่อย ๆ"],a:1,w:"อย่าดึงเงินลงทุนมาโปะ"},
+  {q:"ควรมีเงินสำรองฉุกเฉินเท่าไหร่?",o:["1 สัปดาห์ของรายจ่าย","3–6 เท่าของรายจ่ายต่อเดือน","ไม่ต้องมี"],a:1,w:"3–6 เดือนของรายจ่าย"},
+  {q:"กระปุกไหนใช้ซื้อหนังสือหรือลงคอร์สเรียน?",o:["🎈 ความสุข","📚 พัฒนาตัวเอง","🙏 ทำบุญ"],a:1,w:"พัฒนาตัวเอง 10%"},
+  {q:"ถ้ามีหนี้บัตรเครดิตดอกเบี้ย 16% ควรทำอะไรก่อน?",o:["รีบโปะหนี้ให้หมดก่อนลงทุน","ลงทุนหุ้นให้ได้เยอะ ๆ","ช้อปเพิ่มด้วยบัตร"],a:0,w:"จ่ายหนี้ดอกเบี้ยสูง = ได้ผลตอบแทนแน่นอน"}
+];
+var qi=0, score=0, answered=false;
+function renderQuiz(){
+  var box=$("quiz");
+  if(qi>=QUIZ.length){
+    var st=""; for(var i=0;i<QUIZ.length;i++) st+= i<score?"⭐":"☆";
+    box.innerHTML='<div class="stars">'+st+'</div><p style="text-align:center;font-size:22px;font-weight:800">ได้ '+score+' / '+QUIZ.length+' คะแนน</p>'+
+      '<p style="text-align:center">'+(score===QUIZ.length?"สุดยอด! เป็นเซียนการเงินแล้ว 🏆":score>=4?"เก่งมาก! อีกนิดเดียว 💪":"ไม่เป็นไร ลองอ่านแล้วเล่นใหม่นะ 😊")+'</p>'+
+      '<button class="btn block" id="qAgain">เล่นอีกครั้ง 🔁</button>';
+    $("qAgain").onclick=function(){qi=0;score=0;answered=false;renderQuiz();};
+    return;
+  }
+  var q=QUIZ[qi]; answered=false;
+  box.innerHTML='<p class="muted small">ข้อ '+(qi+1)+' / '+QUIZ.length+'</p><p style="font-weight:800;font-size:19px">'+q.q+'</p>'+
+    q.o.map(function(o,i){return '<button class="qopt" data-i="'+i+'">'+o+'</button>';}).join("")+'<div id="qFb"></div>';
+}
+$("quiz").addEventListener("click",function(e){
+  var b=e.target.closest(".qopt"); if(!b||answered) return;
+  answered=true; var q=QUIZ[qi], i=+b.dataset.i;
+  [].forEach.call(this.querySelectorAll(".qopt"),function(x){ if(+x.dataset.i===q.a) x.classList.add("right"); });
+  if(i===q.a){ score++; } else b.classList.add("wrong");
+  $("qFb").innerHTML='<div class="'+(i===q.a?"okbox":"warnbox")+'">'+(i===q.a?"✅ ถูกต้อง! ":"❌ ยังไม่ถูก ")+q.w+'</div><button class="btn block" id="qNext">ข้อต่อไป ➡️</button>';
+  $("qNext").onclick=function(){ qi++; renderQuiz(); };
+});
+$("wipeAll").addEventListener("click",function(){
+  if(confirm("ลบข้อมูลทั้งหมดในเครื่องนี้?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+});
+
+/* ---------------- boot ---------------- */
+function renderAll(){ renderSplit(); renderCheck(); renderEmer(); renderGrow(); renderTrack(); }
+showIncome(); renderAll(); renderLearn(); renderQuiz();
+})();
+</script>
+</body>
+</html>
