@@ -789,7 +789,13 @@ $("tAdd").addEventListener("click",function(){
 $("tAmt").addEventListener("keydown",function(e){ if(e.key==="Enter") $("tAdd").click(); });
 $("tNote").addEventListener("keydown",function(e){ if(e.key==="Enter") $("tAdd").click(); });
 $("hist").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; logs().splice(+b.dataset.i,1); save(); renderTrack(); });
-$("tClear").addEventListener("click",function(){ if(confirm("ล้างรายการของเดือนนี้ทั้งหมด?")){ state.log[mKey()]=[]; save(); renderTrack(); } });
+function twoTap(btn,fn){ var orig=btn.textContent, armed=false, h;
+  btn.addEventListener("click",function(){
+    if(!armed){ armed=true; btn.textContent="⚠️ แตะอีกครั้งเพื่อยืนยัน"; h=setTimeout(function(){armed=false;btn.textContent=orig;},3000); return; }
+    clearTimeout(h); armed=false; btn.textContent=orig; fn();
+  });
+}
+twoTap($("tClear"),function(){ state.log[mKey()]=[]; save(); renderTrack(); toast("ล้างแล้ว"); });
 function renderTrack(){
   var months=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
   var d=new Date(); $("trkMonth").textContent="เดือน"+months[d.getMonth()]+" "+(d.getFullYear()+543)+" · งบคิดจากรายได้ "+baht(monthIncome())+"/เดือน";
@@ -849,9 +855,7 @@ $("quiz").addEventListener("click",function(e){
   $("qFb").innerHTML='<div class="'+(i===q.a?"okbox":"warnbox")+'">'+(i===q.a?"✅ ถูกต้อง! ":"❌ ยังไม่ถูก ")+q.w+'</div><button class="btn block" id="qNext">ข้อต่อไป ➡️</button>';
   $("qNext").onclick=function(){ qi++; renderQuiz(); };
 });
-$("wipeAll").addEventListener("click",function(){
-  if(confirm("ลบข้อมูลทั้งหมดในเครื่องนี้?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
-});
+twoTap($("wipeAll"),function(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); });
 
 /* ---------------- boot ---------------- */
 function renderAll(){ renderSplit(); renderCheck(); renderEmer(); renderGrow(); renderTrack(); }
