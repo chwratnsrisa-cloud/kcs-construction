@@ -437,6 +437,11 @@ canvas.chart{display:block;width:100%}
 .lpcost{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.lpcost i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--mute)}
 .lpcost i.up{background:var(--accbg);color:var(--accink)}.lpcost i.dn{background:var(--badbg);color:var(--bad)}
 .lpmoney{margin-top:6px;font-weight:600}.qopt.lpown{border-style:dashed;color:var(--accink)}
+.mkcats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mkcat{background:var(--bg);border:0;border-radius:14px;padding:9px 10px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:1px;min-width:0}
+.mkcat span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mkcat b{font-size:15px}.mkcat i{font-style:normal}.mkcat .lpdl{margin-left:0}
+.mktabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}.mktabs::-webkit-scrollbar{display:none}
+.mktabs button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}.mktabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mkit{padding:8px 0;border-bottom:1px solid var(--line)}.mkit:last-child{border-bottom:0}.mkp{font-size:22px}.mksp{width:100%;height:56px;margin-top:6px;display:block}.mksr{display:flex;justify-content:space-between;gap:8px}
 .mkg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mkt{background:var(--bg);border-radius:12px;padding:8px 10px}.mkt span{display:block;font-size:12px;color:var(--mute)}.mkt b{font-size:15px}.mkt p{margin-top:2px;line-height:1.35}
 .mknews{margin-top:10px;display:grid;gap:4px}.mkrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.mkrow:last-child{border-bottom:0}.mkrow .mid{flex:1;min-width:0}.mksh{font-size:16px;flex:none}
 .lpdl{font-size:11.5px;font-weight:600;margin-left:4px}.lpdl.up{color:var(--accink)}.lpdl.dn{color:var(--bad)}
@@ -649,6 +654,8 @@ canvas.chart{display:block;width:100%}
     <div class="card" id="lEndless"></div>
     <div class="sec"><h2 id="lbTitle">อันดับ</h2><span><button class="link" id="lbInvite">ชวนเพื่อน</button><button class="link" id="lbRefresh">รีเฟรช</button></span></div>
     <div class="card" id="lbBox"></div>
+    <div class="sec"><h2>ตลาดวันนี้ <span class="tag acc">อัปเดตอัตโนมัติ</span></h2></div>
+    <div class="card" id="lMkt"></div>
     <div class="sec"><h2>เส้นทางชีวิต <span class="tag acc">ไม่สิ้นสุด</span></h2></div>
     <div class="card" id="lLife"></div>
     <div class="sec"><h2>เกม 1 ปี (เล่นสั้น)</h2></div>
@@ -915,7 +922,7 @@ const GUIDE=[
   steps:["คำถามประจำวัน: วันละ 1 ข้อ ใช้เวลาไม่ถึงนาที","สอบความรู้ 10 ข้อ: เลือกระดับ ตอบถูก 8 ข้อขึ้นไปถือว่าผ่าน","โหมดไม่สิ้นสุด: มีหัวใจ 3 ดวง ตอบผิดเสียหัวใจ ตอบถูกติดกันได้คอมโบ","ตอบแล้วจะมีคำอธิบายว่าทำไมถูก ทำไมผิด"],
   tip:"ตอบผิดไม่เป็นไร อ่านคำอธิบายแล้วครั้งหน้าจะจำได้",go:{l:"ไปทายคำถาม",f:()=>go("learn")}},
  {id:"life",nu:1,pics:[[0,"life","ปุ่มเริ่มชีวิตใหม่"]],e:"🧬",t:"เกมเส้นทางชีวิต",who:"wawa",intro:"ลองใช้ชีวิตตั้งแต่เด็กจนอายุ 100 ปี ทุกการตัดสินใจมีผลจริง",
-  steps:["หน้า \"เรียนรู้\" กด \"เริ่มชีวิตใหม่\" ในการ์ดเส้นทางชีวิต","ใส่อายุเริ่มต้น เลือกความฝัน แล้วกดสร้างชีวิต","ไม่ชอบจุดเริ่มต้น? แตะแก้ได้ทุกช่อง ทั้งบ้านเกิด ครอบครัว นิสัย อาชีพ เงิน ความฝัน และพลังชีวิต หรือกด \"🎲 สุ่มใหม่\"","แต่ละเหตุการณ์ให้เลือกทางที่คิดว่าดีที่สุด ป้ายสีใต้ตัวเลือกบอกว่าจ่ายหรือได้เงินเท่าไร","ตัวละครจะโตขึ้นทุกปี ครบวันเกิดมีรายงานว่าเราเก่งขึ้นด้านไหน","ทุกเหตุการณ์เล่นเป็นฉากการ์ตูน เลือกแล้วจะเห็นผลเป็นภาพ เหรียญร่วง หัวใจลอย หรือเมฆฝน ตัวละครใส่ชุดตามอาชีพ และเปลี่ยนชุดเมื่อเปลี่ยนงาน","ปุ่ม \"📊 ตลาด\" มีราคาจริงล่าสุดของทอง หุ้นไทย หุ้นโลก และบิตคอยน์ พร้อมข่าว ตลาดในเกมเริ่มจากราคาจริงนี้ เลือกแผนลงทุนได้ 4 แบบ","ของแพงขึ้นทุกปีตามเงินเฟ้อจริงของไทย ดูราคาข้าวกะเพราในรายงานวันเกิด เงินที่เก็บเฉย ๆ จะซื้อของได้น้อยลง","สุขภาพต่ำกว่าครึ่งจะป่วยบ่อย โรคขึ้นกับนิสัยที่เลือกมา ถ้าหลอดสุขภาพหมด ชีวิตอาจจบลง ส่วนช่วงใจไม่ไหวหรือไม่มีใครคบ จะมีทางให้ขอความช่วยเหลือและกลับมาได้เสมอ","อายุ 17 จะได้เลือกทางชีวิต: เรียนมหาลัย สายอาชีพ ทำงานเลย หรือค้าขาย ทุกทางไปถึงความฝันได้","เลือกพลาดก็ไม่เป็นไร ชีวิตยังไปต่อได้ แต่จะมีราคาที่ต้องจ่าย มีหนี้แล้วกดปุ่ม \"โปะหนี้\" ได้","กด \"พักก่อน\" แล้วกลับมาเล่นต่อได้ทุกเมื่อ"],
+  steps:["หน้า \"เรียนรู้\" กด \"เริ่มชีวิตใหม่\" ในการ์ดเส้นทางชีวิต","ใส่อายุเริ่มต้น เลือกความฝัน แล้วกดสร้างชีวิต","ไม่ชอบจุดเริ่มต้น? แตะแก้ได้ทุกช่อง ทั้งบ้านเกิด ครอบครัว นิสัย อาชีพ เงิน ความฝัน และพลังชีวิต หรือกด \"🎲 สุ่มใหม่\"","แต่ละเหตุการณ์ให้เลือกทางที่คิดว่าดีที่สุด ป้ายสีใต้ตัวเลือกบอกว่าจ่ายหรือได้เงินเท่าไร","ตัวละครจะโตขึ้นทุกปี ครบวันเกิดมีรายงานว่าเราเก่งขึ้นด้านไหน","ทุกเหตุการณ์เล่นเป็นฉากการ์ตูน เลือกแล้วจะเห็นผลเป็นภาพ เหรียญร่วง หัวใจลอย หรือเมฆฝน ตัวละครใส่ชุดตามอาชีพ และเปลี่ยนชุดเมื่อเปลี่ยนงาน","ปุ่ม \"📊 ตลาด\" แยกหมวด หุ้นไทย หุ้นโลก ทองคำ คริปโต ค่าเงิน ดอกเบี้ย ราคาจริงอัปเดตอัตโนมัติวันละหลายรอบ ตลาดในเกมเริ่มจากราคาจริง เลือกแผนลงทุนได้ 4 แบบ และจะมี \"ควิซตลาด\" จากข่าวจริงให้ตอบ","ของแพงขึ้นทุกปีตามเงินเฟ้อจริงของไทย ดูราคาข้าวกะเพราในรายงานวันเกิด เงินที่เก็บเฉย ๆ จะซื้อของได้น้อยลง","สุขภาพต่ำกว่าครึ่งจะป่วยบ่อย โรคขึ้นกับนิสัยที่เลือกมา ถ้าหลอดสุขภาพหมด ชีวิตอาจจบลง ส่วนช่วงใจไม่ไหวหรือไม่มีใครคบ จะมีทางให้ขอความช่วยเหลือและกลับมาได้เสมอ","อายุ 17 จะได้เลือกทางชีวิต: เรียนมหาลัย สายอาชีพ ทำงานเลย หรือค้าขาย ทุกทางไปถึงความฝันได้","เลือกพลาดก็ไม่เป็นไร ชีวิตยังไปต่อได้ แต่จะมีราคาที่ต้องจ่าย มีหนี้แล้วกดปุ่ม \"โปะหนี้\" ได้","กด \"พักก่อน\" แล้วกลับมาเล่นต่อได้ทุกเมื่อ"],
   tip:"เลือกให้สมดุล: เงิน สุขภาพ ความสุข และครอบครัวสำคัญเท่ากัน",go:{l:"เล่นเกมชีวิต",f:()=>{ go("learn"); lpStart(); }}},
  {id:"badge",pics:[[0,"badge","เหรียญรางวัลในหน้า ฉัน"]],e:"🏅",t:"เหรียญและระดับ",who:"aom",intro:"ทำสิ่งดี ๆ ได้เหรียญ เหรียญเยอะระดับก็สูงขึ้น",
   steps:["ดูเหรียญทั้งหมดในหน้า \"ฉัน\"","เหรียญที่มีแม่กุญแจคือยังไม่ได้ แตะเพื่อดูว่าต้องทำอะไร","ได้เหรียญใหม่ จะมีพลุฉลองให้","เหรียญครบมากขึ้น ระดับเปลี่ยนจาก \"มือใหม่หัดออม\" ไปจนถึงระดับสูงสุด"],
@@ -2787,9 +2794,9 @@ function renderLearn(){
   $("lLife").innerHTML=`<div class="dq">${wawa(lr?"happy":"cheer",64)}<div class="mid"><b>${lr?"ชีวิตหมายเลข #"+esc(lr.id):"ชีวิตที่ไม่มีใครเหมือน"}</b>
     <p class="xs mute">${lr?(lr.over?"ชีวิตนี้จบแล้ว ดูสรุปและส่งต่อให้รุ่นลูกได้":`${esc(lr.title||"")} · อายุ ${lpAge(lr.age)} · ${esc(lStage(lr.age).n)}${lr.gen>1?" · รุ่นที่ "+lr.gen:""} · ${fmt(lr.total+lr.score)} คะแนน`):"กรอกอายุ แล้วใช้ชีวิตปีละ 5–8 เหตุการณ์ ตัวละครเติบโตตามทางที่เลือก เล่นได้ไม่มีวันจบ"}</p>
     <div class="minis"><span>สถิติ <b>${fmt(L.best)}</b></span><span>อายุสูงสุด <b>${Math.floor(L.maxAge)||"–"}</b></span><span>เล่น <b>${L.plays}</b> ชีวิต</span></div>
-    <button class="link xs" id="lpMkt" style="margin-top:6px">📰 ราคาจริงวันนี้: ทอง หุ้น บิตคอยน์ (${esc(MKT.d)})</button></div></div>
+    </div></div>
     ${lr?`<div class="acts"><button class="btn soft" id="lpNewB">ชีวิตใหม่</button><button class="btn acc" id="lpGoB">${lr.over?"ดูสรุปชีวิต":"เล่นต่อ"}</button></div>`:`<button class="btn w acc" id="lpGoB" style="margin-top:12px">${ic("flame")} เริ่มชีวิตใหม่</button>`}`;
-  $("lpMkt").onclick=()=>lpMarket(null,()=>closeSheet());
+  renderMkCard(); mkLoad();
   $("lpGoB").onclick=()=>lr?(lpFresh(lr)?lpIntro(lr):lpTurn()):lpStart();
   if(lr) twoTap($("lpNewB"),lr.over?"แตะอีกครั้ง":"แตะอีกครั้ง ชีวิตนี้จะจบ",()=>{ if(!lr.over) lr.over={k:"quit",t:"เลือกเริ่มชีวิตใหม่",d:""}; lpCount(lr); S.life.run=null; saveState(); lbSoon(); lpStart(); });
   renderLB();
@@ -3348,18 +3355,101 @@ function lpScene(r,sc,fx,opt){
     ${FX.map(k=>lpParts(k)).join("")}${o.cap?`<span class="lpcap">${esc(o.cap)}</span>`:""}</div>`;
 }
 
-/* ---------- real markets: a dated snapshot of real prices and news (update MKT to refresh) ---------- */
-const MKT={d:"7 ธ.ค. 2569",rate:"1.00",
-  a:{set:{n:"หุ้นไทย (ดัชนี SET)",e:"🇹🇭",p:1467.22,note:"ปิด 4 ธ.ค. ลดลง 0.67% นักลงทุนรอดูการเมืองและการประชุมเฟด"},
-    gold:{n:"ทองคำแท่ง 96.5%",e:"🪙",p:60600,note:"ราคาขายออกบาทละ ปิดตลาด 7 ธ.ค. ลดลง 350 บาท"},
-    btc:{n:"บิตคอยน์",e:"₿",p:48000,note:"ต่ำกว่าจุดสูงสุด 126,000 ดอลลาร์ราว 62% ลดลงเกือบครึ่งใน 1 ปี"},
-    world:{n:"หุ้นสหรัฐ (S&P 500)",e:"🌎",p:7297.07,note:"ปิด 4 ธ.ค. ลดลง 1.47% หุ้นชิปและ AI ร่วง"}},
-  news:["บิตคอยน์ราว 48,000 ดอลลาร์ ต่ำกว่าจุดสูงสุดไปกว่าครึ่ง ตลาดคริปโตกลัวสุดขีด แต่ก็เด้งขึ้นเกือบ 10% ในวันเดียว",
-    "ทองคำแท่งขายออกบาทละราว 60,600 บาท สมาคมค้าทองคำปรับราคาวันละหลายสิบรอบ",
-    "ดัชนี SET ปิด 1,467 จุด ตลาดยังใช้มาตรการ Uptick Rule คุมการขายชอร์ตถึง 30 ธ.ค.",
-    "หุ้นสหรัฐร่วงตามหุ้นชิปและ AI ทุกคนจับตาการประชุมดอกเบี้ยของเฟดวันที่ 9 ธ.ค.",
-    "ดอกเบี้ยนโยบายไทย 1.00% เงินฝากธนาคารได้ราว 1% ต่อปี ต่ำกว่าเงินเฟ้อ"],
-  en:"Real markets on 7 Dec 2026: Bitcoin about 48,000 USD, down about 62% from its 126,000 USD record and about 47% in a year, extreme fear, very volatile (it jumped ~10% in a day); Thai gold bar about 60,600 baht per baht-weight (prices change dozens of times a day); SET index 1,467 with politics and the 9 Dec US Fed meeting weighing on it; S&P 500 7,297 after AI and chip stocks fell; Thai policy rate 1.00%, bank deposits about 1% a year."};
+/* ---------- real markets: prices and news, kept fresh in the database (mkt/now) by Claude on a schedule ----------
+   The numbers below are the last checked snapshot, used until the database answers (or when it cannot). */
+const MCAT={set:{n:"หุ้นไทย",e:"🇹🇭",k:["set"]},world:{n:"หุ้นโลก",e:"🌎",k:["world","ndx","dow"]},gold:{n:"ทองคำ",e:"🪙",k:["gold","gspot"]},
+  crypto:{n:"คริปโต",e:"₿",k:["btc","eth"]},fx:{n:"ค่าเงิน",e:"💱",k:["usd","jpy"]},rate:{n:"ดอกเบี้ย·เงินเฟ้อ",e:"🏦",k:["pol","dep","fd","cpi"]}};
+/* every price: name, unit, decimals, and a sane range (a number outside it is ignored as a mistake) */
+const MIT={set:{n:"ดัชนี SET",u:"จุด",dp:2,lo:500,hi:4000,p:1467.22,ch:-.67,note:"ปิด 4 ธ.ค. นักลงทุนรอดูการเมืองไทยและการประชุมเฟด"},
+  world:{n:"S&P 500 (สหรัฐ)",u:"จุด",dp:2,lo:2000,hi:30000,p:7297.07,ch:-1.47,note:"ปิด 4 ธ.ค. หุ้นชิปและ AI ร่วง"},
+  ndx:{n:"Nasdaq (หุ้นเทคสหรัฐ)",u:"จุด",dp:2,lo:5000,hi:90000,p:24186.78,ch:-2.37,note:"ปิด 4 ธ.ค."},
+  dow:{n:"Dow Jones",u:"จุด",dp:2,lo:10000,hi:200000,p:50760.79,ch:-.77,note:"ปิด 4 ธ.ค."},
+  gold:{n:"ทองคำแท่ง 96.5% (ขายออก)",u:"บาท",dp:0,lo:10000,hi:300000,p:60600,chb:-350,note:"ราคาสมาคมค้าทองคำ ปรับวันละหลายรอบ"},
+  gspot:{n:"ทองคำโลก (Spot)",u:"ดอลลาร์/ออนซ์",dp:0,lo:800,hi:20000,p:3664,note:"3 ธ.ค. ราคาทองไทยขึ้นกับราคานี้และค่าเงินบาท"},
+  btc:{n:"บิตคอยน์ (BTC)",u:"ดอลลาร์",dp:0,lo:1000,hi:2000000,p:48000,ch:8.9,note:"ต่ำกว่าจุดสูงสุด 126,000 ดอลลาร์ราว 62% ตลาดกลัวสุดขีด"},
+  eth:{n:"อีเธอเรียม (ETH)",u:"ดอลลาร์",dp:0,lo:50,hi:100000,p:1565,note:"4 ธ.ค."},
+  usd:{n:"1 ดอลลาร์สหรัฐ",u:"บาท",dp:2,lo:15,hi:80,p:33.97,note:"อัตรากลางตลาด 6 ธ.ค. ธนาคารซื้อขายต่างจากนี้เล็กน้อย"},
+  jpy:{n:"100 เยน",u:"บาท",dp:2,lo:5,hi:80,p:null,note:""},
+  pol:{n:"ดอกเบี้ยนโยบาย ธปท.",u:"% ต่อปี",dp:2,lo:-1,hi:15,p:1,note:"คณะกรรมการนโยบายการเงิน (กนง.) เป็นผู้กำหนด"},
+  dep:{n:"เงินฝากออมทรัพย์",u:"% ต่อปี",dp:2,lo:0,hi:10,p:.25,note:"ธนาคารใหญ่ เช่น ไทยพาณิชย์"},
+  fd:{n:"ฝากประจำ 12 เดือน",u:"% ต่อปี",dp:2,lo:0,hi:12,p:.75,note:"ธนาคารใหญ่ เช่น ไทยพาณิชย์"},
+  cpi:{n:"เงินเฟ้อไทย (เทียบปีก่อน)",u:"%",dp:1,lo:-10,hi:40,p:3.9,note:"ตัวเลข ต.ค. 2569 ของแพงขึ้นเร็วกว่าดอกเบี้ยเงินฝาก"}};
+const MKT={at:"2026-12-07T19:00:00+07:00",d:"7 ธ.ค. 2569",live:false,
+  a:{set:{n:"หุ้นไทย (ดัชนี SET)",e:"🇹🇭"},gold:{n:"ทองคำแท่ง 96.5%",e:"🪙"},btc:{n:"บิตคอยน์",e:"₿"},world:{n:"หุ้นสหรัฐ (S&P 500)",e:"🌎"}},
+  news:[{c:"crypto",t:"บิตคอยน์ราว 48,000 ดอลลาร์ ต่ำกว่าจุดสูงสุดไปกว่าครึ่ง ตลาดคริปโตกลัวสุดขีด แต่ก็เด้งขึ้นเกือบ 10% ในวันเดียว"},
+    {c:"gold",t:"ทองคำแท่งขายออกบาทละราว 60,600 บาท สมาคมค้าทองคำปรับราคาวันละหลายสิบรอบ"},
+    {c:"set",t:"ดัชนี SET ปิด 1,467 จุด ตลาดใช้มาตรการ Uptick Rule คุมการขายชอร์ตถึง 30 ธ.ค."},
+    {c:"world",t:"หุ้นสหรัฐร่วงตามหุ้นชิปและ AI ทุกคนจับตาการประชุมดอกเบี้ยของเฟดวันที่ 9 ธ.ค."},
+    {c:"fx",t:"เงินบาทอยู่ราว 34 บาทต่อดอลลาร์ บาทอ่อนทำให้ของนำเข้าและน้ำมันแพงขึ้น"},
+    {c:"rate",t:"ดอกเบี้ยนโยบายไทย 1.00% แต่เงินเฟ้อ ต.ค. 3.9% เงินฝากออมทรัพย์ 0.25% จึงโตไม่ทันของแพง"}],
+  q:[],h:{}};
+Object.keys(MKT.a).forEach(k=>{ MKT.a[k].p=MIT[k].p; MKT.a[k].note=MIT[k].note; });
+const mkClean=(s,n)=>String(s==null?"":s).replace(/[\u0000-\u001f<>&"'`\\]/g," ").replace(/\s+/g," ").trim().slice(0,n);
+const mkNum=(k,v)=>{ const x=+v, m=MIT[k]; return m&&v!==null&&v!==""&&isFinite(x)&&x>=m.lo&&x<=m.hi?x:null; };
+const mkThDate=t=>{ const d=new Date(t); if(!isFinite(d)) return ""; const M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  const b=new Date(d.getTime()+7*3600e3); return b.getUTCDate()+" "+M[b.getUTCMonth()]+" "+(b.getUTCFullYear()+543)+" "+String(b.getUTCHours()).padStart(2,"0")+":"+String(b.getUTCMinutes()).padStart(2,"0")+" น."; };
+const mkAgo=t=>{ const m=(Date.now()-new Date(t).getTime())/60000; if(!isFinite(m)) return ""; return m<2?"เมื่อสักครู่":m<60?Math.round(m)+" นาทีที่แล้ว":m<48*60?Math.round(m/60)+" ชั่วโมงที่แล้ว":Math.round(m/1440)+" วันที่แล้ว"; };
+/* take a database snapshot: only clean, sane values replace the built-in ones */
+function mkApply(o){
+  if(!o||typeof o!=="object"||!o.a||typeof o.a!=="object") return false;
+  const t=new Date(o.at); if(!isFinite(t)||t.getTime()>Date.now()+864e5) return false;
+  if(MKT.live&&new Date(MKT.at)>=t) return false;
+  const U={}; /* check everything first: a snapshot is taken whole or not at all */
+  for(const k of Object.keys(MIT)){ const x=o.a[k]; if(!x||typeof x!=="object") continue; const p=mkNum(k,x.p); if(p===null) continue;
+    U[k]={p,ch:x.ch!=null&&x.ch!==""&&isFinite(+x.ch)&&Math.abs(+x.ch)<60?+x.ch:null,chb:x.chb!=null&&x.chb!==""&&isFinite(+x.chb)&&Math.abs(+x.chb)<p?+x.chb:null,note:mkClean(x.note,120)}; }
+  if(Object.keys(U).length<4) return false;
+  for(const k in U) Object.assign(MIT[k],U[k]);
+  MKT.at=t.toISOString(); MKT.d=mkThDate(MKT.at); MKT.live=true;
+  Object.keys(MKT.a).forEach(k=>{ MKT.a[k].p=MIT[k].p; MKT.a[k].note=MIT[k].note; });
+  if(Array.isArray(o.news)){ const N=o.news.slice(0,16).map(x=>({c:MCAT[x&&x.c]?x.c:"set",t:mkClean(x&&x.t,200)})).filter(x=>x.t.length>8); if(N.length) MKT.news=N; }
+  if(Array.isArray(o.q)) MKT.q=o.q.slice(0,20).map((x,i)=>{ if(!x||typeof x!=="object"||!Array.isArray(x.o)) return null; const op=x.o.slice(0,4).map(s=>mkClean(s,70)).filter(Boolean), a=+x.a;
+      if(op.length<2||!(a>=0&&a<op.length&&a===Math.floor(a))) return null; const q=mkClean(x.q,160); if(q.length<6) return null;
+      return {id:"n"+(mkClean(x.id,24)||String(i)),c:MCAT[x.c]?x.c:"set",q,o:op,a,x:mkClean(x.x,200)}; }).filter(Boolean);
+  if(o.h&&typeof o.h==="object"){ const H={}; for(const k of Object.keys(MIT)){ const s=o.h[k]; if(!Array.isArray(s)) continue;
+      const v=s.slice(-90).map(z=>Array.isArray(z)?[String(z[0]).slice(0,25),mkNum(k,z[1])]:null).filter(z=>z&&z[1]!==null&&isFinite(new Date(z[0]))); if(v.length) H[k]=v; } MKT.h=H; }
+  return true;
+}
+let MKL={at:0,p:null};
+async function mkLoad(force){
+  if(MKL.p) return MKL.p; if(!force&&Date.now()-MKL.at<5*60e3) return false;
+  MKL.p=(async()=>{ try{
+      if(!window.claude||typeof window.claude.use!=="function") return false;
+      const db=await withTimeout(window.claude.use("db"),8000); if(!db) return false;
+      const s=await withTimeout(db.doc("mkt/now").get(),10000); MKL.at=Date.now();
+      return s&&s.exists?mkApply(s.data()):false;
+    }catch(e){ MKL.at=Date.now()-4*60e3; return false; } })();
+  const ok=await MKL.p; MKL.p=null;
+  if(ok){ if($("lMkt")) renderMkCard(); const ms=$("mkSheet"); if(ms&&ms.dataset.cat) mkSheetBody(ms.dataset.cat); }
+  return ok;
+}
+const mkFmt=(k,v)=>{ const m=MIT[k]; if(v==null) return "–"; return m.dp?(+v).toLocaleString("th-TH",{minimumFractionDigits:Math.min(2,m.dp),maximumFractionDigits:m.dp}):fmt(v); };
+const mkCh=k=>{ const m=MIT[k]; if(m.ch!=null&&isFinite(m.ch)) return `<span class="lpdl ${m.ch>0?"up":m.ch<0?"dn":""}">${m.ch>0?"▲":m.ch<0?"▼":"="} ${Math.abs(m.ch).toFixed(2)}%</span>`;
+  if(m.chb!=null&&isFinite(m.chb)) return `<span class="lpdl ${m.chb>0?"up":m.chb<0?"dn":""}">${m.chb>0?"▲":m.chb<0?"▼":"="} ${fmt(Math.abs(m.chb))}</span>`; return ""; };
+/* what Claude writing life events is told about real markets */
+const mktEn=()=>`Real markets (${MKT.d}): ${Object.keys(MIT).filter(k=>MIT[k].p!=null).map(k=>MIT[k].n.replace(/\s*\(.*\)/,"")+" "+MIT[k].p+" "+MIT[k].u+(MIT[k].ch!=null?" ("+(MIT[k].ch>0?"+":"")+MIT[k].ch+"%)":"")).join("; ")}. News: ${MKT.news.slice(0,6).map(x=>x.t).join(" | ")}.`;
+/* how each market works, for the market screen; the same facts become questions in the life game */
+const MKNOW={set:["ซื้อหุ้นไทยได้ผ่านบัญชีโบรกเกอร์ หรือกองทุนดัชนี SET50/SET100 ที่เริ่มได้หลักร้อยบาท","กำไรจากการขายหุ้นในตลาดหลักทรัพย์ของบุคคลธรรมดาได้รับยกเว้นภาษี แต่เงินปันผลถูกหักภาษี 10%","ทยอยซื้อเท่า ๆ กันทุกเดือน (DCA) ช่วยไม่ต้องเดาจังหวะตลาด"],
+  world:["ลงทุนหุ้นโลกง่ายสุดผ่านกองทุนรวมหุ้นต่างประเทศในแอปธนาคารหรือ บลจ.","ผลตอบแทนขึ้นกับทั้งราคาหุ้นและค่าเงิน บาทแข็งค่าทำให้กำไรเป็นเงินบาทลดลง","ข่าวดอกเบี้ยเฟดและหุ้นเทค/AI มีผลต่อตลาดโลกมาก"],
+  gold:["ทองคำแท่งในไทยซื้อขายเป็น \"บาท\" 1 บาททองคำหนักราว 15.2 กรัม","ทองรูปพรรณมีค่ากำเหน็จ ขายคืนได้ต่ำกว่าที่ซื้อ ถ้าเน้นลงทุน ทองแท่งหรือออมทองคุ้มกว่า","ราคาทองไทยขึ้นกับราคาทองโลกและค่าเงินบาท บาทอ่อน ทองไทยมักแพงขึ้น"],
+  crypto:["ซื้อขายคริปโตได้เฉพาะผ่านผู้ให้บริการที่ ก.ล.ต. อนุญาต","ราคาขึ้นลงแรงมาก ปีเดียวหายครึ่งได้ ใส่แค่เงินที่เสียได้ส่วนน้อยของพอร์ต","ใครการันตีกำไรต่อเดือนสูง ๆ หรือชวนหาสมาชิก คือมิจฉาชีพ"],
+  fx:["ค่าเงินบาทบอกว่า 1 ดอลลาร์แลกได้กี่บาท ตัวเลขสูงขึ้น = บาทอ่อน","บาทอ่อน: ของนำเข้า น้ำมัน และเที่ยวต่างประเทศแพงขึ้น แต่ผู้ส่งออกได้เงินบาทมากขึ้น","แลกเงินจริงจะได้เรตซื้อขายของธนาคาร ซึ่งต่างจากอัตรากลางเล็กน้อย"],
+  rate:["ดอกเบี้ยนโยบายกำหนดโดย กนง. ของธนาคารแห่งประเทศไทย มีผลต่อดอกเบี้ยเงินฝากและเงินกู้","ถ้าเงินเฟ้อสูงกว่าดอกเบี้ยเงินฝาก เงินที่ฝากไว้จะซื้อของได้น้อยลง","ดอกเบี้ยเงินฝากรวมทั้งปีเกิน 20,000 บาท ธนาคารหักภาษี 15%"]};
+const MQZ=[{id:"s1",c:"set",q:"ซื้อหุ้นไทยทั้งตลาดแบบง่าย ๆ ด้วยเงินน้อย ๆ ทำได้อย่างไร",o:["ซื้อกองทุนดัชนี SET50 หรือ SET100","ซื้อหุ้นตัวที่ขึ้นแรงสุดเมื่อวาน","ฝากเงินกับเพื่อนที่เล่นหุ้นเก่ง"],a:0,x:"กองทุนดัชนีกระจายไปหลายบริษัท เริ่มได้หลักร้อยบาท"},
+  {id:"s2",c:"set",q:"กำไรจากการขายหุ้นในตลาดหลักทรัพย์ไทย (บุคคลธรรมดา) เสียภาษีไหม",o:["ได้รับยกเว้นภาษี","เสีย 15%","เสีย 35%"],a:0,x:"กำไรส่วนต่างได้รับยกเว้น แต่เงินปันผลถูกหักภาษี 10%"},
+  {id:"s3",c:"set",q:"DCA คืออะไร",o:["ทยอยลงทุนเงินเท่า ๆ กันสม่ำเสมอ","ซื้อตอนข่าวดีเท่านั้น","กู้เงินมาลงทุนก้อนใหญ่"],a:0,x:"DCA ช่วยเฉลี่ยราคา ไม่ต้องเดาจังหวะตลาด"},
+  {id:"w1",c:"world",q:"ลงทุนกองทุนหุ้นสหรัฐ แล้วเงินบาทแข็งค่าขึ้น ผลเป็นอย่างไร",o:["กำไรเมื่อคิดเป็นเงินบาทลดลง","กำไรเพิ่มขึ้นเสมอ","ไม่มีผลอะไรเลย"],a:0,x:"แลกดอลลาร์กลับเป็นบาทได้น้อยลง นี่คือความเสี่ยงค่าเงิน"},
+  {id:"w2",c:"world",q:"ทำไมข่าวการประชุมดอกเบี้ยของเฟดจึงสำคัญกับตลาดหุ้นทั่วโลก",o:["ดอกเบี้ยสหรัฐมีผลต่อเงินทุนและค่าเงินทั่วโลก","เฟดเป็นเจ้าของตลาดหุ้นไทย","ไม่สำคัญ เป็นแค่ข่าว"],a:0,x:"ดอกเบี้ยสหรัฐขึ้น เงินมักไหลกลับสหรัฐ หุ้นและค่าเงินที่อื่นจึงผันผวน"},
+  {id:"g1",c:"gold",q:"ทองคำ 1 บาท หนักประมาณกี่กรัม",o:["ราว 15.2 กรัม","1 กรัม","100 กรัม"],a:0,x:"ทองคำแท่ง 1 บาท หนักราว 15.24 กรัม"},
+  {id:"g2",c:"gold",q:"ซื้อสร้อยทองรูปพรรณแล้วขายคืนทันที จะได้เงินเท่าไร",o:["น้อยกว่าที่ซื้อ เพราะค่ากำเหน็จ","มากกว่าที่ซื้อ","เท่าเดิมเป๊ะ"],a:0,x:"ค่ากำเหน็จคือค่าแรงทำทอง ร้านไม่รับคืนส่วนนี้"},
+  {id:"g3",c:"gold",q:"ถ้าเงินบาทอ่อนค่า ราคาทองในไทยมักเป็นอย่างไร",o:["แพงขึ้น","ถูกลง","ไม่เปลี่ยนเลย"],a:0,x:"ทองซื้อขายเป็นดอลลาร์ทั่วโลก บาทอ่อนจึงต้องจ่ายบาทมากขึ้น"},
+  {id:"c1",c:"crypto",q:"ซื้อคริปโตอย่างถูกกฎหมายในไทยควรใช้ช่องทางไหน",o:["ผู้ให้บริการที่ ก.ล.ต. อนุญาต","กลุ่มไลน์ที่การันตีกำไร","โอนให้คนแปลกหน้าซื้อแทน"],a:0,x:"เช็กรายชื่อผู้ได้รับอนุญาตได้ที่เว็บไซต์ ก.ล.ต."},
+  {id:"c2",c:"crypto",q:"บอทเทรดคริปโตการันตีกำไร 30% ทุกเดือน ควรทำอย่างไร",o:["ไม่ลงทุน เพราะเป็นสัญญาณมิจฉาชีพ","ลงเงินทั้งหมดทันที","ชวนเพื่อนมาลงด้วย"],a:0,x:"ไม่มีการลงทุนจริงที่การันตีกำไรสูงขนาดนั้น"},
+  {id:"c3",c:"crypto",q:"ควรแบ่งเงินลงทุนในคริปโตเท่าไร",o:["ส่วนน้อยที่เสียได้ทั้งหมด","เงินเก็บทั้งหมด","เงินกู้ดอกเบี้ยสูง"],a:0,x:"ราคาลงได้ครึ่งในปีเดียว ใช้แค่เงินที่เสียได้"},
+  {id:"f1",c:"fx",q:"ค่าเงินเปลี่ยนจาก 33 เป็น 35 บาทต่อดอลลาร์ แปลว่าอะไร",o:["บาทอ่อนค่าลง","บาทแข็งค่าขึ้น","ดอลลาร์ถูกลง"],a:0,x:"ต้องใช้บาทมากขึ้นเพื่อแลก 1 ดอลลาร์ แปลว่าบาทอ่อน"},
+  {id:"f2",c:"fx",q:"เงินบาทอ่อนค่า ใครได้ประโยชน์",o:["ผู้ส่งออกสินค้าไปขายต่างประเทศ","คนที่จะไปเที่ยวญี่ปุ่น","คนซื้อของนำเข้า"],a:0,x:"ขายของได้ดอลลาร์ แลกกลับเป็นบาทได้มากขึ้น"},
+  {id:"r1",c:"rate",q:"เงินเฟ้อ 3% แต่เงินฝากได้ดอกเบี้ย 0.25% เงินฝากของเราเป็นอย่างไร",o:["ซื้อของได้น้อยลงทุกปี","รวยขึ้นเร็วมาก","ไม่มีผลอะไร"],a:0,x:"ของแพงขึ้นเร็วกว่าดอกเบี้ย มูลค่าจริงของเงินจึงลดลง"},
+  {id:"r2",c:"rate",q:"ใครกำหนดดอกเบี้ยนโยบายของไทย",o:["คณะกรรมการนโยบายการเงิน (กนง.)","ร้านทอง","ตลาดหลักทรัพย์"],a:0,x:"กนง. ของธนาคารแห่งประเทศไทยประชุมกำหนดดอกเบี้ยนโยบาย"},
+  {id:"r3",c:"rate",q:"ดอกเบี้ยเงินฝากรวมทั้งปีเกิน 20,000 บาท จะเกิดอะไรขึ้น",o:["ถูกหักภาษี 15%","ได้ดอกเบี้ยเพิ่มสองเท่า","บัญชีถูกปิด"],a:0,x:"ดอกเบี้ยออมทรัพย์รวมไม่เกิน 20,000 บาทต่อปีได้รับยกเว้นภาษี"}];
 /* what a life can invest in: yearly return mu, volatility v, link to the stock market b */
 const LAS={fund:{n:"กองทุนรวมผสม",e:"🧺",mu:.045,v:.08,b:.6,d:"ผสมหุ้นกับพันธบัตร ขึ้นลงน้อย เหมาะกับมือใหม่"},
   set:{n:"หุ้นไทย / กองทุนดัชนี SET",e:"🇹🇭",mu:.06,v:.18,b:.8,d:"มีปันผล แต่ช่วงนี้ซึมตามการเมืองและเศรษฐกิจ"},
@@ -3411,22 +3501,64 @@ function lpPlan(r,key){
   const p=LPLAN[key]; if(!p) return; lpMixOK(r); if(r.inv>0&&r.plan&&r.plan!==key) r.inv=Math.round(r.inv*.997); /* switching costs a little */
   r.mix=Object.assign({},p.m); r.plan=key; if((p.m.btc||0)>=.5) r.flags.ff=(r.flags.ff|0)+1; if(Object.keys(p.m).length>=4) r.flags.div=1;
 }
-/* the market screen: real prices today, then this life's portfolio */
-function lpMarket(r,back){
-  if(r) lpMixOK(r);
-  const can=r&&!r.over&&r.age>=15;
-  const real=`<div class="card"><h3>📰 ราคาจริงล่าสุด</h3><p class="xs mute" style="margin-bottom:8px">ข้อมูล ณ ${esc(MKT.d)} · เกมเริ่มทุกชีวิตจากราคาจริงชุดนี้</p>
-    <div class="mkg">${LASK.filter(k=>MKT.a[k]).map(k=>{ const a=MKT.a[k]; return `<div class="mkt"><span>${a.e} ${esc(a.n)}</span><b>${esc(lpPxT(k,a.p))}</b><p class="xs mute">${esc(a.note)}</p></div>`; }).join("")}</div>
-    <div class="mknews">${MKT.news.map(n=>`<p class="xs">• ${esc(n)}</p>`).join("")}</div>
-    <p class="xs mute" style="margin-top:8px">ราคาจริงเปลี่ยนทุกวัน ก่อนลงทุนจริงเช็กที่แอปธนาคาร โบรกเกอร์ หรือประกาศสมาคมค้าทองคำ · คริปโตซื้อขายได้เฉพาะผ่านผู้ให้บริการที่ ก.ล.ต. อนุญาต · ใครการันตีกำไรสูง ๆ คือมิจฉาชีพ</p></div>`;
-  const mine=r?`<div class="card" style="margin-top:12px"><h3>📊 พอร์ตในเกมของฉัน</h3><p class="xs mute" style="margin-bottom:8px">เงินลงทุนทั้งหมด <b>${fmt(r.inv)}</b> บาท${r.inv>0?" · "+esc(lpMixT(r)):""}</p>
+/* ---------- market screens: one tab per market, plus this life's portfolio ---------- */
+function mkSpark(k){
+  const H=(MKT.h&&MKT.h[k])||[]; if(H.length<2) return "";
+  const v=H.map(z=>z[1]), lo=Math.min(...v), hi=Math.max(...v), w=300, h=56, sp=hi-lo||1;
+  const pts=v.map((y,i)=>[(i/(v.length-1))*w,h-4-((y-lo)/sp)*(h-8)]), up=v[v.length-1]>=v[0];
+  return `<svg class="mksp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="กราฟราคา ${esc(MIT[k].n)} ${H.length} จุดล่าสุด"><polyline fill="none" stroke="${up?"var(--acc)":"var(--bad)"}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}"/></svg>
+    <p class="xs mute mksr"><span>${esc(mkThDate(H[0][0])||String(H[0][0]).slice(0,10))}</span><span>ต่ำสุด ${esc(mkFmt(k,lo))} · สูงสุด ${esc(mkFmt(k,hi))}</span></p>`;
+}
+const mkHead=c=>MCAT[c].k.find(k=>MIT[k].p!=null);
+function renderMkCard(){
+  const el=$("lMkt"); if(!el) return;
+  el.innerHTML=`<p class="xs mute" style="margin-bottom:8px">${MKT.live?"🟢 อัปเดต "+esc(mkAgo(MKT.at))+" · "+esc(MKT.d):"ข้อมูล ณ "+esc(MKT.d)} · แตะหมวดเพื่อดูราคา ข่าว และความรู้</p>
+    <div class="mkcats">${Object.entries(MCAT).map(([c,m])=>{ const k=mkHead(c); return `<button class="mkcat" data-mc="${c}"><span>${m.e} ${esc(m.n)}</span><b>${k?esc(mkFmt(k,MIT[k].p)):"–"}</b><i class="xs mute">${k?esc(MIT[k].u):""}</i>${k?mkCh(k):""}</button>`; }).join("")}</div>`;
+  el.onclick=e=>{ const b=e.target.closest("[data-mc]"); if(b) mkSheet(b.dataset.mc,null,()=>closeSheet()); };
+}
+let MKR=null, MKB=null;
+function mkSheet(cat,r,back){
+  MKR=r||null; MKB=back; if(r) lpMixOK(r);
+  sheet(`<h2>ตลาดลงทุน</h2>`,`<div class="mktabs" id="mkTabs" role="tablist">${(r?[["port","📊","พอร์ตฉัน"]]:[]).concat(Object.entries(MCAT).map(([c,m])=>[c,m.e,m.n])).map(([c,e,n])=>`<button role="tab" data-mt="${c}">${e} ${esc(n)}</button>`).join("")}</div>
+    <div id="mkSheet"></div><button class="btn w acc" id="mkB" style="margin-top:14px">${r?"กลับไปใช้ชีวิตต่อ":"ปิด"}</button>`,()=>{
+    $("mkB").onclick=()=>{ const b=MKB; MKR=null; b&&b(); };
+    $("mkTabs").onclick=e=>{ const b=e.target.closest("[data-mt]"); if(b) mkSheetBody(b.dataset.mt); };
+    mkSheetBody(MCAT[cat]||cat==="port"&&r?cat:(r?"port":"set"));
+    mkLoad();
+  });
+}
+function mkSheetBody(cat){
+  const box=$("mkSheet"); if(!box) return; box.dataset.cat=cat;
+  document.querySelectorAll("#mkTabs [data-mt]").forEach(b=>{ const on=b.dataset.mt===cat; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); if(on) b.scrollIntoView({block:"nearest",inline:"center"}); });
+  const stamp=`<p class="xs mute" style="margin-bottom:8px">${MKT.live?"🟢 อัปเดตอัตโนมัติ "+esc(mkAgo(MKT.at))+" ("+esc(MKT.d)+")":"ข้อมูล ณ "+esc(MKT.d)}</p>`;
+  if(cat==="port"&&MKR){ box.innerHTML=stamp+lpPort(MKR); box.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{ const r=MKR, k=b.dataset.plan; if(!r||r.plan===k) return; lpPlan(r,k); saveState(); toast("เปลี่ยนเป็นแผน "+LPLAN[k].n.replace(/^\S+\s/,"")+" แล้ว"); mkSheetBody("port"); }); return; }
+  const m=MCAT[cat]; if(!m) return;
+  const items=m.k.filter(k=>MIT[k].p!=null), news=MKT.news.filter(x=>x.c===cat);
+  box.innerHTML=stamp+`<div class="card">${items.map(k=>`<div class="mkit"><div class="mid"><span class="xs mute">${esc(MIT[k].n)}</span><p><b class="mkp">${esc(mkFmt(k,MIT[k].p))}</b> <span class="xs">${esc(MIT[k].u)}</span> ${mkCh(k)}</p>${MIT[k].note?`<p class="xs mute">${esc(MIT[k].note)}</p>`:""}${mkSpark(k)}</div></div>`).join("")||`<p class="xs mute">ยังไม่มีราคา</p>`}</div>
+    ${news.length?`<div class="card" style="margin-top:12px"><h3>📰 ข่าวล่าสุด</h3><div class="mknews">${news.map(n=>`<p class="xs">• ${esc(n.t)}</p>`).join("")}</div></div>`:""}
+    <div class="card" style="margin-top:12px"><h3>💡 รู้ไว้ก่อนลงทุน</h3><div class="mknews">${MKNOW[cat].map(t=>`<p class="xs">• ${esc(t)}</p>`).join("")}</div>
+      <p class="xs mute" style="margin-top:8px">ความรู้หมวดนี้จะโผล่เป็นคำถามใน "เส้นทางชีวิต" ตอบถูกได้ทักษะและคะแนน</p></div>
+    <p class="xs mute" style="margin-top:10px">ราคาจริงเปลี่ยนตลอดวัน ก่อนซื้อขายจริงเช็กที่แอปธนาคาร โบรกเกอร์ หรือประกาศสมาคมค้าทองคำ · ใครการันตีกำไรสูง ๆ คือมิจฉาชีพ</p>`;
+}
+/* this life's portfolio and the 4 plans */
+function lpPort(r){
+  const can=!r.over&&r.age>=15;
+  return `<div class="card"><h3>📊 พอร์ตในเกมของฉัน</h3><p class="xs mute" style="margin-bottom:8px">เงินลงทุนทั้งหมด <b>${fmt(r.inv)}</b> บาท${r.inv>0?" · "+esc(lpMixT(r)):""}</p>
     ${LASK.map(k=>{ const a=LAS[k], ch=(r.px[k]/r.px0[k]-1)*100, sh=Math.round((r.mix[k]||0)*100); return `<div class="mkrow"><div class="mid"><b>${a.e} ${esc(a.n)}</b><p class="xs mute">${esc(a.d)}</p><p class="xs">ราคาในเกม ${esc(lpPxT(k,r.px[k]))} <span class="lpdl ${ch>0.5?"up":ch<-0.5?"dn":""}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(1)}%</span> <span class="mute">ตั้งแต่เริ่มชีวิต</span></p></div><b class="mksh">${r.inv>0?sh+"%":"–"}</b></div>`; }).join("")}</div>
     <div class="card" style="margin-top:12px"><h3>เลือกแผนลงทุน</h3>${can?`<p class="xs mute" style="margin-bottom:8px">เปลี่ยนแผนแล้ว เงินลงทุนทั้งหมดและเงินที่ลงเพิ่มจะแบ่งตามแผนนี้ (เปลี่ยนแผนมีค่าธรรมเนียม 0.3%)</p>
-      ${Object.entries(LPLAN).map(([k,p])=>`<button class="qopt${r.plan===k?" pick":""}" data-plan="${k}"><b>${esc(p.n)}</b> <span class="xs mute">${Object.entries(p.m).map(([j,v])=>LAS[j].e+Math.round(v*100)+"%").join(" ")}</span><br><span class="xs">${esc(p.d)}</span></button>`).join("")}`:`<p class="xs mute">${r.over?"ชีวิตนี้จบแล้ว":"อายุ 15 ปีขึ้นไปถึงจะเลือกแผนลงทุนเองได้ ตอนนี้ฝึกออมไปก่อน"}</p>`}</div>`:"";
-  sheet(`<h2>ตลาดลงทุน</h2>`,real+mine+`<button class="btn w acc" id="mkB" style="margin-top:14px">${r?"กลับไปใช้ชีวิตต่อ":"ปิด"}</button>`,()=>{
-    $("mkB").onclick=back;
-    $("sheet").querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{ const k=b.dataset.plan; if(r.plan===k) return; lpPlan(r,k); saveState(); toast("เปลี่ยนเป็นแผน "+LPLAN[k].n.replace(/^\S+\s/,"")+" แล้ว"); lpMarket(r,back); });
-  });
+      ${Object.entries(LPLAN).map(([k,p])=>`<button class="qopt${r.plan===k?" pick":""}" data-plan="${k}"><b>${esc(p.n)}</b> <span class="xs mute">${Object.entries(p.m).map(([j,v])=>LAS[j].e+Math.round(v*100)+"%").join(" ")}</span><br><span class="xs">${esc(p.d)}</span></button>`).join("")}`:`<p class="xs mute">${r.over?"ชีวิตนี้จบแล้ว":"อายุ 15 ปีขึ้นไปถึงจะเลือกแผนลงทุนเองได้ ตอนนี้ฝึกออมไปก่อน"}</p>`}</div>`;
+}
+function lpMarket(r,back){ mkSheet(r?"port":"set",r,back); }
+/* a question about markets, asked inside the life game */
+function lpQuizEv(r){
+  const pool=MKT.q.concat(MQZ), seen=new Set(r.mq||[]);
+  let L=pool.filter(x=>!seen.has(x.id)); if(!L.length){ r.mq=[]; L=pool; }
+  const news=L.filter(x=>x.id[0]==="n"), x=news.length&&Math.random()<.6?lpP(news):lpP(L);
+  r.mq=(r.mq||[]).concat(x.id).slice(-60);
+  const idx=x.o.map((_,i)=>i).sort(()=>Math.random()-.5);
+  return {v:x.id,t:"ควิซตลาด "+MCAT[x.c].e+" "+MCAT[x.c].n,d:x.q,quiz:1,ch:idx.map(i=>i===x.a
+    ?lpCh(x.o[i],"ถูกต้อง! "+(x.x||""),2,{sk:3,joy:1})
+    :lpCh(x.o[i],"ยังไม่ถูก คำตอบคือ \""+x.o[x.a]+"\" "+(x.x||""),0,{sk:1})),lesson:x.x||""};
 }
 
 /* ---------- time passes: mo months (1-3) ---------- */
@@ -3562,29 +3694,30 @@ function lpOver(r){
 /* ---------- event templates (st: stages it can happen in) ---------- */
 const lpCh=(l,r,w,fx,risk)=>({l,r,w,fx:fx||{},risk:risk||null});
 const LPT=[
+ {k:"mquiz",st:"teen uni work family pre old",wt:8,g:r=>lpQuizEv(r)},
  {k:"mplan",st:"uni work family",once:1,ok:r=>r.age>=19&&!r.plan&&r.cash+r.save>r.exp*2,g:r=>({v:0,t:"เปิดบัญชีลงทุนครั้งแรก",d:"แอปธนาคารให้เลือกแผนลงทุน เงินที่ลงทุนอยู่และเงินที่ลงเพิ่มจะแบ่งตามแผนนี้ (ดูราคาจริงได้ที่ปุ่ม 📊 ตลาด)",ch:[
    lpCh(LPLAN.safe.n+" กองทุนผสม + ทอง","ปลอดภัยดี แต่ถ้าเงินนี้ไม่ได้ใช้อีกหลายสิบปี อาจโตช้ากว่าที่ควร",1,{plan:"safe"}),
    lpCh(LPLAN.bal.n+" กระจายหลายตะกร้า","กระจายหุ้นไทย หุ้นโลก กองทุนผสม และทอง ตกที่หนึ่ง อีกที่ช่วยพยุง",3,{plan:"bal"}),
    lpCh(LPLAN.grow.n+" หุ้นโลกเป็นหลัก","เหมาะกับเงินระยะยาว ตลาดตกเมื่อไหร่ต้องใจนิ่ง และมีคริปโตแค่ 10%",r.age<45?2:1,{plan:"grow"}),
    lpCh(LPLAN.wild.n+" คริปโต 70%","คริปโตขึ้นลงแรงมาก ปีเดียวหายครึ่งได้ ไม่ควรใส่เกินเงินที่เสียได้",-2,{plan:"wild",joy:2})]})},
  {k:"btcnow",st:"uni work family pre",ok:r=>r.cash+r.save>2000,g:r=>{ lpMixOK(r); const liq=Math.max(0,r.cash+r.save), a=lpN(Math.max(500,liq*.05)), big=lpN(Math.max(r.inc*2,5000)), drop=Math.round((1-r.px.btc/126000)*100);
-   return {v:Math.floor(r.age),t:drop>30?"บิตคอยน์ร่วงหนัก เพื่อนชวนช้อน":"บิตคอยน์กลับมาเป็นข่าวดัง",d:"ราคาในเกมตอนนี้ "+lpPxT("btc",r.px.btc)+(drop>0?" ต่ำกว่าจุดสูงสุด "+drop+"%":"")+(lpEarly(r)?" (ของจริงวันที่ "+MKT.d+" อยู่ราว 48,000 ดอลลาร์)":"")+" เพื่อนบอกว่า \"ซื้อเลย เดี๋ยวก็ขึ้น\"",ch:[
+   return {v:Math.floor(r.age),t:drop>30?"บิตคอยน์ร่วงหนัก เพื่อนชวนช้อน":"บิตคอยน์กลับมาเป็นข่าวดัง",d:"ราคาในเกมตอนนี้ "+lpPxT("btc",r.px.btc)+(drop>0?" ต่ำกว่าจุดสูงสุด "+drop+"%":"")+(lpEarly(r)?" (ของจริง "+MKT.d+" อยู่ราว "+lpPxT("btc",MIT.btc.p)+")":"")+" เพื่อนบอกว่า \"ซื้อเลย เดี๋ยวก็ขึ้น\"",ch:[
    lpCh("แบ่งเงินที่เสียได้ไม่เกิน 5% ซื้อผ่านแอปที่ ก.ล.ต. อนุญาต","ลงแค่เงินที่เสียได้ และใช้แอปถูกกฎหมาย ราคาจะขึ้นหรือลงก็ไม่เดือดร้อน",2,{buy:{k:"btc",a:Math.min(a,liq)}}),
    lpCh("กดเงินด่วนมาซื้อเยอะ ๆ หวังรวยเร็ว","ยืมเงินดอกเบี้ยแพงมาเก็งกำไร ถ้าราคาลงต่อจะเจ็บสองต่อ ทั้งขาดทุนและดอกเบี้ย",-3,{debt:big,dr:.25,buy:{k:"btc",a:big,free:1},joy:2}),
    lpCh("ยังไม่ซื้อ สร้างเงินฉุกเฉินให้ครบก่อน","ปลอดภัยไว้ก่อน ลงทุนเสี่ยงสูงควรมาหลังจากมีเงินฉุกเฉิน 6 เดือน",1,{})].concat(r.mix.btc>.02&&r.inv>0?[lpCh("ขายคริปโตที่มีทิ้งหมด กลัวลงอีก","ขายตอนทุกคนกลัว มักได้ราคาแย่ที่สุด ถ้าเคยตั้งใจถือยาว ควรทำตามแผน",-1,{sellK:"btc",fl:"panic",joy:1})]:[])}; }},
  {k:"goldnow",st:"work family pre old",ok:r=>r.cash+r.save>r.exp,g:r=>{ lpMixOK(r); const liq=Math.max(0,r.cash+r.save), a=lpN(Math.max(1000,r.inc*.1)), j=lpN(Math.max(3000,Math.min(liq*.3,r.px.gold/4)));
-   return {v:Math.floor(r.age),t:"ราคาทองแกว่งวันละหลายรอบ",d:"ทองแท่งในเกมบาทละ "+lpPxT("gold",r.px.gold)+(lpEarly(r)?" (ของจริงวันที่ "+MKT.d+" ขายออกบาทละ 60,600 บาท)":"")+" คนรอบตัวพูดถึงทองทุกวัน",ch:[
+   return {v:Math.floor(r.age),t:"ราคาทองแกว่งวันละหลายรอบ",d:"ทองแท่งในเกมบาทละ "+lpPxT("gold",r.px.gold)+(lpEarly(r)?" (ของจริง "+MKT.d+" ขายออกบาทละ "+fmt(MIT.gold.p)+" บาท)":"")+" คนรอบตัวพูดถึงทองทุกวัน",ch:[
    lpCh("ออมทองทีละน้อยผ่านแอปธนาคารหรือร้านทองที่เชื่อถือได้","ออมทองแบบทยอยซื้อ ไม่ต้องเดาจังหวะ และเก็บไว้กระจายความเสี่ยง",2,{buy:{k:"gold",a:Math.min(a,liq)}}),
    lpCh("ซื้อสร้อยทองรูปพรรณใส่ไว้เป็นการลงทุน","ทองรูปพรรณมีค่ากำเหน็จ ขายคืนได้ต่ำกว่าที่ซื้อทันที ถ้าจะลงทุน ทองแท่งคุ้มกว่า แต่ใส่แล้วก็สวยดี",0,{buy:{k:"gold",a:Math.min(j,liq),fee:.08},joy:3}),
    lpCh("ทุ่มเงินเก็บเกือบหมดซื้อทอง กลัวเงินเฟ้อ","ทองไม่มีดอกเบี้ยหรือปันผล และเงินฉุกเฉินหายหมด ไม่ควรทุ่มทุกอย่างไว้ที่เดียว",-2,{buy:{k:"gold",a:lpN(liq*.8)}}),
    lpCh("ไม่ซื้อ ทำตามแผนการเงินเดิม","มีแผนแล้วทำตามแผน ไม่ต้องวิ่งตามข่าว",1,{})]}; }},
  {k:"setnow",st:"work family pre old",ok:r=>r.cash+r.save>r.exp*2,g:r=>{ lpMixOK(r); const liq=Math.max(0,r.cash+r.save), a=lpN(Math.max(1000,r.inc*.15)), b=lpN(Math.max(2000,liq*.3));
-   return {v:Math.floor(r.age),t:"หุ้นไทยซึม ข่าวบอกว่าถูก",d:"ดัชนี SET ในเกม "+lpPxT("set",r.px.set)+(lpEarly(r)?" (ของจริงปิด 1,467 จุด เมื่อ 4 ธ.ค. 69 นักลงทุนรอดูการเมืองและเฟด)":""),ch:[
+   return {v:Math.floor(r.age),t:"หุ้นไทยซึม ข่าวบอกว่าถูก",d:"ดัชนี SET ในเกม "+lpPxT("set",r.px.set)+(lpEarly(r)?" (ของจริงล่าสุด "+mkFmt("set",MIT.set.p)+" จุด "+MIT.set.note+")":""),ch:[
    lpCh("ทยอยลงกองทุนดัชนี SET เดือนละเท่า ๆ กัน (DCA)","DCA ช่วยให้ไม่ต้องเดาจังหวะ ได้ราคาเฉลี่ย ตลาดถูกก็ได้หน่วยเยอะขึ้น",2,{buy:{k:"set",a:Math.min(a,liq)}}),
    lpCh("ซื้อหุ้นปันผลดี หลังอ่านงบการเงินจนเข้าใจ","ศึกษาก่อนลงทุน ได้ทั้งปันผลและความรู้ แต่หุ้นตัวเดียวก็ยังเสี่ยงกว่ากองทุน",1,{buy:{k:"set",a:Math.min(b,liq)},sk:4}),
    lpCh("ซื้อหุ้นตัวเล็กตามข่าวลือในกลุ่มไลน์","หุ้นปั่นขึ้นแล้วร่วงหนัก ขาดทุนเกือบครึ่ง",-2,{m:-Math.round(Math.min(b,liq)*.45),joy:-3,fl:"stock"},{p:.2,r:"ฟลุกได้กำไร แต่เป็นการเสี่ยงโชคมากกว่าลงทุน",fx:{m:Math.round(Math.min(b,liq)*.25),joy:3}})]}; }},
  {k:"worldnow",st:"work family pre old",ok:r=>r.inv>3000,g:r=>{ lpMixOK(r); const liq=Math.max(0,r.cash+r.save), a=lpN(Math.max(1000,Math.min(liq*.2,r.inc*.5)));
-   return {v:Math.floor(r.age),t:"หุ้นเทคโลกร่วงเพราะกังวลเรื่อง AI",d:"S&P 500 ในเกม "+lpPxT("world",r.px.world)+(lpEarly(r)?" (ของจริงปิด 7,297 จุด ร่วง 1.5% ในวันเดียว)":"")+" พอร์ตของคุณตอนนี้ "+lpMixT(r),ch:[
+   return {v:Math.floor(r.age),t:"หุ้นเทคโลกร่วงเพราะกังวลเรื่อง AI",d:"S&P 500 ในเกม "+lpPxT("world",r.px.world)+(lpEarly(r)?" (ของจริงล่าสุด "+mkFmt("world",MIT.world.p)+" จุด "+MIT.world.note+")":"")+" พอร์ตของคุณตอนนี้ "+lpMixT(r),ch:[
    lpCh("ถือต่อตามแผน ไม่ดูพอร์ตทุกวัน","ระยะยาวตลาดโลกฟื้นตัวทุกครั้งที่ผ่านมา แผนที่ดีคือแผนที่ทำได้จริง",2,{joy:-1})].concat(liq>2000?[lpCh("ใช้เงินเย็นซื้อกองทุนหุ้นโลกเพิ่มตอนถูก","ได้ของดีราคาถูก แต่ต้องเป็นเงินที่ไม่ต้องใช้จริง ๆ",2,{buy:{k:"world",a:Math.min(a,liq)}})]:[]).concat(r.mix.world>.02?[lpCh("ขายกองทุนหุ้นโลกทิ้ง กลัวลงอีก","ขายตอนตลาดตก ขาดทุนจึงเกิดขึ้นจริง และอาจพลาดตอนตลาดฟื้น",-1,{sellK:"world",fl:"panic"})]:[lpCh("ย้ายเงินไปเก็บทองแทนหุ้น","ทองช่วยกระจายความเสี่ยงได้ แต่ย้ายไปมาตามข่าวบ่อย ๆ มักได้ราคาไม่ดี",0,{sellK:"fund",rebuy:"gold"})])}; }},
  {k:"toy",st:"kid teen",g:r=>{ const [it,v]=lpV(["การ์ดสะสมชุดใหม่","ตุ๊กตาตัวโปรด","หุ่นยนต์แปลงร่าง","สไลม์กากเพชร","ปากกาเจลลายการ์ตูน","กล่องสุ่มตัวละคร","รองเท้ากีฬาสีสวย"]); const p=lpN(r.inc*lpR(.3,.8));
    return {v,t:"อยากได้"+it,d:"เพื่อนทั้งห้องมีกันหมดแล้ว ราคา "+fmt(p)+" บาท",ch:[
@@ -3965,7 +4098,8 @@ function lpGen(r){
   const late=new Set(r.used.slice(-30).map(x=>x.split(":")[0]));
   const urgent=T.filter(t=>t.pri&&!late.has(t.k)); if(urgent.length&&Math.random()<.5) T=urgent;
   /* prefer templates with a variant this life has not seen */
-  const fresh=T.filter(t=>!r.used.some(x=>x.split(":")[0]===t.k)); if(fresh.length&&Math.random()<.7) T=fresh;
+  const fresh=T.filter(t=>t.wt>1||!r.used.some(x=>x.split(":")[0]===t.k)); /* weighted ones (quizzes) have new questions each time */ if(fresh.length&&Math.random()<.7) T=fresh;
+  T=T.flatMap(t=>Array(t.wt||1).fill(t)); /* some templates come up more often */
   let ev=null;
   for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)) break; }
   return ev;
@@ -3990,7 +4124,7 @@ function lpState(r){
   return `Player now: age ${lpAge(r.age)} (life stage: ${lpSt(r).n}${r.path?", path after school: "+LPATH[r.path].n:""}), hometown ${r.prov}, family: ${r.fam}, personality: ${r.trait}, role: ${r.job}, dream: ${r.dream?r.dream.n+" (needs "+Math.round(r.dream.c)+" baht)":"-"}, nickname earned so far: ${r.title||"-"}.
 Money in Thai baht RIGHT NOW: monthly income ${Math.round(r.inc)}, monthly living cost ${Math.round(r.exp)}, cash ${Math.round(r.cash)}, savings ${Math.round(r.save)}, investments ${Math.round(r.inv)}, unsecured debt ${Math.round(r.debt)} at ${Math.round(r.dr*100)}% a year, home/car loan ${Math.round(r.mort)} (paying ${Math.round(r.mpay/6)} a month), student loan กยศ. ${Math.round(r.sl||0)} (1% a year, repaid from 2 years after school). Money they can spend without borrowing: ${Math.round(r.cash+r.save)}. Health insurance: ${r.ins?"yes":"no"}. Provident fund: ${r.pvd?"yes":"no"}.
 Prices: inflation this year about ${((r.infl||0)*100).toFixed(1)}% a year; prices are ${Math.round(((r.cpi||1)-1)*100)}% higher than when this life began (a plate of kaphrao rice now costs about ${lpKap(r)} baht). Bank savings pay about 1% a year.
-${MKT.en} This life's markets started from those real prices; now in this game: SET ${Math.round(r.px?r.px.set:MKT.a.set.p)}, gold ${Math.round(r.px?r.px.gold:MKT.a.gold.p)} baht per baht-weight, Bitcoin ${Math.round(r.px?r.px.btc:MKT.a.btc.p)} USD, S&P 500 ${Math.round(r.px?r.px.world:MKT.a.world.p)}. Their investments are split: ${Object.entries(lpMixOK(r)).map(x=>x[0]+" "+Math.round(x[1]*100)+"%").join(", ")} (fund = mixed fund, set = Thai stocks, world = world stocks, gold, btc = Bitcoin).
+${mktEn()} This life's markets started from those real prices; now in this game: SET ${Math.round(r.px?r.px.set:MKT.a.set.p)}, gold ${Math.round(r.px?r.px.gold:MKT.a.gold.p)} baht per baht-weight, Bitcoin ${Math.round(r.px?r.px.btc:MKT.a.btc.p)} USD, S&P 500 ${Math.round(r.px?r.px.world:MKT.a.world.p)}. Their investments are split: ${Object.entries(lpMixOK(r)).map(x=>x[0]+" "+Math.round(x[1]*100)+"%").join(", ")} (fund = mixed fund, set = Thai stocks, world = world stocks, gold, btc = Bitcoin).
 Scores out of 100: health ${Math.round(r.hp)}${r.hp<50?" (sick and weak)":""}, happiness ${Math.round(r.joy)}${r.flags.blue&&r.joy<35?" (going through a sad, low time)":""}, skill ${Math.round(r.sk)}, relationships ${Math.round(r.rel)}${r.flags.alone&&r.rel<30?" (lonely, almost no friends left)":""}. Habits so far: ${Object.entries(r.hab||{}).filter(x=>x[1]>0).map(x=>LHABN[x[0]]+" x"+x[1]).join(", ")||"none yet"}.
 Recent choices: ${r.log.slice(-4).map(x=>x.t+" → "+x.c).join(" | ")||"none yet"}.`;
 }
