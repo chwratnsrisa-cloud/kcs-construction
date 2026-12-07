@@ -362,6 +362,11 @@ canvas.chart{display:block;width:100%}
 .dl span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card);font-weight:600}
 .dl .up{color:var(--good)}.dl .dn{color:var(--bad)}
 .lpload{text-align:center;padding:28px 0}.lpload .masc{margin:0 auto}
+.lphero{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lphero .mid{flex:1;min-width:0}.lphero .btn{flex:none;padding:8px 12px;font-size:13px}
+.lpcost{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.lpcost i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--mute)}
+.lpcost i.up{background:var(--accbg);color:var(--accink)}.lpcost i.dn{background:var(--badbg);color:var(--bad)}
+.lpmoney{margin-top:6px;font-weight:600}.qopt.lpown{border-style:dashed;color:var(--accink)}
+.lpdl{font-size:11.5px;font-weight:600;margin-left:4px}.lpdl.up{color:var(--accink)}.lpdl.dn{color:var(--bad)}
 .simst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .simst div{background:var(--card);border-radius:12px;padding:8px}
 .simst span{display:block;font-size:11px;color:var(--mute)}.simst b{font-size:14px}
@@ -739,6 +744,10 @@ function normalize(o){
   const lr=s.life.run;
   if(!lr||typeof lr!=="object"||!isFinite(lr.age)||!Array.isArray(lr.used)||!Array.isArray(lr.log)||!Array.isArray(lr.titles)) s.life.run=null;
   else { lr.mort=+lr.mort||0; lr.mpay=+lr.mpay||0; if(!lr.flags||typeof lr.flags!=="object") lr.flags={}; if(!lr.ms||typeof lr.ms!=="object") lr.ms={};
+    if(!isFinite(lr.m)) lr.m=Math.round(lr.age*12); lr.age=lr.m/12; lr.lmo=+lr.lmo||6;
+    lr.yq=Array.isArray(lr.yq)?lr.yq.filter(x=>x>=1&&x<=3):[]; lr.hist=Array.isArray(lr.hist)?lr.hist.filter(x=>x&&isFinite(x.a)):[];
+    lr.q=Array.isArray(lr.q)?lr.q.filter(e=>e&&typeof e.t==="string"&&Array.isArray(e.ch)&&e.ch.length>=2):[];
+    if(!lr.wm||typeof lr.wm!=="object") lr.wm={}; if(lr.bday&&(typeof lr.bday!=="object"||!lr.bday.cur)) lr.bday=null;
     if(lr.ev&&(!Array.isArray(lr.ev.ch)||lr.ev.ch.length<2)) lr.ev=null; if(!lr.ev&&!lr.over&&lr.turn>0) lr.needTick=lr.needTick!==false; }
   if(!s.tax||typeof s.tax!=="object") s.tax={};
   s.lbHide=!!s.lbHide;
@@ -1617,7 +1626,7 @@ async function logout(){
   if(lbT){ clearTimeout(lbT); lbT=null; await lbPush(); }
   await flushAll(); LBC={at:0,rows:null,err:false};
   lsDel(SESS+":"+MODE); lsKeys(cacheP()).forEach(lsDel);
-  store=null; S=normalize(null); LOG={}; celebQ=[]; lpPre=null; lpTok++;
+  store=null; S=normalize(null); LOG={}; celebQ=[]; lpFillP=null; lpTok++;
   if(acct.kind==="supabase"){ activeUid=null; await sb.auth.signOut(); }
   authMode="in"; $("aUser").value=""; showAuth();
 }
@@ -2017,7 +2026,7 @@ function renderLearn(){
   $("simGo").onclick=simStart;
   const L=S.life, lr=L.run;
   $("lLife").innerHTML=`<div class="dq">${wawa(lr?"happy":"cheer",64)}<div class="mid"><b>${lr?"ชีวิตหมายเลข #"+esc(lr.id):"ชีวิตที่ไม่มีใครเหมือน"}</b>
-    <p class="xs mute">${lr?(lr.over?"ชีวิตนี้จบแล้ว ดูสรุปและส่งต่อให้รุ่นลูกได้":`อายุ ${lpAge(lr.age)} ปี · ${esc(lStage(lr.age).n)}${lr.gen>1?" · รุ่นที่ "+lr.gen:""} · ${fmt(lr.total+lr.score)} คะแนน`):"กรอกอายุ แล้วใช้ชีวิตทีละ 6 เดือน ทุกการเลือกมีผลจริง เล่นได้ไม่มีวันจบ"}</p>
+    <p class="xs mute">${lr?(lr.over?"ชีวิตนี้จบแล้ว ดูสรุปและส่งต่อให้รุ่นลูกได้":`${esc(lr.title||"")} · อายุ ${lpAge(lr.age)} · ${esc(lStage(lr.age).n)}${lr.gen>1?" · รุ่นที่ "+lr.gen:""} · ${fmt(lr.total+lr.score)} คะแนน`):"กรอกอายุ แล้วใช้ชีวิตปีละ 5–8 เหตุการณ์ ตัวละครเติบโตตามทางที่เลือก เล่นได้ไม่มีวันจบ"}</p>
     <div class="minis"><span>สถิติ <b>${fmt(L.best)}</b></span><span>อายุสูงสุด <b>${Math.floor(L.maxAge)||"–"}</b></span><span>เล่น <b>${L.plays}</b> ชีวิต</span></div></div></div>
     ${lr?`<div class="acts"><button class="btn soft" id="lpNewB">ชีวิตใหม่</button><button class="btn acc" id="lpGoB">${lr.over?"ดูสรุปชีวิต":"เล่นต่อ"}</button></div>`:`<button class="btn w acc" id="lpGoB" style="margin-top:12px">${ic("flame")} เริ่มชีวิตใหม่</button>`}`;
   $("lpGoB").onclick=()=>lr?lpTurn():lpStart();
@@ -2228,11 +2237,13 @@ function genQ(l){
   return {id:"g-"+x.k,l,c:g.c,q:x.q,o:opts.slice(0,4),a:0,w:x.e,gen:1};
 }
 
-/* ================== LIFE PATH: an endless life, one choice every 6 months ==================
-   Each life starts from the age the player types, with a random hometown, family, trait, job and dream.
-   Events come from Claude when the page may ask it (always new), otherwise from a large set of
-   templates with random people, places and amounts (never the same variant twice in one life).
-   State lives in S.life.run, saved after every step, so closing the app never loses a life. */
+/* ================== LIFE PATH: an endless life, 5-8 choices every year ==================
+   Each life starts from the age the player types (or from the player's real money in the app),
+   with a random hometown, family, trait, job and dream. Time moves in steps of 1-3 months so a
+   year holds 5-8 events. Events come from Claude in batches of 3 kept in a queue (r.q) so the next
+   one is ready at once; otherwise from a large set of age-fitting templates (never the same variant
+   twice in one life). The character (lpAvatar) grows with the stage and with the path chosen, and a
+   birthday report shows how each area changed. State lives in S.life.run, saved after every step. */
 const lpR=(a,b)=>a+Math.random()*(b-a);
 const lpI=(a,b)=>Math.floor(lpR(a,b+1));
 const lpP=a=>a[Math.random()*a.length|0];
@@ -2240,7 +2251,11 @@ const lpV=a=>{ const i=Math.random()*a.length|0; return [a[i],i]; };
 const lpN=x=>{ x=Math.abs(+x||0); const p=x<1000?50:x<10000?100:x<100000?500:x<1e6?5000:50000; return Math.max(p,Math.round(x/p)*p); };
 const lpC=(x,a,b)=>Math.max(a,Math.min(b,+x||0));
 const lpNW=r=>r.cash+r.save+r.inv-r.debt-(r.mort||0);
-const lpAge=a=>{ const y=Math.floor(a); return y+(a-y>=.5?"½":""); };
+const lpAge=a=>{ const t=Math.round((+a||0)*12), y=Math.floor(t/12), m=t%12; return y+" ปี"+(m?" "+m+" เดือน":""); };
+const lpLiq=r=>r.cash+r.save+r.inv;
+/* months of each step in the coming year: 5-8 steps that add up to 12 */
+function lpYear(){ const n=lpI(5,8), b=Math.floor(12/n), x=12-b*n, a=[]; for(let i=0;i<n;i++) a.push(b+(i<x?1:0));
+  for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
 const LST=[
  {k:"kid",a:0,n:"วัยประถม",inc:[600,2500],er:.5},
@@ -2269,11 +2284,11 @@ const LDREAM=[{n:"มีบ้านเป็นของตัวเอง",x:6
   {n:"ซื้อรถคันแรก",x:25},{n:"เรียนต่อต่างประเทศ",x:30},{n:"สร้างบ้านให้พ่อแม่",x:50},{n:"มีเงินล้านแรก",x:0,abs:1000000},{n:"เปิดร้านออนไลน์ของตัวเอง",x:8},{n:"ซื้อที่ดินทำสวน",x:40}];
 
 /* ---------- start a new life ---------- */
-function lpNew(age,dreamI,jar,ai,heir){
-  age=lpC(Math.round(age*2)/2,6,90);
+function lpNew(age,dreamI,jar,ai,heir,real){
+  age=lpC(Math.round(age),6,90);
   const st=lStage(age), fam=lpP(LFAM), tr=lpP(LTRAIT);
   const id=(Date.now().toString(36).slice(-4)+Math.random().toString(36).slice(2,6)).toUpperCase();
-  const r={id,gen:heir?heir.gen+1:1,total:heir?heir.total:0,score:0,age,start:age,turn:0,prov:lpP(LPROV),fam:fam.n,trait:tr.n,
+  const r={id,gen:heir?heir.gen+1:1,total:heir?heir.total:0,score:0,age,m:age*12,start:age,turn:0,lmo:6,yq:[],q:[],hist:[],wm:{},bday:null,real:!!real,prov:lpP(LPROV),fam:fam.n,trait:tr.n,
     job:"",inc:0,exp:0,cash:0,save:0,inv:0,debt:0,dr:.16,mort:0,mpay:0,hp:lpI(70,90),joy:lpI(55,75),sk:lpI(10,30),rel:lpI(45,70),
     jar:!!jar,ai:!!ai,ins:0,pvd:0,wise:0,good:0,picks:0,ms:{},used:[],titles:[],log:[],ev:null,needTick:false,notes:[],flags:{},over:null};
   const [lo,hi]=st.inc; r.inc=Math.round(lpR(lo,hi)*(st.k==="kid"||st.k==="teen"?fam.m:1)/50)*50;
@@ -2291,7 +2306,13 @@ function lpNew(age,dreamI,jar,ai,heir){
   r.cash=lpN(r.inc*lpR(.2,1));
   const d=dreamI>=0&&LDREAM[dreamI]?LDREAM[dreamI]:lpP(LDREAM);
   r.dream={n:d.n,c:d.abs||lpN(Math.max(r.inc,8000)*d.x*lpR(.85,1.2))};
-  lpClamp(r); return r;
+  if(real){ /* start from the player's own numbers in the app */
+    r.inc=Math.round(real.inc); r.exp=Math.round(real.exp); r.save=Math.round(real.save); r.inv=Math.round(real.inv);
+    r.debt=Math.round(real.debt); r.dr=real.dr>0?lpC(real.dr/100,.01,.36):.16; r.flags.debt0=r.debt>0?1:0;
+    r.cash=Math.round(Math.max(0,r.inc-r.exp)); if(real.job) r.job=real.job;
+    if(real.dream) r.dream={n:real.dream.n,c:Math.max(1000,Math.round(real.dream.c))};
+    r.notes=(r.notes||[]).concat("เริ่มจากตัวเลขจริงของคุณในแอป ลองดูว่าถ้าใช้ชีวิตแบบนี้ต่อไป อนาคตจะเป็นอย่างไร"); }
+  lpClamp(r); r.title=lpTitle(r); r.hist=[lpSnap(r)]; return r;
 }
 function lpClamp(r){
   ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100));
@@ -2306,34 +2327,88 @@ function lpCover(r){
   if(x>0){ r.debt+=x; r.flags.borrow=1; r.flags.debt0=1; }
 }
 
-/* ---------- six months pass ---------- */
+/* ---------- the character: who you are becoming ---------- */
+const LTN={kid:"ตัวจิ๋ว",teen:"วัยใส",uni:"รั้วมหาลัย",work:"มือใหม่",family:"มืออาชีพ",pre:"รุ่นใหญ่",old:"วัยเก๋า"};
+function lpTitle(r){
+  const st=lStage(r.age).k, ye=Math.max(300,r.exp)*12;
+  if(r.debt>Math.max(r.inc*8,20000)) return "นักสู้หนี้"+LTN[st];
+  const c=[["นักออม",Math.min(100,r.save/ye*100)],["นักลงทุน",Math.min(100,r.inv/ye*25)],["หัวกะทิ",r.sk],["ขวัญใจ",r.rel],["สายแข็งแรง",r.hp-8],["สายสดใส",r.joy-8]];
+  c.sort((a,b)=>b[1]-a[1]); return c[0][0]+LTN[st];
+}
+const lpSnap=r=>({a:Math.floor(r.age),nw:Math.round(lpNW(r)),liq:Math.round(lpLiq(r)),inc:Math.round(r.inc),hp:Math.round(r.hp),joy:Math.round(r.joy),sk:Math.round(r.sk),rel:Math.round(r.rel),t:r.title||""});
+/* wealth tier for the coin on the chest: 0 grey .. 4 diamond */
+const lpTier=r=>{ const v=lpNW(r)/Math.max(3000,r.exp*12); return v<0?0:v<.5?1:v<3?2:v<10?3:4; };
+const LTIER=[["#9ca3af","#4b5563","หนี้มากกว่าทรัพย์"],["#d97706","#7c2d12","เริ่มต้นเก็บเงิน"],["#cbd5e1","#475569","มั่นคงขึ้น"],["#facc15","#a16207","มั่งคั่ง"],["#67e8f9","#0e7490","อิสระทางการเงิน"]];
+function lpAvatar(r,size){
+  const st=lStage(r.age).k, sc={kid:.74,teen:.84,uni:.92,work:1,family:1,pre:1,old:.96}[st];
+  const mood=r.joy>=70?"cheer":r.joy>=45?"happy":r.joy>=25?"think":"sad", gold=st==="old";
+  const lf=gold?"#fbbf24":"#22c55e", lf2=gold?"#fde68a":"#4ade80", ink="#14532d";
+  const nl=2+(r.sk>=40)+(r.sk>=75), [cf,cs]=LTIER[lpTier(r)];
+  let leaves=`<path d="M60 34C55 18 40 13 31 19c4 12 16 17 29 15z" fill="${lf}" stroke="${ink}" stroke-width="2.5"/><path d="M60 34c5-16 20-21 29-15-4 12-16 17-29 15z" fill="${lf2}" stroke="${ink}" stroke-width="2.5"/>`;
+  if(nl>2) leaves=`<path d="M60 34c-2-14 2-24 0-30-8 8-8 22 0 30z" fill="${lf2}" stroke="${ink}" stroke-width="2.5"/>`+leaves;
+  if(nl>3) leaves+=`<path d="M60 36c-12-2-24 4-30 12 10 4 22 0 30-12zM60 36c12-2 24 4 30 12-10 4-22 0-30-12z" fill="${lf}" stroke="${ink}" stroke-width="2.2" opacity=".9"/>`;
+  const mouth=mood==="sad"?`<path d="M53 81q7-6 14 0" stroke="#0a0a0a" stroke-width="3" fill="none" stroke-linecap="round"/>`:mood==="think"?`<path d="M54 78h11" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>`:`<path d="M51 73q9 11 18 0z" fill="#7f1d1d" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round"/>`;
+  let acc="";
+  if(st==="kid") acc=`<path d="M34 50q-6 26 2 44M86 50q6 26-2 44" stroke="#f97316" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  if(st==="teen") acc=`<path d="M24 66a36 36 0 0 1 72 0" stroke="#334155" stroke-width="4" fill="none"/><rect x="18" y="60" width="11" height="17" rx="5" fill="#6366f1" stroke="#334155" stroke-width="2"/><rect x="91" y="60" width="11" height="17" rx="5" fill="#6366f1" stroke="#334155" stroke-width="2"/>`;
+  if(st==="uni") acc=`<path d="M30 38l30-11 30 11-30 11z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><path d="M44 43v8q16 7 32 0v-8" fill="#1e293b"/><path d="M88 39v14" stroke="#facc15" stroke-width="2.5"/><circle cx="88" cy="55" r="2.5" fill="#facc15"/>`;
+  if(st==="work"||st==="family") acc=`<path d="M55 84h10l-2 4 4 14-7 6-7-6 4-14z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.8" stroke-linejoin="round"/>`;
+  if(st==="pre"||st==="old") acc=`<circle cx="47" cy="62" r="9" fill="none" stroke="#334155" stroke-width="2.5"/><circle cx="73" cy="62" r="9" fill="none" stroke="#334155" stroke-width="2.5"/><path d="M56 62h8" stroke="#334155" stroke-width="2.5"/>`;
+  if(st==="old") acc+=`<path d="M104 60v50M104 60q0-8-8-8" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(st==="family") acc+=`<g transform="translate(92 80) scale(.32)"><path d="M60 34C55 18 40 13 31 19c4 12 16 17 29 15zM60 34c5-16 20-21 29-15-4 12-16 17-29 15z" fill="#4ade80" stroke="${ink}" stroke-width="5"/><circle cx="60" cy="70" r="37" fill="#86efac" stroke="${ink}" stroke-width="6"/><circle cx="48" cy="66" r="5"/><circle cx="72" cy="66" r="5"/></g>`;
+  const coin=`<circle cx="60" cy="96" r="7.5" fill="${cf}" stroke="${cs}" stroke-width="2"/><path d="M60 92.5v7" stroke="${cs}" stroke-width="2" stroke-linecap="round"/>`;
+  const hurt=r.hp<30?`<g transform="rotate(-30 86 52)"><rect x="76" y="47" width="20" height="9" rx="3" fill="#fde68a" stroke="#a16207" stroke-width="1.5"/><path d="M84 49v5M88 49v5" stroke="#a16207" stroke-width="1.2"/></g>`:"";
+  const love=r.rel>=75?`<path d="M100 22c-3-5-10-2-8 3l8 8 8-8c2-5-5-8-8-3z" fill="#fb7185" stroke="#9f1239" stroke-width="1.8"/>`:"";
+  const tear=mood==="sad"?`<path d="M88 46q5 8 0 10q-5-2 0-10z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>`:"";
+  const sz=size||72;
+  return `<svg class="masc lpav" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${sz}" height="${sz}" aria-hidden="true">
+  <ellipse cx="60" cy="113" rx="${28*sc}" ry="4.5" fill="#000" opacity=".1"/>
+  <g transform="translate(60 113) scale(${sc}) translate(-60 -113)">
+  ${leaves}
+  <ellipse cx="46" cy="106" rx="9" ry="6" fill="#16a34a" stroke="${ink}" stroke-width="2.5"/><ellipse cx="74" cy="106" rx="9" ry="6" fill="#16a34a" stroke="${ink}" stroke-width="2.5"/>
+  <circle cx="60" cy="70" r="37" fill="#4ade80" stroke="${ink}" stroke-width="3"/>
+  <ellipse cx="45" cy="48" rx="12" ry="6.5" fill="#fff" opacity=".4" transform="rotate(-28 45 48)"/>
+  <ellipse cx="60" cy="95" rx="17" ry="10" fill="#dcfce7"/>
+  ${coin}${eyesSvg(mood,62,47,73)}
+  <ellipse cx="37" cy="74" rx="6" ry="3.5" fill="#fb7185" opacity=".6"/><ellipse cx="83" cy="74" rx="6" ry="3.5" fill="#fb7185" opacity=".6"/>
+  ${mouth}${acc}${hurt}${tear}</g>${love}</svg>`;
+}
+
+/* ---------- time passes: mo months (1-3) ---------- */
+function lpWarn(r,N,k,t){ if(r.m-(r.wm[k]??-99)<6) return; r.wm[k]=r.m; N.push(t); }
 function lpTick(r){
-  const st0=lStage(r.age); r.age=Math.round((r.age+.5)*10)/10; r.turn++;
+  if(!Array.isArray(r.yq)||!r.yq.length) r.yq=lpYear();
+  const mo=lpC(r.yq.shift(),1,3), f=mo/6, y0=Math.floor(r.age);
+  const st0=lStage(r.age); r.m=Math.round(r.m)+mo; r.age=r.m/12; r.turn++; r.lmo=mo;
   const st=lStage(r.age), N=[];
   if(st!==st0) N.push(...lpStageUp(r,st));
-  const inc6=r.inc*6, exp6=r.exp*6; r.cash+=inc6-exp6;
-  if(r.jar&&inc6>0){ const s=inc6*.15, v=inc6*.10; r.cash-=s+v; r.save+=s; r.inv+=v; }
-  if(r.pvd&&st.k!=="old"){ r.inv+=inc6*.06; r.cash-=inc6*.03; }
-  r.save*=1.007;
-  if(r.inv>0){ const ret=.03+(Math.random()-.5)*.16, g=r.inv*ret; r.inv+=g;
+  const incM=r.inc*mo, expM=r.exp*mo; r.cash+=incM-expM;
+  if(r.jar&&incM>0){ const s=incM*.15, v=incM*.10; r.cash-=s+v; r.save+=s; r.inv+=v; }
+  if(r.pvd&&st.k!=="old"){ r.inv+=incM*.06; r.cash-=incM*.03; }
+  r.save*=1+.007*f;
+  if(r.inv>0){ const ret=.03*f+(Math.random()-.5)*.16*Math.sqrt(f), g=r.inv*ret; r.inv+=g;
     if(Math.abs(ret)>=.06) N.push(ret>0?"ตลาดดี เงินลงทุนโตขึ้น "+fmt(g)+" บาท":"ตลาดผันผวน เงินลงทุนลดลง "+fmt(-g)+" บาท ใจเย็นไว้"); }
-  if(r.debt>0){ r.debt*=1+r.dr/2; const p=Math.min(r.debt,Math.max(inc6*.08,r.debt*.2)); r.cash-=p; r.debt-=p; if(r.debt<100) r.debt=0;
-    if(r.debt>r.inc*12) r.joy-=2; }
+  if(r.debt>0){ r.debt*=1+r.dr*mo/12; const p=Math.min(r.debt,Math.max(incM*.08,r.debt*.2*f)); r.cash-=p; r.debt-=p; if(r.debt<100) r.debt=0;
+    if(r.debt>r.inc*12) r.joy-=2*f; }
   if(r.debt===0) r.dr=.16;
-  if(r.mort>0){ r.mort*=1.025; const p=Math.min(r.mort,r.mpay); r.cash-=p; r.mort-=p; if(r.mort<100){ r.mort=0; r.mpay=0; N.push("ผ่อนบ้าน/รถหมดแล้ว! เงินเหลือแต่ละเดือนเพิ่มขึ้นทันที"); }
-    if(r.mpay>inc6*.5) r.joy-=3; }
+  if(r.mort>0){ r.mort*=1+.05*mo/12; const p=Math.min(r.mort,r.mpay*f); r.cash-=p; r.mort-=p; if(r.mort<100){ r.mort=0; r.mpay=0; N.push("ผ่อนบ้าน/รถหมดแล้ว! เงินเหลือแต่ละเดือนเพิ่มขึ้นทันที"); }
+    if(r.mpay*f>incM*.5) r.joy-=3*f; }
   lpCover(r);
-  r.hp+=1.2-Math.max(0,r.age-45)*.07+lpR(-1.5,1);
-  r.joy+=(55-r.joy)*.08+lpR(-2,2);
-  if(["uni","work","family","pre"].includes(st.k)) r.inc*=1+.006+r.sk/5000;
-  r.exp*=1.012;
+  r.hp+=(1.2-Math.max(0,r.age-45)*.07)*f+lpR(-1.5,1)*Math.sqrt(f);
+  r.joy+=(55-r.joy)*.08*f+lpR(-2,2)*Math.sqrt(f);
+  if(["uni","work","family","pre"].includes(st.k)) r.inc*=1+(.006+r.sk/5000)*f;
+  r.exp*=1+.012*f;
   if(r.cash>r.exp*3&&r.jar){ const x=r.cash-r.exp*2; r.cash-=x; r.save+=x; }
   lpClamp(r);
-  const liq=r.cash+r.save+r.inv;
-  if(r.debt>Math.max(r.inc*20,150000)&&liq<r.debt*.3) N.push("⚠️ หนี้เริ่มท่วมแล้ว ถ้าปล่อยไว้อาจล้มละลาย รีบลดรายจ่ายหรือหารายได้เพิ่ม");
-  else if(st.k==="old"&&r.inc<r.exp&&liq<(r.exp-r.inc)*24) N.push("⚠️ เงินเก็บเหลือใช้ได้อีกไม่ถึง 2 ปี ลองลดค่าใช้จ่ายหรือหารายได้เล็ก ๆ น้อย ๆ");
-  if(r.hp<25) N.push("⚠️ สุขภาพแย่มากแล้ว เลือกทางที่ดูแลสุขภาพก่อนนะ");
-  if(r.joy<20) N.push("⚠️ ความสุขเหลือน้อย อย่าลืมพักผ่อนและใช้เวลากับคนที่รัก");
+  const liq=lpLiq(r);
+  if(r.debt>Math.max(r.inc*20,150000)&&liq<r.debt*.3) lpWarn(r,N,"debt","⚠️ หนี้เริ่มท่วมแล้ว ถ้าปล่อยไว้อาจล้มละลาย รีบลดรายจ่ายหรือหารายได้เพิ่ม");
+  else if(st.k==="old"&&r.inc<r.exp&&liq<(r.exp-r.inc)*24) lpWarn(r,N,"old","⚠️ เงินเก็บเหลือใช้ได้อีกไม่ถึง 2 ปี ลองลดค่าใช้จ่ายหรือหารายได้เล็ก ๆ น้อย ๆ");
+  if(r.hp<25) lpWarn(r,N,"hp","⚠️ สุขภาพแย่มากแล้ว เลือกทางที่ดูแลสุขภาพก่อนนะ");
+  if(r.joy<20) lpWarn(r,N,"joy","⚠️ ความสุขเหลือน้อย อย่าลืมพักผ่อนและใช้เวลากับคนที่รัก");
+  if(Math.floor(r.age)>y0){ /* birthday: snapshot the year and prepare the report */
+    const prev=r.hist[r.hist.length-1]||null, t0=r.title; r.title=lpTitle(r); const cur=lpSnap(r);
+    r.hist.push(cur); if(r.hist.length>120) r.hist=r.hist.slice(-120);
+    r.bday={a:Math.floor(r.age),prev,cur,t0,picks:r.picks-(r.ypk||0),good:r.good-(r.ygd||0)}; r.ypk=r.picks; r.ygd=r.good; }
   return N;
 }
 function lpStageUp(r,st){
@@ -2532,7 +2607,7 @@ const LPT=[
    lpCh("ไปเลย จ่ายจากเงินเก็บ","เที่ยวสนุกมาก! ได้พักใจเต็มที่",0,{m:-c,joy:12}),
    lpCh("ไปจากกระปุกใช้สนุกที่เก็บไว้ หรือรอเก็บครบก่อน","เที่ยวอย่างสบายใจ ไม่กระทบเงินเก็บ",2,{m:-c*.6,joy:10}),
    lpCh("ใช้บัตรเครดิตผ่อน 10 เดือน","เที่ยวสนุก แต่กลับมาพร้อมหนี้",-2,{debt:c*1.1,joy:9})]}; }},
- {k:"kids",st:"family",g:r=>{ const [s,v]=lpV(["ลูกเข้าโรงเรียน","ลูกอยากเรียนพิเศษ","ลูกอยากได้แท็บเล็ต","ลูกจะไปเข้าค่ายต่างประเทศ"]); const c=lpN(Math.max(5000,r.inc*lpR(.5,2)));
+ {k:"kids",st:"family",ok:r=>!!r.flags.kid,g:r=>{ const [s,v]=lpV(["ลูกเข้าโรงเรียน","ลูกอยากเรียนพิเศษ","ลูกอยากได้แท็บเล็ต","ลูกจะไปเข้าค่ายต่างประเทศ"]); const c=lpN(Math.max(5000,r.inc*lpR(.5,2)));
    return {v,t:s,d:"ต้องใช้เงินประมาณ "+fmt(c)+" บาท",ch:[
    lpCh("จัดเต็มให้ลูก","ลูกดีใจมาก แต่เงินเก็บลดลงไม่น้อย",0,{m:-c,rel:6,joy:4,exp:v===0?6:0}),
    lpCh("เลือกแบบที่คุ้มค่าและสอนลูกเรื่องเงินด้วย","ลูกได้ทั้งของที่จำเป็นและได้เรียนรู้คุณค่าของเงิน",3,{m:-c*.5,rel:8,joy:3}),
@@ -2584,83 +2659,269 @@ const LPT=[
    lpCh("แจ้งแพลตฟอร์มขอคืนเงิน และร้องเรียน สคบ. 1166","ได้เงินคืน! ผู้บริโภคมีสิทธิ์ได้รับสินค้าตรงตามที่โฆษณา",3,{m:p*.9,sk:3}),
    lpCh("ช่างมัน ไม่อยากวุ่นวาย","เสียเงินฟรี และร้านก็หลอกคนอื่นต่อไป",-1,{joy:-3}),
    lpCh("รีวิวเตือนคนอื่นอย่างสุภาพ","ช่วยคนอื่นไม่ให้โดนเหมือนเรา",1,{rel:3,joy:1})]}; }}
+,
+ /* ---- v7: things that really happen at each age ---- */
+ {k:"sbank",st:"kid",g:r=>{ const a=lpN(Math.max(100,r.inc*lpR(.3,.6)));
+   return {v:0,t:"ธนาคารโรงเรียนเปิดรับฝากเงิน",d:"ครูชวนเปิดบัญชีธนาคารโรงเรียน ฝากได้ทุกวันพุธ ตอนนี้มีเงินเก็บ "+fmt(r.save)+" บาท",ch:[
+   lpCh("เปิดบัญชี ฝากทุกสัปดาห์ครั้งละนิด","ฝากสม่ำเสมอจนเป็นนิสัย ได้ดอกเบี้ยเล็ก ๆ และได้สมุดบัญชีเล่มแรก",3,{save:a,sk:4,joy:2}),
+   lpCh("ฝากครั้งเดียวพอ","เริ่มต้นได้ดี แต่ถ้าฝากต่อเนื่องจะเห็นเงินโตชัดกว่านี้",1,{save:a/2,sk:1}),
+   lpCh("ไม่ฝาก เก็บไว้ในกระเป๋าเอง","เงินอยู่ใกล้มือเลยค่อย ๆ หายไปกับขนมทีละนิด",-1,{m:-a/3,joy:1})]}; }},
+ {k:"chore",st:"kid teen",g:r=>{ const [j,v]=lpV(["ล้างรถให้พ่อ","รดน้ำต้นไม้ทั้งปิดเทอม","พับผ้าทุกวัน","ช่วยแม่จัดร้าน","ล้างจานหลังมื้อเย็น"]); const a=lpN(Math.max(100,r.inc*lpR(.2,.5)));
+   return {v,t:"รับงานบ้านแลกค่าจ้าง",d:"แม่ให้"+j+" ได้ค่าจ้าง "+fmt(a)+" บาท",ch:[
+   lpCh("ทำให้ครบทุกวันตามสัญญา","ได้เงินที่หามาเองครั้งแรก รู้ค่าของเงินมากขึ้น",2,{m:a,sk:3,rel:5,hp:1}),
+   lpCh("ทำบ้างไม่ทำบ้าง","ได้เงินแค่ครึ่งเดียว และแม่เริ่มไม่ไว้ใจ",-1,{m:a/2,rel:-3}),
+   lpCh("ทำแล้วแบ่งเงินเข้ากระปุกออมครึ่งหนึ่ง","ได้ทั้งเงินใช้และเงินเก็บ เก่งมาก",3,{m:a,save:a/2,sk:3,rel:5})]}; }},
+ {k:"trip",st:"kid teen",g:r=>{ const [w,v]=lpV(["สวนสัตว์","พิพิธภัณฑ์วิทยาศาสตร์","ทะเลบางแสน","ค่ายลูกเสือ","ศูนย์การเรียนรู้ดาราศาสตร์"]); const p=lpN(Math.max(300,r.inc*lpR(.4,1)));
+   return {v,t:"ไปทัศนศึกษาที่"+w,d:"ค่าเดินทาง "+fmt(p)+" บาท บวกเงินซื้อของฝากอีก มีเงินอยู่ "+fmt(r.cash+r.save)+" บาท",ch:[
+   lpCh("ไปด้วย ตั้งงบของฝากไว้ 100 บาท","ได้ความรู้ สนุกกับเพื่อน และไม่ใช้เกินงบ",2,{m:-p-100,joy:7,sk:4,rel:4}),
+   lpCh("ไปด้วย ซื้อของฝากไม่ยั้ง","สนุกมากแต่เงินเก็บหายไปเยอะ",-1,{m:-p*2,joy:8,rel:3}),
+   lpCh("ไม่ไป เก็บเงินไว้","ประหยัดได้ แต่พลาดประสบการณ์ดี ๆ กับเพื่อน",0,{joy:-4,rel:-3})]}; }},
+ {k:"fbday",st:"kid teen",g:r=>{ const [n,v]=lpV(["น้ำฝน","ภูมิ","ต้นข้าว","มายด์","ปัณณ์","ใบเตย"]); const p=lpN(Math.max(100,r.inc*lpR(.15,.4)));
+   return {v,t:"วันเกิดเพื่อนสนิท",d:n+"ชวนไปงานวันเกิด ของขวัญที่อยากซื้อให้ราคา "+fmt(p)+" บาท",ch:[
+   lpCh("ทำการ์ดและขนมให้เอง","เพื่อนซึ้งมาก ของที่ทำด้วยใจมีค่ากว่าราคา",2,{m:-p/4,rel:8,sk:2,joy:4}),
+   lpCh("ซื้อของขวัญตามงบ","เพื่อนดีใจ ใช้เงินพอดีงบ",1,{m:-p,rel:6,joy:3}),
+   lpCh("ยืมเงินเพื่อนอีกคนมาซื้อของแพงกว่า","ได้ของขวัญแพง แต่ติดหนี้เพื่อนจนอึดอัด",-2,{m:-p*2,rel:2,joy:-3})]}; }},
+ {k:"tcas",st:"teen",ok:r=>r.age>=16.5,g:r=>{ const p=lpN(lpR(1500,4000));
+   return {v:0,t:"ใกล้สอบเข้ามหาลัย (TCAS)",d:"ค่าสมัครสอบหลายสนามรวมประมาณ "+fmt(p)+" บาท ตอนนี้มีเงินเก็บ "+fmt(r.save)+" บาท",ch:[
+   lpCh("เลือกสมัครเฉพาะคณะที่ชอบจริง ๆ","ใช้เงินน้อยลงและโฟกัสอ่านหนังสือได้เต็มที่",3,{m:-p*.6,sk:6}),
+   lpCh("สมัครทุกสนามไว้ก่อน กันพลาด","อุ่นใจ แต่เสียค่าสมัครเยอะและเหนื่อยมาก",0,{m:-p*1.5,sk:3,hp:-3}),
+   lpCh("ไม่เตรียมตัว ไปตายเอาดาบหน้า","สอบไม่ติดรอบแรก ต้องเสียเวลาและค่าสมัครรอบใหม่",-2,{m:-p,joy:-6})]}; }},
+ {k:"tutor",st:"teen",g:r=>{ const p=lpN(lpR(3000,12000));
+   return {v:0,t:"เพื่อนชวนเรียนพิเศษคอร์สดัง",d:"ค่าเรียน "+fmt(p)+" บาท ต้องขอพ่อแม่ หรือใช้เงินเก็บที่มี "+fmt(r.save)+" บาท",ch:[
+   lpCh("เรียนออนไลน์ฟรี + ติวกับเพื่อน","ได้ความรู้ใกล้เคียงกัน ไม่เสียเงิน แต่ต้องมีวินัยเอง",3,{sk:7,rel:3}),
+   lpCh("ลงคอร์สตามเพื่อน","ได้ความรู้จริง แต่พ่อแม่ต้องจ่ายเงินก้อนใหญ่",0,{m:-p/2,sk:8,rel:-2}),
+   lpCh("ไม่เรียน เล่นเกมดีกว่า","สนุกตอนนี้ แต่คะแนนสอบตกลง",-2,{joy:4,sk:-4})]}; }},
+ {k:"m6trip",st:"teen",ok:r=>r.age>=17,g:r=>{ const [w,v]=lpV(["เกาะเสม็ด","เชียงคาน","เขาใหญ่","ญี่ปุ่น"]); const p=lpN(v===3?lpR(25000,40000):lpR(2500,6000));
+   return {v,t:"ทริปจบ ม.6 ไป"+w,d:"เพื่อนทั้งแก๊งไป ค่าใช้จ่าย "+fmt(p)+" บาท ตอนนี้มีเงินสด "+fmt(r.cash)+" เงินออม "+fmt(r.save)+" บาท",ch:[
+   lpCh("ไปด้วย ใช้เงินที่เก็บไว้","ความทรงจำดี ๆ กับเพื่อน คุ้มค่ากับเงินที่ตั้งใจเก็บมา",1,{m:-p,joy:10,rel:8}),
+   lpCh("เสนอเพื่อนไปที่ใกล้กว่า ประหยัดกว่า","เพื่อนครึ่งหนึ่งเห็นด้วย ได้เที่ยวสนุกในงบน้อย",2,{m:-p*.4,joy:7,rel:5,sk:2}),
+   lpCh("รูดบัตรของพ่อแม่แล้วค่อยผ่อนคืน","สนุกมาก แต่กลับมามีหนี้ตั้งแต่ยังไม่เข้ามหาลัย",-2,{debt:p,joy:9,rel:-3})]}; }},
+ {k:"bike",st:"teen uni",ok:r=>r.age>=15&&!r.flags.bike,g:r=>{ const P=lpN(lpR(38000,60000));
+   return {v:0,t:"อยากมีมอเตอร์ไซค์ไปเรียน",d:"รถใหม่ราคา "+fmt(P)+" บาท ตอนนี้มีเงินเก็บ "+fmt(r.save)+" บาท",ch:[
+   lpCh("ทำใบขับขี่ก่อน แล้วซื้อมือสองเงินสด","ถูกกฎหมาย ปลอดภัย และไม่มีหนี้",3,{m:-P*.45,sk:4,joy:5,fl:"bike"}),
+   lpCh("ผ่อนรถใหม่ 36 เดือน","ได้รถใหม่ แต่ดอกเบี้ยผ่อนรถแพงกว่าที่คิด",-1,{debt:P*1.25,dr:.12,joy:7,fl:"bike"}),
+   lpCh("ขับไปก่อน ยังไม่ทำใบขับขี่","โดนตำรวจเรียก เสียค่าปรับ และพ่อแม่เป็นห่วงมาก",-3,{m:-P*.5-1000,rel:-6,joy:-2,fl:"bike"})]}; }},
+ {k:"bank",st:"teen uni",once:1,ok:r=>r.age>=15,g:r=>({v:0,t:"เปิดบัญชีธนาคารของตัวเอง",d:"อายุ 15 ปีขึ้นไปเปิดบัญชีเองได้ พร้อมผูกพร้อมเพย์ เงินเก็บที่มี "+fmt(r.save)+" บาท จะทำยังไง",ch:[
+   lpCh("เปิดบัญชีออมทรัพย์ + ตั้งโอนออมอัตโนมัติ","เงินถูกแยกออมทุกเดือนแบบไม่ต้องคิด ได้ดอกเบี้ยด้วย",3,{sk:5,fl:"bank"}),
+   lpCh("เปิดแต่ผูกแอปเติมเกมไว้ด้วย","สะดวกเกินไปจนเผลอจ่ายบ่อย",-1,{m:-lpN(r.inc*.3),joy:3,fl:"bank"}),
+   lpCh("ยังไม่เปิด ใช้เงินสดต่อไป","ไม่ผิด แต่พลาดโอกาสฝึกจัดการบัญชีของตัวเอง",0,{fl:"bank"})]})},
+ {k:"concert",st:"teen uni work",g:r=>{ const [b,v]=lpV(["วงเกาหลีที่ชอบ","ศิลปินไทยคนโปรด","เทศกาลดนตรี","วงร็อกในตำนาน"]); const p=lpN(lpR(2500,9000));
+   return {v,t:"บัตรคอนเสิร์ต"+b+"เปิดขาย",d:"บัตร "+fmt(p)+" บาท ขายหมดใน 5 นาที มีเงินใช้ได้ "+fmt(r.cash+r.save)+" บาท",ch:[
+   lpCh("กดบัตรที่นั่งไกลราคาถูก ใช้เงินกระปุกใช้สนุก","ได้ไปดูศิลปินที่รัก ในงบที่วางไว้",2,{m:-p*.5,joy:10}),
+   lpCh("ซื้อบัตรต่อจากคนในโซเชียลราคาแพง","โอนเงินแล้วคนขายหายไป โดนหลอกเต็ม ๆ",-3,{m:-p*1.8,joy:-8}),
+   lpCh("ไม่ไป ดูไลฟ์สดที่บ้าน","ประหยัดเงิน แต่ก็เสียดายนิด ๆ",1,{joy:-2})]}; }},
+ {k:"hw",st:"teen uni",g:r=>{ const a=lpN(lpR(300,1500));
+   return {v:0,t:"มีคนจ้างให้ทำการบ้านแทน",d:"รุ่นน้องเสนอให้ "+fmt(a)+" บาท ต่อชิ้น",ch:[
+   lpCh("ปฏิเสธ แต่เสนอติวให้แทน","ได้เงินค่าติวอย่างสุจริต และรุ่นน้องเก่งขึ้นจริง",3,{m:a*.7,sk:5,rel:4}),
+   lpCh("รับทำ เงินดี","ได้เงินเร็ว แต่ถ้าครูจับได้ทั้งคู่โดนตัดคะแนน",-2,{m:a*2,joy:2},{p:.4,r:"ครูจับได้! โดนตัดคะแนนและเรียกผู้ปกครอง",fx:{rel:-10,joy:-8,sk:-3}})]}; }},
+ {k:"creator",st:"teen uni work",g:r=>{ const [c,v]=lpV(["รีวิวขนม","สอนวาดรูป","เล่นเกม","แต่งหน้า","ทำอาหารง่าย ๆ","เล่าเรื่องประวัติศาสตร์"]); const p=lpN(lpR(3000,15000));
+   return {v,t:"อยากเป็นครีเอเตอร์สาย"+c,d:"ต้องซื้อไมค์และไฟ "+fmt(p)+" บาท หรือเริ่มจากมือถือที่มี",ch:[
+   lpCh("เริ่มจากมือถือก่อน ทำทุกสัปดาห์","ทำสม่ำเสมอจนมีคนติดตาม เริ่มมีรายได้เล็ก ๆ",3,{inc:6,sk:7,joy:4,hp:-2}),
+   lpCh("ซื้ออุปกรณ์ครบชุดก่อนค่อยเริ่ม","ของพร้อม แต่ทำได้ไม่กี่คลิปก็หมดไฟ",-1,{m:-p,joy:2}),
+   lpCh("ไม่ทำ กลัวคนว่า","ไม่เสียอะไร แต่ก็ไม่ได้ลอง",0,{joy:-2})]}; }},
+ {k:"dorm",st:"uni",g:r=>{ const a=lpN(lpR(2500,4500)), b=lpN(lpR(6500,9500));
+   return {v:0,t:"เลือกที่พักใกล้มหาลัย",d:"หอใน "+fmt(a)+" บาท/เดือน หรือคอนโดใหม่ "+fmt(b)+" บาท/เดือน รายรับเดือนละ "+fmt(r.inc)+" บาท",ch:[
+   lpCh("หอใน แชร์กับเพื่อน","ค่าใช้จ่ายต่ำ ได้เพื่อนเพิ่ม เดินไปเรียนได้",3,{exp:-8,rel:5}),
+   lpCh("คอนโดใหม่ อยู่คนเดียว","สบายแต่ค่าห้องกินเงินเกือบครึ่ง",-2,{exp:18,joy:5}),
+   lpCh("อยู่บ้านญาติ ช่วยงานบ้านแลก","ประหยัดมาก แต่เดินทางไกลหน่อย",2,{exp:-12,hp:-2,rel:3})]}; }},
+ {k:"mlm",st:"uni work family",g:r=>{ const p=lpN(lpR(5000,30000));
+   return {v:0,t:"เพื่อนเก่าชวนทำธุรกิจขายตรง",d:"ลงทุน "+fmt(p)+" บาทซื้อสินค้าสต็อก บอกว่าหาลูกทีมได้รวยเร็ว",ch:[
+   lpCh("ปฏิเสธอย่างสุภาพ","ถ้ารายได้มาจากการหาคนมากกว่าขายของจริง ระวังแชร์ลูกโซ่",3,{sk:4}),
+   lpCh("ลองลงทุนดู","ขายของไม่ออก ของเต็มห้อง และเสียเพื่อนที่ไปชวน",-3,{m:-p,rel:-6,joy:-4},{p:.15,r:"ขายได้บ้างจากญาติ ๆ แต่ก็แค่พอทุน",fx:{m:-p*.2,rel:-2}}),
+   lpCh("ขอดูเอกสารบริษัทและสินค้าก่อน","พบว่าไม่ได้จดทะเบียนขายตรงกับ สคบ. รอดตัวไป",2,{sk:5})]}; }},
+ {k:"intern",st:"uni",g:r=>{ const [c,v]=lpV(["บริษัทเทคโนโลยี","โรงแรมใหญ่","ธนาคาร","โรงพยาบาล","เอเจนซีโฆษณา","สตาร์ทอัพ"]); const a=lpN(lpR(3000,9000));
+   return {v,t:"ได้ฝึกงานที่"+c,d:"ได้เบี้ยเลี้ยงเดือนละ "+fmt(a)+" บาท งานหนักแต่ได้เรียนรู้จริง",ch:[
+   lpCh("ตั้งใจเต็มที่ ขอเรียนรู้งานหลายแผนก","หัวหน้าประทับใจ ชวนให้กลับมาทำงานหลังเรียนจบ",3,{m:a*2,sk:10,hp:-3,rel:4}),
+   lpCh("ทำแค่พอผ่าน","ผ่านการฝึกงาน แต่ไม่ได้อะไรติดตัวมาก",0,{m:a*2,sk:3}),
+   lpCh("ใช้เบี้ยเลี้ยงกินหรูทุกมื้อ","ฝึกงานเสร็จเงินหมดพอดี ไม่เหลือเก็บเลย",-1,{sk:5,joy:4})]}; }},
+ {k:"laptop",st:"uni work",g:r=>{ const P=lpN(lpR(18000,55000));
+   return {v:0,t:"โน้ตบุ๊กเครื่องเก่าพัง",d:"รุ่นที่อยากได้ "+fmt(P)+" บาท ตอนนี้มีเงินออม "+fmt(r.save)+" บาท",ch:[
+   lpCh("ซื้อรุ่นกลาง ๆ พอใช้งานจริง","ทำงานได้ลื่น ไม่ต้องจ่ายเพื่อสเปกที่ไม่ได้ใช้",2,{m:-P*.55,sk:4}),
+   lpCh("ผ่อนรุ่นท็อป 0% 10 เดือน","ได้เครื่องแรง แต่ค่างวดกินเงินทุกเดือน",0,{debt:P,dr:.01,joy:5}),
+   lpCh("ซ่อมเครื่องเดิมก่อน","จ่ายนิดเดียวใช้ต่อได้อีกปี เก็บเงินไว้ซื้อทีหลัง",2,{m:-lpN(P*.08),sk:2})]}; }},
+ {k:"stock1",st:"uni work",once:1,g:r=>{ const a=lpN(Math.max(1000,r.inc*lpR(.2,.5)));
+   return {v:0,t:"เปิดบัญชีลงทุนครั้งแรก",d:"แอปโบรกเกอร์ให้เริ่มลงทุนขั้นต่ำ 1 บาท มีเงินเก็บ "+fmt(r.save)+" บาท",ch:[
+   lpCh("ลงทุนกองทุนดัชนีทุกเดือน (DCA)","เงินค่อย ๆ โต ไม่ต้องจับจังหวะตลาด",3,{inv:a,sk:6,fl:"stock"}),
+   lpCh("ซื้อหุ้นตัวที่คนในกลุ่มแชทบอกว่าจะขึ้น","หุ้นปั่นขึ้นแล้วร่วงหนัก ขาดทุนเกือบครึ่ง",-2,{m:-a*.45,joy:-4,fl:"stock"},{p:.25,r:"ฟลุกได้กำไร แต่ก็เป็นการเสี่ยงโชคมากกว่าลงทุน",fx:{m:a*.3,joy:3}}),
+   lpCh("ศึกษาก่อน 3 เดือนแล้วค่อยเริ่ม","เข้าใจความเสี่ยงก่อนลงเงิน ดีมาก",2,{sk:8,fl:"stock"})]}; }},
+ {k:"paylater",st:"uni work",g:r=>{ const p=lpN(Math.max(1500,r.inc*lpR(.3,.8)));
+   return {v:0,t:"แอปช้อปปิ้งชวนใช้ “ซื้อก่อนจ่ายทีหลัง”",d:"ซื้อของ "+fmt(p)+" บาท แบ่งจ่าย 3 งวด ไม่ต้องมีเงินตอนนี้",ch:[
+   lpCh("ไม่ใช้ ซื้อเมื่อมีเงินจริง","ไม่มีหนี้งอก ใช้เงินเท่าที่มี",2,{sk:3}),
+   lpCh("ใช้ ผ่อนแค่ 3 งวดเอง","จ่ายช้าไป 1 งวด โดนค่าปรับและดอกเบี้ยสูง",-2,{debt:p*1.15,dr:.25,joy:3}),
+   lpCh("ใช้ แต่ตั้งเตือนจ่ายตรงเวลา","ไม่เสียดอก แต่ทำให้ซื้อของง่ายจนเผลอซื้อเพิ่ม",0,{m:-p,joy:3})]}; }},
+ {k:"firstpay",st:"work",once:1,ok:r=>r.age<30,g:r=>({v:0,t:"เงินเดือนเดือนแรกเข้าบัญชี!",d:"ได้ "+fmt(r.inc)+" บาท ครั้งแรกในชีวิต จะแบ่งยังไงดี",ch:[
+   lpCh("แบ่ง 6 กระปุกทันที + ให้พ่อแม่ส่วนหนึ่ง","เริ่มต้นชีวิตทำงานแบบมีระบบ พ่อแม่ภูมิใจมาก",3,{m:r.inc*.3,save:r.inc*.3,rel:10,joy:4}),
+   lpCh("ฉลองใหญ่ ซื้อของที่อยากได้มานาน","มีความสุขสุด ๆ แต่สิ้นเดือนเงินไม่พอใช้",-1,{m:-r.inc*.4,joy:8}),
+   lpCh("ออมให้หมดเลย ไม่ใช้สักบาท","เงินเก็บโต แต่เครียดจนไม่มีความสุข",0,{save:r.inc*.4,joy:-4})]})},
+ {k:"sso",st:"work family",g:r=>({v:0,t:"ประกันสังคมหักเงินเดือนทุกเดือน",d:"ถูกหักเดือนละไม่เกิน 750 บาท เพื่อนบอกว่าเสียเงินเปล่า",ch:[
+   lpCh("ศึกษาสิทธิ์ แล้วใช้ให้คุ้ม","ได้ตรวจสุขภาพฟรีและทำฟันปีละ 900 บาท ยังได้บำนาญตอนแก่ด้วย",3,{m:900,hp:5,sk:4}),
+   lpCh("ไม่สนใจ ปล่อยไป","เสียสิทธิ์ที่ควรได้ไปเยอะเลย",-1,{}),
+   lpCh("ลาออกไปทำฟรีแลนซ์ไม่ต้องโดนหัก","อิสระขึ้น แต่ต้องจัดการประกันและเงินเกษียณเองทั้งหมด",0,{inc:-5,joy:5})]})},
+ {k:"baby",st:"family",ok:r=>!r.flags.kid,g:r=>{ const p=lpN(lpR(30000,90000));
+   return {v:0,t:"กำลังจะมีลูกคนแรก",d:"ค่าคลอดและของใช้เด็ก "+fmt(p)+" บาท ค่าใช้จ่ายรายเดือนจะเพิ่มขึ้นด้วย มีเงินออม "+fmt(r.save)+" บาท",ch:[
+   lpCh("ใช้สิทธิ์ประกันสังคม + เตรียมงบ","เบิกค่าคลอดและเงินสงเคราะห์บุตรได้ ใช้เงินน้อยลงมาก",3,{m:-p*.4,expAdd:lpN(r.inc*.12),rel:12,joy:8,fl:"kid"}),
+   lpCh("คลอดโรงพยาบาลเอกชนหรู","สบายใจ แต่เงินเก็บหายไปก้อนใหญ่",0,{m:-p*1.5,expAdd:lpN(r.inc*.15),rel:12,joy:8,fl:"kid"}),
+   lpCh("ซื้อของใช้เด็กครบทุกอย่างก่อนคลอด","ของล้นบ้าน ใช้จริงไม่ถึงครึ่ง",-1,{m:-p*1.2,expAdd:lpN(r.inc*.12),rel:10,joy:6,fl:"kid"})]}; }},
+ {k:"school",st:"family",ok:r=>!!r.flags.kid,g:r=>{ const a=lpN(lpR(3000,15000)), b=lpN(lpR(40000,150000));
+   return {v:0,t:"ลูกถึงวัยเข้าโรงเรียน",d:"โรงเรียนรัฐเทอมละ "+fmt(a)+" บาท หรือโรงเรียนนานาชาติเทอมละ "+fmt(b)+" บาท",ch:[
+   lpCh("โรงเรียนรัฐที่ดีใกล้บ้าน + เวลาสอนการบ้านเอง","ลูกเรียนดี มีความสุข และเงินออมยังโตต่อได้",3,{expAdd:lpN(a/6),rel:8}),
+   lpCh("นานาชาติ เพื่ออนาคตลูก","ค่าเทอมสูงมาก ต้องตัดเงินออมเกษียณ",-1,{expAdd:lpN(b/6),rel:4,joy:-3}),
+   lpCh("โรงเรียนเอกชนกลาง ๆ","ค่าใช้จ่ายพอรับได้",1,{expAdd:lpN((a+b)/16),rel:6})]}; }},
+ {k:"earlyret",st:"pre",g:r=>({v:0,t:"บริษัทเปิดโครงการเกษียณก่อนกำหนด",d:"ได้เงินชดเชย "+fmt(lpN(r.inc*10))+" บาท ถ้าออกตอนนี้ มีเงินลงทุน "+fmt(r.inv)+" บาท",ch:[
+   lpCh("รับเงิน แล้วลงทุนต่อ + ทำงานอิสระเล็ก ๆ","ได้เงินก้อนและมีรายได้ต่อ ชีวิตยืดหยุ่นขึ้น",2,{m:r.inc*10,inv:r.inc*8,inc:-55,joy:8}),
+   lpCh("ทำงานต่อจนครบ 60","รายได้มั่นคง เงินเกษียณสะสมต่อเนื่อง",1,{sk:3}),
+   lpCh("รับเงินไปเปิดร้านอาหารทันที","ไม่มีประสบการณ์ ร้านเจ๊งใน 1 ปี",-2,{inc:-60,joy:-6},{p:.3,r:"โชคดีร้านไปได้ดี แต่เหนื่อยมาก",fx:{m:r.inc*6,inc:-30,hp:-6}})]})},
+ {k:"kidsuni",st:"pre",ok:r=>!!r.flags.kid,g:r=>{ const p=lpN(lpR(80000,400000));
+   return {v:0,t:"ลูกสอบติดมหาลัย",d:"ค่าเทอมรวม 4 ปีประมาณ "+fmt(p)+" บาท มีเงินออม "+fmt(r.save)+" บาท",ch:[
+   lpCh("ให้ลูกกู้ กยศ. ส่วนหนึ่ง แล้วช่วยค่ากิน","ลูกได้เรียนรู้ความรับผิดชอบ เงินเกษียณพ่อแม่ไม่สะดุด",2,{m:-p*.3,rel:4}),
+   lpCh("จ่ายให้ทั้งหมดจากเงินเกษียณ","ลูกสบาย แต่เงินเกษียณหายไปก้อนใหญ่",0,{m:-p,rel:8}),
+   lpCh("กู้เงินมาจ่ายค่าเทอม","ได้เรียนแต่มีหนี้ก้อนใหญ่ช่วงใกล้เกษียณ",-2,{debt:p,dr:.08,rel:6})]}; }},
+ {k:"oldpay",st:"old",once:1,g:r=>({v:0,t:"ลงทะเบียนเบี้ยยังชีพผู้สูงอายุ",d:"รัฐจ่ายเดือนละ 600–1,000 บาท ตามช่วงอายุ ต้องไปลงทะเบียนที่เขตหรือ อบต.",ch:[
+   lpCh("ไปลงทะเบียนให้เรียบร้อย","ได้เงินเพิ่มทุกเดือนตลอดชีวิต",3,{incAdd:r.age>=90?1000:r.age>=80?800:r.age>=70?700:600,sk:2}),
+   lpCh("ไม่ไป ยุ่งยาก","พลาดเงินที่เป็นสิทธิ์ของเราเอง",-2,{})]})},
+ {k:"will",st:"pre old",once:1,g:r=>({v:0,t:"ลูกหลานถามเรื่องพินัยกรรม",d:"มีทรัพย์สินรวม "+fmt(lpNW(r))+" บาท ยังไม่ได้เขียนพินัยกรรม",ch:[
+   lpCh("เขียนพินัยกรรมให้ชัด มีพยาน 2 คน","ครอบครัวไม่ต้องทะเลาะกันภายหลัง ทุกคนสบายใจ",3,{m:-2000,rel:8,joy:4}),
+   lpCh("ยังไม่ต้อง ค่อยว่ากัน","ไม่เสียอะไรตอนนี้ แต่อาจเกิดปัญหาครอบครัวในอนาคต",-1,{rel:-3}),
+   lpCh("ยกทรัพย์สินให้ลูกทั้งหมดตอนนี้เลย","ลูกดีใจ แต่เราไม่มีเงินพอใช้ยามแก่",-2,{m:-r.save*.6,rel:5,joy:-4})]})},
+ {k:"grand",st:"old",g:r=>{ const a=lpN(lpR(2000,6000));
+   return {v:0,t:"ลูกขอให้ช่วยเลี้ยงหลาน",d:"ลูกเสนอให้ค่าดูแลเดือนละ "+fmt(a)+" บาท",ch:[
+   lpCh("ช่วยเลี้ยง และเก็บเงินที่ได้ไว้ให้หลาน","ได้ใกล้ชิดหลาน มีความสุข และมีเงินเก็บให้หลานด้วย",2,{incAdd:a,rel:12,joy:8,hp:-3}),
+   lpCh("ช่วยเลี้ยงแบบไม่รับเงิน","ครอบครัวอบอุ่น แต่เหนื่อยหน่อย",1,{rel:12,joy:6,hp:-4}),
+   lpCh("ปฏิเสธ อยากพักผ่อน","ได้พัก แต่ลูกต้องจ้างพี่เลี้ยงแพง",0,{rel:-5,hp:3})]}; }},
+ {k:"club",st:"old",g:r=>({v:0,t:"ชมรมผู้สูงอายุชวนเข้าร่วม",d:"มีรำไม้พลอง ร้องเพลง และสอนใช้มือถือ ค่าสมาชิกปีละ 200 บาท",ch:[
+   lpCh("เข้าร่วมทุกสัปดาห์","แข็งแรงขึ้น มีเพื่อนใหม่ แถมรู้ทันมิจฉาชีพทางมือถือ",3,{m:-200,hp:8,joy:8,rel:8,sk:4}),
+   lpCh("อยู่บ้านดูทีวีดีกว่า","สบาย แต่เหงาและร่างกายอ่อนแอลง",-1,{hp:-4,joy:-4})]})}
 ];
 
 function lpGen(r){
   const st=lStage(r.age).k, recent=new Set(r.used.slice(-10).map(x=>x.split(":")[0]));
-  let T=LPT.filter(t=>t.st.split(" ").includes(st)&&!recent.has(t.k)&&(!t.ok||t.ok(r)));
-  if(!T.length) T=LPT.filter(t=>t.st.split(" ").includes(st)&&(!t.ok||t.ok(r)));
+  const fits=t=>t.st.split(" ").includes(st)&&(!t.ok||t.ok(r))&&!(t.once&&r.used.some(x=>x.split(":")[0]===t.k));
+  let T=LPT.filter(t=>fits(t)&&!recent.has(t.k));
+  if(!T.length) T=LPT.filter(fits);
   const urgent=T.filter(t=>t.pri); if(urgent.length&&Math.random()<.5) T=urgent;
   let ev=null;
   for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)) break; }
   return ev;
 }
 
-/* ---------- Claude writes a brand-new event ---------- */
-let SAMPLE, lpCool=0, lpPre=null;
+/* ---------- Claude writes brand-new events, 3 at a time, kept ready in r.q ---------- */
+let SAMPLE, lpCool=0, lpFillP=null;
 async function getSample(){
   if(SAMPLE!==undefined) return SAMPLE;
   try{ SAMPLE = window.claude&&typeof window.claude.use==="function" ? await withTimeout(window.claude.use("sample"),11000) : null; }catch(e){ SAMPLE=null; }
   return SAMPLE;
 }
-function lpPrompt(r,ahead){
-  const st=lStage(r.age+ (ahead?.5:0)), age=r.age+(ahead?.5:0);
-  return `You write the next event of "WAWA Pha Aom", a Thai personal-finance life simulation game played by Thai people of every age, including primary-school children. Reply with JSON only, no prose.
-
-Player now: age ${age} (life stage: ${st.n}), hometown ${r.prov}, family: ${r.fam}, personality: ${r.trait}, role: ${r.job}, dream: ${r.dream?r.dream.n:"-"}.
-Money in Thai baht: monthly income ${Math.round(r.inc)}, monthly living cost ${Math.round(r.exp)}, cash ${Math.round(r.cash)}, savings ${Math.round(r.save)}, investments ${Math.round(r.inv)}, unsecured debt ${Math.round(r.debt)} at ${Math.round(r.dr*100)}% a year, home/car loan ${Math.round(r.mort)} (paying ${Math.round(r.mpay/6)} a month). Health insurance: ${r.ins?"yes":"no"}. Provident fund: ${r.pvd?"yes":"no"}.
+const LIDEA={
+  kid:"pocket money, school bank, chores for pay, school trips, friends' birthdays, school fairs, toys and mobile games, piggy bank goals, honesty with found money, helping family",
+  teen:"bigger allowance, own bank account and PromptPay at 15, mobile games and gacha, TCAS university exam fees, tutoring, concerts, end-of-M.6 trip, motorbike and driving licence, first part-time job, becoming a content creator, online scams, peer pressure spending, paid homework (ethics)",
+  uni:"dorm or condo rent, student loan (กยศ.), internships, laptop, Pay Later apps, first investment account, MLM/pyramid recruiting, part-time and freelance work, graduation costs, first credit card offers",
+  work:"first salary, social security (ประกันสังคม) benefits, provident fund, first tax filing and deductions, credit card debt, car loan, renting vs buying, side hustles, job offers and raises, wedding costs, helping parents, health insurance, scams via phone",
+  family:"childbirth costs and child allowance, school fees, home loan refinancing, life insurance, tax deductions (SSF/RMF, insurance), career change, family business, caring for aging parents, layoffs, emergency fund, investing for kids",
+  pre:"retirement planning, early retirement offers, children going to university, paying off the mortgage early, health check-ups, RMF and pension, lending to relatives, guarantor requests, inheritance and wills",
+  old:"pension and social security pension, elderly allowance (เบี้ยยังชีพผู้สูงอายุ 600-1,000 baht), wills, grandchildren, elder clubs, health costs, scams targeting older people, renting out a house, part-time work after retirement"};
+function lpState(r){
+  return `Player now: age ${lpAge(r.age)} (life stage: ${lStage(r.age).n}), hometown ${r.prov}, family: ${r.fam}, personality: ${r.trait}, role: ${r.job}, dream: ${r.dream?r.dream.n+" (needs "+Math.round(r.dream.c)+" baht)":"-"}, nickname earned so far: ${r.title||"-"}.
+Money in Thai baht RIGHT NOW: monthly income ${Math.round(r.inc)}, monthly living cost ${Math.round(r.exp)}, cash ${Math.round(r.cash)}, savings ${Math.round(r.save)}, investments ${Math.round(r.inv)}, unsecured debt ${Math.round(r.debt)} at ${Math.round(r.dr*100)}% a year, home/car loan ${Math.round(r.mort)} (paying ${Math.round(r.mpay/6)} a month). Money they can spend without borrowing: ${Math.round(r.cash+r.save)}. Health insurance: ${r.ins?"yes":"no"}. Provident fund: ${r.pvd?"yes":"no"}.
 Scores out of 100: health ${Math.round(r.hp)}, happiness ${Math.round(r.joy)}, skill ${Math.round(r.sk)}, relationships ${Math.round(r.rel)}.
-Events already lived (never repeat or closely resemble any of them): ${r.titles.slice(-25).join(" | ")||"none"}.
+Recent choices: ${r.log.slice(-4).map(x=>x.t+" → "+x.c).join(" | ")||"none yet"}.`;
+}
+const LP_SHAPE=`{"title":"<= 40 Thai characters","story":"<= 150 Thai characters","choices":[{"label":"<= 48 Thai characters","result":"<= 150 Thai characters: what happened and why","wise":-3..3,"money":integer baht gained (+) or spent (-) once,"income_pct":-40..40,"cost_pct":-20..20,"debt":integer new debt >= 0,"save":integer moved from cash into savings,"invest":integer moved from cash into investments,"health":-25..25,"happy":-25..25,"skill":-15..15,"relation":-20..20,"insurance":true or false,"chance":null or {"p":0.1..0.9,"result":"<= 150 Thai characters","money":integer,"health":integer,"happy":integer,"debt":integer}}],"lesson":"<= 90 Thai characters"}`;
+function lpPrompt(r,n){
+  const st=lStage(r.age), seen=r.titles.slice(-30).concat((r.q||[]).map(e=>e.t));
+  return `You write the next events of "WAWA Pha Aom", a Thai personal-finance life simulation game played by Thai people of every age, including primary-school children. Reply with JSON only, no prose.
 
-Write ONE new, specific, realistic event that fits this exact person, age and situation in Thailand today. Rotate themes: work and career, family, health, spending temptation, saving, investing, debt, taxes and tax deductions, Thai law (contracts, guarantors, labor rights, consumer rights, illegal lending), scams, opportunities, community, dreams. Surprise the player; avoid the obvious.${st.k==="kid"?" The player is a child: use pocket money, school, friends and family, never loans, jobs or taxes.":st.k==="teen"?" The player is a teenager in school.":""}
-Write all text in simple, warm Thai that a 10-year-old understands. Give 2 to 4 choices. Choices must be genuinely different; not every good choice is the cautious one. Results teach one money lesson and state concrete Thai facts correctly. Amounts must fit this person's income.
+${lpState(r)}
+Events already lived or planned (never repeat or closely resemble any of them): ${seen.join(" | ")||"none"}.
 
-JSON shape:
-{"title":"<= 40 Thai characters","story":"<= 150 Thai characters","choices":[{"label":"<= 48 Thai characters","result":"<= 150 Thai characters: what happened and why","wise":-3..3,"money":integer baht gained (+) or spent (-) once,"income_pct":-40..40,"cost_pct":-20..20,"debt":integer new debt >= 0,"save":integer moved from cash into savings,"invest":integer moved from cash into investments,"health":-25..25,"happy":-25..25,"skill":-15..15,"relation":-20..20,"insurance":true or false,"chance":null or {"p":0.1..0.9,"result":"<= 150 Thai characters","money":integer,"health":integer,"happy":integer,"debt":integer}}],"lesson":"<= 90 Thai characters"}`;
+Write ${n} new, specific, realistic events that would truly happen to a Thai person of exactly this age in the next few months, in the order they happen. Each must be about a different theme. Ideas that fit this age (pick fresh ones, invent others in the same spirit): ${LIDEA[st.k]}. Also consider Thai law, consumer rights, tax and deductions, scams, opportunities, community and the dream.${st.k==="kid"?" The player is a child: use pocket money, school, friends and family, never loans, jobs or taxes.":st.k==="teen"?" The player is a teenager in school.":""}
+Money must match this person exactly: base every amount on their real cash, savings and income above, and mention their actual savings or cash in the story when money matters ("you have X baht saved"). A choice that costs more than they can spend without borrowing must say in its label that it needs a loan, installments or help from family, and put that amount in "debt". Never invent money they do not have.
+Write all text in simple, warm Thai that a 10-year-old understands. Give 2 to 4 choices. Choices must be genuinely different; not every good choice is the cautious one. Results teach one money lesson and state concrete Thai facts correctly.
+
+JSON shape: {"events":[EVENT, ...]} where EVENT is
+${LP_SHAPE}`;
+}
+const lpS=(x,n)=>String(x==null?"":x).replace(/\s+/g," ").trim().slice(0,n);
+function lpChoiceFromAI(c,r){
+  if(!c||typeof c!=="object") return null; const l=lpS(c.label,70); if(!l) return null;
+  const I=Math.max(r.inc,3000), cap=(x,a,b)=>Math.round(lpC(x,a,b)), liq=Math.max(lpLiq(r),0);
+  const fx={m:cap(c.money,-Math.max(I*6,liq*1.1),I*24),inc:cap(c.income_pct,-40,40),exp:cap(c.cost_pct,-20,20),debt:cap(c.debt,0,I*80),save:cap(c.save,-I*24,I*24),inv:cap(c.invest,-I*24,I*24),
+    hp:cap(c.health,-25,25),joy:cap(c.happy,-25,25),sk:cap(c.skill,-15,15),rel:cap(c.relation,-20,20)};
+  if(c.insurance===true) fx.ins=1;
+  let risk=null; const k=c.chance;
+  if(k&&typeof k==="object"&&+k.p>0&&+k.p<1) risk={p:lpC(k.p,.05,.95),r:lpS(k.result,220),fx:{m:cap(k.money,-I*30,I*24),hp:cap(k.health,-25,25),joy:cap(k.happy,-25,25),debt:cap(k.debt,0,I*80)}};
+  return lpCh(l,lpS(c.result,220)||"ผลลัพธ์จากการตัดสินใจของคุณ",cap(c.wise,-3,3),fx,risk);
 }
 function lpFromAI(o,r){
   if(!o||typeof o!=="object"||!Array.isArray(o.choices)) return null;
-  const s=(x,n)=>String(x==null?"":x).replace(/\s+/g," ").trim().slice(0,n);
-  const I=Math.max(r.inc,3000), cap=(x,a,b)=>Math.round(lpC(x,a,b));
-  const t=s(o.title,60), d=s(o.story,220); if(!t||!d) return null;
-  if(r.titles.some(x=>x===t)) return null;
-  const ch=o.choices.slice(0,4).map(c=>{ if(!c||typeof c!=="object") return null; const l=s(c.label,70); if(!l) return null;
-    const fx={m:cap(c.money,-I*30,I*24),inc:cap(c.income_pct,-40,40),exp:cap(c.cost_pct,-20,20),debt:cap(c.debt,0,I*80),save:cap(c.save,-I*24,I*24),inv:cap(c.invest,-I*24,I*24),
-      hp:cap(c.health,-25,25),joy:cap(c.happy,-25,25),sk:cap(c.skill,-15,15),rel:cap(c.relation,-20,20)};
-    if(c.insurance===true) fx.ins=1;
-    let risk=null; const k=c.chance;
-    if(k&&typeof k==="object"&&+k.p>0&&+k.p<1) risk={p:lpC(k.p,.05,.95),r:s(k.result,220),fx:{m:cap(k.money,-I*30,I*24),hp:cap(k.health,-25,25),joy:cap(k.happy,-25,25),debt:cap(k.debt,0,I*80)}};
-    return lpCh(l,s(c.result,220)||"ผลลัพธ์จากการตัดสินใจของคุณ",cap(c.wise,-3,3),fx,risk); }).filter(Boolean);
+  const t=lpS(o.title,60), d=lpS(o.story,220); if(!t||!d) return null;
+  if(r.titles.includes(t)) return null;
+  const ch=o.choices.slice(0,4).map(c=>lpChoiceFromAI(c,r)).filter(Boolean);
   if(ch.length<2) return null;
-  return {t,d,ch,lesson:s(o.lesson,140),k:"ai:"+t,src:"ai"};
+  return {t,d,ch,lesson:lpS(o.lesson,140),k:"ai:"+t,src:"ai",st:lStage(r.age).k,inc:Math.round(r.inc)};
 }
-async function lpAI(r,ahead){
-  if(!r.ai||Date.now()<lpCool) return null;
+async function lpAsk(prompt,ms){
   const sm=await getSample(); if(!sm) return null;
-  const prompt=lpPrompt(r,ahead);
   try{
-    let o;
-    if(typeof sm.json==="function") o=await withTimeout(sm.json(prompt,{modelTier:"quick"}),40000);
-    else { const a=await withTimeout(sm(prompt,{modelTier:"quick"}),40000); const m=String(a&&a.text||"").match(/\{[\s\S]*\}/); o=m?JSON.parse(m[0]):null; }
-    return lpFromAI(o,r);
+    if(typeof sm.json==="function") return await withTimeout(sm.json(prompt,{modelTier:"quick"}),ms);
+    const a=await withTimeout(sm(prompt,{modelTier:"quick"}),ms); const m=String(a&&a.text||"").match(/\{[\s\S]*\}/); return m?JSON.parse(m[0]):null;
   }catch(e){
     const c=e&&e.code;
-    if(c==="not_granted"){ r.ai=false; saveState(); toast("ไม่ได้อนุญาตให้ AI ช่วยคิด ใช้เหตุการณ์สุ่มแทน"); }
+    if(c==="not_granted"){ const r=S.life.run; if(r){ r.ai=false; r.q=[]; } S.life.ai=false; saveState(); toast("ไม่ได้อนุญาตให้ AI ช่วยคิด ใช้เหตุการณ์สุ่มแทน"); }
     else if(c==="rate_limited") lpCool=Date.now()+90000;
     else lpCool=Date.now()+20000;
     return null;
   }
 }
+/* keep 2-3 events ready: one call asks for 3 */
+function lpFill(r){
+  if(!r||r.over||!r.ai||!SAMPLE||Date.now()<lpCool) return null;
+  if(lpFillP&&lpFillP.id===r.id) return lpFillP.p;
+  if((r.q||[]).length>=2) return null;
+  const n=3, p=(async()=>{
+    const o=await lpAsk(lpPrompt(r,n),45000);
+    if(S.life.run!==r) return;
+    const L=o&&Array.isArray(o.events)?o.events:o&&o.choices?[o]:[];
+    L.forEach(x=>{ const ev=lpFromAI(x,r); if(ev&&!r.q.some(e=>e.t===ev.t)&&r.q.length<5) r.q.push(ev); });
+    saveState();
+  })().catch(()=>{}).finally(()=>{ if(lpFillP&&lpFillP.p===p) lpFillP=null; });
+  lpFillP={id:r.id,p}; return p;
+}
+function lpTake(r){
+  const k=lStage(r.age).k;
+  while(r.q&&r.q.length){ const ev=r.q.shift(), x=r.inc/Math.max(1,ev.inc);
+    if(ev.st===k&&x>=.4&&x<=2.5&&!r.titles.includes(ev.t)) return ev; }
+  return null;
+}
 async function lpGetEvent(r){
+  if(!Array.isArray(r.q)) r.q=[];
+  const urgent=LPT.some(t=>t.pri&&t.st.split(" ").includes(lStage(r.age).k)&&(!t.ok||t.ok(r)));
   let ev=null;
-  if(lpPre&&lpPre.id===r.id&&lpPre.turn===r.turn){ try{ ev=await lpPre.p; }catch(e){ ev=null; } }
-  lpPre=null;
-  if(ev&&r.titles.includes(ev.t)) ev=null;
-  if(!ev) ev=await lpAI(r,false);
+  /* new templates for this age keep showing up too, so lives with AI still meet them */
+  if(!(urgent&&Math.random()<.4)&&!(r.q.length&&Math.random()<.18)){
+    ev=lpTake(r);
+    if(!ev&&r.ai&&SAMPLE&&Date.now()>=lpCool){ const p=lpFill(r); if(p){ await Promise.race([p,new Promise(z=>setTimeout(z,6500))]); if(S.life.run!==r) return null; ev=lpTake(r); } }
+  }
   if(!ev) ev=lpGen(r);
-  r.used.push(ev.k); if(r.used.length>300) r.used=r.used.slice(-300);
-  r.titles.push(ev.t); if(r.titles.length>40) r.titles=r.titles.slice(-40);
+  r.used.push(ev.k); if(r.used.length>400) r.used=r.used.slice(-400);
+  r.titles.push(ev.t); if(r.titles.length>60) r.titles=r.titles.slice(-60);
+  lpFill(r);
   return ev;
+}
+/* the player writes their own choice; Claude says what happens */
+async function lpOwn(r,ev,text){
+  const o=await lpAsk(`You judge a choice in "WAWA Pha Aom", a Thai personal-finance life simulation for all ages including children. Reply with JSON only.
+
+${lpState(r)}
+Event: ${ev.t} — ${ev.d}
+The player wrote their own choice: "${text}"
+
+Decide realistically what happens in Thailand, fair to this person's real money (they cannot spend money they do not have without borrowing; put any borrowing in "debt"). Reward creative, honest, smart ideas; illegal, unsafe or dishonest ideas have bad results. If the text is not a real choice for this event, give a neutral result that says so kindly. Write "result" in simple warm Thai a 10-year-old understands.
+
+JSON shape: one choice object
+{"label":"<= 48 Thai characters: the choice in short","result":"<= 150 Thai characters","wise":-3..3,"money":integer,"income_pct":-40..40,"cost_pct":-20..20,"debt":integer >= 0,"save":integer,"invest":integer,"health":-25..25,"happy":-25..25,"skill":-15..15,"relation":-20..20,"insurance":true or false,"chance":null or {"p":0.1..0.9,"result":"<= 150 Thai characters","money":integer,"health":integer,"happy":integer,"debt":integer}}`,30000);
+  const c=o&&lpChoiceFromAI(Object.assign({},o,{label:o.label||text}),r);
+  if(c) c.l=lpS(text,70);
+  return c;
 }
 
 /* ---------- apply a choice ---------- */
@@ -2682,12 +2943,13 @@ function lpApply(r,c){
   if(fx.inc) r.inc*=1+fx.inc/100;
   if(fx.exp) r.exp*=1+fx.exp/100;
   ["hp","joy","sk","rel"].forEach(k=>{ if(fx[k]) r[k]+=fx[k]; });
-  if(fx.ins) r.ins=1; if(fx.pvd) r.pvd=1; if(fx.car) r.flags.car=1; if(fx.home) r.flags.home=1;
+  if(fx.incAdd) r.inc+=fx.incAdd; if(fx.expAdd) r.exp+=fx.expAdd;
+  if(fx.ins) r.ins=1; if(fx.pvd) r.pvd=1; if(fx.car) r.flags.car=1; if(fx.home) r.flags.home=1; if(fx.fl) r.flags[fx.fl]=1;
   lpCover(r); lpClamp(r);
   if(r.rebound&&r.inv>0){ r.inv=Math.round(r.inv*(1+r.rebound/100)); r.rebound=0; }
   const w=lpC(c.w,-3,3); r.wise+=w; r.picks++; if(w>0) r.good++;
   const nw=lpNW(r), yr=Math.max(1,r.exp*12);
-  const pts=Math.max(0,10+w*8+Math.round(lpC(nw/yr,-5,30))+Math.round((r.hp+r.joy+r.rel)/30));
+  const f=lpC((r.lmo||6)/6,.15,1), pts=Math.max(0,10+w*8+Math.round((lpC(nw/yr,-5,30)+(r.hp+r.joy+r.rel)/30)*f));
   r.score+=pts;
   return {txt,pts,luck,w};
 }
@@ -2698,13 +2960,25 @@ function lpStats(r){
   return `<div class="simst"><div><span>เงินสด</span><b>${fmt(r.cash)}</b></div><div><span>เงินออม</span><b>${fmt(r.save)}</b></div><div><span>ลงทุน</span><b>${fmt(r.inv)}</b></div><div class="${r.debt+r.mort>0?"neg":""}"><span>หนี้</span><b>${fmt(r.debt+r.mort)}</b></div></div>
   <div class="lpbars">${lpBar("สุขภาพ",r.hp)}${lpBar("ความสุข",r.joy)}${lpBar("ทักษะ",r.sk)}${lpBar("ครอบครัว/เพื่อน",r.rel)}</div>`;
 }
-const lpHead=r=>`<div><p class="xs b mute">อายุ ${lpAge(r.age)} ปี · ${lStage(r.age).n}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><p class="lpsc"><b>${fmt(r.total+r.score)}</b> คะแนน <span class="xs mute">· ตาที่ ${r.turn+1}</span></p></div>`;
+const lpHead=r=>`<div><p class="xs b mute">อายุ ${lpAge(r.age)} · ${lStage(r.age).n}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><p class="lpsc"><b>${fmt(r.total+r.score)}</b> คะแนน <span class="xs mute">· เหตุการณ์ที่ ${r.turn+1}</span></p></div>`;
 function lpDelta(a,b){
   a=Object.assign({},a,{debt:a.debt+(a.mort||0)}); b=Object.assign({},b,{debt:b.debt+(b.mort||0)});
-  const D=[["เงินสด","cash"],["ออม","save"],["ลงทุน","inv"],["หนี้","debt"],["รายได้/เดือน","inc"],["สุขภาพ","hp"],["ความสุข","joy"],["ทักษะ","sk"],["ครอบครัว/เพื่อน","rel"]];
-  return D.map(([n,k])=>{ const d=Math.round(b[k]-a[k]); if(!d||(Math.abs(d)<1)) return ""; const good=k==="debt"?d<0:d>0; const money=["cash","save","inv","debt","inc"].includes(k);
+  const D=[["เงินสด","cash"],["ออม","save"],["ลงทุน","inv"],["หนี้","debt"],["รายได้/เดือน","inc"],["รายจ่าย/เดือน","exp"],["สุขภาพ","hp"],["ความสุข","joy"],["ทักษะ","sk"],["ครอบครัว/เพื่อน","rel"]];
+  return D.map(([n,k])=>{ const d=Math.round(b[k]-a[k]); if(!d||(Math.abs(d)<1)) return ""; const good=k==="debt"||k==="exp"?d<0:d>0; const money=["cash","save","inv","debt","inc","exp"].includes(k);
     return `<span class="${good?"up":"dn"}">${n} ${d>0?"+":"−"}${money?fmt(Math.abs(d)):Math.abs(d)}</span>`; }).join("");
 }
+/* what a choice does to money, shown under its label so the cost is clear before choosing */
+function lpCost(c){
+  const f=c.fx||{}, o=[], N=x=>fmt(Math.abs(Math.round(x)));
+  if(f.m<0) o.push(["dn","จ่าย "+N(f.m)]); if(f.m>0&&!(f.save>=f.m||f.inv>=f.m)) o.push(["up","ได้ "+N(f.m)]);
+  if(f.save>0) o.push(["up","ออม "+N(f.save)]); if(f.inv>0) o.push(["up","ลงทุน "+N(f.inv)]); if(f.inv<0) o.push(["dn","ขายลงทุน "+N(f.inv)]);
+  if(f.debt>0) o.push(["dn","กู้/ผ่อน "+N(f.debt)]); if(f.loan) o.push(["dn","ผ่อน "+N(f.loan.a)]); if(f.payDebt) o.push(["up","โปะหนี้ "+N(f.payDebt)]);
+  if(f.inc) o.push([f.inc>0?"up":"dn","รายได้ "+(f.inc>0?"+":"−")+Math.abs(f.inc)+"%"]); if(f.incAdd) o.push(["up","รายได้ +"+N(f.incAdd)+"/เดือน"]);
+  if(f.exp) o.push([f.exp<0?"up":"dn","ค่าใช้จ่าย "+(f.exp>0?"+":"−")+Math.abs(f.exp)+"%"]); if(f.expAdd) o.push(["dn","ค่าใช้จ่าย +"+N(f.expAdd)+"/เดือน"]);
+  if(c.risk) o.push(["","มีลุ้น"]);
+  return o.length?`<span class="lpcost">${o.map(([k,t])=>`<i class="${k}">${t}</i>`).join("")}</span>`:"";
+}
+const lpHero=r=>`<div class="lphero">${lpAvatar(r,70)}<div class="mid"><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">${esc(r.job)} · ${esc(LTIER[lpTier(r)][2])}</p></div><button class="btn soft sm" id="lpGrow" type="button">📈 พัฒนาการ</button></div>`;
 let lpTok=0;
 async function lpTurn(){
   const r=S.life.run; if(!r) return;
@@ -2713,47 +2987,114 @@ async function lpTurn(){
   if(r.needTick){
     r.needTick=false; r.notes=lpTick(r); r.notes.push(...lpMilestones(r));
     const o=lpOver(r); if(o){ r.over=o; saveState(); lpEnd(r); return; }
-    lpBest(r);
+    lpBest(r); saveState();
   }
+  if(r.ai&&SAMPLE===undefined) await getSample();
+  if(tok!==lpTok||S.life.run!==r) return;
+  lpFill(r);
+  if(r.bday){ lpBirthday(r); return; }
   if(!r.ev){
-    sheet(lpHead(r),`<div class="lpload">${wawa("think",96)}<p class="b" style="margin-top:8px">วาวากำลังคิดเรื่องราวใหม่ให้คุณ…</p><p class="xs mute">${r.ai&&SAMPLE?"AI กำลังสร้างเหตุการณ์ที่ไม่ซ้ำใคร":"กำลังสุ่มเหตุการณ์ใหม่"}</p></div>`);
+    if(!r.q.length&&r.ai&&SAMPLE) sheet(lpHead(r),`<div class="lpload">${lpAvatar(r,96)}<p class="b" style="margin-top:8px">วาวากำลังคิดเรื่องราวใหม่ให้คุณ…</p><p class="xs mute">AI กำลังสร้างเหตุการณ์ล่วงหน้า 3 เรื่อง ครั้งต่อไปจะเร็วขึ้น</p></div>`);
     const ev=await lpGetEvent(r);
-    if(S.life.run!==r) return;
+    if(!ev||S.life.run!==r) return;
     if(!r.ev) r.ev=ev;
     saveState();
     if(tok!==lpTok||!$("modal").classList.contains("on")) return;
   }
   lpShow(r);
 }
+/* a birthday: how this person changed over the year */
+function lpBirthday(r){
+  const b=r.bday, p=b.prev, c=b.cur;
+  const row=(n,k,money)=>{ if(!p) return ""; const d=c[k]-p[k], cls=d>0?"up":d<0?"dn":""; return `<div class="kv"><span>${n}</span><b>${money?fmt(c[k]):c[k]} <span class="lpdl ${cls}">${d>0?"▲":d<0?"▼":"="} ${money?fmt(Math.abs(d)):Math.abs(d)}</span></b></div>`; };
+  sheet(`<h2>สุขสันต์วันเกิด ${b.a} ปี!</h2>`,`<div style="text-align:center">${lpAvatar(r,120).replace('class="masc lpav"','class="masc lpav" style="margin:0 auto"')}
+    <p class="xs b mute">ฉายาปีนี้</p><h3 style="margin-top:2px">${esc(c.t)}</h3>${b.t0&&b.t0!==c.t?`<p class="xs mute">จากเดิม "${esc(b.t0)}"</p>`:""}</div>
+    <div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">1 ปีที่ผ่านมา</h3>
+      ${row("ความมั่งคั่งสุทธิ","nw",1)}${row("รายได้/เดือน","inc",1)}${row("สุขภาพ","hp")}${row("ความสุข","joy")}${row("ทักษะ","sk")}${row("ครอบครัว/เพื่อน","rel")}
+      <div class="kv"><span>ตัดสินใจดี</span><b>${b.good} จาก ${b.picks} ครั้ง</b></div></div>
+    <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">${esc(lpYearTip(r,p,c))}</div></div>
+    <button class="btn w acc" id="lpBd" style="margin-top:14px">ใช้ชีวิตปีต่อไป →</button>
+    <button class="link" id="lpBdG" style="display:block;margin:10px auto 0">ดูกราฟพัฒนาการทั้งชีวิต</button>`,()=>{
+    $("lpBd").onclick=()=>{ r.bday=null; saveState(); lpTurn(); };
+    $("lpBdG").onclick=()=>lpGrowth(r,()=>lpBirthday(r));
+  });
+  buzz();
+}
+function lpYearTip(r,p,c){
+  if(!p) return "ทุกปีจะมีรายงานแบบนี้ ดูว่าตัวเองเติบโตด้านไหน";
+  const d={nw:c.nw-p.nw,hp:c.hp-p.hp,joy:c.joy-p.joy,sk:c.sk-p.sk,rel:c.rel-p.rel};
+  if(d.nw<0&&r.debt>0) return "ปีนี้เงินลดลงและยังมีหนี้ ลองตัดรายจ่ายที่ไม่จำเป็น แล้วปิดหนี้ดอกแพงก่อน";
+  if(d.hp<-8) return "สุขภาพลดลงเยอะในปีนี้ เงินซื้อสุขภาพคืนไม่ได้ ลองเลือกทางที่ดูแลตัวเองมากขึ้น";
+  if(d.rel<-8) return "ปีนี้ห่างเหินคนที่รักไปหน่อย ความสัมพันธ์ก็เป็นทรัพย์สินที่สำคัญนะ";
+  if(d.nw>0&&d.sk>0) return "เยี่ยมมาก! ปีนี้ทั้งเงินและทักษะโตขึ้น ทำแบบนี้ต่อไปจะยิ่งอิสระขึ้นเรื่อย ๆ";
+  if(d.nw>0) return "เงินโตขึ้นในปีนี้ ลองลงทุนในตัวเองเพิ่ม เพื่อให้รายได้โตตามด้วย";
+  return "ทุกการเลือกเล็ก ๆ รวมกันเป็นชีวิตทั้งชีวิต ค่อย ๆ ไปทีละก้าว";
+}
+/* lines over the years: money and the 4 areas */
+function lpChart(H,key,color,lab,money){
+  if(H.length<2) return `<p class="xs mute">ต้องผ่านวันเกิดอย่างน้อย 1 ครั้งก่อนจึงจะเห็นกราฟ</p>`;
+  const W=300,h=110,pad=6, v=H.map(x=>x[key]), lo=Math.min(0,...v), hi=Math.max(1,...v), X=i=>pad+i*(W-2*pad)/(H.length-1), Y=x=>h-pad-(x-lo)/(hi-lo||1)*(h-2*pad);
+  const pts=v.map((x,i)=>X(i).toFixed(1)+","+Y(x).toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${W} ${h}" width="100%" height="${h}" role="img" aria-label="${lab}">${lo<0?`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="3 3"/>`:""}<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="3.5" fill="${color}"/></svg>
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><span class="xs mute">อายุ ${H[0].a}</span><span class="xs b">${money?fmt(v[v.length-1])+" บาท":v[v.length-1]}</span><span class="xs mute">อายุ ${H[H.length-1].a}</span></div>`;
+}
+function lpGrowth(r,back){
+  const H=(r.hist||[]).slice(); const now=lpSnap(r); now.t=r.title||""; if(!H.length||H[H.length-1].a!==now.a||H[H.length-1].nw!==now.nw) H.push(now);
+  const S4=[["สุขภาพ","hp","#ef4444"],["ความสุข","joy","#f59e0b"],["ทักษะ","sk","#6366f1"],["ครอบครัว/เพื่อน","rel","#ec4899"]];
+  const titles=[]; H.forEach(x=>{ if(x.t&&(!titles.length||titles[titles.length-1].t!==x.t)) titles.push(x); });
+  sheet(`<h2>พัฒนาการของฉัน</h2>`,`<div class="lphero">${lpAvatar(r,70)}<div class="mid"><b>${esc(r.title||"")}</b><p class="xs mute">ชีวิต #${esc(r.id)} · อายุ ${lpAge(r.age)}</p></div></div>
+    <div class="card" style="margin-top:12px"><h3>ความมั่งคั่งสุทธิ</h3>${lpChart(H,"nw","var(--acc)","ความมั่งคั่งสุทธิ",1)}</div>
+    <div class="card" style="margin-top:12px"><h3>รายได้ต่อเดือน</h3>${lpChart(H,"inc","#0ea5e9","รายได้ต่อเดือน",1)}</div>
+    ${S4.map(([n,k,c])=>`<div class="card" style="margin-top:12px"><h3>${n}</h3>${lpChart(H,k,c,n)}</div>`).join("")}
+    ${titles.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">ฉายาตลอดเส้นทาง</h3>${titles.map(x=>`<p class="xs" style="padding:5px 0;border-bottom:1px solid var(--line)"><b>อายุ ${x.a}</b> · ${esc(x.t)}</p>`).join("")}</div>`:""}
+    <button class="btn w acc" id="lpGB" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{ $("lpGB").onclick=back; });
+}
 function lpShow(r){
   const ev=r.ev, notes=r.notes||[];
-  sheet(lpHead(r),`${notes.length?`<div class="lpnotes">${notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div>`:""}
+  sheet(lpHead(r),`${lpHero(r)}${notes.length?`<div class="lpnotes">${notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div>`:""}
     ${lpStats(r)}
-    <div class="card evc">${(r.age<13?aom:wawa)("wow",56)}<div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์สุ่ม"}</span><b style="display:block">${esc(ev.t)}</b><p class="sm mute">${esc(ev.d)}</p></div></div>
-    <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${esc(c.l)}</button>`).join("")}</div>
+    <div class="card evc">${(r.age<13?aom:wawa)("wow",56)}<div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${esc(ev.t)}</b><p class="sm mute">${esc(ev.d)}</p>
+      <p class="xs lpmoney">💰 ใช้ได้ตอนนี้ ${fmt(Math.max(0,r.cash+r.save))} บาท <span class="mute">(เงินสด ${fmt(r.cash)} · ออม ${fmt(r.save)})</span></p></div></div>
+    <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${esc(c.l)}${lpCost(c)}</button>`).join("")}${r.ai&&SAMPLE?`<button class="qopt lpown" id="lpOwnB">✏️ เลือกทางของฉันเอง</button>`:""}</div>
+    <div id="lpOwn" hidden style="margin-top:8px"><textarea id="lpOwnT" maxlength="120" rows="2" placeholder="เช่น ขอทำงานแลกเงินแทน หรือ ชวนเพื่อนลงขันกัน" style="width:100%;border-radius:14px;padding:10px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical"></textarea>
+      <div class="acts" style="margin-top:8px"><button class="btn soft" id="lpOwnX">ยกเลิก</button><button class="btn acc" id="lpOwnGo">ให้ AI บอกผลลัพธ์</button></div><p class="hint" id="lpOwnE"></p></div>
     <div class="tip" id="lpR" hidden style="margin-top:12px"></div>
     <div class="dl" id="lpD" hidden></div>
-    <button class="btn w acc" id="lpN" hidden style="margin-top:12px">อีก 6 เดือนต่อมา →</button>
+    <button class="btn w acc" id="lpN" hidden style="margin-top:12px">ใช้ชีวิตต่อ →</button>
     <button class="link" id="lpPause" style="display:block;margin:12px auto 0">พักก่อน เล่นต่อทีหลังได้</button>`,()=>{
     $("lpPause").onclick=()=>{ closeSheet(); renderLearn(); };
-    let done=false;
-    $("lpCh").onclick=e=>{ const b=e.target.closest("[data-i]"); if(!b||done) return; done=true;
-      const c=ev.ch[+b.dataset.i], before=Object.assign({},r), res=lpApply(r,c);
-      r.log.push({a:r.age,t:ev.t,c:c.l,w:res.w}); if(r.log.length>60) r.log=r.log.slice(-60);
+    $("lpGrow").onclick=()=>{ if(!done) lpGrowth(r,()=>lpShow(r)); };
+    let done=false, busy=false;
+    const pick=(c,b)=>{ if(done) return; done=true;
+      const before=Object.assign({},r), res=lpApply(r,c);
+      r.log.push({a:r.age,t:ev.t,c:c.l,w:res.w}); if(r.log.length>80) r.log=r.log.slice(-80);
       r.ev=null; r.notes=[]; r.needTick=true;
       const o=lpOver(r); if(o) r.over=o;
       lpBest(r); saveState();
-      b.classList.add("pick"); [...$("lpCh").children].forEach(x=>x.disabled=true); buzz();
+      if(b) b.classList.add("pick"); [...$("lpCh").children].forEach(x=>x.disabled=true); $("lpOwn").hidden=true; buzz();
       const R=$("lpR"); R.hidden=false; R.className="tip "+(res.w>0?"good":res.w<0?"bad":"");
-      R.innerHTML=ic(res.w>0?"check":res.w<0?"alert":"bulb")+`<div>${res.luck?`<b>${res.luck==="bad"?"ไม่เป็นไปตามคาด":"เหตุการณ์พลิกผัน!"}</b>`:""}${esc(res.txt)}${ev.lesson?`<p class="xs" style="margin-top:6px;opacity:.85">💡 ${esc(ev.lesson)}</p>`:""}<p class="xs b" style="margin-top:6px">+${res.pts} คะแนน</p></div>`;
+      R.innerHTML=ic(res.w>0?"check":res.w<0?"alert":"bulb")+`<div>${b?"":`<p class="xs b" style="margin-bottom:4px">ทางของคุณ: ${esc(c.l)}</p>`}${res.luck?`<b>${res.luck==="bad"?"ไม่เป็นไปตามคาด":"เหตุการณ์พลิกผัน!"}</b>`:""}${esc(res.txt)}${ev.lesson?`<p class="xs" style="margin-top:6px;opacity:.85">💡 ${esc(ev.lesson)}</p>`:""}<p class="xs b" style="margin-top:6px">+${res.pts} คะแนน</p></div>`;
       const D=$("lpD"); D.innerHTML=lpDelta(before,r); D.hidden=!D.innerHTML;
       const st=$("sheet").querySelector(".simst"); if(st){ st.parentNode.querySelector(".lpbars").remove(); st.outerHTML=lpStats(r); }
+      const av=$("sheet").querySelector(".lphero .lpav"); if(av) av.outerHTML=lpAvatar(r,70);
       const sc=$("sheet").querySelector(".lpsc b"); if(sc) sc.textContent=fmt(r.total+r.score);
       const N=$("lpN"); N.hidden=false; if(r.over) N.textContent="ดูสรุปชีวิต";
       N.onclick=()=>{ N.disabled=true; lpTurn(); };
-      if(!r.over&&r.ai&&SAMPLE&&Date.now()>=lpCool) lpPre={id:r.id,turn:r.turn+1,p:lpAI(r,true)};
+      lpFill(r);
       N.scrollIntoView({block:"nearest",behavior:"smooth"});
     };
+    $("lpCh").onclick=e=>{ const b=e.target.closest("[data-i]"); if(!b||busy) return; pick(ev.ch[+b.dataset.i],b); };
+    if($("lpOwnB")){
+      $("lpOwnB").onclick=()=>{ if(done||busy) return; $("lpOwn").hidden=false; $("lpOwnT").focus(); };
+      $("lpOwnX").onclick=()=>{ if(busy) return; $("lpOwn").hidden=true; };
+      $("lpOwnGo").onclick=async()=>{ const t=$("lpOwnT").value.trim(); if(done||busy) return;
+        if(t.length<4){ $("lpOwnE").textContent="เขียนสั้น ๆ ว่าจะทำอะไร อย่างน้อย 4 ตัวอักษร"; return; }
+        busy=true; const g=$("lpOwnGo"); g.disabled=true; g.textContent="AI กำลังคิดผลลัพธ์…"; $("lpOwnE").textContent="";
+        const c=await lpOwn(r,ev,t); busy=false;
+        if(S.life.run!==r||!$("lpOwnGo")) return;
+        if(!c){ g.disabled=false; g.textContent="ให้ AI บอกผลลัพธ์"; $("lpOwnE").textContent="ตอนนี้ AI ตอบไม่ได้ ลองอีกครั้ง หรือเลือกจากตัวเลือกด้านบน"; return; }
+        pick(c,null); };
+    }
   });
 }
 function lpBest(r){
@@ -2777,31 +3118,33 @@ function lpEnd(r){
   lpCount(r);
   const L=S.life, t=r.total+r.score, nw=lpNW(r), leave=Math.max(0,Math.round(nw*.5/1000)*1000);
   const o=r.over, good=o.k==="100";
-  sheet(`<div></div>`,`<div style="text-align:center">${(good?wawa:aom)(good?"cheer":"sad",110).replace('class="masc"','class="masc" style="margin:0 auto"')}
+  sheet(`<div></div>`,`<div style="text-align:center">${lpAvatar(r,110).replace('class="masc lpav"','class="masc lpav" style="margin:0 auto"')}<p class="b">${esc(r.title||lpTitle(r))}</p>
     <p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><h2 style="margin-top:4px">${esc(o.t)}</h2><p class="sm mute" style="margin-top:4px">${esc(o.d)}</p>
     <p style="font-size:46px;font-weight:700;line-height:1.1;margin-top:10px">${fmt(r.total+r.score)}</p>${t>(r.prevBest||0)?`<span class="tag good" style="font-size:13px">สถิติใหม่!</span>`:""}<p class="xs mute">คะแนนรวม${r.gen>1?"ทั้งตระกูล":""} · สถิติดีสุด ${fmt(L.best)}</p></div>
     <div class="card" style="margin-top:14px">
-      <div class="kv"><span>อายุที่ไปถึง</span><b>${lpAge(r.age)} ปี (เริ่มที่ ${lpAge(r.start)})</b></div>
+      <div class="kv"><span>อายุที่ไปถึง</span><b>${lpAge(r.age)} (เริ่มที่ ${lpAge(r.start)})</b></div>
       <div class="kv"><span>ความมั่งคั่งสุทธิ</span><b>${fmt(nw)} บาท</b></div>
       <div class="kv"><span>อันดับของคุณ</span><b id="lpRank">กำลังดู…</b></div></div>
     <div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">บทเรียนจากชีวิตนี้</h3>${lpLessons(r).map(x=>`<p class="sm" style="padding:6px 0;border-bottom:1px solid var(--line)">• ${esc(x)}</p>`).join("")}</div>
-    ${r.log.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">เส้นทางที่ผ่านมา</h3>${r.log.slice(-8).reverse().map(x=>`<p class="xs" style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${lpAge(x.a)} ปี</b> · ${esc(x.t)} → ${esc(x.c)}</p>`).join("")}</div>`:""}
-    <button class="btn w acc" id="lpHeir" style="margin-top:14px">ส่งต่อให้รุ่นลูก (มรดก ${fmt(leave)} บาท)</button>
+    ${r.log.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">เส้นทางที่ผ่านมา</h3>${r.log.slice(-8).reverse().map(x=>`<p class="xs" style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${lpAge(x.a)}</b> · ${esc(x.t)} → ${esc(x.c)}</p>`).join("")}</div>`:""}
+    <button class="btn w soft" id="lpEG" style="margin-top:14px">📈 ดูพัฒนาการทั้งชีวิต</button>
+    <button class="btn w acc" id="lpHeir" style="margin-top:10px">ส่งต่อให้รุ่นลูก (มรดก ${fmt(leave)} บาท)</button>
     <div class="acts"><button class="btn soft" id="lpShare">${ic("share")} แชร์ผล</button><button class="btn" id="lpAgain">เริ่มชีวิตใหม่</button></div>`,()=>{
-    $("lpShare").onclick=()=>shareCard({mood:good?"cheer":"happy",pal:"aom",kicker:"เส้นทางชีวิต อายุ "+lpAge(r.age)+" ปี",big:fmt(r.total+r.score),sub:"คะแนน · ชีวิตของคุณจะไปได้ไกลแค่ไหน?"});
+    $("lpShare").onclick=()=>shareCard({mood:good?"cheer":"happy",pal:"aom",kicker:"เส้นทางชีวิต อายุ "+lpAge(r.age)+" · "+(r.title||""),big:fmt(r.total+r.score),sub:"คะแนน · ชีวิตของคุณจะไปได้ไกลแค่ไหน?"});
+    $("lpEG").onclick=()=>lpGrowth(r,()=>lpEnd(r));
     $("lpAgain").onclick=()=>{ S.life.run=null; saveState(); lpStart(); };
     $("lpHeir").onclick=()=>{ const kid=lpNew(lpI(6,12),-1,r.jar,r.ai,{gen:r.gen,total:r.total+r.score,leave}); S.life.gens=Math.max(S.life.gens,kid.gen-1); S.life.run=kid; saveState(); lpIntro(kid); checkBadges(); };
   });
-  if(good||t>(r.prevBest||0)) confetti();
-  changed();
+  if(!r.shown){ r.shown=1; if(good||t>(r.prevBest||0)) confetti(); changed(); }
   (async()=>{ await lbPush(); const rows=await loadLB(true), el=$("lpRank"); if(!el) return;
     const s=rows?lbSort(rows,"l"):null, i=s?s.findIndex(x=>x.me):-1;
     el.textContent=!lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; })();
 }
 function lpIntro(r){
-  sheet(`<h2>ชีวิตของคุณเริ่มแล้ว</h2>`,`${say(r.age<13?"aom":"wawa","cheer",70,"ชีวิตหมายเลข #"+esc(r.id),"ไม่มีใครในโลกได้ชีวิตแบบนี้เหมือนคุณ ทุกการตัดสินใจเป็นของคุณ")}
+  lpFill(r);
+  sheet(`<h2>ชีวิตของคุณเริ่มแล้ว</h2>`,`<div class="lphero">${lpAvatar(r,80)}<div class="mid"><p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}</p><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">ไม่มีใครในโลกได้ชีวิตแบบนี้เหมือนคุณ ตัวละครจะเติบโตตามทางที่คุณเลือก</p></div></div>
     <div class="card" style="margin-top:12px">
-      <div class="kv"><span>อายุ</span><b>${lpAge(r.age)} ปี · ${lStage(r.age).n}</b></div>
+      <div class="kv"><span>อายุ</span><b>${lpAge(r.age)} · ${lStage(r.age).n}</b></div>
       <div class="kv"><span>บ้านเกิด</span><b>${esc(r.prov)}</b></div>
       <div class="kv"><span>ครอบครัว</span><b>${esc(r.fam)}</b></div>
       <div class="kv"><span>นิสัย</span><b>${esc(r.trait)}</b></div>
@@ -2811,17 +3154,18 @@ function lpIntro(r){
       <div class="kv"><span>ความฝัน</span><b>${esc(r.dream.n)} (${fmt(r.dream.c)} บาท)</b></div></div>
     ${(r.notes||[]).map(n=>`<div class="tip good" style="margin-top:10px">${ic("star")}<div>${esc(n)}</div></div>`).join("")}
     ${lpStats(r)}
-    <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">ทุกตาผ่านไป 6 เดือน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง ชีวิตจบเมื่อสุขภาพหรือความสุขหมด หนี้ท่วม หรืออายุครบ 100 ปี</div></div>
+    <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">ปีหนึ่งมี 5–8 เหตุการณ์ แต่ละครั้งเวลาผ่านไป 1–3 เดือน ครบปีมีรายงานวันเกิดให้ดูว่าเติบโตด้านไหน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง ชีวิตจบเมื่อสุขภาพหรือความสุขหมด หนี้ท่วม หรืออายุครบ 100 ปี</div></div>
     <button class="btn w acc" id="lpGo" style="margin-top:14px">เริ่มใช้ชีวิต</button>`,()=>{ $("lpGo").onclick=()=>{ r.notes=[]; saveState(); lpTurn(); }; });
 }
 async function lpStart(){
   let dream=-1, jar=true;
-  const sm=await getSample();
+  const sm=await getSample(), real=lpReal();
   sheet(`<h2>เส้นทางชีวิต</h2>`,`${say("wawa","happy",64,"ชีวิตที่ไม่มีใครเหมือน","บอกอายุของคุณ แล้ววาวาจะสร้างจุดเริ่มต้นชีวิตแบบสุ่มให้ ทุกเหตุการณ์คิดใหม่ เล่นได้ไม่มีวันจบ")}
     ${field("lpA","อายุเริ่มต้น (6–90 ปี)",S.life.lastAge||"","ปี")}
     <label class="f">ความฝันในชีวิต</label><div class="chips" id="lpDr"><button class="chip on" data-d="-1">สุ่มให้เลย</button>${LDREAM.map((d,i)=>`<button class="chip" data-d="${i}">${d.n}</button>`).join("")}</div>
     <label class="li" style="cursor:pointer;margin-top:10px"><span class="mid"><b>แบ่ง 6 กระปุกอัตโนมัติ</b><p>ทุกเดือนแบ่งออม 15% และลงทุน 10% ให้เอง</p></span><input type="checkbox" id="lpJar" checked style="width:22px;height:22px;accent-color:var(--acc)"></label>
     ${sm?`<label class="li" style="cursor:pointer"><span class="mid"><b>ให้ AI คิดเหตุการณ์ใหม่ทุกตา</b><p>เรื่องราวไม่ซ้ำใครเลย ครั้งแรกระบบจะขออนุญาตก่อน</p></span><input type="checkbox" id="lpAi" ${S.life.ai?"checked":""} style="width:22px;height:22px;accent-color:var(--acc)"></label>`:""}
+    ${real?`<label class="li" style="cursor:pointer"><span class="mid"><b>เริ่มจากเงินจริงของฉันในแอป</b><p>ใช้รายได้ ${fmt(real.inc)} บาท/เดือน เงินออม ${fmt(real.save)} เงินลงทุน ${fmt(real.inv)}${real.debt?" หนี้ "+fmt(real.debt):""} บาท ดูว่าอนาคตจะเป็นอย่างไร</p></span><input type="checkbox" id="lpReal" style="width:22px;height:22px;accent-color:var(--acc)"></label>`:""}
     <p class="hint" id="lpErr"></p>
     <button class="btn w acc" id="lpMake" style="margin-top:14px">สร้างชีวิตของฉัน</button>`,()=>{
     $("lpDr").onclick=e=>{ const b=e.target.closest("[data-d]"); if(!b) return; dream=+b.dataset.d; [...$("lpDr").children].forEach(x=>x.classList.toggle("on",x===b)); };
@@ -2829,11 +3173,23 @@ async function lpStart(){
       const a=num($("lpA").value); if(!a||a<6||a>90){ $("lpErr").textContent="ใส่อายุระหว่าง 6 ถึง 90 ปีนะ"; $("lpA").focus(); return; }
       const ai=sm?$("lpAi").checked:false; S.life.ai=ai; S.life.lastAge=Math.round(a);
       jar=$("lpJar").checked;
-      const r=lpNew(a,dream,jar,ai,null); S.life.run=r; saveState(); lpIntro(r);
+      const useReal=real&&$("lpReal")&&$("lpReal").checked;
+      const r=lpNew(a,dream,jar,ai,null,useReal?Object.assign({},real,dream>=0?{dream:null}:{}):null); S.life.run=r; saveState(); lpIntro(r);
     };
   });
 }
 
+/* the player's own numbers from the money pages, for "start from my real money" */
+function lpReal(){
+  try{
+    const inc=+mIncome(curM())||0; if(inc<300) return null;
+    const goals=(S.goals||[]).filter(g=>g&&+g.target>0);
+    const save=(+S.emer.saved||0)+goals.reduce((t,g)=>t+(+g.saved||0),0);
+    const exp=+S.emer.monthly>0?+S.emer.monthly:Math.round(inc*.55);
+    const g=goals.find(g=>(+g.saved||0)<+g.target);
+    return {inc,exp:Math.min(exp,inc*1.5),save,inv:+S.free.have||0,debt:+S.debt.amt||0,dr:+S.debt.rate||0,dream:g?{n:String(g.n||"เป้าหมายของฉัน").slice(0,40),c:+g.target}:null};
+  }catch(e){ return null; }
+}
 /* ================== TAX ESTIMATE (Thai personal income tax) ================== */
 const BR=[[150000,0],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]];
 function taxOf(n){ let t=0,lo=0,m=0; for(const [hi,r] of BR){ if(n>lo){ t+=(Math.min(n,hi)-lo)*r; m=r; } lo=hi; } return {t:Math.round(t),m}; }
