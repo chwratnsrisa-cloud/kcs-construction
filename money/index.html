@@ -4955,7 +4955,7 @@ function lpEnd(r){
   if(!r.shown){ r.shown=1; if(good||(!r.custom&&o.k!=="hp"&&t>(r.prevBest||0))) confetti(); changed(); }
   (async()=>{ await lbPush(); const rows=await loadLB(true), el=$("lpRank"); if(!el) return;
     const s=rows?lbSort(rows,"l"):null, i=s?s.findIndex(x=>x.me):-1;
-    el.textContent=!lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; })();
+    el.textContent=!r.ranked?"ชิงอันดับได้ในโหมดแรงค์ ⚔️":!lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; })();
 }
 function lpIntro(r){
   lpFill(r);
