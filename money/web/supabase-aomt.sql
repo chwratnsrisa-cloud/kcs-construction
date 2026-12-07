@@ -1,4 +1,4 @@
--- Aom T website (https://aom-t.github.io): online accounts + anonymous usage stats
+-- Aom-T website (https://aom-t.github.io): online accounts + anonymous usage stats
 -- Paste ALL of this into Supabase > SQL Editor > New query, change the developer code on the last line, then Run.
 -- Safe to run again later (it only adds what is missing and updates the functions).
 
