@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>K.C.S อัปเดตงานก่อสร้าง</title>
+<meta name="claude:search" content="หน้าเว็บติดตามความคืบหน้างานก่อสร้างบ้าน ดูไทม์ไลน์รูปและวิดีโอจากหน้างาน ขั้นตอนการก่อสร้าง งวดงาน และแบบบ้าน ของแต่ละโครงการ คล้ายแอปติดตามงานรับเหมาก่อสร้าง">
 <meta name="description" content="ติดตามความคืบหน้างานก่อสร้างของ K.C.S ช่างก่อสร้าง ดูรูป วิดีโอ แบบบ้าน ขั้นตอนการทำงาน และงวดงาน ได้ทุกที่ทุกเวลา">
 <meta name="theme-color" content="#16191c">
 <meta property="og:type" content="website">
@@ -1173,7 +1174,7 @@ function confetti(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) 
 
 /* ---------------- boot ---------------- */
 let REMOTE_DATA=null;
-async function fetchRemote(){ try{ const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return null; const j=await r.json(); return j&&typeof j==='object'?j:null; }catch(e){ return null; } }
+async function fetchRemote(){ try{ const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0; const j=await r.json(); if(j&&typeof j==='object') return j; throw 0; }catch(e){ return window.KCS_SEED?clone(window.KCS_SEED):null; } }
 async function becomeOwner(){ OWNER=true;
   if(DB&&!Object.keys(LURL).length) for(const [k,b] of await mAll()){ if(b instanceof Blob) LURL[k]=URL.createObjectURL(b); }
   try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
