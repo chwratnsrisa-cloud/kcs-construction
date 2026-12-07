@@ -417,6 +417,12 @@ canvas.chart{display:block;width:100%}
 .combo{display:inline-flex;align-items:center;gap:2px;padding:3px 9px;border-radius:99px;background:var(--card)}
 .combo .ic{width:16px;height:16px}
 .combo.hot{background:var(--acc);color:#fff}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stt{background:var(--card2,var(--bg));border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stt b{font-size:20px}
+.stb{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:8px;align-items:center;margin-top:6px}
+.stb i{height:8px;border-radius:8px;background:color-mix(in srgb,var(--acc) 15%,transparent);overflow:hidden}
+.stb i b{display:block;height:100%;background:var(--acc);border-radius:8px}
 .lbr{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .lbr:last-child{border-bottom:0}
 .lbr.me{background:var(--accbg);border-radius:14px;padding:10px;margin:2px -6px}
@@ -706,6 +712,8 @@ canvas.chart{display:block;width:100%}
       <label class="li" style="cursor:pointer"><span class="jic gemo">🔔</span><span class="mid"><b>เสียงตัวละคร</b><p>แตะน้องวาวา น้องออม ฟังเคล็ดลับ ลากไปวางมุมไหนของจอก็ได้</p></span><input type="checkbox" id="palSnd" style="width:22px;height:22px;accent-color:var(--acc)"></label>
       <button class="li" id="palHome" hidden><span class="jic gemo">🏠</span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายน้อง ๆ กลับไปอยู่ข้างชื่อเหมือนเดิม</p></span></button>
       <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="mid"><b>แสดงชื่อในตารางอันดับ</b><p>คนอื่นจะเห็นชื่อที่แสดงและคะแนนควิซ ไม่เห็นข้อมูลเงิน</p></span><input type="checkbox" id="lbShow" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <label class="li" style="cursor:pointer" id="stRow" hidden><span class="jic gemo">📊</span><span class="mid"><b>ส่งสถิติช่วยผู้พัฒนา</b><p>ไม่ระบุตัวตน ส่งแค่ตัวเลขรวมที่ปัดเป็นช่วง ไม่มีชื่อ ไม่มีรายการ</p></span><input type="checkbox" id="stShare" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <button class="li" id="devDash" hidden><span class="jic gemo">🛠️</span><span class="mid"><b>แดชบอร์ดผู้พัฒนา</b><p>จำนวนผู้ใช้และภาพรวมการเงิน (เห็นเฉพาะเจ้าของแอป)</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
     <div class="sec"><h2>บัญชี</h2></div>
     <div class="list">
@@ -1424,7 +1432,7 @@ window.addEventListener("beforeunload",e=>{ if(SV.dirty.size){ flushAll(); e.pre
 /* leaving: save now. coming back after a while: fetch the latest, in case another device changed it */
 let hiddenAt=0;
 document.addEventListener("visibilitychange",async()=>{
-  if(document.hidden){ hiddenAt=Date.now(); if(SV.dirty.size) flushAll(); return; }
+  if(document.hidden){ hiddenAt=Date.now(); if(SV.dirty.size) flushAll(); stPush(); return; }
   if(!store||SV.dirty.size||!hiddenAt||Date.now()-hiddenAt<20000||$("modal").classList.contains("on")) return;
   const st=store;
   try{ const d=await withTimeout(st.get("state"),8000); const lg=await withTimeout(st.get("log-"+viewM),8000);
@@ -1447,7 +1455,7 @@ function showAuth(){
   $("aUser").placeholder = email?"name@example.com":"ภาษาอังกฤษหรือตัวเลข เช่น ton123";
   $("aUser").type = email?"email":"text";
   $("aWhere").innerHTML = MODE==="cloud"
-    ? ic("lock")+"<span>ข้อมูลของแต่ละบัญชีถูกล็อกด้วยรหัสผ่านของเจ้าของบัญชี คนอื่นเปิดดูไม่ได้ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม</span>"
+    ? ic("lock")+"<span>ข้อมูลของแต่ละบัญชีถูกล็อกด้วยรหัสผ่านของเจ้าของบัญชี คนอื่นเปิดดูไม่ได้ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม · แอปส่งสถิติรวมแบบไม่ระบุตัวตนให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน</span>"
     : MODE==="supabase" ? ic("cloud")+"<span>ข้อมูลเก็บบนเซิร์ฟเวอร์ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม คนอื่นเห็นข้อมูลของคุณไม่ได้</span>"
     : ic("phone")+"<span>"+esc(modeNote||(WEB?"ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต หลายคนใช้เครื่องเดียวกันได้ ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล":"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"))+"</span>";
   setAuthMode(authMode);
@@ -1611,6 +1619,7 @@ async function startSession(newName){
   if(!data) offerOld();
   else if(WEB&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
   if(!S.income) onboarding(); else checkBadges();
+  setTimeout(()=>{ stPush(true); if(DEVOK===null) devCheck(); },4000);
 }
 async function loadMonth(m){
   if(LOG[m]) return;
@@ -2292,7 +2301,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.12";
+const APPV="13.13";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2312,7 +2321,7 @@ function renderMe(){
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
   { const b=bankOf(), nj=Object.keys(S.bankJ||{}).length; $("meBank").textContent=(b?b.n+" · กดโอน/สแกนแล้วพาไปแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะพาไปแอปให้ตอนโอน")+(nj?" · ตั้งแยกกระปุก "+nj+" ใบ":""); }
-  $("lbShow").checked=!S.lbHide; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
+  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn(); $("stShare").checked=!S.stOff; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
     <p class="xs mute">${lv.next?"อีก "+(lv.next[0]-lv.n)+" เหรียญถึงระดับ "+lv.next[1]:"ระดับสูงสุดแล้ว"}</p></div><b style="font-size:22px;white-space:nowrap">${lv.n}/${BADGES.length}</b></div>
@@ -2790,6 +2799,72 @@ async function finishEndless(R){
 
 /* ================== LEADERBOARD ==================
    lb/<viewer id> = {entries:{<account id>:{n,e,c,p,at}}}. Only names and quiz scores, never money. */
+
+/* ---------- anonymous stats for the developer (Claude link only). Each person writes st/<their id>;
+   only the app owner can read the whole collection, so the dashboard shows only for them. ---------- */
+let stLast=0, DEVOK=null;
+const stOn=()=>MODE==="cloud"&&!!DB&&!!LBID&&!!store&&acct.kind!=="supabase";
+async function stKey(){ try{ const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aomt:"+acct.id)); return [...new Uint8Array(h)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join(""); }catch(e){ return null; } }
+const stRound=v=>{ v=Math.max(0,+v||0); return v<1000?Math.round(v/100)*100:v<100000?Math.round(v/1000)*1000:Math.min(2e6,Math.round(v/10000)*10000); };
+function stEntry(){
+  const m=curM(), mi=(+S.income||0)*(TO_MONTH[S.period]||1), p=pcts(), sp=spentBy(m), out=Object.values(sp).reduce((a,b)=>a+(+b||0),0);
+  const g=S.goals.filter(x=>x&&+x.target>0), a=ageNow(), from=addDays(today(),-29);
+  return {v:APPV,at:Date.now(),since:monthOf(S.prof.since||S.days[0]||today()),last:S.days.length?S.days[S.days.length-1]:"",
+    ag:a?(a<13?"เด็ก":a<20?"วัยรุ่น":a<30?"20-29":a<45?"30-44":a<60?"45-59":"60+"):"",
+    inc:stRound(mi),sv:Math.round((p.save||0)+(p.invest||0)),cu:S.custom?1:0,
+    sp:mi>0&&items(m).length?Math.min(300,Math.round(out/mi*100)):null,n:Math.min(999,items(m).length),
+    d30:S.days.filter(d=>d>=from).length,st:Math.min(999,streak()),
+    g:g.length,gp:g.length?Math.round(g.reduce((t,x)=>t+Math.min(1,(+x.saved||0)/x.target),0)/g.length*100):null,
+    inv:S.free.have>0?1:0,debt:+S.debt.amt>0?1:0,q:[1,2,3].filter(l=>S.quiz.pass[l]>0).length,lp:Math.min(9999,S.life.plays|0)};
+}
+async function stPush(force){
+  if(!stOn()) return; if(!force&&Date.now()-stLast<10*60e3) return; stLast=Date.now();
+  try{ const k=await stKey(); if(!k) return; const ref=DB.doc("st/"+LBID), sn=await withTimeout(ref.get(),10000), d=(sn.exists&&sn.data())||{}, a=Object.assign({},d.a||{});
+    if(S.stOff){ if(!(k in a)) return; delete a[k]; } else a[k]=stEntry();
+    await withTimeout(ref.set({a,at:Date.now()}),10000); }catch(e){ console.warn("st",e); }
+}
+async function devCheck(){
+  if(MODE!=="cloud"||!DB){ DEVOK=false; return false; }
+  try{ const q=await withTimeout(DB.collection("st").get(),10000); DEVOK=q; }catch(e){ DEVOK=false; }
+  const b=$("devDash"); if(b) b.hidden=!DEVOK; return DEVOK;
+}
+function stRows(q){
+  const R=[]; (q&&q.docs||[]).forEach(d=>{ const a=((d.data&&d.data())||{}).a||{}; for(const k in a){ const x=a[k]; if(x&&typeof x==="object") R.push(x); } }); return R;
+}
+const stMed=v=>{ const a=v.filter(x=>x!=null&&isFinite(x)).sort((x,y)=>x-y); if(!a.length) return null; const m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2; };
+const stAvg=v=>{ const a=v.filter(x=>x!=null&&isFinite(x)); return a.length?a.reduce((t,x)=>t+x,0)/a.length:null; };
+function stBars(title,map,total){
+  const e=Object.entries(map).sort((a,b)=>b[1]-a[1]); if(!e.length) return "";
+  return `<div class="card" style="margin-top:12px"><h3>${esc(title)}</h3>${e.map(([k,n])=>{ const w=total?Math.round(n/total*100):0; return `<div class="stb"><span class="xs">${esc(k)}</span><i><b style="width:${w}%"></b></i><span class="xs">${n} (${w}%)</span></div>`; }).join("")}</div>`;
+}
+async function devDash(){
+  sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB"><p class="mute sm">กำลังโหลด…</p></div>`,async()=>{
+    const q=await devCheck(), box=$("dvB"); if(!box) return;
+    if(!q){ box.innerHTML=`<p class="mute sm">เปิดได้เฉพาะเจ้าของแอป หรือยังเชื่อมต่อไม่ได้</p>`; return; }
+    const R=stRows(q), N=R.length, now=Date.now(), day=864e5, t=today();
+    const act7=R.filter(x=>x.last&&x.last>=addDays(t,-6)).length, act30=R.filter(x=>x.last&&x.last>=addDays(t,-29)).length, nw=R.filter(x=>x.since===curM()).length;
+    const cnt=f=>{ const o={}; R.forEach(x=>{ const k=f(x); if(k) o[k]=(o[k]||0)+1; }); return o; };
+    const incB=x=>!x.inc?"ยังไม่ใส่รายได้":x.inc<5000?"ต่ำกว่า 5,000":x.inc<15000?"5,000–14,999":x.inc<30000?"15,000–29,999":x.inc<60000?"30,000–59,999":"60,000 ขึ้นไป";
+    const spB=x=>x.sp==null?"":x.sp<=50?"ใช้ไม่เกินครึ่ง":x.sp<=90?"ใช้ 51–90%":x.sp<=100?"ใช้ 91–100%":"ใช้เกินรายได้";
+    const med=stMed(R.map(x=>x.inc||null)), sv=stAvg(R.map(x=>x.sv)), sp=stMed(R.map(x=>x.sp)), gp=stAvg(R.map(x=>x.gp)), st=stAvg(R.map(x=>x.st));
+    const pct=n=>N?Math.round(n/N*100)+"%":"–", tile=(v,l)=>`<div class="stt"><b>${esc(v)}</b><span class="xs mute">${esc(l)}</span></div>`;
+    box.innerHTML=N?`<p class="xs mute">นับเฉพาะผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ · ไม่มีชื่อ ไม่มีรายการ ตัวเลขปัดเป็นช่วง · อัปเดตเมื่อผู้ใช้เปิดแอป</p>
+      <div class="stg">${tile(fmt(N),"บัญชีทั้งหมด")}${tile(fmt(act7),"ใช้ใน 7 วัน")}${tile(fmt(act30),"ใช้ใน 30 วัน")}${tile(fmt(nw),"ใหม่เดือนนี้")}</div>
+      <div class="card" style="margin-top:12px"><h3>ภาพรวมการเงิน</h3>
+        <div class="stg">${tile(med!=null?fmt(med):"–","รายได้ต่อเดือน (มัธยฐาน)")}${tile(sv!=null?Math.round(sv)+"%":"–","ตั้งใจออม+ลงทุน เฉลี่ย")}${tile(sp!=null?Math.round(sp)+"%":"–","ใช้จ่ายเดือนนี้ เทียบรายได้")}${tile(gp!=null?Math.round(gp)+"%":"–","ความคืบหน้าเป้าหมาย")}</div>
+        <p class="xs" style="margin-top:8px">มีเป้าหมาย ${pct(R.filter(x=>x.g>0).length)} · เริ่มลงทุน ${pct(R.filter(x=>x.inv).length)} · มีหนี้ ${pct(R.filter(x=>x.debt).length)} · ปรับกระปุกเอง ${pct(R.filter(x=>x.cu).length)}</p></div>
+      ${stBars("รายได้ต่อเดือน",cnt(incB),N)}${stBars("การใช้จ่ายเดือนนี้",cnt(spB),N)}${stBars("ช่วงอายุ",cnt(x=>x.ag||"ไม่ระบุ"),N)}
+      <div class="card" style="margin-top:12px"><h3>ความสนุกและความต่อเนื่อง</h3><p class="xs">ใช้ต่อเนื่องเฉลี่ย ${st!=null?st.toFixed(1):"–"} วัน · สอบผ่านอย่างน้อย 1 ระดับ ${pct(R.filter(x=>x.q>0).length)} · เล่นเส้นทางชีวิต ${pct(R.filter(x=>x.lp>0).length)} · บันทึกรายการเดือนนี้เฉลี่ย ${(stAvg(R.map(x=>x.n))||0).toFixed(1)} รายการ</p></div>
+      ${stBars("รุ่นแอป",cnt(x=>x.v?"รุ่น "+x.v:""),N)}
+      <button class="btn w soft" id="dvCsv" style="margin-top:14px">ดาวน์โหลดเป็นไฟล์ตาราง (CSV)</button>`
+      :`<p class="mute sm">ยังไม่มีข้อมูล เมื่อมีคนใช้แอปผ่านลิงก์ Claude ตัวเลขจะขึ้นที่นี่</p>`;
+    const c=$("dvCsv"); if(c) c.onclick=async()=>{ const H=["v","since","last","ag","inc","sv","cu","sp","n","d30","st","g","gp","inv","debt","q","lp"];
+      const csv="﻿"+H.join(",")+"\n"+R.map(x=>H.map(h=>{ const v=x[h]==null?"":String(x[h]); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(",")).join("\n");
+      const r=await saveBlob(new Blob([csv],{type:"text/csv"}),"aom-t-stats-"+t+".csv"); if(r) toast("บันทึกไฟล์แล้ว"); else if(r===false){ await copyTxt(csv,"คัดลอกตารางแล้ว"); } };
+  });
+}
+$("devDash").addEventListener("click",devDash);
+$("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); await stPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
 let LBID=null, lbQ=Promise.resolve(), lbT=null, LBC={at:0,rows:null,err:false};
 const lbOn = () => !!DB && !!LBID && acct.kind!=="supabase" && !!store;
 function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),v:PEMO.indexOf(S.prof.e),k:S.prof.c|0,e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),l:Math.round(S.life.best)||0,a:Math.floor(S.life.maxAge)||0,at:Date.now()}; }
@@ -4851,6 +4926,10 @@ async function installApp(){
     <button class="btn w" data-close style="margin-top:14px">เข้าใจแล้ว</button>`);
 }
 document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp(); });
+/* live while online: prices refresh every few minutes, and right away when the connection comes back */
+setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
+window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; });
+window.addEventListener("offline",()=>{ if(!store) return; toast(MODE==="cloud"?"ออฟไลน์อยู่ ใช้ต่อได้ ข้อมูลจะบันทึกขึ้นระบบเมื่อกลับมาออนไลน์":"ออฟไลน์อยู่ ใช้ต่อได้ตามปกติ ข้อมูลอยู่ในเครื่องนี้"); });
 if(WEB&&"serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 boot();
 </script>
