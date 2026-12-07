@@ -2870,7 +2870,7 @@ function devRender(box,R,src){
 /* the website sends the same anonymous numbers to the developer's own Supabase (only through 2 locked functions) */
 const webSt=()=>WEB&&!!CONFIG.statsUrl&&!!CONFIG.statsKey&&/^https:\/\//.test(CONFIG.statsUrl);
 async function webRpc(fn,body){
-  const r=await withTimeout(fetch(CONFIG.statsUrl.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"content-type":"application/json",apikey:CONFIG.statsKey,authorization:"Bearer "+CONFIG.statsKey},body:JSON.stringify(body)}),10000);
+  const r=await withTimeout(fetch(CONFIG.statsUrl.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:Object.assign({"content-type":"application/json",apikey:CONFIG.statsKey},/^eyJ/.test(CONFIG.statsKey)?{authorization:"Bearer "+CONFIG.statsKey}:{}),body:JSON.stringify(body)}),10000);
   if(!r.ok) throw new Error("rpc "+r.status); const t=await r.text(); return t?JSON.parse(t):null;
 }
 async function webStPush(force){
