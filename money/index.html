@@ -312,6 +312,9 @@ canvas.chart{display:block;width:100%}
 .say .bub{flex:1;background:var(--accbg);color:var(--ink);border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14.5px}
 .say .bub b{display:block;color:var(--accink);margin-bottom:2px}
 .tip.daily{display:block;padding:12px}
+.tipbtn{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.tipbtn:active .bub{transform:scale(.98)}.tipbtn .bub{transition:transform .12s}
+.tipmore{display:block;margin-top:6px;color:var(--mute)}
 .hello{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .hero-auth .pal{position:absolute;right:12px;top:10px}
 .loading .masc{margin:0 auto 10px}
@@ -626,21 +629,133 @@ const PER = {day:"ต่อวัน",week:"ต่อสัปดาห์",mont
 const TO_MONTH = {day:30,week:52/12,month:1};
 const QUICK = {day:[50,100,200,500],week:[300,500,1000,2000],month:[10000,15000,30000,50000]};
 const TIPS = [
-  "ได้เงินมาปุ๊บ แบ่งเข้ากระปุกปั๊บ ก่อนจะเผลอใช้",
-  "ก่อนซื้อของที่อยากได้ รอ 24 ชั่วโมง ถ้ายังอยากได้อยู่ค่อยซื้อ",
-  "จดทุกบาทแค่ 30 วัน จะเห็นเลยว่าเงินรั่วตรงไหน",
-  "กาแฟแก้วละ 60 บาททุกวัน = 21,900 บาทต่อปี",
-  "ตั้งโอนเงินออมอัตโนมัติวันเงินเดือนออก จะไม่ลืมเก็บ",
-  "ห่อข้าวไปกินสัปดาห์ละ 2 วัน ประหยัดได้หลายร้อยต่อเดือน",
-  "เงินฉุกเฉินควรอยู่ในบัญชีที่ถอนง่าย แต่ไม่ใช่บัญชีที่ใช้จ่ายทุกวัน",
-  "ลงทุนสม่ำเสมอทุกเดือน ดีกว่ารอจังหวะที่ดีที่สุด",
-  "หนี้ดอกเบี้ยสูง ปิดให้ไวที่สุด เหมือนได้ผลตอบแทนแน่นอน",
-  "ให้รางวัลตัวเองบ้าง ใช้กระปุกความสุขได้ไม่ต้องรู้สึกผิด",
-  "ยกเลิกบริการรายเดือนที่ไม่ได้ใช้ เงินจะกลับมาทุกเดือน",
-  "ความรู้ทางการเงินเพิ่มได้ทุกวัน ลองทายคำถามในหน้า ฉัน",
-  "วันไหนไม่ได้ใช้เงิน กด \"วันนี้ไม่ใช้เงิน\" เพื่อเก็บสถิติต่อเนื่อง",
-  "เทียบราคาต่อหน่วยก่อนซื้อ แพ็กใหญ่ไม่ได้ถูกกว่าเสมอ"
+  /* [หมวด, เคล็ดลับ] — ความรู้สั้น ๆ ไม่ซ้ำ หมุนเวียนทุกครั้งที่เข้าหน้าหลัก */
+  ["ออม","ได้เงินมาปุ๊บ แบ่งเข้ากระปุกปั๊บ ก่อนจะเผลอใช้"],
+  ["ออม","ออมก่อนใช้ ไม่ใช่ใช้เหลือแล้วค่อยออม เพราะส่วนใหญ่มักไม่เหลือ"],
+  ["ออม","ตั้งโอนเงินออมอัตโนมัติวันเงินเดือนออก จะไม่ลืมเก็บ"],
+  ["ออม","เก็บเหรียญ 10 บาททุกเหรียญที่ได้ทอน 1 ปีอาจได้หลายพันบาท"],
+  ["ออม","ตั้งชื่อบัญชีออมตามความฝัน เช่น \"ทริปญี่ปุ่น\" จะอยากถอนน้อยลง"],
+  ["ออม","ออมวันละ 50 บาท 1 ปีได้ 18,250 บาท เริ่มจากเล็ก ๆ ก็โตได้"],
+  ["ออม","ขึ้นเงินเดือนเมื่อไร ให้เพิ่มเงินออมครึ่งหนึ่งของส่วนที่ขึ้นทันที"],
+  ["ออม","ดอกเบี้ยบัญชีออมทรัพย์รวมทุกธนาคารไม่เกิน 20,000 บาทต่อปี ไม่ต้องเสียภาษี"],
+  ["ออม","เงินฝากได้รับความคุ้มครองจากสถาบันคุ้มครองเงินฝาก ไม่เกิน 1 ล้านบาทต่อคนต่อธนาคาร"],
+  ["ออม","บัญชีเงินฝากดิจิทัลมักให้ดอกเบี้ยสูงกว่าบัญชีออมทรัพย์ทั่วไป ลองเทียบดู"],
+  ["ออม","ความท้าทาย 52 สัปดาห์: สัปดาห์ที่ 1 ออม 10 บาท สัปดาห์ที่ 2 ออม 20 บาท ครบปีได้ 13,780 บาท"],
+  ["ฉุกเฉิน","เงินฉุกเฉินควรมี 3–6 เท่าของค่าใช้จ่ายต่อเดือน"],
+  ["ฉุกเฉิน","เงินฉุกเฉินควรอยู่ในบัญชีที่ถอนง่าย แต่ไม่ใช่บัญชีที่ใช้จ่ายทุกวัน"],
+  ["ฉุกเฉิน","เงินฉุกเฉินไม่ควรเอาไปลงทุนเสี่ยง เพราะวันที่ต้องใช้ ตลาดอาจกำลังตก"],
+  ["ฉุกเฉิน","ใช้เงินฉุกเฉินไปแล้ว อย่าลืมเติมกลับให้เต็มก่อนเริ่มเป้าหมายอื่น"],
+  ["ฉุกเฉิน","ยังไม่มีเงินฉุกเฉิน? เริ่มจากเป้าเล็ก ๆ 1 เดือนก่อน แล้วค่อยขยาย"],
+  ["ใช้จ่าย","ก่อนซื้อของที่อยากได้ รอ 24 ชั่วโมง ถ้ายังอยากได้อยู่ค่อยซื้อ"],
+  ["ใช้จ่าย","จดทุกบาทแค่ 30 วัน จะเห็นเลยว่าเงินรั่วตรงไหน"],
+  ["ใช้จ่าย","กาแฟแก้วละ 60 บาททุกวัน เท่ากับ 21,900 บาทต่อปี"],
+  ["ใช้จ่าย","ห่อข้าวไปกินสัปดาห์ละ 2 วัน ประหยัดได้หลายร้อยต่อเดือน"],
+  ["ใช้จ่าย","ยกเลิกบริการรายเดือนที่ไม่ได้ใช้ เงินจะกลับมาทุกเดือน"],
+  ["ใช้จ่าย","เทียบราคาต่อหน่วยก่อนซื้อ แพ็กใหญ่ไม่ได้ถูกกว่าเสมอ"],
+  ["ใช้จ่าย","เขียนรายการก่อนไปซูเปอร์ และอย่าไปตอนหิว จะซื้อเกินน้อยลง"],
+  ["ใช้จ่าย","ลองคิดราคาของเป็น \"ชั่วโมงทำงาน\" ของ 1,000 บาท อาจเท่ากับทำงานทั้งวัน"],
+  ["ใช้จ่าย","ลบบัตรที่ผูกไว้ในแอปช้อปปิ้ง การจ่ายที่ยากขึ้นนิดเดียวช่วยลดการซื้อตามอารมณ์"],
+  ["ใช้จ่าย","ของลดราคา 50% แต่ไม่ได้ต้องการ ก็ยังเสียเงิน 50% อยู่ดี"],
+  ["ใช้จ่าย","ถามตัวเองก่อนซื้อ: ต้องการจริง หรือแค่อยากได้"],
+  ["ใช้จ่าย","ปิดการแจ้งเตือนโปรโมชันจากแอปช้อปปิ้ง สิ่งที่ไม่เห็นก็ไม่อยากได้"],
+  ["ใช้จ่าย","ซื้อมือสองสภาพดี ได้ของใช้เหมือนกันในราคาครึ่งเดียว"],
+  ["ใช้จ่าย","ตั้งงบรายสัปดาห์แทนรายเดือน จะคุมเงินง่ายกว่า"],
+  ["ใช้จ่าย","ค่าน้ำค่าไฟลดได้: ตั้งแอร์ 26 องศา ถอดปลั๊กที่ไม่ใช้"],
+  ["ใช้จ่าย","ให้รางวัลตัวเองบ้าง ใช้กระปุกใช้สนุกได้ ไม่ต้องรู้สึกผิด"],
+  ["ใช้จ่าย","วันไหนไม่ได้ใช้เงิน กด \"วันนี้ไม่ใช้เงิน\" เพื่อเก็บสถิติต่อเนื่อง"],
+  ["หนี้","หนี้ดอกเบี้ยสูง ปิดให้ไวที่สุด เหมือนได้ผลตอบแทนแน่นอน"],
+  ["หนี้","จ่ายบัตรเครดิตแค่ขั้นต่ำ หนี้จะลดช้ามาก เพราะเงินส่วนใหญ่ไปจ่ายดอกเบี้ย"],
+  ["หนี้","บัตรเครดิตคิดดอกเบี้ยได้สูงสุด 16% ต่อปี จ่ายเต็มทุกเดือนจะไม่เสียดอกเลย"],
+  ["หนี้","มีหนี้หลายก้อน ลองปิดก้อนเล็กสุดก่อน จะมีกำลังใจทำต่อ"],
+  ["หนี้","มีหนี้หลายก้อน อีกวิธีคือปิดก้อนดอกเบี้ยแพงสุดก่อน จะประหยัดดอกเบี้ยได้มากที่สุด"],
+  ["หนี้","ผ่อน 0% ไม่ใช่เงินฟรี ถ้าจ่ายช้าแม้งวดเดียว อาจโดนค่าปรับและดอกเบี้ยย้อนหลัง"],
+  ["หนี้","ดอกเบี้ยแบบคงที่ (flat rate) จริง ๆ แพงกว่าตัวเลขที่เห็นเกือบเท่าตัว"],
+  ["หนี้","อย่ากู้ใหม่มาจ่ายหนี้เก่า ถ้าดอกเบี้ยไม่ได้ถูกลงจริง"],
+  ["หนี้","หนี้ท่วม ปรึกษาคลินิกแก้หนี้ หรือโทร 1213 ศูนย์คุ้มครองผู้ใช้บริการทางการเงิน"],
+  ["หนี้","ค่างวดหนี้ทั้งหมดไม่ควรเกิน 1 ใน 3 ของรายได้ต่อเดือน"],
+  ["หนี้","จ่ายหนี้ตรงเวลาทุกงวด ประวัติเครดิตจะดี ขอกู้ซื้อบ้านในอนาคตง่ายขึ้น"],
+  ["หนี้","\"ซื้อก่อนจ่ายทีหลัง\" ก็คือหนี้ ใช้เมื่อจ่ายไหวจริงเท่านั้น"],
+  ["ลงทุน","ลงทุนสม่ำเสมอทุกเดือน (DCA) ดีกว่ารอจังหวะที่ดีที่สุด"],
+  ["ลงทุน","อย่าใส่ไข่ทุกฟองในตะกร้าใบเดียว กระจายการลงทุนช่วยลดความเสี่ยง"],
+  ["ลงทุน","กฎ 72: เอา 72 หารผลตอบแทนต่อปี จะรู้ว่าเงินโตเป็น 2 เท่าในกี่ปี"],
+  ["ลงทุน","ดอกเบี้ยทบต้นต้องใช้เวลา ยิ่งเริ่มเร็ว ยิ่งได้เปรียบ"],
+  ["ลงทุน","ผลตอบแทนสูง ความเสี่ยงก็สูง ไม่มีของฟรีในโลกการลงทุน"],
+  ["ลงทุน","ใครการันตีผลตอบแทนสูงทุกเดือน ระวังแชร์ลูกโซ่"],
+  ["ลงทุน","ค่าธรรมเนียมกองทุนต่างกัน 1% ต่อปี ผ่านไป 20 ปีอาจต่างกันเป็นแสน"],
+  ["ลงทุน","ตลาดตกเป็นเรื่องปกติ ถ้าลงทุนระยะยาว อย่าขายตอนตกใจ"],
+  ["ลงทุน","ลงทุนในสิ่งที่เข้าใจเท่านั้น ถ้าอธิบายให้เพื่อนฟังไม่ได้ อย่าเพิ่งลงเงิน"],
+  ["ลงทุน","กองทุนดัชนีค่าธรรมเนียมต่ำ เป็นจุดเริ่มต้นที่ดีของมือใหม่"],
+  ["ลงทุน","ตรวจรายชื่อบริษัทและผู้ชวนลงทุนได้ที่เว็บไซต์ ก.ล.ต. ก่อนโอนเงิน"],
+  ["ลงทุน","ลงทุนในตัวเอง เช่น เรียนทักษะใหม่ มักให้ผลตอบแทนสูงที่สุด"],
+  ["อิสรภาพ","กฎ 4%: มีเงินลงทุน 25 เท่าของค่าใช้จ่ายต่อปี ก็ถอนใช้ได้ยาว ๆ"],
+  ["อิสรภาพ","ยิ่งใช้จ่ายน้อย เป้าอิสรภาพทางการเงินยิ่งใกล้ เพราะต้องการเงินก้อนน้อยลง"],
+  ["อิสรภาพ","รายได้หลายทาง ทำให้ชีวิตมั่นคงขึ้น ไม่ต้องพึ่งเงินเดือนทางเดียว"],
+  ["อิสรภาพ","อิสรภาพทางการเงินไม่ใช่รวยที่สุด แต่คือมีเงินพอให้เลือกชีวิตได้เอง"],
+  ["ภาษี","เงินได้สุทธิ 150,000 บาทแรกต่อปี ได้รับยกเว้นภาษี"],
+  ["ภาษี","ภาษีเงินได้คิดแบบขั้นบันได ขึ้นขั้นใหม่ไม่ได้ทำให้เสียภาษีมากขึ้นทั้งก้อน"],
+  ["ภาษี","ทุกคนได้ค่าลดหย่อนส่วนตัว 60,000 บาท"],
+  ["ภาษี","เงินสมทบประกันสังคมที่จ่ายจริง นำมาลดหย่อนภาษีได้"],
+  ["ภาษี","เบี้ยประกันชีวิตแบบ 10 ปีขึ้นไป ลดหย่อนภาษีได้ไม่เกิน 100,000 บาท"],
+  ["ภาษี","เบี้ยประกันสุขภาพตัวเอง ลดหย่อนได้ไม่เกิน 25,000 บาท (รวมกับประกันชีวิตไม่เกิน 100,000)"],
+  ["ภาษี","เบี้ยประกันสุขภาพของพ่อแม่ ลดหย่อนได้ไม่เกิน 15,000 บาท"],
+  ["ภาษี","ลดหย่อนบุตรได้คนละ 30,000 บาท"],
+  ["ภาษี","ดอกเบี้ยกู้ซื้อบ้าน ลดหย่อนภาษีได้ไม่เกิน 100,000 บาทต่อปี"],
+  ["ภาษี","กองทุน RMF และ SSF ลดหย่อนภาษีได้ แต่ต้องถือตามเงื่อนไข ไม่งั้นต้องคืนภาษี"],
+  ["ภาษี","บริจาคเพื่อการศึกษาหรือโรงพยาบาลรัฐบางแห่ง ลดหย่อนได้ 2 เท่าของที่บริจาค"],
+  ["ภาษี","ยื่นภาษีเงินได้ของปีที่แล้วภายในสิ้นมีนาคม ยื่นออนไลน์มักได้เวลาเพิ่ม"],
+  ["ภาษี","เก็บใบเสร็จและหนังสือรับรองไว้ จะได้ใช้สิทธิลดหย่อนครบ"],
+  ["ภาษี","ถูกหักภาษี ณ ที่จ่ายเกินไป ยื่นภาษีแล้วขอคืนได้"],
+  ["ภาษี","คนรายได้สูงได้ประโยชน์จากค่าลดหย่อนมากกว่า เพราะอยู่ในขั้นภาษีสูงกว่า"],
+  ["กฎหมาย","กู้เงินนอกระบบ กฎหมายห้ามคิดดอกเบี้ยเกิน 15% ต่อปี"],
+  ["กฎหมาย","ก่อนเซ็นสัญญา อ่านให้ครบทุกหน้า ห้ามเซ็นกระดาษเปล่า"],
+  ["กฎหมาย","ค้ำประกันให้ใคร ถ้าเขาไม่จ่าย เราต้องจ่ายแทน คิดให้ดีก่อนเซ็น"],
+  ["กฎหมาย","ซื้อของไม่ตรงปก ร้องเรียน สคบ. ได้ที่สายด่วน 1166"],
+  ["กฎหมาย","โดนหลอกออนไลน์ แจ้งธนาคารให้ระงับบัญชีทันที และโทรสายด่วน 1441"],
+  ["กฎหมาย","เงินเดือนต้องไม่ต่ำกว่าค่าแรงขั้นต่ำ และนายจ้างต้องจ่ายค่าล่วงเวลาตามกฎหมาย"],
+  ["กฎหมาย","ถูกเลิกจ้างโดยไม่ได้ทำผิด มีสิทธิ์ได้ค่าชดเชยตามอายุงาน"],
+  ["กฎหมาย","ห้ามให้ใครยืมบัญชีธนาคาร บัญชีม้าผิดกฎหมายและมีโทษจำคุก"],
+  ["กฎหมาย","เขียนพินัยกรรมไว้ ช่วยให้ครอบครัวไม่ต้องทะเลาะกันเรื่องทรัพย์สิน"],
+  ["ภัยการเงิน","ธนาคารไม่เคยส่งลิงก์ให้กรอกรหัสผ่านหรือ OTP ทาง SMS"],
+  ["ภัยการเงิน","มีคนโทรมาอ้างเป็นตำรวจให้โอนเงินไปตรวจสอบ วางสายทันที"],
+  ["ภัยการเงิน","ห้ามบอกรหัส OTP กับใคร แม้คนนั้นจะอ้างว่าเป็นพนักงานธนาคาร"],
+  ["ภัยการเงิน","งานออนไลน์ที่ให้โอนเงินก่อนถึงจะได้ค่าจ้าง คือมิจฉาชีพ"],
+  ["ภัยการเงิน","อย่าติดตั้งแอปจากลิงก์ที่คนแปลกหน้าส่งมา แอปปลอมดูดเงินได้"],
+  ["ภัยการเงิน","รักออนไลน์ที่ไม่เคยเจอตัว แล้วขอยืมเงิน ระวังเป็นแก๊งหลอกให้รัก"],
+  ["ประกัน","ประกันสุขภาพช่วยไม่ให้ค่ารักษาก้อนใหญ่ทำลายเงินเก็บทั้งชีวิต"],
+  ["ประกัน","ใช้สิทธิประกันสังคมให้คุ้ม: ตรวจสุขภาพฟรีปีละครั้ง และทำฟันได้ปีละ 900 บาท"],
+  ["ประกัน","ซื้อประกันเพื่อคุ้มครองความเสี่ยง ไม่ใช่เพื่อหวังกำไร"],
+  ["ประกัน","รถทุกคันต้องมี พ.ร.บ. ช่วยค่ารักษาเมื่อเกิดอุบัติเหตุ"],
+  ["เกษียณ","เริ่มออมเพื่อเกษียณตั้งแต่อายุ 25 ใช้เงินต่อเดือนน้อยกว่าเริ่มตอน 40 มาก"],
+  ["เกษียณ","มีกองทุนสำรองเลี้ยงชีพ ให้สมทบเต็มที่ เพราะนายจ้างช่วยสมทบด้วย"],
+  ["เกษียณ","ผู้สูงอายุ 60 ปีขึ้นไป ลงทะเบียนรับเบี้ยยังชีพ 600–1,000 บาทต่อเดือนได้"],
+  ["เกษียณ","คนทำงานอิสระสมัครประกันสังคมมาตรา 40 หรือ กอช. เพื่อมีเงินยามเกษียณได้"],
+  ["ครอบครัว","สอนลูกใช้กระปุก 3 ใบ: ใช้ ออม แบ่งปัน ตั้งแต่ยังเล็ก"],
+  ["ครอบครัว","คุยเรื่องเงินกับคนในบ้านเป็นเรื่องปกติ ช่วยให้ทุกคนช่วยกันวางแผน"],
+  ["ครอบครัว","ให้ค่าขนมเป็นรายสัปดาห์ เด็กจะได้ฝึกวางแผนใช้เงินเอง"],
+  ["ใจ","ทำบุญหรือแบ่งปันตามกำลัง ช่วยให้ใจดีและเห็นคุณค่าของเงิน"],
+  ["ใจ","เงินซื้อเวลาได้ ใช้เงินกับสิ่งที่ช่วยให้มีเวลากับคนที่รักมากขึ้น"],
+  ["ใจ","อย่าเทียบชีวิตตัวเองกับโซเชียล คนส่วนใหญ่โพสต์แค่วันที่ดีที่สุด"],
+  ["ใจ","สุขภาพคือทรัพย์สินที่ซื้อคืนไม่ได้ นอนพอ กินดี ออกกำลังกาย"],
+  ["แอป","ลองเล่นเกมเส้นทางชีวิตในหน้า เรียนรู้ ดูว่าการตัดสินใจวันนี้ส่งผลถึงอายุ 100 อย่างไร"],
+  ["แอป","ตอบคำถามประจำวันทุกวัน ความรู้การเงินจะเพิ่มขึ้นทีละนิด"],
+  ["แอป","ตั้งเป้าหมายในหน้า เป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร"]
 ];
+/* show a different tip every visit: random order, never the same until all were seen (per device) */
+let tipCur=-1;
+function nextTip(){
+  let seen=[]; try{ seen=JSON.parse(localStorage.getItem("wawaTips")||"[]"); }catch(e){}
+  if(!Array.isArray(seen)) seen=[];
+  let left=TIPS.map((_,i)=>i).filter(i=>!seen.includes(i)&&i!==tipCur);
+  if(!left.length){ seen=[]; left=TIPS.map((_,i)=>i).filter(i=>i!==tipCur); }
+  tipCur=left[Math.random()*left.length|0]; seen.push(tipCur);
+  try{ localStorage.setItem("wawaTips",JSON.stringify(seen)); }catch(e){}
+  return tipCur;
+}
+function tipHtml(){
+  if(tipCur<0) nextTip();
+  const [c,t]=TIPS[tipCur];
+  return `<button class="tipbtn" id="tipNext" type="button" aria-label="เคล็ดลับถัดไป">${say("wawa","happy",60,"วาวาบอกว่า · "+esc(c),esc(t)+`<span class="xs tipmore">แตะเพื่อดูเคล็ดลับถัดไป · ${TIPS.length} เรื่อง</span>`)}</button>`;
+}
 const BADGES = [
   {id:"first",n:"ก้าวแรก",d:"บันทึกรายการครั้งแรก",ic:"plus"},
   {id:"s3",n:"ติดลม",d:"ใช้แอปต่อเนื่อง 3 วัน",ic:"flame"},
@@ -1168,7 +1283,7 @@ function changed(month){ if(month) saveMonth(month); saveState(); renderAll(); c
 
 /* ================== NAV ================== */
 let tab="home";
-function go(t){ tab=t; document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
   document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); window.scrollTo(0,0); renderAll(); }
 $("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) go(b.dataset.tab); });
 $("fab").addEventListener("click",()=>{ if(!store) return; buzz(); addSheet(); });
@@ -1179,6 +1294,7 @@ $("mPrev").onclick=async()=>{ viewM=shiftM(viewM,-1); await loadMonth(viewM); re
 $("mNext").onclick=async()=>{ if(viewM>=curM()) return; viewM=shiftM(viewM,1); await loadMonth(viewM); renderHome(); };
 $("editIncome").onclick=()=>incomeSheet();
 $("editPct").onclick=()=>pctSheet();
+function renderHomeTipBind(){ const b=$("tipNext"); if(b) b.onclick=()=>{ nextTip(); $("dailyTip").innerHTML=tipHtml(); buzz(); renderHomeTipBind(); }; }
 function renderHome(){
   const name=S.name||acct.user||"";
   $("av").textContent=initial(name); $("hiName").textContent=name||"บัญชีของฉัน";
@@ -1203,8 +1319,8 @@ function renderHome(){
     </span></button>`; }).join("");
   renderStreak();
   $("homeTips").innerHTML=tipsHtml(a,sp);
-  const now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
-  $("dailyTip").innerHTML=say("wawa","happy",60,"วาวาบอกว่า",esc(TIPS[doy%TIPS.length]));
+  $("dailyTip").innerHTML=tipHtml();
+  renderHomeTipBind();
   $("hiPal").innerHTML=wawa(left<0?"sad":"happy",58);
   $("homeDaily").innerHTML = S.quiz.daily[today()]==null ? `<button class="card dq press" id="hDaily" style="margin-top:12px;width:100%;border:0;text-align:left">${wawa("think",48)}<span class="mid"><b>คำถามประจำวันจากวาวา</b><p class="xs mute">ตอบ 1 ข้อ ใช้เวลาไม่ถึงนาที</p></span><span class="tag acc">ตอบเลย</span></button>` : "";
   const hd=$("hDaily"); if(hd) hd.onclick=()=>quizRun("daily");
@@ -2753,7 +2869,7 @@ const LPT=[
    lpCh("แบ่ง 6 กระปุกทันที + ให้พ่อแม่ส่วนหนึ่ง","เริ่มต้นชีวิตทำงานแบบมีระบบ พ่อแม่ภูมิใจมาก",3,{m:r.inc*.3,save:r.inc*.3,rel:10,joy:4}),
    lpCh("ฉลองใหญ่ ซื้อของที่อยากได้มานาน","มีความสุขสุด ๆ แต่สิ้นเดือนเงินไม่พอใช้",-1,{m:-r.inc*.4,joy:8}),
    lpCh("ออมให้หมดเลย ไม่ใช้สักบาท","เงินเก็บโต แต่เครียดจนไม่มีความสุข",0,{save:r.inc*.4,joy:-4})]})},
- {k:"sso",st:"work family",g:r=>({v:0,t:"ประกันสังคมหักเงินเดือนทุกเดือน",d:"ถูกหักเดือนละไม่เกิน 750 บาท เพื่อนบอกว่าเสียเงินเปล่า",ch:[
+ {k:"sso",st:"work family",g:r=>({v:0,t:"ประกันสังคมหักเงินเดือนทุกเดือน",d:"ถูกหัก 5% ของเงินเดือนทุกเดือน (มีเพดาน) เพื่อนบอกว่าเสียเงินเปล่า",ch:[
    lpCh("ศึกษาสิทธิ์ แล้วใช้ให้คุ้ม","ได้ตรวจสุขภาพฟรีและทำฟันปีละ 900 บาท ยังได้บำนาญตอนแก่ด้วย",3,{m:900,hp:5,sk:4}),
    lpCh("ไม่สนใจ ปล่อยไป","เสียสิทธิ์ที่ควรได้ไปเยอะเลย",-1,{}),
    lpCh("ลาออกไปทำฟรีแลนซ์ไม่ต้องโดนหัก","อิสระขึ้น แต่ต้องจัดการประกันและเงินเกษียณเองทั้งหมด",0,{inc:-5,joy:5})]})},
@@ -2798,7 +2914,10 @@ function lpGen(r){
   const fits=t=>t.st.split(" ").includes(st)&&(!t.ok||t.ok(r))&&!(t.once&&r.used.some(x=>x.split(":")[0]===t.k));
   let T=LPT.filter(t=>fits(t)&&!recent.has(t.k));
   if(!T.length) T=LPT.filter(fits);
-  const urgent=T.filter(t=>t.pri); if(urgent.length&&Math.random()<.5) T=urgent;
+  const late=new Set(r.used.slice(-30).map(x=>x.split(":")[0]));
+  const urgent=T.filter(t=>t.pri&&!late.has(t.k)); if(urgent.length&&Math.random()<.5) T=urgent;
+  /* prefer templates with a variant this life has not seen */
+  const fresh=T.filter(t=>!r.used.some(x=>x.split(":")[0]===t.k)); if(fresh.length&&Math.random()<.7) T=fresh;
   let ev=null;
   for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)) break; }
   return ev;
@@ -2835,12 +2954,21 @@ Events already lived or planned (never repeat or closely resemble any of them): 
 
 Write ${n} new, specific, realistic events that would truly happen to a Thai person of exactly this age in the next few months, in the order they happen. Each must be about a different theme. Ideas that fit this age (pick fresh ones, invent others in the same spirit): ${LIDEA[st.k]}. Also consider Thai law, consumer rights, tax and deductions, scams, opportunities, community and the dream.${st.k==="kid"?" The player is a child: use pocket money, school, friends and family, never loans, jobs or taxes.":st.k==="teen"?" The player is a teenager in school.":""}
 Money must match this person exactly: base every amount on their real cash, savings and income above, and mention their actual savings or cash in the story when money matters ("you have X baht saved"). A choice that costs more than they can spend without borrowing must say in its label that it needs a loan, installments or help from family, and put that amount in "debt". Never invent money they do not have.
-Write all text in simple, warm Thai that a 10-year-old understands. Give 2 to 4 choices. Choices must be genuinely different; not every good choice is the cautious one. Results teach one money lesson and state concrete Thai facts correctly.
+Write all text in simple, warm Thai that a 10-year-old understands, as plain text only: no markdown, no HTML, no emoji codes, no escape sequences, no English words unless they are names. Give 2 to 4 choices. Choices must be genuinely different; not every good choice is the cautious one. Results teach one money lesson and state concrete Thai facts correctly.
 
 JSON shape: {"events":[EVENT, ...]} where EVENT is
 ${LP_SHAPE}`;
 }
-const lpS=(x,n)=>String(x==null?"":x).replace(/\s+/g," ").trim().slice(0,n);
+/* AI text sometimes carries markdown, HTML tags, entities or escape codes: keep only the words */
+let lpDP=null;
+function lpClean(x){
+  let t=String(x==null?"":x);
+  if(/[<&]/.test(t)){ try{ lpDP=lpDP||new DOMParser(); t=lpDP.parseFromString("<body>"+t.replace(/<br\s*\/?>/gi," ")+"</body>","text/html").body.textContent||""; }catch(e){ t=t.replace(/<[^>]*>/g,""); } }
+  return t.replace(/\\[nrt]/g," ").replace(/\\(["'\\\/])/g,"$1").replace(/\\u[0-9a-f]{4}/gi,"")
+    .replace(/\*\*|__|~~|`+/g,"").replace(/(^|\s)#{1,6}\s+/g,"$1").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/^\s*[-*•]\s+/,"")
+    .replace(/[{}[\]<>]/g,"").replace(/\s+/g," ").trim().replace(/^["'“”]([^"“”]*)["'“”]$/,"$1").trim();
+}
+const lpS=(x,n)=>lpClean(x).slice(0,n);
 function lpChoiceFromAI(c,r){
   if(!c||typeof c!=="object") return null; const l=lpS(c.label,70); if(!l) return null;
   const I=Math.max(r.inc,3000), cap=(x,a,b)=>Math.round(lpC(x,a,b)), liq=Math.max(lpLiq(r),0);
@@ -2915,7 +3043,7 @@ ${lpState(r)}
 Event: ${ev.t} — ${ev.d}
 The player wrote their own choice: "${text}"
 
-Decide realistically what happens in Thailand, fair to this person's real money (they cannot spend money they do not have without borrowing; put any borrowing in "debt"). Reward creative, honest, smart ideas; illegal, unsafe or dishonest ideas have bad results. If the text is not a real choice for this event, give a neutral result that says so kindly. Write "result" in simple warm Thai a 10-year-old understands.
+Decide realistically what happens in Thailand, fair to this person's real money (they cannot spend money they do not have without borrowing; put any borrowing in "debt"). Reward creative, honest, smart ideas; illegal, unsafe or dishonest ideas have bad results. If the text is not a real choice for this event, give a neutral result that says so kindly. Write "result" in simple warm Thai a 10-year-old understands, plain text only (no markdown, HTML or escape codes).
 
 JSON shape: one choice object
 {"label":"<= 48 Thai characters: the choice in short","result":"<= 150 Thai characters","wise":-3..3,"money":integer,"income_pct":-40..40,"cost_pct":-20..20,"debt":integer >= 0,"save":integer,"invest":integer,"health":-25..25,"happy":-25..25,"skill":-15..15,"relation":-20..20,"insurance":true or false,"chance":null or {"p":0.1..0.9,"result":"<= 150 Thai characters","money":integer,"health":integer,"happy":integer,"debt":integer}}`,30000);
@@ -3053,9 +3181,9 @@ function lpShow(r){
   const ev=r.ev, notes=r.notes||[];
   sheet(lpHead(r),`${lpHero(r)}${notes.length?`<div class="lpnotes">${notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div>`:""}
     ${lpStats(r)}
-    <div class="card evc">${(r.age<13?aom:wawa)("wow",56)}<div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${esc(ev.t)}</b><p class="sm mute">${esc(ev.d)}</p>
+    <div class="card evc">${(r.age<13?aom:wawa)("wow",56)}<div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${esc(lpClean(ev.t))}</b><p class="sm mute">${esc(lpClean(ev.d))}</p>
       <p class="xs lpmoney">💰 ใช้ได้ตอนนี้ ${fmt(Math.max(0,r.cash+r.save))} บาท <span class="mute">(เงินสด ${fmt(r.cash)} · ออม ${fmt(r.save)})</span></p></div></div>
-    <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${esc(c.l)}${lpCost(c)}</button>`).join("")}${r.ai&&SAMPLE?`<button class="qopt lpown" id="lpOwnB">✏️ เลือกทางของฉันเอง</button>`:""}</div>
+    <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${esc(lpClean(c.l))}${lpCost(c)}</button>`).join("")}${r.ai&&SAMPLE?`<button class="qopt lpown" id="lpOwnB">✏️ เลือกทางของฉันเอง</button>`:""}</div>
     <div id="lpOwn" hidden style="margin-top:8px"><textarea id="lpOwnT" maxlength="120" rows="2" placeholder="เช่น ขอทำงานแลกเงินแทน หรือ ชวนเพื่อนลงขันกัน" style="width:100%;border-radius:14px;padding:10px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical"></textarea>
       <div class="acts" style="margin-top:8px"><button class="btn soft" id="lpOwnX">ยกเลิก</button><button class="btn acc" id="lpOwnGo">ให้ AI บอกผลลัพธ์</button></div><p class="hint" id="lpOwnE"></p></div>
     <div class="tip" id="lpR" hidden style="margin-top:12px"></div>
@@ -3073,7 +3201,7 @@ function lpShow(r){
       lpBest(r); saveState();
       if(b) b.classList.add("pick"); [...$("lpCh").children].forEach(x=>x.disabled=true); $("lpOwn").hidden=true; buzz();
       const R=$("lpR"); R.hidden=false; R.className="tip "+(res.w>0?"good":res.w<0?"bad":"");
-      R.innerHTML=ic(res.w>0?"check":res.w<0?"alert":"bulb")+`<div>${b?"":`<p class="xs b" style="margin-bottom:4px">ทางของคุณ: ${esc(c.l)}</p>`}${res.luck?`<b>${res.luck==="bad"?"ไม่เป็นไปตามคาด":"เหตุการณ์พลิกผัน!"}</b>`:""}${esc(res.txt)}${ev.lesson?`<p class="xs" style="margin-top:6px;opacity:.85">💡 ${esc(ev.lesson)}</p>`:""}<p class="xs b" style="margin-top:6px">+${res.pts} คะแนน</p></div>`;
+      R.innerHTML=ic(res.w>0?"check":res.w<0?"alert":"bulb")+`<div>${b?"":`<p class="xs b" style="margin-bottom:4px">ทางของคุณ: ${esc(c.l)}</p>`}${res.luck?`<b>${res.luck==="bad"?"ไม่เป็นไปตามคาด":"เหตุการณ์พลิกผัน!"}</b>`:""}${esc(lpClean(res.txt))}${ev.lesson?`<p class="xs" style="margin-top:6px;opacity:.85">💡 ${esc(lpClean(ev.lesson))}</p>`:""}<p class="xs b" style="margin-top:6px">+${res.pts} คะแนน</p></div>`;
       const D=$("lpD"); D.innerHTML=lpDelta(before,r); D.hidden=!D.innerHTML;
       const st=$("sheet").querySelector(".simst"); if(st){ st.parentNode.querySelector(".lpbars").remove(); st.outerHTML=lpStats(r); }
       const av=$("sheet").querySelector(".lphero .lpav"); if(av) av.outerHTML=lpAvatar(r,70);
@@ -3126,7 +3254,7 @@ function lpEnd(r){
       <div class="kv"><span>ความมั่งคั่งสุทธิ</span><b>${fmt(nw)} บาท</b></div>
       <div class="kv"><span>อันดับของคุณ</span><b id="lpRank">กำลังดู…</b></div></div>
     <div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">บทเรียนจากชีวิตนี้</h3>${lpLessons(r).map(x=>`<p class="sm" style="padding:6px 0;border-bottom:1px solid var(--line)">• ${esc(x)}</p>`).join("")}</div>
-    ${r.log.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">เส้นทางที่ผ่านมา</h3>${r.log.slice(-8).reverse().map(x=>`<p class="xs" style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${lpAge(x.a)}</b> · ${esc(x.t)} → ${esc(x.c)}</p>`).join("")}</div>`:""}
+    ${r.log.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">เส้นทางที่ผ่านมา</h3>${r.log.slice(-8).reverse().map(x=>`<p class="xs" style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${lpAge(x.a)}</b> · ${esc(lpClean(x.t))} → ${esc(lpClean(x.c))}</p>`).join("")}</div>`:""}
     <button class="btn w soft" id="lpEG" style="margin-top:14px">📈 ดูพัฒนาการทั้งชีวิต</button>
     <button class="btn w acc" id="lpHeir" style="margin-top:10px">ส่งต่อให้รุ่นลูก (มรดก ${fmt(leave)} บาท)</button>
     <div class="acts"><button class="btn soft" id="lpShare">${ic("share")} แชร์ผล</button><button class="btn" id="lpAgain">เริ่มชีวิตใหม่</button></div>`,()=>{
