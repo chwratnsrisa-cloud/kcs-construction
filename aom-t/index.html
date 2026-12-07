@@ -744,7 +744,7 @@ canvas.chart{display:block;width:100%}
 <script>
 "use strict";
 /* Optional email accounts on your own website: fill in Supabase keys (see SETUP.md). */
-const CONFIG = Object.assign({ supabaseUrl: "", supabaseAnonKey: "" }, window.JAR6_CONFIG || {});
+const CONFIG = Object.assign({ supabaseUrl: "", supabaseAnonKey: "", statsUrl: "", statsKey: "" }, window.JAR6_CONFIG || {});
 
 /* ================== DATA ================== */
 const JARS = [
@@ -1432,7 +1432,7 @@ window.addEventListener("beforeunload",e=>{ if(SV.dirty.size){ flushAll(); e.pre
 /* leaving: save now. coming back after a while: fetch the latest, in case another device changed it */
 let hiddenAt=0;
 document.addEventListener("visibilitychange",async()=>{
-  if(document.hidden){ hiddenAt=Date.now(); if(SV.dirty.size) flushAll(); stPush(); return; }
+  if(document.hidden){ hiddenAt=Date.now(); if(SV.dirty.size) flushAll(); stPush(); webStPush(); return; }
   if(!store||SV.dirty.size||!hiddenAt||Date.now()-hiddenAt<20000||$("modal").classList.contains("on")) return;
   const st=store;
   try{ const d=await withTimeout(st.get("state"),8000); const lg=await withTimeout(st.get("log-"+viewM),8000);
@@ -1457,7 +1457,7 @@ function showAuth(){
   $("aWhere").innerHTML = MODE==="cloud"
     ? ic("lock")+"<span>ข้อมูลของแต่ละบัญชีถูกล็อกด้วยรหัสผ่านของเจ้าของบัญชี คนอื่นเปิดดูไม่ได้ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม · แอปส่งสถิติรวมแบบไม่ระบุตัวตนให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน</span>"
     : MODE==="supabase" ? ic("cloud")+"<span>ข้อมูลเก็บบนเซิร์ฟเวอร์ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม คนอื่นเห็นข้อมูลของคุณไม่ได้</span>"
-    : ic("phone")+"<span>"+esc(modeNote||(WEB?"ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต หลายคนใช้เครื่องเดียวกันได้ ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล":"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"))+"</span>";
+    : ic("phone")+"<span>"+esc(modeNote||(WEB?(webSt()?"บัญชีและรายการเงินเก็บในเครื่องนี้ ไม่ส่งขึ้นอินเทอร์เน็ต มีแค่สถิติรวมแบบไม่ระบุตัวตนส่งให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน · ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล":"ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต หลายคนใช้เครื่องเดียวกันได้ ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล"):"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"))+"</span>";
   setAuthMode(authMode);
 }
 function setAuthMode(m){
@@ -1619,7 +1619,7 @@ async function startSession(newName){
   if(!data) offerOld();
   else if(WEB&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
   if(!S.income) onboarding(); else checkBadges();
-  setTimeout(()=>{ stPush(true); if(DEVOK===null) devCheck(); },4000);
+  setTimeout(()=>{ stPush(true); webStPush(true); if(DEVOK===null) devCheck(); },4000);
 }
 async function loadMonth(m){
   if(LOG[m]) return;
@@ -2301,7 +2301,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.13";
+const APPV="13.14";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2321,7 +2321,7 @@ function renderMe(){
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
   { const b=bankOf(), nj=Object.keys(S.bankJ||{}).length; $("meBank").textContent=(b?b.n+" · กดโอน/สแกนแล้วพาไปแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะพาไปแอปให้ตอนโอน")+(nj?" · ตั้งแยกกระปุก "+nj+" ใบ":""); }
-  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn(); $("stShare").checked=!S.stOff; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
+  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn()&&!webSt(); $("stShare").checked=!S.stOff; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
     <p class="xs mute">${lv.next?"อีก "+(lv.next[0]-lv.n)+" เหรียญถึงระดับ "+lv.next[1]:"ระดับสูงสุดแล้ว"}</p></div><b style="font-size:22px;white-space:nowrap">${lv.n}/${BADGES.length}</b></div>
@@ -2841,14 +2841,19 @@ async function devDash(){
   sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB"><p class="mute sm">กำลังโหลด…</p></div>`,async()=>{
     const q=await devCheck(), box=$("dvB"); if(!box) return;
     if(!q){ box.innerHTML=`<p class="mute sm">เปิดได้เฉพาะเจ้าของแอป หรือยังเชื่อมต่อไม่ได้</p>`; return; }
-    const R=stRows(q), N=R.length, now=Date.now(), day=864e5, t=today();
+    devRender(box,stRows(q),"นับเฉพาะผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ");
+  });
+}
+function devRender(box,R,src){
+    R=(R||[]).filter(x=>x&&typeof x==="object");
+    const N=R.length, now=Date.now(), day=864e5, t=today();
     const act7=R.filter(x=>x.last&&x.last>=addDays(t,-6)).length, act30=R.filter(x=>x.last&&x.last>=addDays(t,-29)).length, nw=R.filter(x=>x.since===curM()).length;
     const cnt=f=>{ const o={}; R.forEach(x=>{ const k=f(x); if(k) o[k]=(o[k]||0)+1; }); return o; };
     const incB=x=>!x.inc?"ยังไม่ใส่รายได้":x.inc<5000?"ต่ำกว่า 5,000":x.inc<15000?"5,000–14,999":x.inc<30000?"15,000–29,999":x.inc<60000?"30,000–59,999":"60,000 ขึ้นไป";
     const spB=x=>x.sp==null?"":x.sp<=50?"ใช้ไม่เกินครึ่ง":x.sp<=90?"ใช้ 51–90%":x.sp<=100?"ใช้ 91–100%":"ใช้เกินรายได้";
     const med=stMed(R.map(x=>x.inc||null)), sv=stAvg(R.map(x=>x.sv)), sp=stMed(R.map(x=>x.sp)), gp=stAvg(R.map(x=>x.gp)), st=stAvg(R.map(x=>x.st));
     const pct=n=>N?Math.round(n/N*100)+"%":"–", tile=(v,l)=>`<div class="stt"><b>${esc(v)}</b><span class="xs mute">${esc(l)}</span></div>`;
-    box.innerHTML=N?`<p class="xs mute">นับเฉพาะผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ · ไม่มีชื่อ ไม่มีรายการ ตัวเลขปัดเป็นช่วง · อัปเดตเมื่อผู้ใช้เปิดแอป</p>
+    box.innerHTML=N?`<p class="xs mute">${esc(src)} · ไม่มีชื่อ ไม่มีรายการ ตัวเลขปัดเป็นช่วง · อัปเดตเมื่อผู้ใช้เปิดแอป</p>
       <div class="stg">${tile(fmt(N),"บัญชีทั้งหมด")}${tile(fmt(act7),"ใช้ใน 7 วัน")}${tile(fmt(act30),"ใช้ใน 30 วัน")}${tile(fmt(nw),"ใหม่เดือนนี้")}</div>
       <div class="card" style="margin-top:12px"><h3>ภาพรวมการเงิน</h3>
         <div class="stg">${tile(med!=null?fmt(med):"–","รายได้ต่อเดือน (มัธยฐาน)")}${tile(sv!=null?Math.round(sv)+"%":"–","ตั้งใจออม+ลงทุน เฉลี่ย")}${tile(sp!=null?Math.round(sp)+"%":"–","ใช้จ่ายเดือนนี้ เทียบรายได้")}${tile(gp!=null?Math.round(gp)+"%":"–","ความคืบหน้าเป้าหมาย")}</div>
@@ -2857,14 +2862,34 @@ async function devDash(){
       <div class="card" style="margin-top:12px"><h3>ความสนุกและความต่อเนื่อง</h3><p class="xs">ใช้ต่อเนื่องเฉลี่ย ${st!=null?st.toFixed(1):"–"} วัน · สอบผ่านอย่างน้อย 1 ระดับ ${pct(R.filter(x=>x.q>0).length)} · เล่นเส้นทางชีวิต ${pct(R.filter(x=>x.lp>0).length)} · บันทึกรายการเดือนนี้เฉลี่ย ${(stAvg(R.map(x=>x.n))||0).toFixed(1)} รายการ</p></div>
       ${stBars("รุ่นแอป",cnt(x=>x.v?"รุ่น "+x.v:""),N)}
       <button class="btn w soft" id="dvCsv" style="margin-top:14px">ดาวน์โหลดเป็นไฟล์ตาราง (CSV)</button>`
-      :`<p class="mute sm">ยังไม่มีข้อมูล เมื่อมีคนใช้แอปผ่านลิงก์ Claude ตัวเลขจะขึ้นที่นี่</p>`;
+      :`<p class="mute sm">ยังไม่มีข้อมูล เมื่อมีคนใช้แอปและเปิดแบ่งปันสถิติ ตัวเลขจะขึ้นที่นี่</p>`;
     const c=$("dvCsv"); if(c) c.onclick=async()=>{ const H=["v","since","last","ag","inc","sv","cu","sp","n","d30","st","g","gp","inv","debt","q","lp"];
       const csv="﻿"+H.join(",")+"\n"+R.map(x=>H.map(h=>{ const v=x[h]==null?"":String(x[h]); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(",")).join("\n");
       const r=await saveBlob(new Blob([csv],{type:"text/csv"}),"aom-t-stats-"+t+".csv"); if(r) toast("บันทึกไฟล์แล้ว"); else if(r===false){ await copyTxt(csv,"คัดลอกตารางแล้ว"); } };
-  });
 }
+/* the website sends the same anonymous numbers to the developer's own Supabase (only through 2 locked functions) */
+const webSt=()=>WEB&&!!CONFIG.statsUrl&&!!CONFIG.statsKey&&/^https:\/\//.test(CONFIG.statsUrl);
+async function webRpc(fn,body){
+  const r=await withTimeout(fetch(CONFIG.statsUrl.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"content-type":"application/json",apikey:CONFIG.statsKey,authorization:"Bearer "+CONFIG.statsKey},body:JSON.stringify(body)}),10000);
+  if(!r.ok) throw new Error("rpc "+r.status); const t=await r.text(); return t?JSON.parse(t):null;
+}
+async function webStPush(force){
+  if(!webSt()||!store||!navigator.onLine) return; if(!force&&Date.now()-stLast<10*60e3) return; stLast=Date.now();
+  try{ const k=await stKey(); if(!k) return; await webRpc("aomt_ping",{p_id:k,p_data:S.stOff?null:stEntry()}); }catch(e){ console.warn("st",e); }
+}
+let devTap=0, devTapT=0;
+function devWeb(){
+  if(!webSt()) return toast("ยังไม่ได้ตั้งค่าฐานข้อมูลสถิติ");
+  const go=async key=>{ const box=$("dvB"); box.innerHTML=`<p class="mute sm">กำลังโหลด…</p>`;
+    try{ const R=await webRpc("aomt_stats_read",{p_key:key}); if(!Array.isArray(R)) throw new Error("key"); lsSet("aomt:devkey",key); devRender(box,R,"ผู้ใช้บนเว็บ aom-t.github.io ที่เปิดแบ่งปันสถิติ"); }
+    catch(e){ lsDel("aomt:devkey"); box.innerHTML=`<p class="err">รหัสผู้พัฒนาไม่ถูกต้อง หรือยังเชื่อมต่อไม่ได้</p>`; } };
+  const k=lsGet("aomt:devkey");
+  sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB">${k?"":`<label class="f" for="dvK">รหัสผู้พัฒนา</label><input class="in" id="dvK" type="password" autocomplete="off"><button class="btn w" id="dvGo" style="margin-top:10px">เปิดแดชบอร์ด</button>`}</div>`,()=>{
+    if(k) return go(k); $("dvGo").onclick=()=>{ const v=$("dvK").value.trim(); if(v) go(v); }; });
+}
+document.addEventListener("click",e=>{ if(!WEB||!e.target.closest("#appVer")) return; const n=Date.now(); devTap=n-devTapT<900?devTap+1:1; devTapT=n; if(devTap>=5){ devTap=0; devWeb(); } });
 $("devDash").addEventListener("click",devDash);
-$("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); await stPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
+$("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); await stPush(true); await webStPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
 let LBID=null, lbQ=Promise.resolve(), lbT=null, LBC={at:0,rows:null,err:false};
 const lbOn = () => !!DB && !!LBID && acct.kind!=="supabase" && !!store;
 function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),v:PEMO.indexOf(S.prof.e),k:S.prof.c|0,e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),l:Math.round(S.life.best)||0,a:Math.floor(S.life.maxAge)||0,at:Date.now()}; }
