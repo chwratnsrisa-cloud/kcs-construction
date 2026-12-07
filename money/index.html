@@ -107,6 +107,19 @@ h3{font-size:16px;font-weight:600}
 .jic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--ink);background:var(--bg);position:relative}
 .jic::after{content:"";position:absolute;right:5px;bottom:5px;width:7px;height:7px;border-radius:50%;background:var(--c,transparent)}
 .jar .mid{flex:1}
+.qact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.qact button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--card);border:0;border-radius:18px;padding:12px 6px;min-height:78px;font-size:14px;font-weight:600;color:var(--ink)}
+.qact .ic{width:26px;height:26px;color:var(--acc)}
+a.btn{text-decoration:none}
+.bdot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;font-weight:700;font-size:12.5px;background:var(--bc,#16a34a)}
+.bpick{display:grid;gap:8px}
+.bpick button{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:10px 12px;min-height:58px;text-align:left;color:var(--ink);font-size:15.5px;font-weight:600}
+.bpick button.on{border-color:var(--acc)}
+.bnow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;margin-top:14px}
+.bnow .mid{flex:1}
+.jacts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px}
+.jacts .btn{padding:0 8px;gap:6px}
+.okbig{text-align:center;padding:4px 0 6px}.okbig .masc{margin:0 auto}
 .jar .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .jar .t b{font-weight:600}
 .jar .t .amt{font-weight:600;white-space:nowrap}
@@ -170,6 +183,7 @@ label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .amtbox input::placeholder{color:var(--line)}
 .amtbox span{font-size:18px;color:var(--mute)}
 .jpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jpick button:disabled{opacity:.3}
 .jpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:18px;border:1.5px solid transparent;background:var(--card);font-size:13.5px}
 .jpick button .jic{width:38px;height:38px;border-radius:12px}
 .jpick button.on{border-color:var(--ink);background:var(--bg);font-weight:600}
@@ -434,7 +448,11 @@ canvas.chart{display:block;width:100%}
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12v3"/><circle cx="16" cy="13.5" r="1.3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19v1M20 14v1"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12v3"/><circle cx="16" cy="13.5" r="1.3"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -527,6 +545,7 @@ canvas.chart{display:block;width:100%}
         <div><span>เก็บ+ลงทุน</span><b id="balKeep">0</b></div>
       </div>
     </div>
+    <div class="qact" style="margin-top:12px" id="qact"><button type="button" data-q="tr"><svg class="ic"><use href="#i-send"/></svg>โอนเงิน</button><button type="button" data-q="qr"><svg class="ic"><use href="#i-qr"/></svg>สแกนจ่าย</button><button type="button" data-q="mv"><svg class="ic"><use href="#i-swap"/></svg>โยกเงิน</button></div>
     <div class="card streak" id="streakCard" style="margin-top:12px"></div>
     <div id="homeGuide"></div>
     <div id="homeDaily"></div>
@@ -605,6 +624,7 @@ canvas.chart{display:block;width:100%}
     <div class="list">
       <div class="li"><span class="jic"><svg class="ic"><use href="#i-moon"/></svg></span><span class="mid"><b>หน้าตา</b></span></div>
       <div style="padding:0 16px 14px"><div class="seg" id="themeSeg"><button data-t="auto">ตามเครื่อง</button><button data-t="light">ขาว</button><button data-t="dark">ดำ</button></div></div>
+      <button class="li" id="bankRow"><span class="jic"><svg class="ic"><use href="#i-bank"/></svg></span><span class="mid"><b>แอปธนาคารที่เชื่อมไว้</b><p id="meBank"></p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <label class="li" style="cursor:pointer"><span class="jic gemo">🔔</span><span class="mid"><b>เสียงตัวละคร</b><p>ลากน้องวาวา น้องออม ไปวางมุมไหนของจอก็ได้</p></span><input type="checkbox" id="palSnd" style="width:22px;height:22px;accent-color:var(--acc)"></label>
       <button class="li" id="palHome" hidden><span class="jic gemo">🏠</span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายน้อง ๆ กลับไปอยู่ข้างชื่อเหมือนเดิม</p></span></button>
       <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="mid"><b>แสดงชื่อในตารางอันดับ</b><p>คนอื่นจะเห็นชื่อที่แสดงและคะแนนควิซ ไม่เห็นข้อมูลเงิน</p></span><input type="checkbox" id="lbShow" style="width:22px;height:22px;accent-color:var(--acc)"></label>
@@ -821,7 +841,10 @@ const GUIDE=[
   tip:"ใส่ปีเกิดไว้ เกมเส้นทางชีวิตจะใส่อายุให้เอง",go:{l:"แก้ไขโปรไฟล์",f:()=>renameSheet()}},
  {id:"safety",e:"🔒",t:"เก็บข้อมูลให้ปลอดภัย",who:"wawa",intro:"ข้อมูลเงินเป็นความลับ มาดูแลให้ดีกัน",
   steps:["ข้อมูลถูกล็อกด้วยรหัสผ่านของเรา คนอื่นเปิดดูไม่ได้","ห้ามบอกรหัสผ่านกับใคร และจำให้ดี เพราะลืมรหัสผ่านแล้วเปิดข้อมูลเดิมไม่ได้","เปลี่ยนรหัสผ่านได้ที่หน้า \"ฉัน\" > \"เปลี่ยนรหัสผ่าน\"","กด \"สำรองข้อมูล\" เก็บสำเนาไว้เผื่อฉุกเฉิน","ใช้เครื่องคนอื่น อย่าลืมกด \"ออกจากระบบ\""],
-  tip:"รหัสผ่านที่ดี: ยาว เดายาก และไม่ใช่วันเกิด",go:{l:"ไปหน้าตั้งค่า",f:()=>go("me")}}
+  tip:"รหัสผ่านที่ดี: ยาว เดายาก และไม่ใช่วันเกิด",go:{l:"ไปหน้าตั้งค่า",f:()=>go("me")}},
+ {id:"pay",e:"📲",t:"โอน สแกน โยกเงิน",who:"wawa",intro:"จ่ายผ่านแอปธนาคารก็ยังรู้ว่าเงินแต่ละกระปุกเหลือเท่าไร",
+  steps:["ไปที่หน้า ฉัน แล้วกด \"แอปธนาคารที่เชื่อมไว้\" เลือกแอปที่ใช้ เช่น K PLUS","หน้าหลัก กด \"โอนเงิน\" หรือ \"สแกนจ่าย\" ใส่ยอดเงินและเลือกกระปุก","กดบันทึก แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารให้","ในแอปธนาคาร โอนหรือสแกนตามปกติ ยอดเงินถูกคัดลอกไว้แล้ว กดวางได้เลย","อยากย้ายงบ เช่น จากความสุขไปจำเป็น กด \"โยกเงิน\""],
+  tip:"กดผิดหรือสุดท้ายไม่ได้โอน กด \"ยกเลิกรายการนี้\" ได้ทันที",go:{l:"ลองโอนเงิน",f:()=>paySheet("tr")}}
 ];
 const gDone=()=>GUIDE.filter(x=>S.guide[x.id]).length;
 function guideList(){
@@ -919,7 +942,7 @@ const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 const num = v => { v=parseFloat(String(v==null?"":v).replace(/[^0-9.]/g,"")); return isFinite(v)&&v>0?Math.round(v*100)/100:0; };
 const ic = id => `<svg class="ic"><use href="#i-${id}"/></svg>`;
 const jarBy = k => k==="inc"?INC:(JARS.find(j=>j.k===k)||JARS[0]);
-const jic = k => `<span class="jic" style="--c:var(--j-${k})">${ic(k)}</span>`;
+const jic = k => k==="mv"?`<span class="jic" style="--c:transparent">${ic("swap")}</span>`:`<span class="jic" style="--c:var(--j-${k})">${ic(k)}</span>`;
 const ds = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today = () => ds(new Date());
 const monthOf = s => s.slice(0,7);
@@ -1056,6 +1079,9 @@ function normalize(o){
     if(lr.ev&&(!Array.isArray(lr.ev.ch)||lr.ev.ch.length<2)) lr.ev=null; if(!lr.ev&&!lr.over&&lr.turn>0) lr.needTick=lr.needTick!==false; }
   if(!s.tax||typeof s.tax!=="object") s.tax={};
   s.lbHide=!!s.lbHide;
+  { const b=s.bank; s.bank=null;
+    if(b&&typeof b==="object"){ if(b.id==="custom"&&typeof b.n==="string"&&b.n.trim()) s.bank={id:"custom",n:b.n.trim().slice(0,30),url:typeof b.url==="string"&&okLink(b.url)?b.url.trim():""};
+      else if(BANKS.some(x=>x.id===b.id)) s.bank={id:b.id}; } }
   { const pf=s.prof&&typeof s.prof==="object"?s.prof:{}, y=new Date().getFullYear();
     s.prof={e:PEMO.includes(pf.e)?pf.e:"",c:Math.max(0,Math.min(PCOL.length-1,pf.c|0)),bio:String(pf.bio||"").replace(/\s+/g," ").trim().slice(0,60),
       by:(+pf.by>=y-100&&+pf.by<=y-4)?+pf.by:0,since:/^\d{4}-\d{2}-\d{2}$/.test(pf.since)?pf.since:(s.days&&s.days[0])||"",
@@ -1083,7 +1109,8 @@ function split(amount){
 }
 const items = m => LOG[m]||[];
 const extraIn = m => items(m).filter(x=>x.j==="inc").reduce((t,x)=>t+(+x.a||0),0);
-const alloc = m => { m=m||curM(); return split(mIncome(m)+extraIn(m)); };
+const alloc = (m,skip) => { m=m||curM(); const a=split(mIncome(m)+extraIn(m));
+  items(m).forEach(x=>{ if(x.j==="mv"&&x.id!==skip&&x.f in a&&x.to in a&&x.f!==x.to){ const v=+x.a||0; a[x.f]-=v; a[x.to]+=v; } }); return a; };
 const spentBy = m => { const o={}; JARS.forEach(j=>o[j.k]=0); items(m).forEach(x=>{ if(x.j in o) o[x.j]+=(+x.a||0); }); return o; };
 const useJars = JARS.filter(j=>!KEEP.includes(j.k));
 const emMonthlyAuto = () => Math.round(mIncome()*(pcts().need/100));
@@ -1106,7 +1133,7 @@ function streak(){ const set=new Set(S.days); let d=today(); if(!set.has(d)) d=a
 /* ---- badges ---- */
 function earned(){
   const e=new Set(), all=Object.values(LOG).flat(), st=streak();
-  if(all.some(x=>x.j!=="inc")) e.add("first");
+  if(all.some(x=>x.j!=="inc"&&x.j!=="mv")) e.add("first");
   if(st>=3) e.add("s3"); if(st>=7) e.add("s7"); if(st>=30) e.add("s30");
   if(S.nospend.length) e.add("nospend");
   if(all.some(x=>x.j==="give")) e.add("give");
@@ -1125,7 +1152,7 @@ function earned(){
   if(S.sim.best==="A") e.add("sim");
   if(S.life.mt>=20) e.add("life10"); if(S.life.gens>=1) e.add("lifegen"); if(S.life.maxAge>=100) e.add("life100");
   const pm=shiftM(curM(),-1);
-  if(LOG[pm]&&LOG[pm].filter(x=>x.j!=="inc").length>=3){ const a=alloc(pm), sp=spentBy(pm); if(useJars.every(j=>sp[j.k]<=a[j.k])) e.add("budget"); }
+  if(LOG[pm]&&LOG[pm].filter(x=>x.j!=="inc"&&x.j!=="mv").length>=3){ const a=alloc(pm), sp=spentBy(pm); if(useJars.every(j=>sp[j.k]<=a[j.k])) e.add("budget"); }
   const have=new Set([...Object.keys(S.badges),...e]); if(have.size>=10) e.add("level");
   return e;
 }
@@ -1551,7 +1578,7 @@ $("histBack").addEventListener("click",()=>go("home"));
 
 function jarSheet(k){
   const j=jarBy(k), a=alloc(viewM), sp=spentBy(viewM), keep=KEEP.includes(k), left=a[k]-sp[k];
-  const list=items(viewM).filter(x=>x.j===k).sort((x,y)=>y.d.localeCompare(x.d)||y.t-x.t);
+  const list=items(viewM).filter(x=>x.j===k||(x.j==="mv"&&(x.f===k||x.to===k))).sort((x,y)=>y.d.localeCompare(x.d)||y.t-x.t);
   sheet(`${jic(k)}<h2>${j.n}</h2>`,`
     <p class="mute sm" style="margin-top:2px">${j.d}</p>
     <div class="card" style="margin-top:14px">
@@ -1560,14 +1587,179 @@ function jarSheet(k){
       <div class="kv"><span>${keep?"ต้องเก็บอีก":"เหลือ"}</span><b style="color:${!keep&&left<0?"var(--bad)":"var(--ink)"}">${fmt(keep?Math.max(0,left):left)} บาท</b></div>
     </div>
     <div class="tip" style="margin-top:12px">${ic("bulb")}<div>${j.tip}</div></div>
-    <button class="btn w" style="margin-top:14px" id="jAdd">${ic("plus")} ${keep?"บันทึกว่าเก็บเงินแล้ว":"บันทึกรายจ่ายจากกระปุกนี้"}</button>
+    <div class="jacts"><button class="btn sm" id="jTr">${ic("send")} ${keep?"โอนเก็บ":"โอน"}</button>${keep?"":`<button class="btn sm" id="jQr">${ic("qr")} สแกน</button>`}<button class="btn sm soft" id="jMv">${ic("swap")} โยก</button></div>
+    <button class="btn w soft" style="margin-top:8px" id="jAdd">${ic("plus")} ${keep?"บันทึกว่าเก็บเงินแล้ว":"จดรายจ่ายเอง (เงินสด)"}</button>
     <div class="day"><span>รายการเดือน${mLabel(viewM)}</span><span>${list.length} รายการ</span></div>
-    ${list.length?`<div class="list">${list.map(rowHtml).join("")}</div>`:`<p class="empty sm">ยังไม่มีรายการ</p>`}`,sh=>{
-    $("jAdd").onclick=()=>addSheet(null,k);
+    ${list.length?`<div class="list">${list.map(x=>rowHtml(x,k)).join("")}</div>`:`<p class="empty sm">ยังไม่มีรายการ</p>`}`,sh=>{
+    $("jAdd").onclick=()=>addSheet(null,k); $("jTr").onclick=()=>paySheet("tr",k); if($("jQr")) $("jQr").onclick=()=>paySheet("qr",k); $("jMv").onclick=()=>moveSheet(null,k);
     sh.onclick=e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); };
   });
 }
-function rowHtml(x){ const j=jarBy(x.j), inc=x.j==="inc";
+/* ================== BANK APP · TRANSFER · SCAN · MOVE ================== */
+/* the app only opens the bank app's front page: no amounts or accounts are sent to it */
+const BANKS=[
+  {id:"kplus",n:"K PLUS",s:"K+",c:"#00a950",pkg:"com.kasikorn.retail.mbanking.wap",sch:"kplus"},
+  {id:"scb",n:"SCB EASY",s:"SCB",c:"#4e2a84",pkg:"com.scb.phone",sch:"scbeasy"},
+  {id:"ktb",n:"Krungthai NEXT",s:"KTB",c:"#00a4e4",pkg:"ktbcs.netbank"},
+  {id:"bbl",n:"Bangkok Bank",s:"BBL",c:"#1e4598",pkg:"com.bbl.mobilebanking"},
+  {id:"kma",n:"Krungsri",s:"KS",c:"#c9a400",pkg:"com.krungsri.kma"},
+  {id:"ttb",n:"ttb touch",s:"ttb",c:"#0050f0",pkg:"com.TMBTOUCH.PRODUCTION"},
+  {id:"paotang",n:"เป๋าตัง",s:"เป๋า",c:"#1a4fa3",pkg:"com.ktb.customer.qr"},
+  {id:"tmn",n:"TrueMoney",s:"TM",c:"#f15a22",pkg:"th.co.truemoney.wallet"}];
+const UA=navigator.userAgent||"", IS_AND=/Android/i.test(UA), IS_IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const okLink = u => typeof u==="string"&&u.length<=300&&/^[a-z][a-z0-9+.\-]*:/i.test(u)&&!/^(javascript|data|vbscript|file|blob|about):/i.test(u.trim());
+function bankOf(){ const b=S.bank; if(!b) return null; if(b.id==="custom") return {id:"custom",n:b.n||"แอปธนาคาร",s:(b.n||"?").slice(0,3),c:"#16a34a",url:b.url}; return BANKS.find(x=>x.id===b.id)||null; }
+function bankStore(b){ return b&&b.pkg&&IS_AND?"https://play.google.com/store/apps/details?id="+b.pkg:""; }
+function bankHref(b){
+  if(!b) return "";
+  if(b.id==="custom") return okLink(b.url)?b.url.trim():"";
+  if(IS_AND&&b.pkg) return "intent://#Intent;"+(b.sch?"scheme="+b.sch+";":"")+"package="+b.pkg+";S.browser_fallback_url="+encodeURIComponent(bankStore(b))+";end";
+  if(IS_IOS&&b.sch) return b.sch+"://";
+  return "";
+}
+const bdot = b => `<span class="bdot" style="--bc:${b?b.c:"var(--mute)"}">${b?esc(b.s):ic("bank")}</span>`;
+function bankLink(b,label,cls,id){ const h=bankHref(b); return h?`<a class="${cls}" ${id?`id="${id}"`:""} href="${esc(h)}" target="_blank" rel="noopener">${label}</a>`:`<button class="${cls}" ${id?`id="${id}"`:""} type="button">${label}</button>`; }
+
+function bankSheet(after){
+  const cur=S.bank||{}; let pick=cur.id||"";
+  sheet(`<h2>แอปธนาคารที่เชื่อมไว้</h2>`,`
+    <p class="mute sm">เวลากดโอนหรือสแกนจ่าย แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารที่เลือกไว้ (เปิดแค่หน้าแรกของแอป ยอดเงินและบัญชีไม่ถูกส่งไปไหน)</p>
+    <div class="bpick" id="bPick" style="margin-top:14px">${BANKS.map(b=>`<button type="button" data-b="${b.id}">${bdot(b)}<span>${b.n}</span></button>`).join("")}
+      <button type="button" data-b="custom">${bdot(null)}<span>แอปอื่น ๆ</span></button>
+      <button type="button" data-b="">${bdot(null)}<span>ไม่เชื่อม (จดอย่างเดียว)</span></button></div>
+    <div id="bCus" hidden><label class="f" for="bN">ชื่อแอป</label><input class="in" id="bN" maxlength="30" value="${esc(cur.id==="custom"?cur.n||"":"")}" placeholder="เช่น MyMo, Dime">
+      <label class="f" for="bU">ลิงก์เปิดแอป (ไม่ใส่ก็ได้)</label><input class="in" id="bU" maxlength="300" value="${esc(cur.id==="custom"?cur.url||"":"")}" placeholder="เช่น mymo:// หรือ https://..." autocapitalize="off" spellcheck="false">
+      <p class="hint">ถ้าไม่ใส่ลิงก์ แอปจะจดรายจ่ายให้ แล้วเราเปิดแอปธนาคารเองได้เลย</p></div>
+    <p class="err" id="bE"></p>
+    <button class="btn w" id="bGo">บันทึก</button>
+    <p class="hint" style="margin-top:12px">${IS_AND?"บางแอปจะเปิดหน้าร้าน Play Store ก่อน กด \"เปิด\" ก็เข้าแอปได้เลย":IS_IOS?"ถ้าแอปไม่เปิดเอง ให้เปิดแอปธนาคารเองได้เลย รายจ่ายถูกจดไว้แล้ว":"ปุ่มเปิดแอปธนาคารใช้ได้ในมือถือ ในคอมพิวเตอร์แอปจะจดรายจ่ายให้อย่างเดียว"}</p>`,()=>{
+    const paint=()=>{ [...$("bPick").children].forEach(x=>x.classList.toggle("on",x.dataset.b===pick)); $("bCus").hidden=pick!=="custom"; };
+    $("bPick").onclick=e=>{ const x=e.target.closest("[data-b]"); if(x){ pick=x.dataset.b; paint(); buzz(); } };
+    paint();
+    $("bGo").onclick=()=>{
+      if(pick==="custom"){ const n=$("bN").value.trim().slice(0,30), u=$("bU").value.trim();
+        if(!n) return $("bE").textContent="ใส่ชื่อแอปก่อน";
+        if(u&&!okLink(u)) return $("bE").textContent="ลิงก์นี้ใช้ไม่ได้ ลองแบบ mymo:// หรือ https://";
+        S.bank={id:"custom",n,url:u}; }
+      else S.bank=pick?{id:pick}:null;
+      saveState(); renderAll(); buzz(); toast(S.bank?"เชื่อม "+bankOf().n+" แล้ว":"เลิกเชื่อมแอปธนาคารแล้ว");
+      if(after) after(); else closeSheet();
+    };
+  });
+}
+
+function paySheet(kind,preJar){
+  let payBusy=false; /* one record per tap, even on a double tap */
+  if(!store) return;
+  let j=preJar||(kind==="tr"?lsGet("wawa:payJar")||"need":"need"); if(!jarBy(j)||j==="inc") j="need";
+  if(kind==="qr"&&KEEP.includes(j)) j="need";
+  const b=bankOf(), t=kind==="tr"?"โอนเงิน":"สแกนจ่าย", m=curM();
+  sheet(`<h2>${t}</h2>`,`
+    <div class="amtbox"><input id="pA" inputmode="decimal" placeholder="0" aria-label="จำนวนเงิน"><span>บาท</span></div>
+    <p class="hint" style="text-align:center;margin:0 0 14px;min-height:20px" id="pLeft"></p>
+    <h3 style="margin-bottom:10px">${kind==="tr"?"ใช้เงินจากกระปุกไหน":"จ่ายจากกระปุกไหน"}</h3>
+    <div class="jpick" id="pPick">${JARS.filter(q=>kind==="tr"||!KEEP.includes(q.k)).map(q=>`<button type="button" data-j="${q.k}">${jic(q.k)}<span>${q.s}</span></button>`).join("")}</div>
+    <label class="f" for="pN">${kind==="tr"?"โอนให้ใคร / ค่าอะไร (ไม่ใส่ก็ได้)":"จ่ายร้านไหน (ไม่ใส่ก็ได้)"}</label>
+    <input class="in" id="pN" maxlength="50" placeholder="${kind==="tr"?"เช่น แม่, ค่าหอ, บัญชีออม":"เช่น ร้านข้าวมันไก่, เซเว่น"}">
+    <div class="bnow">${bdot(b)}<span class="mid"><b>${b?esc(b.n):"ยังไม่ได้เลือกแอปธนาคาร"}</b><p class="xs mute">${b?(bankHref(b)?"กดบันทึกแล้วแอปนี้จะเปิดให้":"บันทึกแล้วเปิดแอปเองได้เลย"):"เลือกไว้ จะเปิดแอปให้ทุกครั้ง"}</p></span><button class="link" id="pBank" type="button">${b?"เปลี่ยน":"เลือก"}</button></div>
+    <p class="err" id="pE"></p>
+    ${bankLink(b,`${ic(kind==="tr"?"send":"qr")} ${b&&bankHref(b)?"บันทึก แล้วเปิด "+esc(b.n):"บันทึก"}`,"btn w","pGo")}`,sh=>{
+    const label=()=>KEEP.includes(j)?"โอนเก็บเข้าบัญชีออม/ลงทุน":"";
+    const paint=()=>{ [...$("pPick").children].forEach(x=>x.classList.toggle("on",x.dataset.j===j));
+      const a=alloc(m), sp=spentBy(m), rest=a[j]-sp[j], v=num($("pA").value), keep=KEEP.includes(j);
+      $("pLeft").textContent = keep ? label()+" · ต้องเก็บอีก "+fmt(Math.max(0,rest))+" บาท"
+        : v>rest ? (rest>0?"เกินงบกระปุกนี้ "+fmt(v-rest)+" บาท (เหลือ "+fmt(rest)+")":"กระปุกนี้หมดแล้ว ลองโยกเงินมาก่อน")
+        : "กระปุกนี้เหลือ "+fmt(rest)+" บาท"+(v?" · จ่ายแล้วเหลือ "+fmt(rest-v):"");
+      $("pLeft").style.color=!keep&&v>rest?"var(--bad)":""; };
+    $("pPick").onclick=e=>{ const x=e.target.closest("[data-j]"); if(x){ j=x.dataset.j; paint(); } };
+    $("pA").oninput=paint; paint(); setTimeout(()=>{ const f=$("pA"); if(f) f.focus(); },80);
+    $("pBank").onclick=()=>bankSheet(()=>paySheet(kind,j));
+    $("pGo").addEventListener("click",e=>{
+      const a=num($("pA").value), n=$("pN").value.trim().slice(0,50);
+      if(payBusy){ e.preventDefault(); return; }
+      if(!a){ e.preventDefault(); $("pE").textContent="ใส่จำนวนเงินก่อน"; return; }
+      if(a>100000000){ e.preventDefault(); $("pE").textContent="จำนวนเงินมากเกินไป"; return; }
+      payBusy=true;
+      if(!LOG[m]) LOG[m]=[];
+      const it={id:uid8(),j,a,n:(kind==="tr"?"โอน":"สแกนจ่าย")+(n?" · "+n:""),d:today(),t:Date.now(),via:kind};
+      LOG[m].push(it); markDay(it.d); if(kind==="tr") lsSet("wawa:payJar",j);
+      let copied=false; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(String(a)).catch(()=>{}); copied=true; } }catch(_){}
+      buzz(); chirp("down"); changed(m);
+      const opened=!!bankHref(b);
+      /* swap to the done view after the link has gone out */
+      setTimeout(()=>payDone(it,kind,b,opened,copied),opened?250:0);
+    });
+  });
+}
+function payDone(it,kind,b,opened,copied){
+  const m=monthOf(it.d), a=alloc(m), sp=spentBy(m), keep=KEEP.includes(it.j), rest=a[it.j]-sp[it.j], j=jarBy(it.j);
+  sheet(`<div></div>`,`<div class="okbig">${wawa(keep||rest>=0?"cheer":"wow",96)}
+    <h2 style="margin-top:6px">จดไว้แล้ว!</h2>
+    <p class="sm mute" style="margin-top:4px">${kind==="tr"?"โอน":"สแกนจ่าย"} ${fmt(it.a)} บาท ${keep?"เก็บเข้า":"จาก"}กระปุก${esc(j.s)}</p>
+    <p class="b" style="margin-top:6px;color:${!keep&&rest<0?"var(--bad)":"var(--ink)"}">${keep?"ต้องเก็บอีก "+fmt(Math.max(0,rest)):rest<0?"เกินงบ "+fmt(-rest):"กระปุกนี้เหลือ "+fmt(rest)} บาท</p></div>
+    <div class="tip" style="margin-top:12px">${ic("bulb")}<div>${opened?`เปิด ${esc(b.n)} ให้แล้ว `:b?`เปิดแอป ${esc(b.n)} ได้เลย `:"เปิดแอปธนาคารได้เลย "}แล้ว${kind==="tr"?"โอน":"สแกน QR"} ${fmt(it.a)} บาทตามปกติ${copied?" (คัดลอกยอดเงินไว้แล้ว กดวางได้)":""}</div></div>
+    ${opened?bankLink(b,`${ic("bank")} เปิด ${esc(b.n)} อีกครั้ง`,"btn w soft","pAgain"):""}
+    ${bankStore(b)&&opened?`<p class="hint" style="text-align:center;margin-top:8px">ถ้าขึ้นหน้า Play Store กด "เปิด" ได้เลย</p>`:""}
+    ${b?"":`<button class="btn w soft" id="pPickBank" style="margin-top:8px">${ic("bank")} เลือกแอปธนาคาร ครั้งหน้าจะเปิดให้</button>`}
+    <button class="btn w" id="pOk" style="margin-top:8px">เสร็จแล้ว</button>
+    <button class="btn w red" id="pUndo" style="margin-top:8px">ไม่ได้${kind==="tr"?"โอน":"จ่าย"}แล้ว ยกเลิกรายการนี้</button>`,()=>{
+    $("pOk").onclick=()=>{ closeSheet(); toast(keep?"เก็บเงินแล้ว เก่งมาก":"บันทึกแล้ว"); };
+    if($("pPickBank")) $("pPickBank").onclick=()=>bankSheet();
+    $("pUndo").onclick=()=>{ const cur=findItem(it.id); if(cur){ LOG[cur.m].splice(cur.i,1); changed(cur.m); } closeSheet(); toast("ยกเลิกรายการแล้ว"); };
+  });
+}
+
+function moveSheet(editId,preFrom){
+  const f=editId?findItem(editId):null, x=f?f.x:null; if(editId&&!x) return;
+  const m=x?f.m:viewM; let from=x?x.f:(preFrom||"fun"), to=x?x.to:(from==="need"?"fun":"need");
+  if(!jarBy(from)||from==="inc") from="fun"; if(to===from) to=JARS.find(q=>q.k!==from).k;
+  sheet(`<h2>${x?"แก้ไขการโยกเงิน":"โยกเงินระหว่างกระปุก"}</h2>`,`
+    <p class="mute sm">ย้ายงบจากกระปุกหนึ่งไปอีกกระปุก เงินรวมเท่าเดิม แค่เปลี่ยนหน้าที่ของเงิน</p>
+    <div class="amtbox"><input id="vA" inputmode="decimal" placeholder="0" value="${x?x.a:""}" aria-label="จำนวนเงิน"><span>บาท</span></div>
+    <p class="hint" style="text-align:center;margin:0 0 10px;min-height:20px" id="vLeft"></p>
+    <div style="text-align:center;margin-bottom:6px"><button class="btn sm soft" id="vAll" type="button">ย้ายที่เหลือทั้งหมด</button></div>
+    <h3 style="margin:8px 0 10px">จากกระปุก</h3>
+    <div class="jpick" id="vF">${JARS.map(q=>`<button type="button" data-j="${q.k}">${jic(q.k)}<span>${q.s}</span></button>`).join("")}</div>
+    <h3 style="margin:14px 0 10px">ไปที่กระปุก</h3>
+    <div class="jpick" id="vT">${JARS.map(q=>`<button type="button" data-j="${q.k}">${jic(q.k)}<span>${q.s}</span></button>`).join("")}</div>
+    <div class="tip" id="vWarn" style="margin-top:12px" hidden>${ic("alert")}<div>เงินออมและเงินลงทุนคือเงินของตัวเราในอนาคต ย้ายออกเมื่อจำเป็นจริง ๆ นะ</div></div>
+    <p class="err" id="vE"></p>
+    <button class="btn w" id="vGo">${ic("swap")} ${x?"บันทึกการแก้ไข":"โยกเงิน"}</button>
+    ${x?`<button class="btn red w" id="vDel" style="margin-top:10px">${ic("trash")} ลบรายการนี้</button>`:""}`,()=>{
+    const restOf=k=>{ const a=alloc(m,x&&x.id), sp=spentBy(m); return a[k]-sp[k]; };
+    const paint=()=>{
+      [...$("vF").children].forEach(q=>q.classList.toggle("on",q.dataset.j===from));
+      [...$("vT").children].forEach(q=>{ q.classList.toggle("on",q.dataset.j===to); q.disabled=q.dataset.j===from; });
+      const v=num($("vA").value), rf=restOf(from), rt=restOf(to), F=jarBy(from), T=jarBy(to);
+      $("vLeft").textContent=`${F.s} เหลือ ${fmt(rf)}${v?" → "+fmt(rf-v):""} · ${T.s} ${KEEP.includes(to)?"ต้องเก็บ":"เหลือ"} ${fmt(rt)}${v?" → "+fmt(rt+v):""}`;
+      $("vLeft").style.color=v>rf?"var(--bad)":"";
+      $("vWarn").hidden=!(KEEP.includes(from)&&!KEEP.includes(to)); };
+    $("vF").onclick=e=>{ const q=e.target.closest("[data-j]"); if(!q) return; from=q.dataset.j; if(to===from) to=JARS.find(z=>z.k!==from).k; paint(); };
+    $("vT").onclick=e=>{ const q=e.target.closest("[data-j]"); if(!q||q.dataset.j===from) return; to=q.dataset.j; paint(); };
+    $("vA").oninput=paint;
+    $("vAll").onclick=()=>{ $("vA").value=Math.max(0,Math.floor(restOf(from))); paint(); };
+    paint(); setTimeout(()=>{ const f=$("vA"); if(f) f.focus(); },80);
+    $("vGo").onclick=()=>{
+      const v=num($("vA").value), rf=restOf(from);
+      if(!v) return $("vE").textContent="ใส่จำนวนเงินก่อน";
+      if(from===to) return $("vE").textContent="เลือกกระปุกปลายทางคนละใบกัน";
+      if(v>rf+0.001) return $("vE").textContent=rf>0?"กระปุก"+jarBy(from).s+" มีให้ย้ายได้ "+fmt(rf)+" บาท":"กระปุก"+jarBy(from).s+" ไม่มีเงินเหลือให้ย้าย";
+      if(!LOG[m]) LOG[m]=[];
+      if(x){ const cur=findItem(x.id); if(cur) LOG[cur.m].splice(cur.i,1); }
+      LOG[m].push({id:x?x.id:uid8(),j:"mv",f:from,to,a:v,n:"",d:x?x.d:(m===curM()?today():m+"-01"),t:x?x.t:Date.now()});
+      closeSheet(); buzz(); chirp("up"); changed(m);
+      toast(x?"แก้ไขแล้ว":"โยก "+fmt(v)+" บาท จาก"+jarBy(from).s+" ไป"+jarBy(to).s+" แล้ว");
+    };
+    if(x) twoTap($("vDel"),"แตะอีกครั้งเพื่อยืนยันลบ",()=>{ const cur=findItem(x.id); if(cur){ LOG[cur.m].splice(cur.i,1); closeSheet(); changed(cur.m); toast("ลบแล้ว"); } });
+  });
+}
+$("qact").addEventListener("click",e=>{ const q=e.target.closest("[data-q]"); if(!q) return; buzz(); if(q.dataset.q==="mv") moveSheet(); else paySheet(q.dataset.q); });
+$("bankRow").addEventListener("click",()=>bankSheet());
+
+function rowHtml(x,jk){
+  if(x.j==="mv"){ const f=jarBy(x.f), t=jarBy(x.to), sg=jk?(x.f===jk?"−":x.to===jk?"+":""):"";
+    return `<button class="li" data-item="${esc(x.id)}">${jic("mv")}<span class="mid"><b>โยกเงิน</b><p>${dLabel(x.d)} · ${esc(f.s)} → ${esc(t.s)}</p></span><span class="r${sg==="+"?" in":""}">${sg}${fmt(x.a)}</span></button>`; }
+  const j=jarBy(x.j), inc=x.j==="inc";
   return `<button class="li" data-item="${esc(x.id)}">${jic(x.j)}<span class="mid"><b>${esc(x.n||j.n)}</b><p>${dLabel(x.d)} · ${j.s}</p></span><span class="r${inc?" in":""}">${inc?"+":KEEP.includes(x.j)?"":"−"}${fmt(x.a)}</span></button>`; }
 
 /* ---- add / edit entry ---- */
@@ -1575,6 +1767,7 @@ function findItem(id){ for(const m in LOG){ const i=LOG[m].findIndex(x=>x.id===i
 function addSheet(editId,preJar){
   const f=editId?findItem(editId):null, x=f?f.x:null;
   if(editId&&!x) return;
+  if(x&&x.j==="mv") return moveSheet(editId);
   let j=x?x.j:(preJar||"need"), kind=j==="inc"?"in":"out", lastJar=j==="inc"?"need":j;
   const defDate = x?x.d:(viewM===curM()?today():viewM+"-01");
   sheet(`<h2>${x?"แก้ไขรายการ":"บันทึกรายการ"}</h2>`,`
@@ -1606,7 +1799,7 @@ function addSheet(editId,preJar){
     $("eK").onclick=e=>{ const b=e.target.closest("[data-k]"); if(!b) return; kind=b.dataset.k; j=kind==="in"?"inc":lastJar; paint(); };
     $("ePick").onclick=e=>{ const b=e.target.closest("[data-j]"); if(b){ j=lastJar=b.dataset.j; paint(); } };
     $("eD").onchange=async()=>{ if($("eD").value>today()) $("eD").value=today(); await loadMonth(monthOf($("eD").value||today())); paint(); };
-    paint(); setTimeout(()=>$("eA").focus(),80);
+    paint(); setTimeout(()=>{ const f=$("eA"); if(f) f.focus(); },80);
     let busy=false;
     $("eGo").onclick=async()=>{
       if(busy) return;
@@ -1855,7 +2048,7 @@ function renderHist(){
   $("hLab").textContent=mLabel(histM); $("hNext").style.visibility=histM>=curM()?"hidden":"visible";
   if(!LOG[histM]){ $("histBox").innerHTML=""; $("hChart").hidden=true; const m=histM; loadMonth(m).then(()=>{ if(tab==="hist"&&histM===m) renderHist(); }); return; }
   const L=items(histM).slice().sort((x,y)=>y.d.localeCompare(x.d)||y.t-x.t);
-  const use=L.filter(x=>!KEEP.includes(x.j)&&x.j!=="inc").reduce((t,x)=>t+x.a,0), kept=L.filter(x=>KEEP.includes(x.j)).reduce((t,x)=>t+x.a,0), inn=extraIn(histM);
+  const use=L.filter(x=>!KEEP.includes(x.j)&&x.j!=="inc"&&x.j!=="mv").reduce((t,x)=>t+x.a,0), kept=L.filter(x=>KEEP.includes(x.j)).reduce((t,x)=>t+x.a,0), inn=extraIn(histM);
   $("hSum").textContent="ใช้ไป "+fmt(use)+" · เก็บ "+fmt(kept)+(inn?" · รับพิเศษ "+fmt(inn):"")+" บาท";
   const a=alloc(histM), sp=spentBy(histM);
   $("hChart").hidden=false;
@@ -1863,7 +2056,7 @@ function renderHist(){
     return `<div class="crow"><span>${j.s}</span><span class="bar${over?" over":""}"><i style="width:${p}%"></i></span><em>${fmt(sp[j.k])}/${fmt(a[j.k])}</em></div>`; }).join("");
   if(!L.length){ $("histBox").innerHTML=`<div class="card empty" style="margin-top:12px">${wawa("think",80).replace('class="masc"','class="masc" style="margin:0 auto 6px"')}<p>ยังไม่มีรายการเดือนนี้<br>กดปุ่ม + ด้านล่างเพื่อบันทึก</p></div>`; return; }
   let h="", cur="";
-  L.forEach(x=>{ if(x.d!==cur){ if(cur) h+="</div>"; cur=x.d; const dt=L.filter(y=>y.d===cur&&!KEEP.includes(y.j)&&y.j!=="inc").reduce((t,y)=>t+y.a,0); h+=`<div class="day"><span>${dLabel(cur)}</span><span>${dt?"−"+fmt(dt):""}</span></div><div class="list">`; } h+=rowHtml(x); });
+  L.forEach(x=>{ if(x.d!==cur){ if(cur) h+="</div>"; cur=x.d; const dt=L.filter(y=>y.d===cur&&!KEEP.includes(y.j)&&y.j!=="inc"&&y.j!=="mv").reduce((t,y)=>t+y.a,0); h+=`<div class="day"><span>${dLabel(cur)}</span><span>${dt?"−"+fmt(dt):""}</span></div><div class="list">`; } h+=rowHtml(x); });
   $("histBox").innerHTML=h+"</div>";
 }
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
@@ -1876,6 +2069,7 @@ function renderMe(){
   $("meBio").textContent=S.prof.bio?"“"+S.prof.bio+"”":""; $("meBio").hidden=!S.prof.bio;
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
+  { const b=bankOf(); $("meBank").textContent=b?b.n+" · กดโอน/สแกนแล้วจะเปิดแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะเปิดแอปให้ตอนโอน"; }
   $("lbShow").checked=!S.lbHide; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
