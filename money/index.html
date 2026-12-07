@@ -343,6 +343,15 @@ canvas.chart{display:block;width:100%}
 .pal.land .masc{animation:land .45s cubic-bezier(.3,1.6,.5,1)}
 .pal.hop .masc{animation:hop .5s ease}
 .pal.slot{outline:3px dashed var(--acc);outline-offset:4px}
+.psay{position:fixed;z-index:61;width:min(300px,calc(100vw - 24px));background:var(--accbg);color:var(--ink);border-radius:20px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:pointer;animation:sayin .28s cubic-bezier(.3,1.5,.5,1);transform-origin:var(--tx,50%) 0}
+.psay.up{transform-origin:var(--tx,50%) 100%}
+.psay::before{content:"";position:absolute;left:calc(var(--tx,50%) - 9px);width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:4px}
+.psay:not(.up)::before{top:-7px}.psay.up::before{bottom:-7px}
+.psay b{display:block;color:var(--accink);margin-bottom:2px;font-size:14px}
+.psay .more{display:block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.psay.hint{pointer-events:none}
+@keyframes sayin{from{opacity:0;scale:.6}}
+@media (prefers-reduced-motion:reduce){.psay{animation:none}}
 @keyframes wig{0%,100%{rotate:-7deg}50%{rotate:7deg}}
 @keyframes land{0%{scale:1.25 .7}45%{scale:.9 1.12}100%{scale:1}}
 @keyframes hop{0%,100%{translate:0}40%{translate:0 -18px}60%{translate:0 -18px;rotate:8deg}}
@@ -350,14 +359,10 @@ canvas.chart{display:block;width:100%}
 .say{display:flex;gap:10px;align-items:flex-end}
 .say .bub{flex:1;background:var(--accbg);color:var(--ink);border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14.5px}
 .say .bub b{display:block;color:var(--accink);margin-bottom:2px}
-.tip.daily{display:block;padding:12px}
 .gsteps{margin-top:12px;display:grid;gap:8px}.gstep{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:16px;padding:10px 12px}
 .gstep p{font-size:14.5px;line-height:1.5}.gnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
 .gemo{font-size:22px}.gcard{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;margin-top:12px;position:relative}.gcard .mid{flex:1;min-width:0}
 .gx{position:absolute;top:8px;right:10px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:var(--mute);font-size:13px}
-.tipbtn{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
-.tipbtn:active .bub{transform:scale(.98)}.tipbtn .bub{transition:transform .12s}
-.tipmore{display:block;margin-top:6px;color:var(--mute)}
 .hello{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .hero-auth .pal{position:absolute;right:12px;top:10px}
 .loading .masc{margin:0 auto 10px}
@@ -556,7 +561,6 @@ canvas.chart{display:block;width:100%}
     <div class="jars" id="jars"></div>
     <div class="sec"><h2>รายการล่าสุด</h2><button class="link" id="seeAll">ดูทั้งหมด</button></div>
     <div id="recent"></div>
-    <div class="tip daily" id="dailyTip" style="margin-top:14px"></div>
   </section>
 
   <!-- GOALS -->
@@ -627,7 +631,7 @@ canvas.chart{display:block;width:100%}
       <div class="li"><span class="jic"><svg class="ic"><use href="#i-moon"/></svg></span><span class="mid"><b>หน้าตา</b></span></div>
       <div style="padding:0 16px 14px"><div class="seg" id="themeSeg"><button data-t="auto">ตามเครื่อง</button><button data-t="light">ขาว</button><button data-t="dark">ดำ</button></div></div>
       <button class="li" id="bankRow"><span class="jic"><svg class="ic"><use href="#i-bank"/></svg></span><span class="mid"><b>แอปธนาคารที่เชื่อมไว้</b><p id="meBank"></p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <label class="li" style="cursor:pointer"><span class="jic gemo">🔔</span><span class="mid"><b>เสียงตัวละคร</b><p>ลากน้องวาวา น้องออม ไปวางมุมไหนของจอก็ได้</p></span><input type="checkbox" id="palSnd" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <label class="li" style="cursor:pointer"><span class="jic gemo">🔔</span><span class="mid"><b>เสียงตัวละคร</b><p>แตะน้องวาวา น้องออม ฟังเคล็ดลับ ลากไปวางมุมไหนของจอก็ได้</p></span><input type="checkbox" id="palSnd" style="width:22px;height:22px;accent-color:var(--acc)"></label>
       <button class="li" id="palHome" hidden><span class="jic gemo">🏠</span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายน้อง ๆ กลับไปอยู่ข้างชื่อเหมือนเดิม</p></span></button>
       <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="mid"><b>แสดงชื่อในตารางอันดับ</b><p>คนอื่นจะเห็นชื่อที่แสดงและคะแนนควิซ ไม่เห็นข้อมูลเงิน</p></span><input type="checkbox" id="lbShow" style="width:22px;height:22px;accent-color:var(--acc)"></label>
     </div>
@@ -643,6 +647,7 @@ canvas.chart{display:block;width:100%}
   </section>
 </main>
 
+<div class="psay" id="palSay" role="status" aria-live="polite" hidden></div>
 <nav class="nav" id="nav" aria-label="เมนูหลัก"><div class="in2">
   <button data-tab="home" class="on"><svg class="ic"><use href="#i-home"/></svg>หน้าหลัก</button>
   <button data-tab="goals"><svg class="ic"><use href="#i-goal"/></svg>เป้าหมาย</button>
@@ -793,7 +798,7 @@ const TIPS = [
   ["แอป","ลองเล่นเกมเส้นทางชีวิตในหน้า เรียนรู้ ดูว่าการตัดสินใจวันนี้ส่งผลถึงอายุ 100 อย่างไร"],
   ["แอป","ตอบคำถามประจำวันทุกวัน ความรู้การเงินจะเพิ่มขึ้นทีละนิด"],
   ["แอป","ตั้งเป้าหมายในหน้า เป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร"],
-  ["แอป","ลากน้องวาวาข้างชื่อไปวางมุมไหนของจอก็ได้ แตะทีเดียวน้องจะกระโดด ปิดเสียงได้ที่หน้า ฉัน"]
+  ["แอป","ลากน้องวาวาข้างชื่อไปวางมุมไหนของจอก็ได้ แตะทีเดียวน้องจะเล่าเคล็ดลับเรื่องเงินให้ฟัง ปิดเสียงได้ที่หน้า ฉัน"]
 ];
 /* ================== HOW TO USE THE APP ==================
    Short lessons a primary-school child can follow: what it is, steps with the real button names, a tip,
@@ -891,11 +896,6 @@ function nextTip(){
   tipCur=left[Math.random()*left.length|0]; seen.push(tipCur);
   try{ localStorage.setItem("wawaTips",JSON.stringify(seen)); }catch(e){}
   return tipCur;
-}
-function tipHtml(){
-  if(tipCur<0) nextTip();
-  const [c,t]=TIPS[tipCur];
-  return `<button class="tipbtn" id="tipNext" type="button" aria-label="เคล็ดลับถัดไป">${say("wawa","happy",60,"วาวาบอกว่า · "+esc(c),esc(t)+`<span class="xs tipmore">แตะเพื่อดูเคล็ดลับถัดไป · ${TIPS.length} เรื่อง</span>`)}</button>`;
 }
 const BADGES = [
   {id:"first",n:"ก้าวแรก",d:"บันทึกรายการครั้งแรก",ic:"plus"},
@@ -1018,11 +1018,11 @@ function palBind(el){
     try{ el.setPointerCapture(e.pointerId); }catch(_){} });
   el.addEventListener("pointermove",e=>{ if(!st||e.pointerId!==st.id) return;
     if(!st.mv){ if(Math.hypot(e.clientX-st.sx,e.clientY-st.sy)<6) return;
-      st.mv=true; const r=el.getBoundingClientRect(); el.classList.add("free","held"); el.classList.remove("land","hop");
+      st.mv=true; sayHide(); const r=el.getBoundingClientRect(); el.classList.add("free","held"); el.classList.remove("land","hop");
       el.style.left=r.left+"px"; el.style.top=r.top+"px"; chirp("up"); buzz(); }
     el.style.left=(e.clientX-st.dx)+"px"; el.style.top=(e.clientY-st.dy)+"px"; e.preventDefault(); });
   const end=e=>{ if(!st||e.pointerId!==st.id) return; const moved=st.mv; st=null; el.classList.remove("held");
-    if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); return; }
+    if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palSay(el); return; }
     const r=el.getBoundingClientRect(), P=palPos();
     /* dropped back near its first spot: it goes home */
     el.classList.remove("free"); const h=el.getBoundingClientRect(); el.classList.add("free");
@@ -1033,6 +1033,39 @@ function palBind(el){
   el.addEventListener("contextmenu",e=>e.preventDefault());
   el.addEventListener("animationend",()=>el.classList.remove("land","hop"));
 }
+
+/* ---- characters talk: tap one and a tip pops out of it ---- */
+let sayEl=null, sayT=0;
+function palName(el){ return el&&el.dataset.pal==="goals"?"น้องออม":"วาวา"; }
+function sayHide(){ const b=$("palSay"); if(b){ b.hidden=true; b.classList.remove("hint"); } sayEl=null; clearTimeout(sayT); }
+function sayPlace(el){
+  const b=$("palSay"), r=el.getBoundingClientRect(), W=innerWidth, H=innerHeight, w=b.offsetWidth, h=b.offsetHeight;
+  const nav=$("nav"), nb=nav&&!nav.hidden?nav.getBoundingClientRect().top:H;
+  const below=r.bottom+12+h<=nb-6||r.top-12-h<6, top=below?r.bottom+12:r.top-12-h;
+  const cx=r.left+r.width/2, left=Math.min(Math.max(12,cx-w/2),W-w-12);
+  b.classList.toggle("up",!below); b.style.left=left+"px"; b.style.top=Math.max(6,top)+"px";
+  b.style.setProperty("--tx",Math.min(Math.max(22,cx-left),w-22)+"px");
+}
+function palSay(el,hint){
+  const b=$("palSay"); if(!b||!el||!el.offsetWidth) return;
+  let html;
+  if(hint) html=`<b>${palName(el)}</b>แตะฉันสิ มีเคล็ดลับเรื่องเงินมาเล่าให้ฟัง ${TIPS.length} เรื่อง`;
+  else { nextTip(); const [c,t]=TIPS[tipCur]; let n=0; try{ n=(JSON.parse(localStorage.getItem("wawaTips")||"[]")||[]).length; }catch(_){}
+    html=`<b>${palName(el)} · ${esc(c)}</b>${esc(t)}<span class="more">แตะ${palName(el)}อีกทีฟังเรื่องต่อไป · ${Math.max(1,n)}/${TIPS.length}</span>`; }
+  b.innerHTML=html; b.classList.toggle("hint",!!hint); b.hidden=false;
+  b.style.animation="none"; void b.offsetWidth; b.style.animation="";
+  sayPlace(el); sayEl=hint?null:el; clearTimeout(sayT); sayT=setTimeout(sayHide,hint?4500:10000);
+}
+$("palSay").addEventListener("click",()=>{ const el=sayEl; if(el){ palSay(el); chirp("tap"); buzz(); } });
+document.addEventListener("pointerdown",e=>{ if($("palSay").hidden) return; if(e.target.closest("#palSay")||e.target.closest(".pal")) return; sayHide(); },true);
+addEventListener("scroll",()=>{ if(!$("palSay").hidden){ const el=sayEl||document.querySelector(".page.on .pal"); if(el&&el.classList.contains("free")) sayPlace(el); else sayHide(); } },{passive:true});
+addEventListener("resize",()=>{ if(!$("palSay").hidden) sayHide(); });
+document.querySelectorAll(".pal").forEach(el=>{ el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-label","แตะเพื่อฟังเคล็ดลับจาก"+palName(el));
+  el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palSay(el); } }); });
+/* once a day, a little hello so people find out the characters talk */
+function sayHello(){ if(lsGet("wawa:sayHi")===today()) return; setTimeout(()=>{ const el=$("hiPal");
+  if(tab!=="home"||!el||!el.offsetWidth||$("modal").classList.contains("on")||!$("palSay").hidden) return;
+  lsSet("wawa:sayHi",today()); palSay(el,true); },1500); }
 function lsKeys(p){ const o=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(p)) o.push(k); } }catch(e){} return o; }
 function withTimeout(p,ms){ let h; return Promise.race([p,new Promise((_,r)=>{ h=setTimeout(()=>r(new Error("timeout")),ms); })]).finally(()=>clearTimeout(h)); }
 const uid8 = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
@@ -1510,7 +1543,7 @@ function changed(month){ if(month) saveMonth(month); saveState(); renderAll(); c
 /* ================== NAV ================== */
 let tab="home";
 function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
-  document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); window.scrollTo(0,0); renderAll(); palsPlace(); }
+  document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); sayHide(); window.scrollTo(0,0); renderAll(); palsPlace(); }
 $("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) go(b.dataset.tab); });
 $("fab").addEventListener("click",()=>{ if(!store) return; buzz(); addSheet(); });
 $("av").addEventListener("click",()=>go("me"));
@@ -1520,7 +1553,6 @@ $("mPrev").onclick=async()=>{ viewM=shiftM(viewM,-1); await loadMonth(viewM); re
 $("mNext").onclick=async()=>{ if(viewM>=curM()) return; viewM=shiftM(viewM,1); await loadMonth(viewM); renderHome(); };
 $("editIncome").onclick=()=>incomeSheet();
 $("editPct").onclick=()=>pctSheet();
-function renderHomeTipBind(){ const b=$("tipNext"); if(b) b.onclick=()=>{ nextTip(); $("dailyTip").innerHTML=tipHtml(); buzz(); renderHomeTipBind(); }; }
 function renderHome(){
   const name=S.name||acct.user||"";
   $("av").innerHTML=myAv(44); $("hiName").textContent=name||"บัญชีของฉัน";
@@ -1546,9 +1578,7 @@ function renderHome(){
   renderStreak();
   $("homeTips").innerHTML=tipsHtml(a,sp);
   $("homeGuide").innerHTML=!S.guideOff&&gDone()<4?guideCard("home"):""; guideBind("home");
-  $("dailyTip").innerHTML=tipHtml();
-  renderHomeTipBind();
-  $("hiPal").innerHTML=wawa(left<0?"sad":"happy",58);
+  $("hiPal").innerHTML=wawa(left<0?"sad":"happy",58); if(tab==="home") sayHello();
   $("homeDaily").innerHTML = S.quiz.daily[today()]==null ? `<button class="card dq press" id="hDaily" style="margin-top:12px;width:100%;border:0;text-align:left">${wawa("think",48)}<span class="mid"><b>คำถามประจำวันจากวาวา</b><p class="xs mute">ตอบ 1 ข้อ ใช้เวลาไม่ถึงนาที</p></span><span class="tag acc">ตอบเลย</span></button>` : "";
   const hd=$("hDaily"); if(hd) hd.onclick=()=>quizRun("daily");
   const rec=items(viewM).slice().sort((x,y)=>y.d.localeCompare(x.d)||y.t-x.t).slice(0,3);
