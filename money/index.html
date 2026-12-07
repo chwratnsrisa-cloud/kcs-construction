@@ -705,7 +705,7 @@ canvas.chart{display:block;width:100%}
     <div class="list">
       <button class="li" data-act="rename"><span class="jic"><svg class="ic"><use href="#i-user"/></svg></span><span class="mid"><b>แก้ไขโปรไฟล์</b><p>ชื่อ รูปโปรไฟล์ คติประจำใจ และปีเกิด</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="pass"><span class="jic"><svg class="ic"><use href="#i-lock"/></svg></span><span class="mid"><b>เปลี่ยนรหัสผ่าน</b></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-act="backup"><span class="jic"><svg class="ic"><use href="#i-copy"/></svg></span><span class="mid"><b>สำรองข้อมูล</b><p>คัดลอกข้อมูลทั้งหมดเก็บไว้</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-act="backup"><span class="jic"><svg class="ic"><use href="#i-copy"/></svg></span><span class="mid"><b>สำรองและกู้คืนข้อมูล</b><p id="meBak">เก็บเป็นไฟล์ ย้ายเครื่องได้</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="logout"><span class="jic"><svg class="ic"><use href="#i-out"/></svg></span><span class="mid"><b>ออกจากระบบ / สลับบัญชี</b></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li red" data-act="wipe"><span class="jic" style="color:var(--bad)"><svg class="ic"><use href="#i-trash"/></svg></span><span class="mid"><b>ลบบัญชีนี้และข้อมูลทั้งหมด</b></span></button>
     </div>
@@ -1048,6 +1048,7 @@ const ds = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+S
 const today = () => ds(new Date());
 const monthOf = s => s.slice(0,7);
 const curM = () => monthOf(today());
+const WEB = document.documentElement.dataset.web==="1";
 const mLabel = m => { const [y,mo]=m.split("-").map(Number); return TH_M[mo-1]+" "+(y+543); };
 const dLabel = s => { const [y,m,d]=s.split("-").map(Number); return d+" "+TH_MS[m-1]+" "+(y+543); };
 const shiftM = (m,d) => { let [y,mo]=m.split("-").map(Number); mo+=d; while(mo<1){mo+=12;y--;} while(mo>12){mo-=12;y++;} return y+"-"+String(mo).padStart(2,"0"); };
@@ -1441,7 +1442,7 @@ function showAuth(){
   $("aWhere").innerHTML = MODE==="cloud"
     ? ic("lock")+"<span>ข้อมูลของแต่ละบัญชีถูกล็อกด้วยรหัสผ่านของเจ้าของบัญชี คนอื่นเปิดดูไม่ได้ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม</span>"
     : MODE==="supabase" ? ic("cloud")+"<span>ข้อมูลเก็บบนเซิร์ฟเวอร์ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม คนอื่นเห็นข้อมูลของคุณไม่ได้</span>"
-    : ic("phone")+"<span>"+esc(modeNote||"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง")+"</span>";
+    : ic("phone")+"<span>"+esc(modeNote||(WEB?"ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต หลายคนใช้เครื่องเดียวกันได้ ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล":"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"))+"</span>";
   setAuthMode(authMode);
 }
 function setAuthMode(m){
@@ -1568,7 +1569,7 @@ function askNewEmailPass(){
 async function boot(){
   if(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey){ MODE="supabase"; await initSupabase(); return; }
   setLoading(true,"กำลังเชื่อมต่อ…");
-  for(let i=0;i<10&&!window.claude;i++) await new Promise(r=>setTimeout(r,100));
+  for(let i=0;i<10&&!WEB&&!window.claude;i++) await new Promise(r=>setTimeout(r,100));
   if(window.claude&&typeof window.claude.use==="function"){
     try{
       const [db,user]=await withTimeout(Promise.all([window.claude.use("db"),window.claude.use("user")]),12000);
@@ -1601,6 +1602,7 @@ async function startSession(newName){
   setLoading(false); go("home"); syncUI();
   banner(offline?"ยังเชื่อมต่อไม่ได้ กำลังแสดงข้อมูลล่าสุดในเครื่องนี้":"");
   if(!data) offerOld();
+  else if(WEB&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
   if(!S.income) onboarding(); else checkBadges();
 }
 async function loadMonth(m){
@@ -2283,7 +2285,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.10";
+const APPV="13.11";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2298,6 +2300,7 @@ function renderMe(){
   $("av2").innerHTML=myAv(64); $("meName").textContent=name||"บัญชีของฉัน";
   $("meUser").textContent=(acct.kind==="supabase"?"":"@")+acct.user+(ageNow()?" · อายุ "+ageNow()+" ปี":"");
   $("meBio").textContent=S.prof.bio?"“"+S.prof.bio+"”":""; $("meBio").hidden=!S.prof.bio;
+  $("meBak").textContent=WEB?bakAgo()+" · เก็บเป็นไฟล์ ย้ายเครื่องได้":"เก็บเป็นไฟล์ ย้ายเครื่องได้";
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
   { const b=bankOf(), nj=Object.keys(S.bankJ||{}).length; $("meBank").textContent=(b?b.n+" · กดโอน/สแกนแล้วพาไปแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะพาไปแอปให้ตอนโอน")+(nj?" · ตั้งแยกกระปุก "+nj+" ใบ":""); }
@@ -2397,13 +2400,53 @@ function passSheet(){
     };
   });
 }
-async function backup(){
-  const all={app:"Aom T",account:acct.user,state:S,logs:{}};
+/* save a file: Claude's downloads first, then a normal browser download (own website) */
+async function saveBlob(blob,name){
+  let dl=null; try{ dl=window.claude&&window.claude.use ? await withTimeout(window.claude.use("downloads"),5000) : null; }catch(e){}
+  if(dl){ try{ await dl.save({filename:name,data:blob}); return true; }catch(e){ if(e&&e.code==="declined") return null; } }
+  if(!WEB) return false;
+  try{ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); return true; }catch(e){ return false; }
+}
+const bakK=()=>"aomt:bak:"+(acct&&acct.id||"");
+const bakAgo=()=>{ const t=+lsGet(bakK())||0; if(!t) return "ยังไม่เคยสำรอง"; const d=Math.floor((Date.now()-t)/864e5); return "สำรองล่าสุด "+(d<1?"วันนี้":d+" วันก่อน"); };
+async function backupData(){
+  const all={app:"Aom T",v:APPV,at:new Date().toISOString(),account:acct.user,state:S,logs:{}};
   try{ for(const k of await store.keys()) if(k.startsWith("log-")) await loadMonth(k.slice(4)); }catch(e){}
   Object.keys(LOG).forEach(m=>{ if(LOG[m].length) all.logs[m]=LOG[m]; });
-  const t=JSON.stringify(all,null,1);
-  try{ await navigator.clipboard.writeText(t); toast("คัดลอกข้อมูลแล้ว วางเก็บไว้ในโน้ตหรืออีเมล"); }
-  catch(e){ sheet(`<h2>สำรองข้อมูล</h2>`,`<p class="mute sm">กดค้างแล้วคัดลอกข้อความนี้เก็บไว้</p><textarea class="in" style="height:240px;padding:12px;font-size:12px;margin-top:10px" readonly>${esc(t)}</textarea>`); }
+  return all;
+}
+function backup(){
+  sheet(`<h2>สำรองและกู้คืนข้อมูล</h2>`,`<p class="mute sm">${WEB?"ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้ ถ้าล้างเบราว์เซอร์หรือเปลี่ยนเครื่องข้อมูลจะหาย สำรองเป็นไฟล์ไว้ทุกเดือนนะ":"เก็บสำเนาข้อมูลไว้ เผื่อย้ายเครื่องหรืออยากย้อนกลับ"}</p>
+    <p class="xs mute" id="bkAgo" style="margin-top:6px">${esc(bakAgo())}</p>
+    <div class="acts" style="margin-top:12px"><button class="btn" id="bkFile">${ic("copy")} ${WEB?"ดาวน์โหลดไฟล์สำรอง":"บันทึกเป็นไฟล์"}</button><button class="btn soft" id="bkCopy">คัดลอกเป็นข้อความ</button></div>
+    <div class="card" style="margin-top:16px"><h3>กู้คืนข้อมูล</h3><p class="xs mute">เลือกไฟล์สำรอง หรือวางข้อความที่คัดลอกไว้ ข้อมูลในบัญชีนี้จะถูกแทนที่ทั้งหมด</p>
+      <input type="file" id="bkIn" accept=".json,application/json,text/plain" style="margin-top:10px;max-width:100%">
+      <textarea class="in" id="bkTx" style="height:90px;padding:10px;font-size:12px;margin-top:10px" placeholder="หรือวางข้อความสำรองที่นี่"></textarea>
+      <p class="err" id="bkE"></p><button class="btn w red" id="bkGo" style="margin-top:8px" disabled>กู้คืนข้อมูล</button></div>`,()=>{
+    const done=()=>{ lsSet(bakK(),Date.now()); const a=$("bkAgo"); if(a) a.textContent=bakAgo(); };
+    $("bkFile").onclick=async()=>{ const t=JSON.stringify(await backupData()), r=await saveBlob(new Blob([t],{type:"application/json"}),"aom-t-backup-"+today()+".json");
+      if(r){ done(); toast("บันทึกไฟล์สำรองแล้ว"); } else if(r===false) toast("บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทนนะ"); };
+    $("bkCopy").onclick=async()=>{ const t=JSON.stringify(await backupData(),null,1); if(await copyTxt(t,"คัดลอกข้อมูลแล้ว วางเก็บไว้ในโน้ตหรืออีเมล")) done();
+      else { $("bkTx").value=t; $("bkTx").select(); toast("กดค้างที่ข้อความแล้วคัดลอกเก็บไว้"); } };
+    let data=null;
+    const check=t=>{ data=null; $("bkE").textContent=""; $("bkGo").disabled=true; if(!t.trim()) return;
+      let o; try{ o=JSON.parse(t); }catch(e){ $("bkE").textContent="ข้อความนี้ไม่ใช่ข้อมูลสำรองของแอป"; return; }
+      if(!o||typeof o!=="object"||!o.state||typeof o.state!=="object"||Array.isArray(o.state)){ $("bkE").textContent="ไม่พบข้อมูลในไฟล์นี้"; return; }
+      data=o; const n=Object.values(o.logs||{}).reduce((a,x)=>a+(Array.isArray(x)?x.length:0),0);
+      $("bkE").textContent=""; $("bkGo").disabled=false; $("bkGo").textContent=`กู้คืน (${n} รายการ${o.at?" · สำรองเมื่อ "+mkThDate(o.at):""})`; };
+    $("bkTx").oninput=()=>check($("bkTx").value);
+    $("bkIn").onchange=async()=>{ const f=$("bkIn").files[0]; if(!f) return; if(f.size>8e6) return $("bkE").textContent="ไฟล์ใหญ่เกินไป"; check(await f.text()); };
+    twoTap($("bkGo"),"แตะอีกครั้งเพื่อแทนที่ข้อมูล",async()=>{ if(!data) return; await restoreData(data); });
+  });
+}
+async function restoreData(o){
+  try{ for(const k of await store.keys()) if(k.startsWith("log-")) await loadMonth(k.slice(4)); }catch(e){}
+  const name=S.name; S=normalize(o.state); if(!S.name) S.name=name; saveState();
+  const L=o.logs&&typeof o.logs==="object"?o.logs:{};
+  Object.keys(LOG).forEach(m=>{ if(!L[m]){ LOG[m]=[]; saveMonth(m); } });
+  Object.keys(L).forEach(m=>{ if(!/^\d{4}-\d{2}$/.test(m)||!Array.isArray(L[m])) return; LOG[m]=L[m].filter(x=>x&&x.id&&x.d&&x.j); saveMonth(m); });
+  Object.values(LOG).flat().forEach(x=>markDay(x.d));
+  await flushAll(); closeSheet(); renderAll(); toast("กู้คืนข้อมูลแล้ว");
 }
 async function logout(){
   closeSheet(); setLoading(true,"กำลังบันทึกและออกจากระบบ…");
@@ -3429,9 +3472,21 @@ function mkApply(o){
   return true;
 }
 let MKL={at:0,p:null};
+/* on the own website (GitHub Pages) there is no Claude database; read a few prices straight from free public sources */
+async function mkWebLive(){
+  const get=async u=>{ const r=await withTimeout(fetch(u,{cache:"no-store"}),8000); if(!r.ok) throw new Error(r.status); return r.json(); };
+  const [c,f,g]=await Promise.allSettled([get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true"),get("https://open.er-api.com/v6/latest/USD"),get("https://api.gold-api.com/price/XAU")]);
+  const now=new Date().toISOString(), d=mkThDate(now), set=(k,p,ch,note)=>{ const v=mkNum(k,p); if(v===null) return 0; MIT[k].p=v; MIT[k].ch=ch!=null&&isFinite(+ch)&&Math.abs(+ch)<100?Math.round(+ch*100)/100:null; MIT[k].note=note; return 1; };
+  let n=0;
+  if(c.status==="fulfilled"&&c.value){ const v=c.value; n+=set("btc",v.bitcoin&&v.bitcoin.usd,v.bitcoin&&v.bitcoin.usd_24h_change,"ราคาสด "+d+" (CoinGecko) เปลี่ยนใน 24 ชม."); n+=set("eth",v.ethereum&&v.ethereum.usd,v.ethereum&&v.ethereum.usd_24h_change,"ราคาสด "+d+" (CoinGecko)"); }
+  if(f.status==="fulfilled"&&f.value&&f.value.rates){ const R=f.value.rates; n+=set("usd",R.THB,null,"อัตรากลาง "+d+" ธนาคารซื้อขายต่างจากนี้เล็กน้อย"); if(R.THB&&R.JPY) n+=set("jpy",R.THB/R.JPY*100,null,"อัตรากลาง "+d); }
+  if(g.status==="fulfilled"&&g.value) n+=set("gspot",g.value.price,null,"ราคาสด "+d+" ราคาทองไทยขึ้นกับราคานี้และค่าเงินบาท");
+  if(n){ MKT.web=now; Object.keys(MKT.a).forEach(k=>{ MKT.a[k].p=MIT[k].p; MKT.a[k].note=MIT[k].note; }); return true; } return false;
+}
 async function mkLoad(force){
   if(MKL.p) return MKL.p; if(!force&&Date.now()-MKL.at<5*60e3) return false;
   MKL.p=(async()=>{ try{
+      if(WEB){ const ok=await mkWebLive(); MKL.at=Date.now(); return ok; }
       if(!window.claude||typeof window.claude.use!=="function") return false;
       const db=await withTimeout(window.claude.use("db"),8000); if(!db) return false;
       const s=await withTimeout(db.doc("mkt/now").get(),10000); MKL.at=Date.now();
@@ -3531,7 +3586,7 @@ function mkSpark(k){
 const mkHead=c=>MCAT[c].k.find(k=>MIT[k].p!=null);
 function renderMkCard(){
   const el=$("lMkt"); if(!el) return;
-  el.innerHTML=`<p class="xs mute" style="margin-bottom:8px">${MKT.live?"🟢 อัปเดต "+esc(mkAgo(MKT.at))+" · "+esc(MKT.d):"ข้อมูล ณ "+esc(MKT.d)} · แตะหมวดเพื่อดูราคา ข่าว และความรู้</p>
+  el.innerHTML=`<p class="xs mute" style="margin-bottom:8px">${MKT.live?"🟢 อัปเดต "+esc(mkAgo(MKT.at))+" · "+esc(MKT.d):MKT.web?"🟢 คริปโต ทองโลก ค่าเงิน อัปเดต "+esc(mkAgo(MKT.web))+" · อื่น ๆ ข้อมูล ณ "+esc(MKT.d):"ข้อมูล ณ "+esc(MKT.d)} · แตะหมวดเพื่อดูราคา ข่าว และความรู้</p>
     <div class="mkcats">${Object.entries(MCAT).map(([c,m])=>{ const k=mkHead(c); return `<button class="mkcat" data-mc="${c}"><span>${m.e} ${esc(m.n)}</span><b>${k?esc(mkFmt(k,MIT[k].p)):"–"}</b><i class="xs mute">${k?esc(MIT[k].u):""}</i>${k?mkCh(k):""}</button>`; }).join("")}</div>`;
   el.onclick=e=>{ const b=e.target.closest("[data-mc]"); if(b) mkSheet(b.dataset.mc,null,()=>closeSheet()); };
 }
@@ -3549,7 +3604,7 @@ function mkSheet(cat,r,back){
 function mkSheetBody(cat){
   const box=$("mkSheet"); if(!box) return; box.dataset.cat=cat;
   document.querySelectorAll("#mkTabs [data-mt]").forEach(b=>{ const on=b.dataset.mt===cat; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); if(on) b.scrollIntoView({block:"nearest",inline:"center"}); });
-  const stamp=`<p class="xs mute" style="margin-bottom:8px">${MKT.live?"🟢 อัปเดตอัตโนมัติ "+esc(mkAgo(MKT.at))+" ("+esc(MKT.d)+")":"ข้อมูล ณ "+esc(MKT.d)}</p>`;
+  const stamp=`<p class="xs mute" style="margin-bottom:8px">${MKT.live?"🟢 อัปเดตอัตโนมัติ "+esc(mkAgo(MKT.at))+" ("+esc(MKT.d)+")":MKT.web&&["crypto","fx","gold"].includes(cat)?"🟢 บางราคาอัปเดตสด "+esc(mkAgo(MKT.web))+" · ดูวันที่ใต้แต่ละราคา":MKT.web?"ข้อมูล ณ "+esc(MKT.d)+" · ราคาสดมีในหมวดทองคำ คริปโต ค่าเงิน":"ข้อมูล ณ "+esc(MKT.d)}</p>`;
   if(cat==="port"&&MKR){ box.innerHTML=stamp+lpPort(MKR); box.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{ const r=MKR, k=b.dataset.plan; if(!r||r.plan===k) return; lpPlan(r,k); saveState(); toast("เปลี่ยนเป็นแผน "+LPLAN[k].n.replace(/^\S+\s/,"")+" แล้ว"); mkSheetBody("port"); }); return; }
   const m=MCAT[cat]; if(!m) return;
   const items=m.k.filter(k=>MIT[k].p!=null), news=MKT.news.filter(x=>x.c===cat);
@@ -4759,7 +4814,8 @@ async function shareCard(o){
     <div class="acts">${canShare?`<button class="btn" id="shGo">${ic("share")} แชร์</button>`:""}<button class="btn soft" id="shSave" hidden>บันทึกรูป</button></div>`,async()=>{
     const b=$("shGo"); if(b) b.onclick=async()=>{ try{ await navigator.share({files:[file],text:"มาเก่งเรื่องเงินไปด้วยกันที่ Aom T"}); }catch(e){} };
     let dl=null; try{ dl=window.claude&&window.claude.use ? await withTimeout(window.claude.use("downloads"),5000) : null; }catch(e){}
-    const sv=$("shSave"); if(!sv||!dl) return; sv.hidden=false;
+    const sv=$("shSave"); if(!sv||(!dl&&!WEB)) return; sv.hidden=false;
+    if(!dl){ sv.onclick=async()=>{ if(await saveBlob(blob,"aom-t.png")) toast("บันทึกรูปแล้ว"); else toast("กดค้างที่รูปเพื่อบันทึกแทนนะ"); }; return; }
     sv.onclick=async()=>{ try{ await dl.save({filename:"aom-t.png",data:blob}); toast("บันทึกรูปแล้ว"); }
       catch(e){ const c=e&&e.code; if(c==="declined") return; if(c==="rate_limited") return toast("รอสักครู่แล้วลองใหม่"); sv.hidden=true; toast("บันทึกจากหน้านี้ไม่ได้ กดค้างที่รูปเพื่อบันทึกแทน"); } };
   });
@@ -4769,6 +4825,7 @@ function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderG
 window.addEventListener("pageshow",()=>{ if(store) renderAll(); });
 $("loadPal").innerHTML=wawa("happy",90); $("authPal").innerHTML=wawa("happy",84);
 if(!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){ this.rect(x,y,w,h); };
+if(WEB&&"serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 boot();
 </script>
 </body>
