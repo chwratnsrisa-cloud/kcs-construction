@@ -284,6 +284,19 @@ label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .kv:last-child{border-bottom:0}
 .kv b{font-weight:600;white-space:nowrap}
 .stepper{display:flex;align-items:center;gap:6px}
+.jemo{font-size:21px;line-height:1}.jpick .jemo{font-size:18px}
+.jtab{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin-top:12px}
+.jtab button{border:0;border-radius:11px;padding:9px 6px;font-weight:600;font-size:14px;background:transparent;color:var(--mute)}
+.jtab button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.jed{flex-wrap:wrap;gap:10px}.jed .mid{min-width:0}
+.jord{display:flex;flex-direction:column;gap:4px}.jord button{width:34px;height:26px;border:0;border-radius:9px;background:var(--bg);font-size:12px;color:var(--ink)}.jord button:disabled{opacity:.3}
+.jed input{width:100%;height:38px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-weight:600}
+.jed input.jd{height:34px;margin-top:6px;font-weight:400;font-size:13.5px}
+.jdel{border:0;background:var(--badbg);color:var(--bad);border-radius:11px;height:38px;padding:0 10px;font-weight:600;font-size:13px;flex:none}
+.jx{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-left:44px}
+.jx .em{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;width:36px;height:34px;font-size:18px;line-height:1;padding:0}.jx .em.on{border-color:var(--acc);background:var(--accbg)}
+.jx .seg2{display:flex;gap:4px;margin-left:auto}.jx .seg2 button{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:600;color:var(--mute)}.jx .seg2 button.on{border-color:var(--acc);background:var(--accbg);color:var(--accink)}
+.jadd{width:100%;margin-top:10px;border:1.5px dashed var(--line);background:transparent;border-radius:15px;padding:12px;font-weight:600;color:var(--accink)}
 .stepper button{width:36px;height:36px;border-radius:11px;border:0;background:var(--bg);font-size:20px;line-height:1}
 .stepper input{width:54px;height:36px;text-align:center;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
 .prow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -592,7 +605,7 @@ canvas.chart{display:block;width:100%}
     <div id="homeGuide"></div>
     <div id="homeDaily"></div>
     <div id="homeTips" style="margin-top:12px"></div>
-    <div class="sec"><h2>กระปุก 6 ใบ</h2><button class="link" id="editPct">ปรับสัดส่วน</button></div>
+    <div class="sec"><h2 id="jarsH">กระปุก 6 ใบ</h2><button class="link" id="editPct">ปรับกระปุก</button></div>
     <div class="jars" id="jars"></div>
     <div class="sec"><h2>รายการล่าสุด</h2><button class="link" id="seeAll">ดูทั้งหมด</button></div>
     <div id="recent"></div>
@@ -719,6 +732,33 @@ const INC = {k:"inc",n:"รายรับพิเศษ",s:"รายรับ
 const KEEP = ["save","invest"];
 const STD = {need:55,give:5,learn:10,save:15,invest:10,fun:5};
 const START = {need:55,give:5,learn:10,save:25,invest:0,fun:5};
+/* the user's own jars: rename, reorder, describe, and add up to 4 more. JARS, KEEP and useJars are changed in place. */
+const J0 = JARS.map(j=>Object.assign({},j));
+const JMAX = 4;
+const JEMO = ["🎯","✈️","🎓","🐶","🎮","🏍️","💍","👶","🎁","🏠","💻","🌱","🚗","💊","🙏","🎸"];
+const JCOL = ["light-dark(#0369a1,#7dd3fc)","light-dark(#7e22ce,#d8b4fe)","light-dark(#be123c,#fda4af)","light-dark(#a16207,#fde047)"];
+const jName = (v,n) => String(v==null?"":v).replace(/[\u0000-\u001f<>"'`&\\]/g,"").replace(/\s+/g," ").trim().slice(0,n||16);
+const jTip = keep => keep?"กระปุกเก็บสะสมสำหรับเป้าหมายนี้โดยเฉพาะ ใส่ทุกเดือนแล้วอย่าดึงมาใช้ก่อนถึงเวลา":"งบสำหรับเรื่องนี้โดยเฉพาะ ใช้ได้เต็มที่ภายในงบ ถ้าเกินบ่อยลองปรับสัดส่วนใหม่";
+function applyJars(s){
+  const c=s&&s.jcfg&&typeof s.jcfg==="object"&&!Array.isArray(s.jcfg)?s.jcfg:{};
+  const nm=c.n&&typeof c.n==="object"?c.n:{}, dd=c.d&&typeof c.d==="object"?c.d:{}, cn={}, cd={};
+  const base=J0.map(j=>{ const o=Object.assign({},j), t=jName(nm[j.k]), d=jName(dd[j.k],60);
+    if(t&&t!==j.s){ o.s=t; o.n=t; cn[j.k]=t; } if(d&&d!==j.d){ o.d=d; cd[j.k]=d; } return o; });
+  const seen=new Set(); let seq=Math.max(0,Math.min(999,+c.seq|0));
+  const X=(Array.isArray(c.x)?c.x:[]).filter(x=>x&&typeof x==="object"&&/^x\d{1,3}$/.test(x.k)&&!seen.has(x.k)&&seen.add(x.k)).slice(0,JMAX).map(x=>{
+    const t=jName(x.s)||"กระปุกใหม่", keep=!!x.keep; seq=Math.max(seq,+x.k.slice(1));
+    return {k:x.k,s:t,n:t,d:jName(x.d,60),tip:jTip(keep),x:1,keep,e:JEMO.includes(x.e)?x.e:JEMO[0],c:Math.max(0,Math.min(JCOL.length-1,x.c|0))}; });
+  const all=base.concat(X), ord=Array.isArray(c.o)?c.o.filter(k=>all.some(j=>j.k===k)):[], at=k=>{ const i=ord.indexOf(k); return i<0?100+all.findIndex(j=>j.k===k):i; };
+  all.sort((a,b)=>at(a.k)-at(b.k));
+  JARS.length=0; JARS.push(...all);
+  KEEP.length=0; KEEP.push("save","invest",...X.filter(x=>x.keep).map(x=>x.k));
+  useJars.length=0; useJars.push(...JARS.filter(j=>!KEEP.includes(j.k)));
+  X.forEach(x=>{ try{ document.documentElement.style.setProperty("--j-"+x.k,JCOL[x.c]); }catch(e){} });
+  const cust=Object.keys(cn).length||Object.keys(cd).length||X.length||all.some((j,i)=>j.k!==J0[i]?.k);
+  if(s) s.jcfg=cust?{o:all.map(j=>j.k),n:cn,d:cd,x:X.map(x=>({k:x.k,s:x.s,d:x.d,e:x.e,keep:x.keep,c:x.c})),seq}:null;
+}
+/* a record from a jar that was removed counts as "need" */
+const jkey = k => k==="inc"||k==="mv"||JARS.some(j=>j.k===k)?k:"need";
 const PER = {day:"ต่อวัน",week:"ต่อสัปดาห์",month:"ต่อเดือน"};
 const TO_MONTH = {day:30,week:52/12,month:1};
 const QUICK = {day:[50,100,200,500],week:[300,500,1000,2000],month:[10000,15000,30000,50000]};
@@ -845,8 +885,8 @@ const GUIDE=[
  {id:"what",pics:[[0,"what","หน้าหลักของแอป"]],e:"🌱",t:"แอปนี้คืออะไร",who:"wawa",intro:"สวัสดี! เราชื่อวาวา ส่วนหมูน้อยสีชมพูชื่อน้องออม เราจะช่วยดูแลเงินของคุณด้วยกัน",
   steps:["ทุกครั้งที่ได้เงิน แอปจะแบ่งเงินใส่ \"กระปุก\" 6 ใบให้เอง","แต่ละกระปุกมีหน้าที่ของมัน เช่น ใช้จ่ายจำเป็น เงินออม ลงทุน ใช้สนุก","เมื่อใช้เงิน เราจดไว้ แอปจะบอกว่ากระปุกไหนเหลือเท่าไร","ทำทุกวันจนเป็นนิสัย เงินจะพอใช้ มีเงินเก็บ และโตขึ้นเรื่อย ๆ"],
   tip:"ไม่ต้องเก่งคณิตเลย แอปคิดให้หมด เราแค่กดและเลือกเท่านั้น"},
- {id:"jars",pics:[[0,"jars","รายการกระปุก 6 ใบ"]],e:"🫙",t:"กระปุก 6 ใบ",who:"aom",intro:"เงินทุกบาทมีงานทำ! มาดูว่ากระปุกแต่ละใบทำหน้าที่อะไร",
-  steps:["จำเป็น 55%: ข้าว ค่าเดินทาง ค่าบ้าน ของที่ต้องใช้จริง","เงินออม/ฉุกเฉิน 15%: เก็บไว้ใช้ตอนมีเรื่องด่วน (ช่วงแรกที่ยังไม่มีเงินฉุกเฉิน แอปให้เก็บ 25%)","ลงทุน 10%: ให้เงินทำงานแทนเรา ให้เงินโต","พัฒนาตัวเอง 10%: หนังสือ คอร์สเรียน ฝึกทักษะ","ความสุข 5%: ของที่อยากได้ ขนม ของเล่น ไม่ต้องรู้สึกผิด","ทำบุญ/แบ่งปัน 5%: ช่วยเหลือคนอื่น","หน้าหลัก แตะกระปุกไหนก็ได้ จะเห็นรายละเอียดและคำแนะนำของกระปุกนั้น","อยากเปลี่ยนสัดส่วน กด \"ปรับสัดส่วน\" ข้างหัวข้อกระปุก 6 ใบ"],
+ {id:"jars",nu:1,pics:[[0,"jars","รายการกระปุก 6 ใบ"]],e:"🫙",t:"กระปุก 6 ใบ",who:"aom",intro:"เงินทุกบาทมีงานทำ! มาดูว่ากระปุกแต่ละใบทำหน้าที่อะไร",
+  steps:["อยากได้กระปุกแบบของตัวเอง? แตะ \"ปรับกระปุก\" แล้วไปแท็บ \"ชื่อ · ลำดับ · เพิ่ม\" แก้ชื่อ เขียนว่าใช้กับอะไร กด ▲▼ เลื่อนลำดับ หรือเพิ่มกระปุกใหม่ได้อีก 4 ใบ เช่น เลี้ยงแมว ค่าเทอม","จำเป็น 55%: ข้าว ค่าเดินทาง ค่าบ้าน ของที่ต้องใช้จริง","เงินออม/ฉุกเฉิน 15%: เก็บไว้ใช้ตอนมีเรื่องด่วน (ช่วงแรกที่ยังไม่มีเงินฉุกเฉิน แอปให้เก็บ 25%)","ลงทุน 10%: ให้เงินทำงานแทนเรา ให้เงินโต","พัฒนาตัวเอง 10%: หนังสือ คอร์สเรียน ฝึกทักษะ","ความสุข 5%: ของที่อยากได้ ขนม ของเล่น ไม่ต้องรู้สึกผิด","ทำบุญ/แบ่งปัน 5%: ช่วยเหลือคนอื่น","หน้าหลัก แตะกระปุกไหนก็ได้ จะเห็นรายละเอียดและคำแนะนำของกระปุกนั้น","อยากเปลี่ยนสัดส่วน กด \"ปรับสัดส่วน\" ข้างหัวข้อกระปุก 6 ใบ"],
   tip:"แถบสีของกระปุกบอกว่าใช้ไปเท่าไร ถ้าแถบเป็นสีแดง แปลว่าใช้เกินแล้ว",go:{l:"ดูกระปุกของฉัน",f:()=>go("home")}},
  {id:"income",pics:[[0,"income","ปุ่มรายได้ใต้ตัวเลขใหญ่"]],e:"💰",t:"ใส่รายได้",who:"wawa",intro:"แอปต้องรู้ก่อนว่าเราได้เงินเท่าไร ถึงจะแบ่งกระปุกให้ได้",
   steps:["ที่หน้าหลัก กดปุ่ม \"รายได้ ... บาท\" ใต้ตัวเลขใหญ่","ใส่จำนวนเงินที่ได้ เช่น ค่าขนม หรือเงินเดือน","เลือกว่าได้ \"ต่อวัน\" \"ต่อสัปดาห์\" หรือ \"ต่อเดือน\"","กดบันทึก แอปจะแบ่งเข้ากระปุก 6 ใบทันที"],
@@ -890,7 +930,7 @@ const GUIDE=[
  {id:"pay",pics:[[0,"bank","เลือกแอปธนาคาร"],[1,"pay","ปุ่มโอนเงิน สแกนจ่าย โยกเงิน"],[2,"pay2","ใส่ยอดและเลือกกระปุก"]],e:"📲",t:"โอน สแกน โยกเงิน",who:"wawa",intro:"จ่ายผ่านแอปธนาคารก็ยังรู้ว่าเงินแต่ละกระปุกเหลือเท่าไร",
   steps:["ไปที่หน้า ฉัน แล้วกด \"แอปธนาคารที่เชื่อมไว้\" เลือกแอปที่ใช้ เช่น K PLUS","หน้าหลัก กด \"โอนเงิน\" หรือ \"สแกนจ่าย\" ใส่ยอดเงินและเลือกกระปุก","กดบันทึก แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารให้","ในแอปธนาคาร โอนหรือสแกนตามปกติ ยอดเงินถูกคัดลอกไว้แล้ว กดวางได้เลย","อยากย้ายงบ เช่น จากความสุขไปจำเป็น กด \"โยกเงิน\""],
   tip:"กดผิดหรือสุดท้ายไม่ได้โอน กด \"ยกเลิกรายการนี้\" ได้ทันที",go:{l:"ลองโอนเงิน",f:()=>paySheet("tr")}},
- {id:"pals",nu:1,pics:[[0,"pals","แตะน้องวาวาแล้วน้องเล่าเคล็ดลับ"]],e:"💬",t:"คุยกับน้องวาวา น้องออม",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะแล้วคุยได้ ลากไปวางตรงไหนก็ได้",
+ {id:"pals",pics:[[0,"pals","แตะน้องวาวาแล้วน้องเล่าเคล็ดลับ"]],e:"💬",t:"คุยกับน้องวาวา น้องออม",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะแล้วคุยได้ ลากไปวางตรงไหนก็ได้",
   steps:["แตะน้องวาวาข้างชื่อ (หรือน้องออมในหน้าเป้าหมาย) น้องจะเล่าเคล็ดลับเรื่องเงินให้ฟัง","แตะอีกทีได้เรื่องใหม่ มีทั้งหมด 110 เรื่อง ไม่ซ้ำจนกว่าจะครบ","แตะค้างที่ตัวน้องแล้วลาก ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
   tip:"แตะน้องวันละครั้ง ได้ความรู้วันละเรื่อง ไม่นานก็เก่งเรื่องเงินแล้ว",go:{l:"ไปคุยกับน้องวาวา",f:()=>{ go("home"); setTimeout(()=>{ const el=$("hiPal"); if(el&&tab==="home") palSay(el); },450); }}}
 ];
@@ -968,7 +1008,7 @@ const BADGES = [
 const LEVELS = [[0,"มือใหม่หัดออม"],[2,"นักเก็บเล็กผสมน้อย"],[5,"นักออมตัวยง"],[9,"โปรด้านการเงิน"],[14,"เซียนอิสรภาพ"]];
 const LDEF = {best:0,plays:0,maxAge:0,mt:0,gens:0,ai:true,lastAge:0,run:null,sv:2};
 const QDEF = {seen:{1:[],2:[],3:[]},best:{1:0,2:0,3:0},pass:{1:0,2:0,3:0},tests:0,endless:{best:0,combo:0,plays:0,answered:0,correct:0},daily:{}};
-const DEFAULT = {v:5,name:"",income:0,period:"month",custom:null,incH:{},days:[],nospend:[],badges:{},quizBest:0,
+const DEFAULT = {v:5,name:"",income:0,period:"month",custom:null,jcfg:null,incH:{},days:[],nospend:[],badges:{},quizBest:0,
   quiz:QDEF,sim:{best:"",plays:0},life:LDEF,tax:{},lbHide:false,prof:{e:"",c:0,bio:"",by:0,since:"",img:""},guide:{},guideOff:false,
   emer:{monthly:null,months:6,target:null,saved:0,contrib:null},
   free:{wr:4,target:null,have:0,monthly:null,rate:5},
@@ -984,8 +1024,8 @@ const fmt = n => Math.round(+n||0).toLocaleString("th-TH");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num = v => { v=parseFloat(String(v==null?"":v).replace(/[^0-9.]/g,"")); return isFinite(v)&&v>0?Math.round(v*100)/100:0; };
 const ic = id => `<svg class="ic"><use href="#i-${id}"/></svg>`;
-const jarBy = k => k==="inc"?INC:(JARS.find(j=>j.k===k)||JARS[0]);
-const jic = k => k==="mv"?`<span class="jic" style="--c:transparent">${ic("swap")}</span>`:`<span class="jic" style="--c:var(--j-${k})">${ic(k)}</span>`;
+const jarBy = k => k==="inc"?INC:(JARS.find(j=>j.k===k)||JARS.find(j=>j.k==="need")||JARS[0]);
+const jic = k => k==="mv"?`<span class="jic" style="--c:transparent">${ic("swap")}</span>`:/^x\d/.test(k)?`<span class="jic" style="--c:var(--j-${k})"><span class="jemo">${(JARS.find(j=>j.k===k)||{}).e||JEMO[0]}</span></span>`:`<span class="jic" style="--c:var(--j-${k})">${ic(k)}</span>`;
 const ds = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today = () => ds(new Date());
 const monthOf = s => s.slice(0,7);
@@ -1158,6 +1198,7 @@ function normalize(o){
   { const b=s.bank; s.bank=null;
     if(b&&typeof b==="object"){ if(b.id==="custom"&&typeof b.n==="string"&&b.n.trim()) s.bank={id:"custom",n:b.n.trim().slice(0,30),url:typeof b.url==="string"&&okLink(b.url)?b.url.trim():""};
       else if(BANKS.some(x=>x.id===b.id)) s.bank={id:b.id}; } }
+  applyJars(s);
   { const m=s.bankJ&&typeof s.bankJ==="object"&&!Array.isArray(s.bankJ)?s.bankJ:{}; s.bankJ={};
     JARS.forEach(j=>{ if(typeof m[j.k]==="string"&&BANKS.some(x=>x.id===m[j.k])) s.bankJ[j.k]=m[j.k]; }); }
   { const pf=s.prof&&typeof s.prof==="object"?s.prof:{}, y=new Date().getFullYear();
@@ -1171,7 +1212,7 @@ function normalize(o){
   if(s.income && !Object.keys(s.incH).length) s.incH[curM()]=s.income*TO_MONTH[s.period];
   return s;
 }
-const pcts = () => S.custom || STD;
+const pcts = () => { const b=S.custom||STD, o={}; JARS.forEach(j=>{ o[j.k]=+b[j.k]||0; }); return o; };
 /* monthly income that applied in month m (a change applies from the month it was made) */
 function mIncome(m){
   m=m||curM(); const ks=Object.keys(S.incH).sort();
@@ -1188,8 +1229,8 @@ function split(amount){
 const items = m => LOG[m]||[];
 const extraIn = m => items(m).filter(x=>x.j==="inc").reduce((t,x)=>t+(+x.a||0),0);
 const alloc = (m,skip) => { m=m||curM(); const a=split(mIncome(m)+extraIn(m));
-  items(m).forEach(x=>{ if(x.j==="mv"&&x.id!==skip&&x.f in a&&x.to in a&&x.f!==x.to){ const v=+x.a||0; a[x.f]-=v; a[x.to]+=v; } }); return a; };
-const spentBy = m => { const o={}; JARS.forEach(j=>o[j.k]=0); items(m).forEach(x=>{ if(x.j in o) o[x.j]+=(+x.a||0); }); return o; };
+  items(m).forEach(x=>{ const f=jkey(x.f), t=jkey(x.to); if(x.j==="mv"&&x.id!==skip&&f in a&&t in a&&f!==t){ const v=+x.a||0; a[f]-=v; a[t]+=v; } }); return a; };
+const spentBy = m => { const o={}; JARS.forEach(j=>o[j.k]=0); items(m).forEach(x=>{ const k=jkey(x.j); if(k in o) o[k]+=(+x.a||0); }); return o; };
 const useJars = JARS.filter(j=>!KEEP.includes(j.k));
 const emMonthlyAuto = () => Math.round(mIncome()*(pcts().need/100));
 const emMonthly = () => S.emer.monthly ?? emMonthlyAuto();
@@ -1608,7 +1649,7 @@ function renderHome(){
     $("dayLab").textContent="ใช้ได้วันละ"; $("balDay").textContent=fmt(Math.max(0,left)/rest); }
   else { $("dayLab").textContent=left>=0?"เหลือ":"เกินงบ"; $("balDay").textContent=fmt(Math.abs(left)); }
   $("balSpent").textContent=fmt(spentUse);
-  $("balKeep").textContent=fmt(a.save+a.invest);
+  $("balKeep").textContent=fmt(KEEP.reduce((t,k)=>t+(a[k]||0),0)); $("jarsH").textContent="กระปุก "+JARS.length+" ใบ";
   const p=pcts();
   $("jars").innerHTML=JARS.map(j=>{
     const keep=KEEP.includes(j.k), used=sp[j.k], rest=a[j.k]-used, pct=a[j.k]?Math.min(100,used/a[j.k]*100):(used?100:0), over=!keep&&rest<0, done=keep&&a[j.k]>0&&rest<=0;
@@ -1807,7 +1848,7 @@ function paySheet(kind,preJar){
   });
 }
 function payDone(it,kind,b,opened,copied){
-  const m=monthOf(it.d), a=alloc(m), sp=spentBy(m), keep=KEEP.includes(it.j), rest=a[it.j]-sp[it.j], j=jarBy(it.j);
+  const m=monthOf(it.d), a=alloc(m), sp=spentBy(m), ij=jkey(it.j), keep=KEEP.includes(ij), rest=a[ij]-sp[ij], j=jarBy(ij);
   sheet(`<div></div>`,`<div class="okbig">${wawa(keep||rest>=0?"cheer":"wow",96)}
     <h2 style="margin-top:6px">จดไว้แล้ว!</h2>
     <p class="sm mute" style="margin-top:4px">${kind==="tr"?"โอน":"สแกนจ่าย"} ${fmt(it.a)} บาท ${keep?"เก็บเข้า":"จาก"}กระปุก${esc(j.s)}</p>
@@ -1874,7 +1915,7 @@ function rowHtml(x,jk){
   if(x.j==="mv"){ const f=jarBy(x.f), t=jarBy(x.to), sg=jk?(x.f===jk?"−":x.to===jk?"+":""):"";
     return `<button class="li" data-item="${esc(x.id)}">${jic("mv")}<span class="mid"><b>โยกเงิน</b><p>${dLabel(x.d)} · ${esc(f.s)} → ${esc(t.s)}</p></span><span class="r${sg==="+"?" in":""}">${sg}${fmt(x.a)}</span></button>`; }
   const j=jarBy(x.j), inc=x.j==="inc";
-  return `<button class="li" data-item="${esc(x.id)}">${jic(x.j)}<span class="mid"><b>${esc(x.n||j.n)}</b><p>${dLabel(x.d)} · ${j.s}</p></span><span class="r${inc?" in":""}">${inc?"+":KEEP.includes(x.j)?"":"−"}${fmt(x.a)}</span></button>`; }
+  return `<button class="li" data-item="${esc(x.id)}">${jic(jkey(x.j))}<span class="mid"><b>${esc(x.n||j.n)}</b><p>${dLabel(x.d)} · ${j.s}</p></span><span class="r${inc?" in":""}">${inc?"+":KEEP.includes(x.j)?"":"−"}${fmt(x.a)}</span></button>`; }
 
 /* ---- add / edit entry ---- */
 function findItem(id){ for(const m in LOG){ const i=LOG[m].findIndex(x=>x.id===id); if(i>=0) return {m,i,x:LOG[m][i]}; } return null; }
@@ -1904,7 +1945,7 @@ function addSheet(editId,preJar){
       $("eN").placeholder=kind==="in"?"เช่น โบนัส, ค่าขนมจากยาย, ขายของ":"เช่น ข้าวกลางวัน, ค่าหอ";
       [...$("ePick").children].forEach(b=>b.classList.toggle("on",b.dataset.j===j));
       const m=monthOf($("eD").value||today());
-      if(kind==="in"){ $("eLeft").textContent="แอปจะแบ่งเงินนี้เข้า 6 กระปุกให้อัตโนมัติ"; return; }
+      if(kind==="in"){ $("eLeft").textContent="แอปจะแบ่งเงินนี้เข้า "+JARS.length+" กระปุกให้อัตโนมัติ"; return; }
       if(!LOG[m]){ $("eLeft").textContent=""; return; }
       const a=alloc(m), sp=spentBy(m), keep=KEEP.includes(j);
       const rest=a[j]-sp[j]+(x&&x.j===j&&f.m===m?x.a:0);
@@ -1977,7 +2018,7 @@ function onboarding(){
 }
 function onboarding2(){
   sheet(`<div><p class="xs b mute">ขั้นที่ 2 จาก 2</p><h2>เงินของคุณแบ่งแบบนี้</h2></div>`,`
-    <p class="mute sm">ทุกครั้งที่ได้เงิน ให้แบ่งใส่ 6 กระปุกตามนี้</p>
+    <p class="mute sm">ทุกครั้งที่ได้เงิน ให้แบ่งใส่ ${JARS.length} กระปุกตามนี้</p>
     <div class="card" style="margin-top:14px">${donut(alloc())}</div>
     <div class="tip" style="margin-top:12px">${ic("bulb")}<div>เวลาใช้เงิน กดปุ่ม <b style="display:inline">+</b> สีเขียวด้านล่าง แล้วเลือกว่าจ่ายจากกระปุกไหน ใช้ทุกวันจะได้เหรียญรางวัลด้วย</div></div>
     <button class="btn w" style="margin-top:16px" id="obDone">เริ่มใช้งาน</button>`,()=>{ $("obDone").onclick=()=>{ closeSheet(); checkBadges(); }; });
@@ -1989,26 +2030,74 @@ function donut(a){
   <div class="legend">${JARS.map(j=>`<div style="--c:var(--j-${j.k})"><i></i><span>${j.s}</span><b>${fmt(a[j.k])}</b></div>`).join("")}</div></div>`;
 }
 
-/* ---- percentage editor ---- */
-function pctSheet(){
-  const p=clone(pcts());
-  sheet(`<h2>ปรับสัดส่วนกระปุก</h2>`,`
-    <p class="mute sm">กด − หรือ + เพื่อเปลี่ยน รวมกันต้องได้ 100%</p>
-    <div class="chips"><button class="chip" data-pre="std">สูตรมาตรฐาน</button><button class="chip" data-pre="start">มือใหม่ (ยังไม่ลงทุน)</button></div>
+/* ---- jar editor: percentages, names, order, new jars ---- */
+function pctSheet(tab){
+  const p=clone(pcts()), cfg=S.jcfg||{}; let seq=+cfg.seq||0, mode=tab==="edit"?"edit":"pct", arm="";
+  let L=JARS.map(j=>({k:j.k,s:j.s,d:j.d||"",x:!!j.x,keep:!!j.keep,e:j.e||"",c:j.c|0}));
+  const base=k=>J0.find(j=>j.k===k);
+  sheet(`<h2>ปรับกระปุก</h2>`,`
+    <div class="jtab" role="tablist"><button type="button" data-tab="pct">สัดส่วน %</button><button type="button" data-tab="edit">ชื่อ · ลำดับ · เพิ่ม</button></div>
+    <p class="mute sm" id="pHint" style="margin-top:10px"></p>
+    <div class="chips" id="pPre"><button class="chip" data-pre="std">สูตรมาตรฐาน</button><button class="chip" data-pre="start">มือใหม่ (ยังไม่ลงทุน)</button></div>
     <div class="card" style="margin-top:12px;padding:6px 16px" id="pRows"></div>
+    <div id="pAddW"></div>
     <div class="total" id="pTot"></div>
-    <button class="btn w" id="pGo" style="margin-top:14px">บันทึกสัดส่วน</button>`,sh=>{
+    <p class="hint" id="pErr"></p>
+    <button class="btn w" id="pGo" style="margin-top:14px">บันทึก</button>`,sh=>{
     const inc=mIncome()+extraIn(curM());
-    const paint=()=>{ $("pRows").innerHTML=JARS.map(j=>`<div class="prow">${jic(j.k)}<div class="mid"><b>${j.s}</b><p>${fmt(inc*p[j.k]/100)} บาท/เดือน</p></div>
-      <div class="stepper"><button data-d="-1" data-k="${j.k}" aria-label="ลด">−</button><input data-k="${j.k}" inputmode="decimal" value="${p[j.k]}" aria-label="${j.n} เปอร์เซ็นต์"><button data-d="1" data-k="${j.k}" aria-label="เพิ่ม">+</button></div></div>`).join(""); tot(); };
-    const tot=()=>{ const t=Math.round(JARS.reduce((s,j)=>s+(+p[j.k]||0),0)*100)/100, ok=Math.abs(t-100)<0.01;
-      $("pTot").className="total "+(ok?"ok":"no"); $("pTot").innerHTML=`<span>รวม</span><span>${t}% ${ok?"✓":t>100?"(เกิน "+Math.round((t-100)*100)/100+"%)":"(ขาด "+Math.round((100-t)*100)/100+"%)"}</span>`; $("pGo").disabled=!ok;
-      $("pRows").querySelectorAll(".prow p").forEach((el,i)=>el.textContent=fmt(inc*(+p[JARS[i].k]||0)/100)+" บาท/เดือน"); };
-    sh.onclick=e=>{ const b=e.target.closest("[data-d]"); if(b){ const k=b.dataset.k; p[k]=Math.max(0,Math.min(100,Math.round(((+p[k]||0)+(+b.dataset.d))*100)/100)); paint(); }
-      const pr=e.target.closest("[data-pre]"); if(pr){ Object.assign(p,clone(pr.dataset.pre==="std"?STD:START)); paint(); } };
-    sh.oninput=e=>{ const k=e.target.dataset&&e.target.dataset.k; if(k){ p[k]=Math.min(100,num(e.target.value)); tot(); } };
+    const ico=x=>x.x?`<span class="jic" style="--c:${JCOL[x.c]}"><span class="jemo">${x.e}</span></span>`:jic(x.k);
+    const rowPct=x=>`<div class="prow">${ico(x)}<div class="mid"><b>${esc(x.s)}</b><p>${fmt(inc*(+p[x.k]||0)/100)} บาท/เดือน</p></div>
+      <div class="stepper"><button data-d="-1" data-k="${x.k}" aria-label="ลด ${esc(x.s)}">−</button><input data-k="${x.k}" inputmode="decimal" value="${+p[x.k]||0}" aria-label="${esc(x.s)} เปอร์เซ็นต์"><button data-d="1" data-k="${x.k}" aria-label="เพิ่ม ${esc(x.s)}">+</button></div></div>`;
+    const rowEd=(x,i)=>`<div class="prow jed" data-row="${x.k}"><div class="jord"><button type="button" data-mv="-1" data-k="${x.k}" aria-label="เลื่อน ${esc(x.s)} ขึ้น" ${i?"":"disabled"}>▲</button><button type="button" data-mv="1" data-k="${x.k}" aria-label="เลื่อน ${esc(x.s)} ลง" ${i<L.length-1?"":"disabled"}>▼</button></div>
+      ${ico(x)}<div class="mid"><input class="jn" data-f="s" data-k="${x.k}" maxlength="16" value="${esc(x.s)}" aria-label="ชื่อกระปุก" placeholder="ชื่อกระปุก"><input class="jd" data-f="d" data-k="${x.k}" maxlength="60" value="${esc(x.d)}" aria-label="ใช้กับอะไร" placeholder="ใช้กับอะไร เช่น ค่าเทอม ค่าอาหารแมว"></div>
+      ${x.x?`<button type="button" class="jdel" data-del="${x.k}">${arm===x.k?"ยืนยันลบ":"ลบ"}</button>`:base(x.k)&&(x.s!==base(x.k).s||x.d!==base(x.k).d)?`<button type="button" class="jdel" style="background:var(--bg);color:var(--mute)" data-reset="${x.k}">ชื่อเดิม</button>`:""}
+      ${x.x?`<div class="jx">${JEMO.map(e=>`<button type="button" class="em${e===x.e?" on":""}" data-em="${e}" data-k="${x.k}" aria-label="ไอคอน ${e}">${e}</button>`).join("")}
+        <div class="seg2"><button type="button" class="${x.keep?"":"on"}" data-keep="0" data-k="${x.k}">ใช้จ่าย</button><button type="button" class="${x.keep?"on":""}" data-keep="1" data-k="${x.k}">เก็บสะสม</button></div></div>`:""}</div>`;
+    const nX=()=>L.filter(x=>x.x).length;
+    const paint=()=>{
+      sh.querySelectorAll(".jtab button").forEach(b=>{ b.classList.toggle("on",b.dataset.tab===mode); b.setAttribute("aria-selected",b.dataset.tab===mode); });
+      $("pHint").textContent=mode==="pct"?"กด − หรือ + เพื่อเปลี่ยน รวมกันต้องได้ 100%":"แตะชื่อเพื่อแก้ ▲▼ เลื่อนลำดับ เพิ่มกระปุกของตัวเองได้อีก "+JMAX+" ใบ";
+      $("pPre").hidden=mode!=="pct";
+      $("pRows").innerHTML=L.map((x,i)=>mode==="pct"?rowPct(x):rowEd(x,i)).join("");
+      $("pAddW").innerHTML=mode==="edit"&&nX()<JMAX?`<button type="button" class="jadd" id="pAdd">＋ เพิ่มกระปุกใหม่ (${nX()}/${JMAX})</button>`:"";
+      tot(); };
+    const tot=()=>{ const t=Math.round(L.reduce((a,x)=>a+(+p[x.k]||0),0)*100)/100, ok=Math.abs(t-100)<0.01, bad=L.find(x=>!jName(x.s));
+      $("pTot").className="total "+(ok?"ok":"no"); $("pTot").innerHTML=`<span>รวม</span><span>${t}% ${ok?"✓":t>100?"(เกิน "+Math.round((t-100)*100)/100+"%)":"(ขาด "+Math.round((100-t)*100)/100+"%)"}</span>`;
+      $("pErr").textContent=bad?"ตั้งชื่อกระปุกทุกใบก่อนบันทึก":!ok&&mode==="edit"?"สัดส่วนรวมยังไม่ครบ 100% ไปที่แท็บ \"สัดส่วน %\" เพื่อปรับ":"";
+      $("pGo").disabled=!ok||!!bad;
+      $("pRows").querySelectorAll(".prow:not(.jed) p").forEach((el,i)=>el.textContent=fmt(inc*(+p[L[i].k]||0)/100)+" บาท/เดือน"); };
+    sh.onclick=e=>{ const t=e.target;
+      const tb=t.closest("[data-tab]"); if(tb){ mode=tb.dataset.tab; arm=""; paint(); return; }
+      const b=t.closest("[data-d]"); if(b){ const k=b.dataset.k; p[k]=Math.max(0,Math.min(100,Math.round(((+p[k]||0)+(+b.dataset.d))*100)/100)); paint(); return; }
+      const pr=t.closest("[data-pre]"); if(pr){ const src=pr.dataset.pre==="std"?STD:START; L.forEach(x=>{ p[x.k]=src[x.k]||0; }); paint(); return; }
+      const mv=t.closest("[data-mv]"); if(mv){ const i=L.findIndex(x=>x.k===mv.dataset.k), j=i+(+mv.dataset.mv); if(j<0||j>=L.length) return; [L[i],L[j]]=[L[j],L[i]]; arm=""; paint();
+        const nb=$("pRows").querySelector(`[data-mv="${mv.dataset.mv}"][data-k="${mv.dataset.k}"]`); if(nb&&!nb.disabled) nb.focus(); return; }
+      const em=t.closest("[data-em]"); if(em){ const x=L.find(y=>y.k===em.dataset.k); if(x){ x.e=em.dataset.em; paint(); } return; }
+      const kp=t.closest("[data-keep]"); if(kp){ const x=L.find(y=>y.k===kp.dataset.k); if(x){ x.keep=kp.dataset.keep==="1"; paint(); } return; }
+      const rs=t.closest("[data-reset]"); if(rs){ const x=L.find(y=>y.k===rs.dataset.reset), o=base(rs.dataset.reset); if(x&&o){ x.s=o.s; x.d=o.d; paint(); } return; }
+      const dl=t.closest("[data-del]"); if(dl){ const k=dl.dataset.del;
+        if(arm!==k){ arm=k; paint(); setTimeout(()=>{ if(arm===k){ arm=""; if($("pRows")&&mode==="edit") paint(); } },3500); return; }
+        const x=L.find(y=>y.k===k); arm=""; L=L.filter(y=>y.k!==k); p.save=Math.round(((+p.save||0)+(+p[k]||0))*100)/100; const back=+p[k]||0; delete p[k]; paint();
+        toast("ลบ \""+x.s+"\" แล้ว"+(back?" ย้าย "+back+"% ไปเงินออม":"")+" กดบันทึกเพื่อยืนยัน"); return; }
+      if(t.closest("#pAdd")){ if(nX()>=JMAX) return; seq++; const used=new Set(L.filter(x=>x.x).map(x=>x.c)), c=[0,1,2,3].find(i=>!used.has(i))??0, e=JEMO.find(e=>!L.some(x=>x.e===e))||JEMO[0];
+        const x={k:"x"+seq,s:"กระปุกใหม่",d:"",x:true,keep:false,e,c}; L.push(x); p[x.k]=0; paint();
+        const inp=$("pRows").querySelector(`input.jn[data-k="${x.k}"]`); if(inp){ inp.focus(); inp.select(); } return; } };
+    sh.oninput=e=>{ const el=e.target, k=el.dataset&&el.dataset.k; if(!k) return;
+      if(el.dataset.f){ const x=L.find(y=>y.k===k); if(x){ x[el.dataset.f]=el.dataset.f==="s"?jName(el.value):jName(el.value,60); tot(); } return; }
+      p[k]=Math.min(100,num(el.value)); tot(); };
     paint();
-    $("pGo").onclick=()=>{ const same=JARS.every(j=>+p[j.k]===STD[j.k]); S.custom=same?null:clone(p); closeSheet(); changed(); toast("บันทึกสัดส่วนแล้ว"); };
+    $("pGo").onclick=()=>{ if($("pGo").disabled) return;
+      const n={}, d={}; L.filter(x=>!x.x).forEach(x=>{ const o=base(x.k); if(x.s!==o.s) n[x.k]=x.s; if(x.d!==o.d) d[x.k]=x.d; });
+      const gone=JARS.filter(j=>j.x&&!L.some(x=>x.k===j.k)).map(j=>j.k);
+      S.jcfg={o:L.map(x=>x.k),n,d,x:L.filter(x=>x.x).map(x=>({k:x.k,s:x.s,d:x.d,e:x.e,keep:x.keep,c:x.c})),seq};
+      applyJars(S);
+      const pp={}; JARS.forEach(j=>{ pp[j.k]=+p[j.k]||0; });
+      S.custom=!JARS.some(j=>j.x)&&J0.every(j=>pp[j.k]===STD[j.k])?null:pp;
+      /* records and goals of a removed jar move to "need" in the months on this device */
+      const mm=[]; if(gone.length){ Object.keys(LOG).forEach(m=>{ let ch=false; LOG[m].forEach(x=>{ if(gone.includes(x.j)){ x.j="need"; ch=true; } if(gone.includes(x.f)){ x.f="need"; ch=true; } if(gone.includes(x.to)){ x.to="need"; ch=true; } }); if(ch) mm.push(m); });
+        S.goals.forEach(g=>{ if(gone.includes(g.j)) g.j="need"; }); Object.keys(S.bankJ||{}).forEach(k=>{ if(gone.includes(k)) delete S.bankJ[k]; }); }
+      mm.forEach(m=>saveMonth(m));
+      closeSheet(); changed(); toast("บันทึกกระปุกแล้ว"); };
   });
 }
 
@@ -2348,7 +2437,7 @@ function growSheet(){
 function rulesSheet(){
   sheet(`<h2>สูตร 6 ข้อ อิสรภาพการเงิน</h2>`,`
     <p class="mute sm">ได้เงินมาเท่าไร ให้แบ่งเป็น 6 ส่วน ทุกบาทมีหน้าที่ของมัน</p>
-    <div class="card" style="margin-top:14px;padding:4px 16px">${JARS.map(j=>`<div class="rule"><span class="n">${STD[j.k]}%</span><div><b>${j.n}</b><p>${j.tip}</p></div></div>`).join("")}</div>
+    <div class="card" style="margin-top:14px;padding:4px 16px">${JARS.filter(j=>!j.x).map(j=>`<div class="rule"><span class="n">${STD[j.k]}%</span><div><b>${j.n}</b><p>${j.tip}</p></div></div>`).join("")}</div>
     <div class="card" style="margin-top:12px"><h3>ตัวอย่าง</h3>
       <div class="kv"><span>รายได้ 50,000</span><b>27,500 / 2,500 / 5,000 / 7,500 / 5,000 / 2,500</b></div>
       <div class="kv"><span>รายได้ 30,000</span><b>16,500 / 1,500 / 3,000 / 4,500 / 3,000 / 1,500</b></div></div>
