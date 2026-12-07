@@ -712,7 +712,8 @@ canvas.chart{display:block;width:100%}
       <label class="li" style="cursor:pointer"><span class="jic gemo">🔔</span><span class="mid"><b>เสียงตัวละคร</b><p>แตะน้องวาวา น้องออม ฟังเคล็ดลับ ลากไปวางมุมไหนของจอก็ได้</p></span><input type="checkbox" id="palSnd" style="width:22px;height:22px;accent-color:var(--acc)"></label>
       <button class="li" id="palHome" hidden><span class="jic gemo">🏠</span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายน้อง ๆ กลับไปอยู่ข้างชื่อเหมือนเดิม</p></span></button>
       <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="mid"><b>แสดงชื่อในตารางอันดับ</b><p>คนอื่นจะเห็นชื่อที่แสดงและคะแนนควิซ ไม่เห็นข้อมูลเงิน</p></span><input type="checkbox" id="lbShow" style="width:22px;height:22px;accent-color:var(--acc)"></label>
-      <label class="li" style="cursor:pointer" id="stRow" hidden><span class="jic gemo">📊</span><span class="mid"><b>ส่งสถิติช่วยผู้พัฒนา</b><p>ไม่ระบุตัวตน ส่งแค่ตัวเลขรวมที่ปัดเป็นช่วง ไม่มีชื่อ ไม่มีรายการ</p></span><input type="checkbox" id="stShare" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <label class="li" style="cursor:pointer" id="stRow" hidden><span class="jic gemo">📊</span><span class="mid"><b>ส่งสถิติช่วยผู้พัฒนา</b><p>ตัวเลขปัดเป็นช่วง ไม่มีรายการ ไม่มีรหัสผ่าน ปิดแล้วลบสถิติของคุณทันที</p></span><input type="checkbox" id="stShare" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <label class="li" style="cursor:pointer" id="stNameRow" hidden><span class="jic gemo">👋</span><span class="mid"><b>ให้ผู้พัฒนาเห็นชื่อเล่นของฉัน</b><p id="stNameP">ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ</p></span><input type="checkbox" id="stName" style="width:22px;height:22px;accent-color:var(--acc)"></label>
       <button class="li" id="devDash" hidden><span class="jic gemo">🛠️</span><span class="mid"><b>แดชบอร์ดผู้พัฒนา</b><p>จำนวนผู้ใช้และภาพรวมการเงิน (เห็นเฉพาะเจ้าของแอป)</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
     <div class="sec"><h2>บัญชี</h2></div>
@@ -977,6 +978,7 @@ function guideList(){
     $("gL").onclick=e=>{ const b=e.target.closest("[data-g]"); if(b) guideOpen(b.dataset.g); }; });
 }
 function guideOpen(id){
+  if(typeof act==="function") act("อ่านบทเรียน");
   const i=GUIDE.findIndex(x=>x.id===id); if(i<0) return; const x=GUIDE[i], nx=GUIDE[i+1];
   sheet(`<h2>${x.e} ${x.t}</h2>`,`${say(x.who,"happy",64,"",x.intro)}
     <div class="gsteps">${x.steps.map((t,k)=>`<div class="gstep"><span class="gnum">${k+1}</span><div class="gtx"><p>${esc(t)}</p>${(x.pics||[]).filter(q=>q[0]===k&&GPIC[q[1]]).map(q=>`<img class="gpic" src="${GPIC[q[1]][0]}" width="${GPIC[q[1]][1]}" height="${GPIC[q[1]][2]}" alt="รูปตัวอย่าง: ${esc(q[2])}" decoding="async">`).join("")}</div></div>`).join("")}</div>
@@ -1424,7 +1426,7 @@ function saveKey(k){
   syncUI();
 }
 const saveState = () => saveKey("state");
-const saveMonth = m => saveKey("log-"+m);
+const saveMonth = m => { saveKey("log-"+m); if(typeof act==="function") act("บันทึกรายรับรายจ่าย"); };
 async function flush(k){
   if(SV.inflight[k]){ SV.again[k]=true; return; }
   SV.inflight[k]=true; syncUI();
@@ -1689,6 +1691,8 @@ async function startSession(newName){
   else if(WEB&&MODE==="device"&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
   if(!S.income) onboarding(); else checkBadges();
   setTimeout(()=>{ stPush(true); webStPush(true); if(DEVOK===null) devCheck(); },4000);
+  setTimeout(()=>{ if(store&&S.days.length>=2) stAsk(); },9000);
+  setTimeout(newVer,2500);
 }
 async function loadMonth(m){
   if(LOG[m]) return;
@@ -1730,7 +1734,8 @@ function changed(month){ if(month) saveMonth(month); saveState(); renderAll(); c
 
 /* ================== NAV ================== */
 let tab="home";
-function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+const ACTN={home:"ดูหน้าหลัก 6 กระปุก",goals:"ดูเป้าหมายการออม",hist:"ดูประวัติรายรับรายจ่าย",learn:"เรียนรู้ เล่นเกม ดูตลาด",me:"อยู่หน้า ฉัน"};
+function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; if(ACTN[t]) act(ACTN[t]); document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
   document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); sayHide(); window.scrollTo(0,0); renderAll(); palsPlace(); }
 $("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) go(b.dataset.tab); });
 $("fab").addEventListener("click",()=>{ if(!store) return; buzz(); addSheet(); });
@@ -2370,7 +2375,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.15";
+const APPV="13.16";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2390,7 +2395,7 @@ function renderMe(){
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
   { const b=bankOf(), nj=Object.keys(S.bankJ||{}).length; $("meBank").textContent=(b?b.n+" · กดโอน/สแกนแล้วพาไปแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะพาไปแอปให้ตอนโอน")+(nj?" · ตั้งแยกกระปุก "+nj+" ใบ":""); }
-  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn()&&!webSt(); $("stShare").checked=!S.stOff; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
+  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn()&&!webSt(); $("stShare").checked=!S.stOff; $("stNameRow").hidden=$("stRow").hidden||!!S.stOff; $("stName").checked=S.stName===true; $("stNameP").textContent=S.name?"ผู้พัฒนาจะเห็นชื่อ \""+S.name+"\" กับภาพรวมการเงินแบบปัดเลข":"ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ"; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
     <p class="xs mute">${lv.next?"อีก "+(lv.next[0]-lv.n)+" เหรียญถึงระดับ "+lv.next[1]:"ระดับสูงสุดแล้ว"}</p></div><b style="font-size:22px;white-space:nowrap">${lv.n}/${BADGES.length}</b></div>
@@ -2786,6 +2791,7 @@ function pickEndless(R){
 const dailyQ = () => { const [y,m,d]=today().split("-").map(Number); const n=Math.floor(Date.UTC(y,m-1,d)/864e5); return QB[(n*31)%QB.length]; };
 
 function quizRun(mode,opt){
+  act("ทำแบบทดสอบความรู้การเงิน");
   opt=opt||{};
   const R={mode,l:opt.l||0,topic:opt.topic||"",i:0,score:0,combo:0,bestC:0,lives:3,answered:0,used:new Set(),newBest:false};
   if(mode==="test"){ R.list=pickTest(R.l,R.topic); saveState(); }
@@ -2884,8 +2890,15 @@ function stEntry(){
     sp:mi>0&&items(m).length?Math.min(300,Math.round(out/mi*100)):null,n:Math.min(999,items(m).length),
     d30:S.days.filter(d=>d>=from).length,st:Math.min(999,streak()),
     g:g.length,gp:g.length?Math.round(g.reduce((t,x)=>t+Math.min(1,(+x.saved||0)/x.target),0)/g.length*100):null,
-    inv:S.free.have>0?1:0,debt:+S.debt.amt>0?1:0,q:[1,2,3].filter(l=>S.quiz.pass[l]>0).length,lp:Math.min(9999,S.life.plays|0)};
+    inv:S.free.have>0?1:0,debt:+S.debt.amt>0?1:0,q:[1,2,3].filter(l=>S.quiz.pass[l]>0).length,lp:Math.min(9999,S.life.plays|0),
+    ac:String(ACT||"").slice(0,40),nm:S.stName===true&&S.name?String(S.name).slice(0,30):undefined};
 }
+/* what the person is doing right now, in a few words (no amounts, no item names) */
+let ACT="เปิดแอป";
+function act(t){ ACT=t; stSoon(); }
+let stT=null; const stSoon=()=>{ clearTimeout(stT); stT=setTimeout(()=>{ stPush(true); webStPush(true); },Math.max(3000,stLast+15e3-Date.now())); };
+/* heartbeat while the app is open, so the developer sees who is online now */
+setInterval(()=>{ if(!document.hidden&&store&&Date.now()-stLast>110e3){ stPush(true); webStPush(true); } },30e3);
 async function stPush(force){
   if(!stOn()) return; if(!force&&Date.now()-stLast<10*60e3) return; stLast=Date.now();
   try{ const k=await stKey(); if(!k) return; const ref=DB.doc("st/"+LBID), sn=await withTimeout(ref.get(),10000), d=(sn.exists&&sn.data())||{}, a=Object.assign({},d.a||{});
@@ -2910,7 +2923,9 @@ async function devDash(){
   sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB"><p class="mute sm">กำลังโหลด…</p></div>`,async()=>{
     const q=await devCheck(), box=$("dvB"); if(!box) return;
     if(!q){ box.innerHTML=`<p class="mute sm">เปิดได้เฉพาะเจ้าของแอป หรือยังเชื่อมต่อไม่ได้</p>`; return; }
-    devRender(box,stRows(q),"นับเฉพาะผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ");
+    const src="ผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ";
+    devRender(box,stRows(q),src);
+    devLive(async()=>{ const q2=await devCheck(); if(q2&&$("dvB")) devRender($("dvB"),stRows(q2),src); });
   });
 }
 function devRender(box,R,src){
@@ -2922,18 +2937,27 @@ function devRender(box,R,src){
     const spB=x=>x.sp==null?"":x.sp<=50?"ใช้ไม่เกินครึ่ง":x.sp<=90?"ใช้ 51–90%":x.sp<=100?"ใช้ 91–100%":"ใช้เกินรายได้";
     const med=stMed(R.map(x=>x.inc||null)), sv=stAvg(R.map(x=>x.sv)), sp=stMed(R.map(x=>x.sp)), gp=stAvg(R.map(x=>x.gp)), st=stAvg(R.map(x=>x.st));
     const pct=n=>N?Math.round(n/N*100)+"%":"–", tile=(v,l)=>`<div class="stt"><b>${esc(v)}</b><span class="xs mute">${esc(l)}</span></div>`;
-    box.innerHTML=N?`<p class="xs mute">${esc(src)} · ไม่มีชื่อ ไม่มีรายการ ตัวเลขปัดเป็นช่วง · อัปเดตเมื่อผู้ใช้เปิดแอป</p>
-      <div class="stg">${tile(fmt(N),"บัญชีทั้งหมด")}${tile(fmt(act7),"ใช้ใน 7 วัน")}${tile(fmt(act30),"ใช้ใน 30 วัน")}${tile(fmt(nw),"ใหม่เดือนนี้")}</div>
+    const onl=R.filter(x=>x.at&&now-x.at<4*60e3).length, named=R.filter(x=>x.nm).length;
+    const ago=ms=>{ const m=Math.max(0,Math.round((now-ms)/60e3)); return m<4?"ออนไลน์อยู่":m<60?m+" นาทีก่อน":m<1440?Math.round(m/60)+" ชม.ก่อน":Math.round(m/1440)+" วันก่อน"; };
+    const L=R.slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,300);
+    const people=`<div class="card" style="margin-top:12px"><h3>ผู้ใช้แต่ละคน <span class="xs mute">(ล่าสุดก่อน · ชื่อเห็นเฉพาะคนที่ยินยอม ${fmt(named)} คน)</span></h3>
+      <div class="list" id="dvPeople">${L.map((x,i)=>{ const on=x.at&&now-x.at<4*60e3;
+        return `<div class="li" style="align-items:flex-start"><span class="jic gemo">${on?"🟢":"⚪"}</span><span class="mid"><b>${esc(x.nm||"ไม่ระบุชื่อ #"+(i+1))}</b>${x.ag?` <span class="xs mute">· ${esc(x.ag)}</span>`:""}
+          <p>${esc(x.at?ago(x.at):"")}${x.ac?" · "+esc(x.ac):""}</p>
+          <p class="xs mute">รายได้ ~${x.inc?fmt(x.inc):"–"} · ออม ${x.sv!=null?x.sv+"%":"–"} · ใช้จ่าย ${x.sp!=null?x.sp+"%":"–"} · ต่อเนื่อง ${x.st|0} วัน${x.g?" · เป้าหมาย "+x.g+" อัน "+(x.gp|0)+"%":""}${x.debt?" · มีหนี้":""}${x.inv?" · ลงทุนแล้ว":""} · รุ่น ${esc(x.v||"")}</p></span></div>`; }).join("")}</div></div>`;
+    box.innerHTML=N?`<p class="xs mute">${esc(src)} · ตัวเลขปัดเป็นช่วง ไม่มีรายการ · อัปเดตสดทุก 20 วินาที · ${new Date().toLocaleTimeString("th-TH")}</p>
+      <div class="stg">${tile(fmt(N),"บัญชีทั้งหมด")}${tile(fmt(onl),"ออนไลน์ตอนนี้")}${tile(fmt(act7),"ใช้ใน 7 วัน")}${tile(fmt(act30),"ใช้ใน 30 วัน")}${tile(fmt(nw),"ใหม่เดือนนี้")}${tile(fmt(named),"บอกชื่อ")}</div>
       <div class="card" style="margin-top:12px"><h3>ภาพรวมการเงิน</h3>
         <div class="stg">${tile(med!=null?fmt(med):"–","รายได้ต่อเดือน (มัธยฐาน)")}${tile(sv!=null?Math.round(sv)+"%":"–","ตั้งใจออม+ลงทุน เฉลี่ย")}${tile(sp!=null?Math.round(sp)+"%":"–","ใช้จ่ายเดือนนี้ เทียบรายได้")}${tile(gp!=null?Math.round(gp)+"%":"–","ความคืบหน้าเป้าหมาย")}</div>
         <p class="xs" style="margin-top:8px">มีเป้าหมาย ${pct(R.filter(x=>x.g>0).length)} · เริ่มลงทุน ${pct(R.filter(x=>x.inv).length)} · มีหนี้ ${pct(R.filter(x=>x.debt).length)} · ปรับกระปุกเอง ${pct(R.filter(x=>x.cu).length)}</p></div>
       ${stBars("รายได้ต่อเดือน",cnt(incB),N)}${stBars("การใช้จ่ายเดือนนี้",cnt(spB),N)}${stBars("ช่วงอายุ",cnt(x=>x.ag||"ไม่ระบุ"),N)}
       <div class="card" style="margin-top:12px"><h3>ความสนุกและความต่อเนื่อง</h3><p class="xs">ใช้ต่อเนื่องเฉลี่ย ${st!=null?st.toFixed(1):"–"} วัน · สอบผ่านอย่างน้อย 1 ระดับ ${pct(R.filter(x=>x.q>0).length)} · เล่นเส้นทางชีวิต ${pct(R.filter(x=>x.lp>0).length)} · บันทึกรายการเดือนนี้เฉลี่ย ${(stAvg(R.map(x=>x.n))||0).toFixed(1)} รายการ</p></div>
       ${stBars("รุ่นแอป",cnt(x=>x.v?"รุ่น "+x.v:""),N)}
+      ${people}
       <button class="btn w soft" id="dvCsv" style="margin-top:14px">ดาวน์โหลดเป็นไฟล์ตาราง (CSV)</button>`
       :`<p class="mute sm">ยังไม่มีข้อมูล เมื่อมีคนใช้แอปและเปิดแบ่งปันสถิติ ตัวเลขจะขึ้นที่นี่</p>`;
-    const c=$("dvCsv"); if(c) c.onclick=async()=>{ const H=["v","since","last","ag","inc","sv","cu","sp","n","d30","st","g","gp","inv","debt","q","lp"];
-      const csv="﻿"+H.join(",")+"\n"+R.map(x=>H.map(h=>{ const v=x[h]==null?"":String(x[h]); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(",")).join("\n");
+    const c=$("dvCsv"); if(c) c.onclick=async()=>{ const H=["nm","ac","at","v","since","last","ag","inc","sv","cu","sp","n","d30","st","g","gp","inv","debt","q","lp"];
+      const csv="﻿"+H.join(",")+"\n"+R.map(x=>H.map(h=>{ const v=x[h]==null?"":h==="at"?new Date(x[h]).toLocaleString("th-TH"):String(x[h]); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(",")).join("\n");
       const r=await saveBlob(new Blob([csv],{type:"text/csv"}),"aom-t-stats-"+t+".csv"); if(r) toast("บันทึกไฟล์แล้ว"); else if(r===false){ await copyTxt(csv,"คัดลอกตารางแล้ว"); } };
 }
 /* the website sends the same anonymous numbers to the developer's own Supabase (only through 2 locked functions) */
@@ -2946,13 +2970,17 @@ async function webStPush(force){
   if(!webSt()||!store||!navigator.onLine) return; if(!force&&Date.now()-stLast<10*60e3) return; stLast=Date.now();
   try{ const k=await stKey(); if(!k) return; await webRpc("aomt_ping",{p_id:k,p_data:S.stOff?null:stEntry()}); }catch(e){ console.warn("st",e); }
 }
-let devTap=0, devTapT=0;
+let devTap=0, devTapT=0, devT=null;
+/* the dashboard refreshes itself while it is open */
+function devLive(fn){ clearInterval(devT); devT=setInterval(()=>{ if(!$("dvB")||!$("modal").classList.contains("on")){ clearInterval(devT); return; } if(!document.hidden&&navigator.onLine) fn().catch(()=>{}); },20e3); }
 function devWeb(){
   if(!webSt()) return toast("ยังไม่ได้ตั้งค่าฐานข้อมูลสถิติ");
   const go=async key=>{ const box=$("dvB"); box.innerHTML=`<p class="mute sm">กำลังโหลด…</p>`;
     try{ const R=await webRpc("aomt_stats_read",{p_key:key}); if(!Array.isArray(R)) throw new Error("key"); lsSet("aomt:devkey",key);
       let on=null; try{ on=await webRpc("aomt_accounts_count",{p_key:key}); }catch(e){}
-      devRender(box,R,"ผู้ใช้บนเว็บ aom-t.github.io ที่เปิดแบ่งปันสถิติ"+(on!=null&&+on>=0?" · บัญชีออนไลน์ทั้งหมด "+fmt(+on)+" บัญชี (นับรวมคนที่ปิดสถิติ)":"")); }
+      const src=()=>"ผู้ใช้บนเว็บ aom-t.github.io ที่เปิดแบ่งปันสถิติ"+(on!=null&&+on>=0?" · บัญชีออนไลน์ทั้งหมด "+fmt(+on)+" บัญชี (นับรวมคนที่ปิดสถิติ)":"");
+      devRender(box,R,src());
+      devLive(async()=>{ const R2=await webRpc("aomt_stats_read",{p_key:key}); try{ on=await webRpc("aomt_accounts_count",{p_key:key}); }catch(e){} if(Array.isArray(R2)&&$("dvB")) devRender($("dvB"),R2,src()); }); }
     catch(e){ lsDel("aomt:devkey"); box.innerHTML=`<p class="err">รหัสผู้พัฒนาไม่ถูกต้อง หรือยังเชื่อมต่อไม่ได้</p>`; } };
   const k=lsGet("aomt:devkey");
   sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB">${k?"":`<label class="f" for="dvK">รหัสผู้พัฒนา</label><input class="in" id="dvK" type="password" autocomplete="off"><button class="btn w" id="dvGo" style="margin-top:10px">เปิดแดชบอร์ด</button>`}</div>`,()=>{
@@ -2960,7 +2988,20 @@ function devWeb(){
 }
 document.addEventListener("click",e=>{ if(!WEB||!e.target.closest("#appVer")) return; const n=Date.now(); devTap=n-devTapT<900?devTap+1:1; devTapT=n; if(devTap>=5){ devTap=0; devWeb(); } });
 $("devDash").addEventListener("click",devDash);
-$("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); await stPush(true); await webStPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
+$("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); renderMe(); await stPush(true); await webStPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
+$("stName").addEventListener("change",async()=>{ S.stName=$("stName").checked; saveState(); await stPush(true); await webStPush(true); toast(S.stName?"ผู้พัฒนาจะเห็นชื่อเล่นของคุณ ขอบคุณนะ":"ซ่อนชื่อจากผู้พัฒนาแล้ว"); });
+/* ask once, kindly, whether the developer may see this person's nickname */
+function stAsk(){
+  if(S.stName!==undefined||S.stOff||!(stOn()||webSt())||!S.income||$("modal").classList.contains("on")) return;
+  const kid=ageNow()&&ageNow()<13;
+  sheet(`<h2>ให้ผู้พัฒนารู้จักคุณไหม?</h2>`,`${say("wawa","happy",56,"ผู้พัฒนาอยากรู้ว่าใครใช้อยู่","จะได้ทำแอปให้ดีขึ้นตรงใจคุณ")}
+    <div class="tip">${ic("lock")}<div><b>ถ้ากด "ได้เลย" ผู้พัฒนาจะเห็น</b>ชื่อเล่น "${esc(S.name||"")}" · รายได้แบบปัดเลข · % ออม % ใช้จ่าย · ความคืบหน้าเป้าหมาย · กำลังทำอะไรในแอป · ออนไลน์ล่าสุดเมื่อไร<br><b>ไม่เห็นเลย</b> รหัสผ่าน รายการที่จด ชื่อผู้ใช้ และตัวเลขเงินจริง</div></div>
+    ${kid?`<p class="sm" style="margin-top:10px">👨‍👩‍👧 ถ้าอายุต่ำกว่า 13 ปี ให้พ่อแม่หรือผู้ปกครองช่วยเลือกนะ</p>`:""}
+    <p class="xs mute" style="margin-top:8px">เปลี่ยนใจได้ตลอดที่หน้า ฉัน</p>
+    <div class="acts" style="margin-top:14px"><button class="btn soft" id="saNo">ไม่ระบุชื่อ</button><button class="btn acc" id="saYes">ได้เลย</button></div>`,()=>{
+    const done=v=>{ S.stName=v; saveState(); closeSheet(); stPush(true); webStPush(true); toast(v?"ขอบคุณที่ช่วยกันนะ":"โอเค ไม่แสดงชื่อ"); };
+    $("saYes").onclick=()=>done(true); $("saNo").onclick=()=>done(false); });
+}
 let LBID=null, lbQ=Promise.resolve(), lbT=null, LBC={at:0,rows:null,err:false};
 const lbOn = () => !!DB && !!LBID && acct.kind!=="supabase" && !!store;
 function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),v:PEMO.indexOf(S.prof.e),k:S.prof.c|0,e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),l:Math.round(S.life.best)||0,a:Math.floor(S.life.maxAge)||0,at:Date.now()}; }
@@ -4544,6 +4585,7 @@ function lpOwnLocal(r,ev,text){
 
 /* ---------- apply a choice ---------- */
 function lpApply(r,c){
+  act("เล่นเกมเส้นทางชีวิต (ตัวละครอายุ "+Math.floor(r.age)+" ปี)");
   let fx=c.fx||{}, txt=c.r, luck=null;
   if(c.risk&&Math.random()<c.risk.p){ fx=Object.assign({},fx,c.risk.fx); txt=c.risk.r||txt; luck=c.risk.back?"bad":"twist"; }
   else if(c.risk&&c.risk.back){ fx=Object.assign({},fx,{m:(fx.m||0)+c.risk.back}); }
@@ -5066,6 +5108,20 @@ document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp
 /* live while online: prices refresh every few minutes, and right away when the connection comes back */
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
+/* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
+const NEWS={"13.16":"ผู้พัฒนาเห็นชื่อเล่นเฉพาะคนที่ยินยอม · แอปบอกเองเมื่อมีรุ่นใหม่ · แดชบอร์ดอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+function newVer(){
+  const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
+  if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
+}
+let verT=0;
+async function verCheck(){
+  if(!WEB||document.hidden||!navigator.onLine||Date.now()-verT<10*60e3) return; verT=Date.now();
+  try{ const t=await (await withTimeout(fetch(location.href.split("#")[0],{cache:"no-store"}),10000)).text(), m=t.match(/const APPV="([\d.]+)"/);
+    if(m&&m[1]!==APPV&&verNum(m[1])>verNum(APPV)) banner("มี Aom T รุ่นใหม่ "+m[1]+" แล้ว","อัปเดตเลย",async()=>{ if(store) await flushAll(); location.reload(); }); }catch(e){}
+}
+const verNum=v=>String(v).split(".").reduce((a,x)=>a*1000+(+x||0),0);
+setInterval(verCheck,60e3); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) verCheck(); });
 /* live between devices: what you change on the phone shows on the computer within moments */
 let pullBusy=false;
 async function livePull(){
