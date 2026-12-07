@@ -705,6 +705,7 @@ canvas.chart{display:block;width:100%}
     <div class="list">
       <button class="li" data-act="rename"><span class="jic"><svg class="ic"><use href="#i-user"/></svg></span><span class="mid"><b>แก้ไขโปรไฟล์</b><p>ชื่อ รูปโปรไฟล์ คติประจำใจ และปีเกิด</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="pass"><span class="jic"><svg class="ic"><use href="#i-lock"/></svg></span><span class="mid"><b>เปลี่ยนรหัสผ่าน</b></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" id="instB" hidden><span class="jic gemo">📲</span><span class="mid"><b>ติดตั้งแอปลงเครื่อง</b><p>มีไอคอน Aom T บนหน้าจอ เปิดเร็ว ใช้ได้แม้ไม่มีเน็ต</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="backup"><span class="jic"><svg class="ic"><use href="#i-copy"/></svg></span><span class="mid"><b>สำรองและกู้คืนข้อมูล</b><p id="meBak">เก็บเป็นไฟล์ ย้ายเครื่องได้</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="logout"><span class="jic"><svg class="ic"><use href="#i-out"/></svg></span><span class="mid"><b>ออกจากระบบ / สลับบัญชี</b></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li red" data-act="wipe"><span class="jic" style="color:var(--bad)"><svg class="ic"><use href="#i-trash"/></svg></span><span class="mid"><b>ลบบัญชีนี้และข้อมูลทั้งหมด</b></span></button>
@@ -2285,7 +2286,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.11";
+const APPV="13.12";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2300,6 +2301,7 @@ function renderMe(){
   $("av2").innerHTML=myAv(64); $("meName").textContent=name||"บัญชีของฉัน";
   $("meUser").textContent=(acct.kind==="supabase"?"":"@")+acct.user+(ageNow()?" · อายุ "+ageNow()+" ปี":"");
   $("meBio").textContent=S.prof.bio?"“"+S.prof.bio+"”":""; $("meBio").hidden=!S.prof.bio;
+  instShow();
   $("meBak").textContent=WEB?bakAgo()+" · เก็บเป็นไฟล์ ย้ายเครื่องได้":"เก็บเป็นไฟล์ ย้ายเครื่องได้";
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
@@ -4825,6 +4827,24 @@ function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderG
 window.addEventListener("pageshow",()=>{ if(store) renderAll(); });
 $("loadPal").innerHTML=wawa("happy",90); $("authPal").innerHTML=wawa("happy",84);
 if(!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){ this.rect(x,y,w,h); };
+/* install the website as an app (phone home screen or computer) */
+let INST=null;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const instShow=()=>{ const b=$("instB"); if(b) b.hidden=!WEB||isApp(); };
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); INST=e; instShow(); });
+window.addEventListener("appinstalled",()=>{ INST=null; toast("ติดตั้ง Aom T แล้ว ดูไอคอนบนหน้าจอได้เลย"); instShow(); });
+async function installApp(){
+  if(INST){ const e=INST; INST=null; try{ await e.prompt(); const c=await e.userChoice; if(c&&c.outcome==="accepted") return; }catch(x){} }
+  const ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1), android=/android/i.test(ua);
+  const steps=ios?["เปิดเว็บนี้ด้วย Safari","แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่าง","เลื่อนหา \"เพิ่มไปยังหน้าจอโฮม\" แล้วแตะ \"เพิ่ม\""]
+    :android?["เปิดเว็บนี้ด้วย Chrome","แตะเมนู ⋮ มุมขวาบน","แตะ \"ติดตั้งแอป\" หรือ \"เพิ่มลงในหน้าจอหลัก\""]
+    :["เปิดเว็บนี้ด้วย Chrome หรือ Edge","กดไอคอนติดตั้ง (จอมีลูกศร) ท้ายช่องที่อยู่เว็บ","กด \"ติดตั้ง\""];
+  sheet(`<h2>ติดตั้ง Aom T ลงเครื่อง</h2>`,`${say("wawa","happy",64,"ได้แอปฟรี ไม่ต้องโหลดจากสโตร์","ใช้เวลาไม่ถึงนาที")}
+    <ol style="margin:14px 0 0 20px;line-height:1.9">${steps.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+    <p class="xs mute" style="margin-top:12px">ติดตั้งแล้วข้อมูลยังเป็นของเดิม เพราะอยู่ในเครื่องเดียวกัน แต่อย่าลืมสำรองข้อมูลเป็นไฟล์ไว้ด้วยนะ</p>
+    <button class="btn w" data-close style="margin-top:14px">เข้าใจแล้ว</button>`);
+}
+document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp(); });
 if(WEB&&"serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 boot();
 </script>
