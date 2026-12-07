@@ -53,7 +53,14 @@ h3{font-size:16px;font-weight:600}
 .word span{font-weight:300}
 .top{display:flex;align-items:center;gap:12px;padding:16px 2px 12px}
 .top .grow{flex:1}
-.av{width:44px;height:44px;border-radius:50%;background:var(--card2);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none;border:0}
+.avx{display:grid;place-items:center;border-radius:50%;font-weight:700;flex:none;line-height:1}
+.av .avx{width:100%!important;height:100%!important}
+.pemo{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}.pemo button{aspect-ratio:1;border-radius:14px;border:2px solid transparent;background:var(--card2);font-size:24px;display:grid;place-items:center}
+.pemo button.on,.pcol button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--accbg)}
+.pcol{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.pcol button{width:36px;height:36px;border-radius:50%;border:2px solid transparent}
+.pstat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.pstat div{background:var(--card2);border-radius:16px;padding:10px 12px}.pstat b{display:block;font-size:20px}.pstat span{font-size:12px;color:var(--mute)}
+.mebio{font-size:13.5px;margin-top:4px;color:var(--ink)}
+.av{padding:0;overflow:hidden;width:44px;height:44px;border-radius:50%;background:var(--card2);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none;border:0}
 .hello{padding:0 4px 14px}
 .hello p{font-size:14px;color:var(--mute)}
 .hello h1{font-size:24px}
@@ -312,6 +319,10 @@ canvas.chart{display:block;width:100%}
 .say .bub{flex:1;background:var(--accbg);color:var(--ink);border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14.5px}
 .say .bub b{display:block;color:var(--accink);margin-bottom:2px}
 .tip.daily{display:block;padding:12px}
+.gsteps{margin-top:12px;display:grid;gap:8px}.gstep{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:16px;padding:10px 12px}
+.gstep p{font-size:14.5px;line-height:1.5}.gnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.gemo{font-size:22px}.gcard{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;margin-top:12px;position:relative}.gcard .mid{flex:1;min-width:0}
+.gx{position:absolute;top:8px;right:10px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:var(--mute);font-size:13px}
 .tipbtn{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .tipbtn:active .bub{transform:scale(.98)}.tipbtn .bub{transition:transform .12s}
 .tipmore{display:block;margin-top:6px;color:var(--mute)}
@@ -501,6 +512,7 @@ canvas.chart{display:block;width:100%}
       </div>
     </div>
     <div class="card streak" id="streakCard" style="margin-top:12px"></div>
+    <div id="homeGuide"></div>
     <div id="homeDaily"></div>
     <div id="homeTips" style="margin-top:12px"></div>
     <div class="sec"><h2>กระปุก 6 ใบ</h2><button class="link" id="editPct">ปรับสัดส่วน</button></div>
@@ -534,6 +546,7 @@ canvas.chart{display:block;width:100%}
   <section class="page" id="p-learn">
     <div class="top"><div class="grow"><h1>เรียนรู้</h1><p class="sm mute">ทายคำถาม แข่งอันดับ เล่นเกม เก่งเรื่องเงินทุกวัน</p></div></div>
     <div id="lHero"></div>
+    <div id="lGuide"></div>
     <div id="lDaily" style="margin-top:12px"></div>
     <div class="sec"><h2>สอบความรู้ 10 ข้อ</h2></div>
     <div class="card">
@@ -562,13 +575,14 @@ canvas.chart{display:block;width:100%}
 
   <!-- ME -->
   <section class="page" id="p-me">
-    <div class="top"><div class="av" id="av2" style="width:56px;height:56px;font-size:22px">?</div><div class="grow"><h1 id="meName"></h1><p class="sm mute" id="meUser"></p></div></div>
+    <button class="top press" id="meTop" type="button" style="width:100%;border:0;background:none;text-align:left;padding-left:0;padding-right:0;color:inherit;font:inherit;cursor:pointer"><div class="av" id="av2" style="width:64px;height:64px">?</div><div class="grow"><h1 id="meName"></h1><p class="sm mute" id="meUser"></p><p class="mebio" id="meBio"></p></div><span class="tag acc">แก้ไข</span></button>
     <div class="card" id="lvlCard"></div>
     <div class="tip" id="meWhere" style="margin-top:12px"></div>
     <div class="sec"><h2>การเงินของฉัน</h2></div>
     <div class="list">
       <button class="li" data-act="income"><span class="jic"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="mid"><b>รายได้</b><p id="meInc"></p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="pct"><span class="jic"><svg class="ic"><use href="#i-pie"/></svg></span><span class="mid"><b>สัดส่วนกระปุก</b><p id="mePct"></p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-act="guide"><span class="jic gemo">📖</span><span class="mid"><b>สอนใช้แอป</b><p id="meGuide"></p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="hist"><span class="jic"><svg class="ic"><use href="#i-list"/></svg></span><span class="mid"><b>รายการทั้งหมด</b><p>ดูย้อนหลัง แก้ไข หรือลบรายการ</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
     <div class="sec"><h2>ตั้งค่า</h2></div>
@@ -579,7 +593,7 @@ canvas.chart{display:block;width:100%}
     </div>
     <div class="sec"><h2>บัญชี</h2></div>
     <div class="list">
-      <button class="li" data-act="rename"><span class="jic"><svg class="ic"><use href="#i-user"/></svg></span><span class="mid"><b>เปลี่ยนชื่อที่แสดง</b></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-act="rename"><span class="jic"><svg class="ic"><use href="#i-user"/></svg></span><span class="mid"><b>แก้ไขโปรไฟล์</b><p>ชื่อ รูปโปรไฟล์ คติประจำใจ และปีเกิด</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="pass"><span class="jic"><svg class="ic"><use href="#i-lock"/></svg></span><span class="mid"><b>เปลี่ยนรหัสผ่าน</b></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="backup"><span class="jic"><svg class="ic"><use href="#i-copy"/></svg></span><span class="mid"><b>สำรองข้อมูล</b><p>คัดลอกข้อมูลทั้งหมดเก็บไว้</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" data-act="logout"><span class="jic"><svg class="ic"><use href="#i-out"/></svg></span><span class="mid"><b>ออกจากระบบ / สลับบัญชี</b></span><svg class="ic chev"><use href="#i-right"/></svg></button>
@@ -740,6 +754,89 @@ const TIPS = [
   ["แอป","ตอบคำถามประจำวันทุกวัน ความรู้การเงินจะเพิ่มขึ้นทีละนิด"],
   ["แอป","ตั้งเป้าหมายในหน้า เป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร"]
 ];
+/* ================== HOW TO USE THE APP ==================
+   Short lessons a primary-school child can follow: what it is, steps with the real button names, a tip,
+   and a "try it" button that opens the right place. Read lessons are kept in S.guide. */
+const GUIDE=[
+ {id:"what",e:"🌱",t:"แอปนี้คืออะไร",who:"wawa",intro:"สวัสดี! เราชื่อวาวา ส่วนหมูน้อยสีชมพูชื่อน้องออม เราจะช่วยดูแลเงินของคุณด้วยกัน",
+  steps:["ทุกครั้งที่ได้เงิน แอปจะแบ่งเงินใส่ \"กระปุก\" 6 ใบให้เอง","แต่ละกระปุกมีหน้าที่ของมัน เช่น ใช้จ่ายจำเป็น เงินออม ลงทุน ใช้สนุก","เมื่อใช้เงิน เราจดไว้ แอปจะบอกว่ากระปุกไหนเหลือเท่าไร","ทำทุกวันจนเป็นนิสัย เงินจะพอใช้ มีเงินเก็บ และโตขึ้นเรื่อย ๆ"],
+  tip:"ไม่ต้องเก่งคณิตเลย แอปคิดให้หมด เราแค่กดและเลือกเท่านั้น"},
+ {id:"jars",e:"🫙",t:"กระปุก 6 ใบ",who:"aom",intro:"เงินทุกบาทมีงานทำ! มาดูว่ากระปุกแต่ละใบทำหน้าที่อะไร",
+  steps:["จำเป็น 55%: ข้าว ค่าเดินทาง ค่าบ้าน ของที่ต้องใช้จริง","เงินออม/ฉุกเฉิน 15%: เก็บไว้ใช้ตอนมีเรื่องด่วน (ช่วงแรกที่ยังไม่มีเงินฉุกเฉิน แอปให้เก็บ 25%)","ลงทุน 10%: ให้เงินทำงานแทนเรา ให้เงินโต","พัฒนาตัวเอง 10%: หนังสือ คอร์สเรียน ฝึกทักษะ","ความสุข 5%: ของที่อยากได้ ขนม ของเล่น ไม่ต้องรู้สึกผิด","ทำบุญ/แบ่งปัน 5%: ช่วยเหลือคนอื่น","หน้าหลัก แตะกระปุกไหนก็ได้ จะเห็นรายละเอียดและคำแนะนำของกระปุกนั้น","อยากเปลี่ยนสัดส่วน กด \"ปรับสัดส่วน\" ข้างหัวข้อกระปุก 6 ใบ"],
+  tip:"แถบสีของกระปุกบอกว่าใช้ไปเท่าไร ถ้าแถบเป็นสีแดง แปลว่าใช้เกินแล้ว",go:{l:"ดูกระปุกของฉัน",f:()=>go("home")}},
+ {id:"income",e:"💰",t:"ใส่รายได้",who:"wawa",intro:"แอปต้องรู้ก่อนว่าเราได้เงินเท่าไร ถึงจะแบ่งกระปุกให้ได้",
+  steps:["ที่หน้าหลัก กดปุ่ม \"รายได้ ... บาท\" ใต้ตัวเลขใหญ่","ใส่จำนวนเงินที่ได้ เช่น ค่าขนม หรือเงินเดือน","เลือกว่าได้ \"ต่อวัน\" \"ต่อสัปดาห์\" หรือ \"ต่อเดือน\"","กดบันทึก แอปจะแบ่งเข้ากระปุก 6 ใบทันที"],
+  tip:"ได้ค่าขนมวันละ 50 บาท ก็เลือก \"ต่อวัน\" แล้วใส่ 50 ได้เลย ไม่ต้องคูณเอง",go:{l:"ใส่รายได้เลย",f:()=>incomeSheet()}},
+ {id:"add",e:"➕",t:"จดเมื่อใช้เงิน",who:"aom",intro:"จดทุกครั้งที่ใช้เงิน จะรู้ว่าเงินไปไหน ใช้เวลาแค่ 5 วินาที",
+  steps:["กดปุ่มวงกลมสีเขียว + ตรงกลางด้านล่าง","พิมพ์จำนวนเงินที่ใช้","เลือกกระปุก เช่น ซื้อข้าวเลือก \"จำเป็น\" ซื้อขนมเลือก \"ความสุข\"","จะใส่ชื่อรายการก็ได้ เช่น \"ข้าวกลางวัน\" แล้วกดบันทึก","จดผิด? กด \"ดูทั้งหมด\" ที่รายการล่าสุด แล้วแตะรายการนั้นเพื่อแก้หรือลบ"],
+  tip:"หยอดเงินออมหรือเงินลงทุนแล้ว ก็จดด้วยปุ่ม + แล้วเลือกกระปุกออมหรือลงทุน แอปจะนับว่า \"เก็บแล้ว\"",go:{l:"ลองจดรายการแรก",f:()=>addSheet()}},
+ {id:"extra",e:"🎁",t:"ได้เงินพิเศษ",who:"wawa",intro:"ได้อั่งเปา โบนัส หรือขายของได้ จดไว้ด้วย แอปจะแบ่งเข้ากระปุกให้",
+  steps:["กดปุ่ม + สีเขียว","ด้านบนเลือก \"รายรับพิเศษ\" แทน \"รายจ่าย\"","ใส่จำนวนเงินและชื่อ เช่น \"อั่งเปาตรุษจีน\"","กดบันทึก เงินจะถูกแบ่งเข้า 6 กระปุกตามสัดส่วน"],
+  tip:"เงินพิเศษเป็นโอกาสดีที่จะเติมเงินออม ลองเก็บอย่างน้อยครึ่งหนึ่งนะ",go:{l:"จดเงินพิเศษ",f:()=>addSheet()}},
+ {id:"streak",e:"🔥",t:"สถิติต่อเนื่อง",who:"aom",intro:"ใช้แอปทุกวัน ไฟจะลุกโชนขึ้นเรื่อย ๆ มาสร้างนิสัยดีกัน",
+  steps:["วันไหนจดรายการ จะนับเป็น 1 วันต่อเนื่อง","วันไหนไม่ได้ใช้เงินเลย กด \"วันนี้ไม่ใช้เงิน\" ในการ์ดไฟ ก็นับเหมือนกัน","จุดสีเขียว 7 จุดคือ 7 วันล่าสุด จุดเต็มแปลว่าวันนั้นทำแล้ว","ต่อเนื่อง 3 วัน 7 วัน 30 วัน ได้เหรียญรางวัล"],
+  tip:"ลืมไปวันหนึ่งไม่เป็นไร เริ่มนับใหม่ได้เสมอ",go:{l:"ไปที่การ์ดไฟ",f:()=>go("home")}},
+ {id:"goals",e:"🎯",t:"ตั้งเป้าหมาย",who:"wawa",intro:"อยากได้อะไร ตั้งเป็นเป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร",
+  steps:["กดเมนู \"เป้าหมาย\" ด้านล่าง","ในหัวข้อ \"เป้าหมายของฉัน\" กดเพิ่มเป้าหมาย","ใส่ชื่อ เช่น \"จักรยานใหม่\" ราคา และวันที่อยากได้","แอปคำนวณว่าต้องเก็บเดือนละเท่าไร","เก็บเงินได้เมื่อไร กดเติมเงินเข้าเป้าหมาย หลอดจะเต็มขึ้นเรื่อย ๆ"],
+  tip:"เป้าหมายเล็ก ๆ ที่ทำสำเร็จ ให้กำลังใจมากกว่าเป้าใหญ่ที่ทำไม่ไหว",go:{l:"ไปตั้งเป้าหมาย",f:()=>go("goals")}},
+ {id:"safe",e:"🛡️",t:"เงินฉุกเฉินและอิสรภาพ",who:"aom",intro:"ในหน้าเป้าหมายมีเกราะ 2 ชั้นที่สำคัญมาก",
+  steps:["เงินฉุกเฉิน: เงินสำรองไว้ใช้ตอนป่วย ของพัง หรือตกงาน ควรมี 3–6 เท่าของรายจ่ายต่อเดือน","อิสรภาพทางการเงิน: มีเงินลงทุนมากพอให้เงินเลี้ยงเราได้เอง","แตะ \"แก้ไข\" เปลี่ยนตัวเลขได้ทุกช่อง","ใส่ยอดที่มีอยู่แล้ว แอปจะบอกว่าอีกกี่เดือนจะถึงเป้า"],
+  tip:"สร้างเงินฉุกเฉินให้ครบก่อน แล้วค่อยลงทุนที่มีความเสี่ยง",go:{l:"ดูเกราะของฉัน",f:()=>go("goals")}},
+ {id:"hist",e:"📋",t:"ดูย้อนหลัง",who:"wawa",intro:"อยากรู้ว่าเดือนที่แล้วใช้เงินไปกับอะไร ดูได้ง่าย ๆ",
+  steps:["หน้าหลัก กดลูกศร ‹ › ข้างชื่อเดือน เพื่อดูเดือนก่อน ๆ","หรือกด \"ดูทั้งหมด\" ที่รายการล่าสุด","จะเห็นกราฟว่าใช้กับกระปุกไหนมากที่สุด","แตะรายการเพื่อแก้หรือลบ"],
+  tip:"ลองเทียบเดือนนี้กับเดือนก่อน ถ้าใช้น้อยลง เก่งมาก!",go:{l:"ดูรายการทั้งหมด",f:()=>go("hist")}},
+ {id:"quiz",e:"🧠",t:"ทายคำถาม",who:"aom",intro:"ในหน้า \"เรียนรู้\" มีคำถามเรื่องเงินให้ฝึกสมอง ทั้งง่าย กลาง และยาก",
+  steps:["คำถามประจำวัน: วันละ 1 ข้อ ใช้เวลาไม่ถึงนาที","สอบความรู้ 10 ข้อ: เลือกระดับ ตอบถูก 8 ข้อขึ้นไปถือว่าผ่าน","โหมดไม่สิ้นสุด: มีหัวใจ 3 ดวง ตอบผิดเสียหัวใจ ตอบถูกติดกันได้คอมโบ","ตอบแล้วจะมีคำอธิบายว่าทำไมถูก ทำไมผิด"],
+  tip:"ตอบผิดไม่เป็นไร อ่านคำอธิบายแล้วครั้งหน้าจะจำได้",go:{l:"ไปทายคำถาม",f:()=>go("learn")}},
+ {id:"life",e:"🧬",t:"เกมเส้นทางชีวิต",who:"wawa",intro:"ลองใช้ชีวิตตั้งแต่เด็กจนอายุ 100 ปี ทุกการตัดสินใจมีผลจริง",
+  steps:["หน้า \"เรียนรู้\" กด \"เริ่มชีวิตใหม่\" ในการ์ดเส้นทางชีวิต","ใส่อายุเริ่มต้น เลือกความฝัน แล้วกดสร้างชีวิต","แต่ละเหตุการณ์ให้เลือกทางที่คิดว่าดีที่สุด ป้ายสีใต้ตัวเลือกบอกว่าจ่ายหรือได้เงินเท่าไร","ตัวละครจะโตขึ้นทุกปี ครบวันเกิดมีรายงานว่าเราเก่งขึ้นด้านไหน","กด \"พักก่อน\" แล้วกลับมาเล่นต่อได้ทุกเมื่อ"],
+  tip:"เลือกให้สมดุล: เงิน สุขภาพ ความสุข และครอบครัวสำคัญเท่ากัน",go:{l:"เล่นเกมชีวิต",f:()=>{ go("learn"); lpStart(); }}},
+ {id:"badge",e:"🏅",t:"เหรียญและระดับ",who:"aom",intro:"ทำสิ่งดี ๆ ได้เหรียญ เหรียญเยอะระดับก็สูงขึ้น",
+  steps:["ดูเหรียญทั้งหมดในหน้า \"ฉัน\"","เหรียญที่มีแม่กุญแจคือยังไม่ได้ แตะเพื่อดูว่าต้องทำอะไร","ได้เหรียญใหม่ จะมีพลุฉลองให้","เหรียญครบมากขึ้น ระดับเปลี่ยนจาก \"มือใหม่หัดออม\" ไปจนถึงระดับสูงสุด"],
+  tip:"ลองแตะเหรียญที่ยังล็อกอยู่ ดูว่าเหรียญถัดไปทำได้ง่ายแค่ไหน",go:{l:"ดูเหรียญของฉัน",f:()=>go("me")}},
+ {id:"rank",e:"🏆",t:"ตารางอันดับ",who:"wawa",intro:"แข่งกับเพื่อน ๆ ที่ใช้แอปเดียวกัน แบบไม่มีใครเห็นเงินของเรา",
+  steps:["หน้า \"เรียนรู้\" เลื่อนลงไปที่ตารางอันดับ","มี 2 แบบ: \"ตอบคำถาม\" กับ \"เส้นทางชีวิต\" กดสลับได้","กด \"ชวนเพื่อน\" เพื่อส่งลิงก์ให้เพื่อนมาแข่งกัน","ไม่อยากให้ใครเห็นชื่อ ปิดได้ที่หน้า \"ฉัน\" > \"แสดงชื่อในตารางอันดับ\""],
+  tip:"ตารางเก็บแค่ชื่อ อีโมจิ และคะแนน ไม่มีข้อมูลเงินเลย",go:{l:"ดูตารางอันดับ",f:()=>go("learn")}},
+ {id:"me",e:"😊",t:"โปรไฟล์ของฉัน",who:"aom",intro:"แต่งโปรไฟล์ให้เป็นตัวเรา ใส่รูป อีโมจิ หรือคติประจำใจ",
+  steps:["หน้า \"ฉัน\" แตะชื่อด้านบน แล้วกด \"แก้ไขโปรไฟล์\"","กด \"📷 เลือกรูปจากคลังภาพ\" เพื่อใช้รูปของเรา หรือเลือกอีโมจิที่ชอบ","เลือกสีพื้นหลัง ใส่คติประจำใจ และปีเกิด","กดบันทึก รูปจะเปลี่ยนทั้งแอป"],
+  tip:"ใส่ปีเกิดไว้ เกมเส้นทางชีวิตจะใส่อายุให้เอง",go:{l:"แก้ไขโปรไฟล์",f:()=>renameSheet()}},
+ {id:"safety",e:"🔒",t:"เก็บข้อมูลให้ปลอดภัย",who:"wawa",intro:"ข้อมูลเงินเป็นความลับ มาดูแลให้ดีกัน",
+  steps:["ข้อมูลถูกล็อกด้วยรหัสผ่านของเรา คนอื่นเปิดดูไม่ได้","ห้ามบอกรหัสผ่านกับใคร และจำให้ดี เพราะลืมรหัสผ่านแล้วเปิดข้อมูลเดิมไม่ได้","เปลี่ยนรหัสผ่านได้ที่หน้า \"ฉัน\" > \"เปลี่ยนรหัสผ่าน\"","กด \"สำรองข้อมูล\" เก็บสำเนาไว้เผื่อฉุกเฉิน","ใช้เครื่องคนอื่น อย่าลืมกด \"ออกจากระบบ\""],
+  tip:"รหัสผ่านที่ดี: ยาว เดายาก และไม่ใช่วันเกิด",go:{l:"ไปหน้าตั้งค่า",f:()=>go("me")}}
+];
+const gDone=()=>GUIDE.filter(x=>S.guide[x.id]).length;
+function guideList(){
+  const n=gDone();
+  sheet(`<h2>สอนใช้แอป</h2>`,`${say("wawa",n===GUIDE.length?"cheer":"happy",64,n===GUIDE.length?"เรียนครบแล้ว เก่งมาก!":"เรียนทีละเรื่อง เรื่องละ 1 นาที",`อ่านแล้ว ${n} จาก ${GUIDE.length} เรื่อง`)}
+    <div class="bar" style="margin:12px 0 4px"><i style="width:${n/GUIDE.length*100}%"></i></div>
+    <div class="list" id="gL" style="margin-top:10px">${GUIDE.map((x,i)=>`<button class="li" data-g="${x.id}"><span class="jic gemo">${x.e}</span><span class="mid"><b>${i+1}. ${x.t}</b><p>${S.guide[x.id]?"✓ อ่านแล้ว":"ยังไม่ได้อ่าน"}</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>`).join("")}</div>`,()=>{
+    $("gL").onclick=e=>{ const b=e.target.closest("[data-g]"); if(b) guideOpen(b.dataset.g); }; });
+}
+function guideOpen(id){
+  const i=GUIDE.findIndex(x=>x.id===id); if(i<0) return; const x=GUIDE[i], nx=GUIDE[i+1];
+  sheet(`<h2>${x.e} ${x.t}</h2>`,`${say(x.who,"happy",64,"",x.intro)}
+    <div class="gsteps">${x.steps.map((t,k)=>`<div class="gstep"><span class="gnum">${k+1}</span><p>${esc(t)}</p></div>`).join("")}</div>
+    <div class="tip good" style="margin-top:12px">${ic("bulb")}<div class="sm"><b>เคล็ดลับ</b>${esc(x.tip)}</div></div>
+    ${x.go?`<button class="btn w acc" id="gGo" style="margin-top:14px">👉 ${x.go.l}</button>`:""}
+    <div class="acts" style="margin-top:10px"><button class="btn soft" id="gAll">ทุกเรื่อง</button><button class="btn${x.go?" soft":" acc"}" id="gNext">${nx?"เรื่องถัดไป →":"จบแล้ว 🎉"}</button></div>`,()=>{
+    const done=()=>{ if(!S.guide[x.id]){ S.guide[x.id]=1; saveState(); if(gDone()===GUIDE.length){ confetti(); toast("เรียนครบทุกเรื่องแล้ว เก่งมาก!"); } } };
+    done(); renderSoon();
+    if(x.go) $("gGo").onclick=()=>{ closeSheet(); setTimeout(()=>x.go.f(),250); };
+    $("gAll").onclick=guideList;
+    $("gNext").onclick=()=>{ if(nx) guideOpen(nx.id); else guideList(); };
+  });
+}
+let renderSoonT=0; function renderSoon(){ clearTimeout(renderSoonT); renderSoonT=setTimeout(()=>{ if(store) renderAll(); },300); }
+function guideCard(where){
+  const n=gDone(); if(n===GUIDE.length&&where==="home") return "";
+  const nx=GUIDE.find(x=>!S.guide[x.id]);
+  return `<button class="card gcard press" id="gCard_${where}" type="button">${aom(n?"happy":"cheer",50)}<span class="mid"><b>${n?"สอนใช้แอป: เรื่องต่อไป":"มือใหม่? มาเรียนใช้แอปกัน"}</b><p class="xs mute">${nx?nx.e+" "+nx.t+" · ":""}อ่านแล้ว ${n}/${GUIDE.length} เรื่อง</p><span class="bar" style="margin-top:6px;display:block"><i style="width:${n/GUIDE.length*100}%"></i></span></span>${where==="home"?`<span class="gx" id="gOff" role="button" aria-label="ซ่อน">✕</span>`:""}</button>`;
+}
+function guideBind(where){
+  const c=$("gCard_"+where); if(!c) return;
+  c.onclick=e=>{ if(e.target.closest("#gOff")){ S.guideOff=true; saveState(); renderAll(); toast("ซ่อนแล้ว เปิดดูได้ที่หน้า เรียนรู้ หรือ ฉัน"); return; }
+    const nx=GUIDE.find(x=>!S.guide[x.id]); nx&&where==="home"?guideOpen(nx.id):guideList(); };
+}
 /* show a different tip every visit: random order, never the same until all were seen (per device) */
 let tipCur=-1;
 function nextTip(){
@@ -787,7 +884,7 @@ const LEVELS = [[0,"มือใหม่หัดออม"],[2,"นักเ�
 const LDEF = {best:0,plays:0,maxAge:0,mt:0,gens:0,ai:true,lastAge:0,run:null};
 const QDEF = {seen:{1:[],2:[],3:[]},best:{1:0,2:0,3:0},pass:{1:0,2:0,3:0},tests:0,endless:{best:0,combo:0,plays:0,answered:0,correct:0},daily:{}};
 const DEFAULT = {v:5,name:"",income:0,period:"month",custom:null,incH:{},days:[],nospend:[],badges:{},quizBest:0,
-  quiz:QDEF,sim:{best:"",plays:0},life:LDEF,tax:{},lbHide:false,
+  quiz:QDEF,sim:{best:"",plays:0},life:LDEF,tax:{},lbHide:false,prof:{e:"",c:0,bio:"",by:0,since:"",img:""},guide:{},guideOff:false,
   emer:{monthly:null,months:6,target:null,saved:0,contrib:null},
   free:{wr:4,target:null,have:0,monthly:null,rate:5},
   debt:{amt:0,rate:0,pay:null},grow:{monthly:null,rate:5,years:20},goals:[]};
@@ -813,6 +910,28 @@ const dLabel = s => { const [y,m,d]=s.split("-").map(Number); return d+" "+TH_MS
 const shiftM = (m,d) => { let [y,mo]=m.split("-").map(Number); mo+=d; while(mo<1){mo+=12;y--;} while(mo>12){mo-=12;y++;} return y+"-"+String(mo).padStart(2,"0"); };
 const addDays = (s,n) => { const [y,m,d]=s.split("-").map(Number); return ds(new Date(y,m-1,d+n)); };
 const dur = m => { if(!isFinite(m)||m>1200) return "นานเกิน 100 ปี"; m=Math.ceil(m); if(m<=0) return "ตอนนี้เลย"; const y=Math.floor(m/12),r=m%12; return ((y?y+" ปี ":"")+(r?r+" เดือน":"")).trim(); };
+/* profile picture: an emoji (or the first letter) on a coloured circle. Fixed lists keep the leaderboard safe. */
+const PEMO=["🐷","🌱","🐱","🐶","🐰","🐼","🦊","🐯","🐸","🐵","🦁","🐨","🐧","🦄","🐳","🐢","🍀","🌻","🍓","🍉","⭐","🌈","🚀","⚽","🎨","🎮","📚","💡","☕"];
+const PCOL=[["#dcfce7","#14532d"],["#fce7f3","#831843"],["#e0f2fe","#0c4a6e"],["#fef3c7","#78350f"],["#ede9fe","#4c1d95"],["#ffedd5","#7c2d12"],["#e2e8f0","#0f172a"],["#ccfbf1","#134e4a"]];
+function avHtml(name,e,c,size,img){ const [bg,fg]=PCOL[c]||PCOL[0], sz=size||44;
+  if(img) return `<span class="avx" style="width:${sz}px;height:${sz}px;background:${bg}"><img src="${esc(img)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></span>`;
+  return `<span class="avx" style="width:${sz}px;height:${sz}px;background:${bg};color:${fg};font-size:${Math.round(sz*(e?.52:.4))}px">${e?e:esc(initial(name))}</span>`; }
+const myAv=size=>avHtml(S.name||acct.user,S.prof.e,S.prof.c,size,S.prof.img);
+/* a photo from the library: centre-cropped to a 192 px square JPEG, kept inside the (locked) account data */
+function photoToAv(file){
+  return new Promise((ok,no)=>{
+    if(!file||!/^image\//.test(file.type||"image/")) return no("type");
+    if(file.size>25e6) return no("big");
+    const url=URL.createObjectURL(file), im=new Image();
+    im.onload=()=>{ try{ const n=192, c=document.createElement("canvas"); c.width=c.height=n; const x=c.getContext("2d"), m=Math.min(im.naturalWidth,im.naturalHeight);
+        if(!m) throw 0; x.fillStyle="#fff"; x.fillRect(0,0,n,n);
+        x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,n,n); URL.revokeObjectURL(url);
+        let q=.85, d=c.toDataURL("image/jpeg",q); while(d.length>60000&&q>.4){ q-=.15; d=c.toDataURL("image/jpeg",q); } ok(d); }catch(e){ URL.revokeObjectURL(url); no("read"); } };
+    im.onerror=()=>{ URL.revokeObjectURL(url); no("read"); };
+    im.src=url;
+  });
+}
+const ageNow=()=>S.prof.by?new Date().getFullYear()-S.prof.by:0;
 const initial = s => { const ch=[...String(s||"").trim()].find(x=>!"เแโใไ".includes(x)); return (ch||"?").toUpperCase(); };
 const buzz = () => { try{ navigator.vibrate && navigator.vibrate(12); }catch(e){} };
 function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(e._h); e._h=setTimeout(()=>e.classList.remove("on"),2600); }
@@ -866,6 +985,11 @@ function normalize(o){
     if(lr.ev&&(!Array.isArray(lr.ev.ch)||lr.ev.ch.length<2)) lr.ev=null; if(!lr.ev&&!lr.over&&lr.turn>0) lr.needTick=lr.needTick!==false; }
   if(!s.tax||typeof s.tax!=="object") s.tax={};
   s.lbHide=!!s.lbHide;
+  { const pf=s.prof&&typeof s.prof==="object"?s.prof:{}, y=new Date().getFullYear();
+    s.prof={e:PEMO.includes(pf.e)?pf.e:"",c:Math.max(0,Math.min(PCOL.length-1,pf.c|0)),bio:String(pf.bio||"").replace(/\s+/g," ").trim().slice(0,60),
+      by:(+pf.by>=y-100&&+pf.by<=y-4)?+pf.by:0,since:/^\d{4}-\d{2}-\d{2}$/.test(pf.since)?pf.since:(s.days&&s.days[0])||"",
+      img:typeof pf.img==="string"&&pf.img.length<90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(pf.img)?pf.img:""}; }
+  { const g=s.guide&&typeof s.guide==="object"&&!Array.isArray(s.guide)?s.guide:{}; s.guide={}; GUIDE.forEach(x=>{ if(g[x.id]) s.guide[x.id]=1; }); s.guideOff=!!s.guideOff; }
   if(!PER[s.period]) s.period="month";
   if(s.custom){ const t=JARS.reduce((a,j)=>a+(+s.custom[j.k]||0),0); if(Math.abs(t-100)>0.01) s.custom=null; }
   if(!s.custom && o && o.stage==="start") s.custom=clone(START);
@@ -905,7 +1029,7 @@ function monthsTo(target,start,pm,rate){ if(start>=target) return 0; const i=rat
 function payoff(P,rate,pay){ const i=rate/100/12; let b=P,n=0,int=0; while(b>0.5&&n<1200){ const x=b*i; if(pay<=x) return {n:Infinity,int:Infinity}; int+=x; b=b+x-pay; n++; } return {n,int}; }
 
 /* ---- streak ---- */
-function markDay(d){ d=d||today(); if(d>today()) return; if(!S.days.includes(d)){ S.days.push(d); S.days.sort(); if(S.days.length>400) S.days=S.days.slice(-400); } }
+function markDay(d){ d=d||today(); if(d>today()) return; if(S.prof&&(!S.prof.since||d<S.prof.since)) S.prof.since=d; if(!S.days.includes(d)){ S.days.push(d); S.days.sort(); if(S.days.length>400) S.days=S.days.slice(-400); } }
 function streak(){ const set=new Set(S.days); let d=today(); if(!set.has(d)) d=addDays(d,-1); let n=0; while(set.has(d)){ n++; d=addDays(d,-1); } return n; }
 
 /* ---- badges ---- */
@@ -1297,7 +1421,7 @@ $("editPct").onclick=()=>pctSheet();
 function renderHomeTipBind(){ const b=$("tipNext"); if(b) b.onclick=()=>{ nextTip(); $("dailyTip").innerHTML=tipHtml(); buzz(); renderHomeTipBind(); }; }
 function renderHome(){
   const name=S.name||acct.user||"";
-  $("av").textContent=initial(name); $("hiName").textContent=name||"บัญชีของฉัน";
+  $("av").innerHTML=myAv(44); $("hiName").textContent=name||"บัญชีของฉัน";
   const h=new Date().getHours(); $("hiSub").textContent=h<5?"ดึกแล้วนะ":h<12?"สวัสดีตอนเช้า":h<17?"สวัสดีตอนบ่าย":"สวัสดีตอนเย็น";
   $("mLab").textContent=mLabel(viewM); $("mNext").style.visibility=viewM>=curM()?"hidden":"visible";
   const a=alloc(viewM), sp=spentBy(viewM), inc=mIncome(viewM), ex=extraIn(viewM);
@@ -1319,6 +1443,7 @@ function renderHome(){
     </span></button>`; }).join("");
   renderStreak();
   $("homeTips").innerHTML=tipsHtml(a,sp);
+  $("homeGuide").innerHTML=!S.guideOff&&gDone()<4?guideCard("home"):""; guideBind("home");
   $("dailyTip").innerHTML=tipHtml();
   renderHomeTipBind();
   $("hiPal").innerHTML=wawa(left<0?"sad":"happy",58);
@@ -1675,11 +1800,12 @@ $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]
 /* ================== ME ================== */
 function renderMe(){
   const name=S.name||acct.user;
-  $("av2").textContent=initial(name); $("meName").textContent=name||"บัญชีของฉัน";
-  $("meUser").textContent=(acct.kind==="supabase"?"":"@")+acct.user;
+  $("av2").innerHTML=myAv(64); $("meName").textContent=name||"บัญชีของฉัน";
+  $("meUser").textContent=(acct.kind==="supabase"?"":"@")+acct.user+(ageNow()?" · อายุ "+ageNow()+" ปี":"");
+  $("meBio").textContent=S.prof.bio?"“"+S.prof.bio+"”":""; $("meBio").hidden=!S.prof.bio;
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
-  $("lbShow").checked=!S.lbHide;
+  $("lbShow").checked=!S.lbHide; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
     <p class="xs mute">${lv.next?"อีก "+(lv.next[0]-lv.n)+" เหรียญถึงระดับ "+lv.next[1]:"ระดับสูงสุดแล้ว"}</p></div><b style="font-size:22px;white-space:nowrap">${lv.n}/${BADGES.length}</b></div>
@@ -1695,13 +1821,55 @@ $("lvlCard").addEventListener("click",e=>{ const b=e.target.closest("[data-b]");
 $("p-me").addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b) return;
   ({income:incomeSheet,pct:pctSheet,hist:()=>go("hist"),
-    rename:renameSheet,pass:passSheet,backup:backup,logout:logout,wipe:wipeSheet})[b.dataset.act]();
+    rename:renameSheet,pass:passSheet,guide:guideList,backup:backup,logout:logout,wipe:wipeSheet})[b.dataset.act]();
 });
 $("lbShow").addEventListener("change",async()=>{ S.lbHide=!$("lbShow").checked; saveState(); await lbPush(); LBC.at=0; toast(S.lbHide?"ซ่อนชื่อจากตารางอันดับแล้ว":"แสดงชื่อในตารางอันดับแล้ว"); });
 function renameSheet(){
-  sheet(`<h2>ชื่อที่แสดง</h2>`,`<label class="f" for="rn">ชื่อ</label><input class="in" id="rn" maxlength="30" value="${esc(S.name)}"><button class="btn w" id="rnGo" style="margin-top:16px">บันทึก</button>`,()=>{
-    $("rnGo").onclick=()=>{ S.name=$("rn").value.trim().slice(0,30); closeSheet(); changed(); lbSoon(); toast("บันทึกแล้ว"); }; });
+  let e=S.prof.e, c=S.prof.c, img=S.prof.img; const y=new Date().getFullYear();
+  const prev=()=>{ $("pfAv").innerHTML=avHtml($("rn").value.trim()||acct.user,e,c,96,img); $("pfDel").hidden=!img; };
+  sheet(`<h2>แก้ไขโปรไฟล์</h2>`,`<div style="display:flex;justify-content:center;margin:4px 0 6px" id="pfAv"></div>
+    <label class="f" for="rn">ชื่อที่แสดง</label><input class="in" id="rn" maxlength="30" value="${esc(S.name)}" placeholder="${esc(acct.user)}">
+    <div class="acts" style="margin-top:4px"><label class="btn soft" for="pfF" style="cursor:pointer;flex:2.4;white-space:nowrap">📷 เลือกรูปจากคลังภาพ</label><button type="button" class="btn soft" id="pfDel" style="flex:1;white-space:nowrap" hidden>ลบรูป</button></div>
+    <input type="file" id="pfF" accept="image/*" hidden><p class="hint" id="pfImgE"></p>
+    <label class="f">หรือเลือกอีโมจิ</label><div class="pemo" id="pfE"><button type="button" data-e="" class="${e?"":"on"}" style="font-size:16px;font-weight:700">ก</button>${PEMO.map(x=>`<button type="button" data-e="${x}" class="${x===e?"on":""}">${x}</button>`).join("")}</div>
+    <label class="f">สีพื้นหลัง</label><div class="pcol" id="pfC">${PCOL.map(([bg],i)=>`<button type="button" data-c="${i}" class="${i===c?"on":""}" style="background:${bg}" aria-label="สีที่ ${i+1}"></button>`).join("")}</div>
+    <label class="f" for="pfB">คติประจำใจ (ไม่ใส่ก็ได้)</label><input class="in" id="pfB" maxlength="60" value="${esc(S.prof.bio)}" placeholder="เช่น ออมวันละนิด อิสระวันละหน่อย">
+    ${field("pfY","ปีเกิด ค.ศ. (ไม่ใส่ก็ได้)",S.prof.by||"","",'placeholder="เช่น 2012"')}
+    <p class="hint" id="pfErr"></p>
+    <p class="xs mute" style="margin-top:8px">รูปถ่ายเก็บอยู่ในบัญชีของคุณเท่านั้น ในตารางอันดับคนอื่นจะเห็นแค่ชื่อกับอีโมจิ ไม่เห็นรูปถ่าย คติ ปีเกิด หรือข้อมูลเงิน</p>
+    <button class="btn w acc" id="rnGo" style="margin-top:14px">บันทึก</button>`,()=>{
+    prev(); $("rn").oninput=prev;
+    $("pfF").onchange=async()=>{ const f=$("pfF").files[0]; $("pfF").value=""; if(!f) return; $("pfImgE").textContent="กำลังเตรียมรูป…";
+      try{ img=await photoToAv(f); $("pfImgE").textContent=""; prev(); }catch(err){ $("pfImgE").textContent=err==="big"?"รูปใหญ่เกินไป ลองรูปอื่นนะ":"เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น (JPG หรือ PNG)"; } };
+    $("pfDel").onclick=()=>{ img=""; prev(); };
+    $("pfE").onclick=ev=>{ const b=ev.target.closest("[data-e]"); if(!b) return; e=b.dataset.e; img=""; [...$("pfE").children].forEach(x=>x.classList.toggle("on",x===b)); prev(); };
+    $("pfC").onclick=ev=>{ const b=ev.target.closest("[data-c]"); if(!b) return; c=+b.dataset.c; [...$("pfC").children].forEach(x=>x.classList.toggle("on",x===b)); prev(); };
+    $("rnGo").onclick=()=>{
+      let by=Math.round(num($("pfY").value)); if(by>2400) by-=543; /* พ.ศ. → ค.ศ. */
+      if(by&&(by<y-100||by>y-4)){ $("pfErr").textContent="ปีเกิดต้องอยู่ระหว่าง "+(y-100)+" ถึง "+(y-4)+" (ใส่เป็น พ.ศ. ก็ได้)"; $("pfY").focus(); return; }
+      const nm=$("rn").value.replace(/\s+/g," ").trim().slice(0,30);
+      S.name=nm; S.prof.e=PEMO.includes(e)?e:""; S.prof.c=c; S.prof.img=img||""; S.prof.bio=$("pfB").value.replace(/\s+/g," ").trim().slice(0,60); S.prof.by=by||0;
+      if(S.prof.by&&!S.life.lastAge) S.life.lastAge=Math.max(6,Math.min(90,ageNow()));
+      closeSheet(); changed(); lbSoon(); LBC.at=0; toast("บันทึกโปรไฟล์แล้ว"); };
+  });
 }
+/* tapping your own picture: a small profile card with what you have grown */
+function profileCard(){
+  const Q=S.quiz, right=Q.endless.correct+[1,2,3].reduce((t,l)=>t+(Q.best[l]||0),0);
+  sheet(`<div></div>`,`<div style="text-align:center"><div style="display:flex;justify-content:center">${myAv(92)}</div>
+    <h2 style="margin-top:8px">${esc(S.name||acct.user)}</h2><p class="sm mute">${acct.kind==="supabase"?"":"@"}${esc(acct.user)}${ageNow()?" · อายุ "+ageNow()+" ปี":""}</p>
+    ${S.prof.bio?`<p class="mebio" style="margin-top:8px">“${esc(S.prof.bio)}”</p>`:""}
+    ${S.prof.since?`<p class="xs mute" style="margin-top:6px">เริ่มใช้แอปเมื่อ ${dLabel(S.prof.since)}</p>`:""}</div>
+    <div class="pstat"><div><b>${streak()}</b><span>วันต่อเนื่อง</span></div><div><b>${S.days.length}</b><span>วันที่ใช้แอป</span></div>
+      <div><b>${level().n}/${BADGES.length}</b><span>เหรียญ · ${esc(level().name)}</span></div><div><b>${fmt(right)}</b><span>ข้อที่ตอบถูก</span></div>
+      <div><b>${fmt(S.life.best)}</b><span>คะแนนชีวิตสูงสุด</span></div><div><b>${Math.floor(S.life.maxAge)||0}</b><span>อายุที่ไปถึงในเกม</span></div></div>
+    <button class="btn w acc" id="pfEdit" style="margin-top:14px">แก้ไขโปรไฟล์</button>
+    <button class="btn w soft" id="pfShare" style="margin-top:8px">${ic("share")} แชร์การ์ดของฉัน</button>`,()=>{
+    $("pfEdit").onclick=renameSheet;
+    $("pfShare").onclick=()=>shareCard({mood:"cheer",pal:"wawa",kicker:(S.prof.e?S.prof.e+" ":"")+(S.name||acct.user),big:level().n+"/"+BADGES.length,sub:"เหรียญ · ใช้แอปต่อเนื่อง "+streak()+" วัน กับ WAWA Pha Aom"});
+  });
+}
+$("meTop").onclick=profileCard;
 function passSheet(){
   if(acct.kind==="supabase"){ askNewEmailPass(); return; }
   sheet(`<h2>เปลี่ยนรหัสผ่าน</h2>`,`
@@ -2073,7 +2241,7 @@ async function finishEndless(R){
    lb/<viewer id> = {entries:{<account id>:{n,e,c,p,at}}}. Only names and quiz scores, never money. */
 let LBID=null, lbQ=Promise.resolve(), lbT=null, LBC={at:0,rows:null,err:false};
 const lbOn = () => !!DB && !!LBID && acct.kind!=="supabase" && !!store;
-function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),l:Math.round(S.life.best)||0,a:Math.floor(S.life.maxAge)||0,at:Date.now()}; }
+function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),v:PEMO.indexOf(S.prof.e),k:S.prof.c|0,e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),l:Math.round(S.life.best)||0,a:Math.floor(S.life.maxAge)||0,at:Date.now()}; }
 function lbPush(remove){
   if(!lbOn()) return Promise.resolve();
   const id=acct.id, drop=remove||S.lbHide, ent=lbEntry();
@@ -2092,7 +2260,7 @@ async function loadLB(force){
     const q=await withTimeout(DB.collection("lb").get(),10000), rows=[];
     q.docs.forEach(d=>{ const en=((d.data()||{}).entries)||{}; for(const k in en){ const x=en[k]; if(!x||typeof x!=="object") continue;
       rows.push({me:d.id===LBID&&k===acct.id,n:String(x.n||"ไม่ระบุชื่อ").slice(0,30),e:Math.max(0,Math.min(9999,+x.e|0)),c:Math.max(0,Math.min(9999,+x.c|0)),p:String(x.p||"").replace(/[^123]/g,"").slice(0,3),
-        l:Math.max(0,Math.min(9999999,Math.round(+x.l||0))),a:Math.max(0,Math.min(120,+x.a|0))}); } });
+        l:Math.max(0,Math.min(9999999,Math.round(+x.l||0))),a:Math.max(0,Math.min(120,+x.a|0)),v:PEMO[x.v|0]&&+x.v>=0?PEMO[x.v|0]:"",k:Math.max(0,Math.min(PCOL.length-1,x.k|0))}); } });
     rows.sort((a,b)=>b.e-a.e||b.c-a.c||b.p.length-a.p.length||a.n.localeCompare(b.n));
     LBC={at:Date.now(),rows,err:false}; return rows;
   }catch(e){ LBC.err=true; return null; }
@@ -2100,7 +2268,7 @@ async function loadLB(force){
 let lbBoard="q";
 const lbSort=(rows,b)=>b==="l"?rows.filter(x=>x.l>0).sort((a,c)=>c.l-a.l||c.a-a.a||a.n.localeCompare(c.n)):rows.filter(x=>x.e>0||x.p).slice();
 function lbRow(x,i){
-  const medal=i<3?` m${i+1}`:"", me=`<b>${esc(x.n)}${x.me?" (คุณ)":""}</b>`;
+  const medal=i<3?` m${i+1}`:"", me=`<b style="display:flex;align-items:center;gap:6px">${avHtml(x.n,x.v,x.k,24)}${esc(x.n)}${x.me?" (คุณ)":""}</b>`;
   if(lbBoard==="l") return `<div class="lbr${x.me?" me":""}"><span class="rk${medal}">${i+1}</span><span class="mid">${me}<span class="xs mute">อายุสูงสุด ${x.a} ปี</span></span><span class="sc"><b>${fmt(x.l)}</b><em>คะแนน</em></span></div>`;
   return `<div class="lbr${x.me?" me":""}"><span class="rk${medal}">${i+1}</span><span class="mid">${me}<span class="lvls">${[1,2,3].map(l=>`<i class="${x.p.includes(l)?"on":""}">${LV[l]}</i>`).join("")}</span></span><span class="sc"><b>${x.e}</b><em>คอมโบ ${x.c}</em></span></div>`;
 }
@@ -2122,6 +2290,7 @@ async function renderLB(){
 /* ================== LEARN PAGE ================== */
 let lTopic="";
 function renderLearn(){
+  $("lGuide").innerHTML=guideCard("learn"); guideBind("learn");
   const Q=S.quiz, E=Q.endless, dAns=Q.daily[today()];
   const right=Object.values(Q.daily).filter(x=>x===1).length;
   $("lHero").innerHTML=say("wawa","happy",76,"มาเก่งเรื่องเงินด้วยกัน!",`ตอบถูกสะสม <b style="display:inline">${E.correct+[1,2,3].reduce((t,l)=>t+(Q.best[l]||0),0)}</b> ข้อ · สอบผ่าน ${[1,2,3].reduce((t,l)=>t+(Q.pass[l]||0),0)} ครั้ง · ถามประจำวันถูก ${right} วัน`);
@@ -3289,7 +3458,7 @@ async function lpStart(){
   let dream=-1, jar=true;
   const sm=await getSample(), real=lpReal();
   sheet(`<h2>เส้นทางชีวิต</h2>`,`${say("wawa","happy",64,"ชีวิตที่ไม่มีใครเหมือน","บอกอายุของคุณ แล้ววาวาจะสร้างจุดเริ่มต้นชีวิตแบบสุ่มให้ ทุกเหตุการณ์คิดใหม่ เล่นได้ไม่มีวันจบ")}
-    ${field("lpA","อายุเริ่มต้น (6–90 ปี)",S.life.lastAge||"","ปี")}
+    ${field("lpA","อายุเริ่มต้น (6–90 ปี)",S.life.lastAge||(ageNow()>=6&&ageNow()<=90?ageNow():""),"ปี")}
     <label class="f">ความฝันในชีวิต</label><div class="chips" id="lpDr"><button class="chip on" data-d="-1">สุ่มให้เลย</button>${LDREAM.map((d,i)=>`<button class="chip" data-d="${i}">${d.n}</button>`).join("")}</div>
     <label class="li" style="cursor:pointer;margin-top:10px"><span class="mid"><b>แบ่ง 6 กระปุกอัตโนมัติ</b><p>ทุกเดือนแบ่งออม 15% และลงทุน 10% ให้เอง</p></span><input type="checkbox" id="lpJar" checked style="width:22px;height:22px;accent-color:var(--acc)"></label>
     ${sm?`<label class="li" style="cursor:pointer"><span class="mid"><b>ให้ AI คิดเหตุการณ์ใหม่ทุกตา</b><p>เรื่องราวไม่ซ้ำใครเลย ครั้งแรกระบบจะขออนุญาตก่อน</p></span><input type="checkbox" id="lpAi" ${S.life.ai?"checked":""} style="width:22px;height:22px;accent-color:var(--acc)"></label>`:""}
