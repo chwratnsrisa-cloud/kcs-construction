@@ -6,8 +6,8 @@
 <title>K.C.S อัปเดตงานก่อสร้าง</title>
 <meta name="claude:search" content="หน้าเว็บติดตามความคืบหน้างานก่อสร้างบ้าน ดูไทม์ไลน์รูปและวิดีโอจากหน้างาน ขั้นตอนการก่อสร้าง งวดงาน และแบบบ้าน ของแต่ละโครงการ คล้ายแอปติดตามงานรับเหมาก่อสร้าง">
 <meta name="description" content="ติดตามความคืบหน้างานก่อสร้างของ K.C.S ช่างก่อสร้าง ดูรูป วิดีโอ แบบบ้าน ขั้นตอนการทำงาน และงวดงาน ได้ทุกที่ทุกเวลา">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<script>try{var t=localStorage.getItem("kcsu_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="K.C.S อัปเดตงานก่อสร้าง">
 <meta property="og:description" content="ดูความคืบหน้าบ้านของคุณ รูป วิดีโอ แบบบ้าน ขั้นตอน และงวดงาน ครบในที่เดียว">
@@ -24,18 +24,10 @@
    VOICE: สะอาด ใจดี ดูแลบ้านของคุณ · IDEA: สมุดรายงานหน้างานในมือถือ
    PICTURE: การ์ดดำลายจุด บอก % ความคืบหน้าตัวใหญ่ · COLOUR: ขาว-ดำ + ส้มอิฐ K.C.S เฉพาะจุดสำคัญ
    TYPE: Anuphan ทั้งหน้า · LAYOUT: คอลัมน์เดียว 520px เมนูล่างมีปุ่มกลาง */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#000000);--card:light-dark(#f4f4f5,#121212);--card2:light-dark(#e9e9eb,#1e1e1e);
-  --ink:light-dark(#0a0a0a,#f5f5f5);--mute:light-dark(#6b6b70,#9b9ba0);--line:light-dark(#e3e3e6,#2a2a2a);
-  --pri:light-dark(#0a0a0a,#f5f5f5);--onpri:light-dark(#ffffff,#0a0a0a);
-  --acc:#ea580c;--accbg:light-dark(#fff1e8,#2a1406);--accink:light-dark(#c2410c,#fdba74);
-  --good:light-dark(#15803d,#4ade80);--goodbg:light-dark(#e8f6ed,#0f2a1a);
-  --bad:light-dark(#dc2626,#f87171);--badbg:light-dark(#fdecec,#2d1414);
-  --blue:light-dark(#2563eb,#93c5fd);--bluebg:light-dark(#e8effd,#0f1a33);
-  --warn:light-dark(#a16207,#fcd34d);--warnbg:light-dark(#fef3c7,#2a2006);
-  --ink2:var(--ink);--ink3:var(--mute);
-  --f:"Anuphan","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#ffffff;--card:#f4f4f5;--ink:#0a0a0a;--mute:#6b6b70;--line:#e3e3e6;--pri:#0a0a0a;--onpri:#ffffff;--accbg:#fbefe7;--accink:#a6400f;--good:#15803d;--goodbg:#e8f6ed;--bad:#dc2626;--badbg:#fdecec;--blue:#2563eb;--bluebg:#e8effd;--warn:#a16207;--warnbg:#fef3c7;--acc:#c84f19;--ink2:var(--ink);--ink3:var(--mute);
+  --f:"Anuphan","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000000;--card:#121212;--ink:#f5f5f5;--mute:#9b9ba0;--line:#2a2a2a;--pri:#f5f5f5;--onpri:#0a0a0a;--accbg:#2b160b;--accink:#f6a27a;--good:#4ade80;--goodbg:#0f2a1a;--bad:#f87171;--badbg:#2d1414;--blue:#93c5fd;--bluebg:#0f1a33;--warn:#fcd34d;--warnbg:#2a2006;--acc:#e8703a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000000;--card:#121212;--ink:#f5f5f5;--mute:#9b9ba0;--line:#2a2a2a;--pri:#f5f5f5;--onpri:#0a0a0a;--accbg:#2b160b;--accink:#f6a27a;--good:#4ade80;--goodbg:#0f2a1a;--bad:#f87171;--badbg:#2d1414;--blue:#93c5fd;--bluebg:#0f1a33;--warn:#fcd34d;--warnbg:#2a2006;--acc:#e8703a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg)}
 body{color:var(--ink);font:400 16px/1.55 var(--f);font-variant-numeric:tabular-nums;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -52,7 +44,7 @@ h1,h2,h3,p{margin:0}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* top */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .top .wrap{display:flex;align-items:center;gap:10px;height:64px}
 .logo{width:36px;height:36px;border-radius:11px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;flex:none;position:relative;overflow:hidden}
 .logo svg{width:22px;height:22px}
@@ -267,8 +259,19 @@ h1,h2,h3,p{margin:0}
 .empty .e{font-size:44px;line-height:1;margin-bottom:10px}
 .empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px;font-weight:600}
 
+/* list rows & page head (เหมือนหน้า ฉัน ของ Aom T) */
+.ptop{padding:6px 4px 14px}.ptop h1{font-size:26px;font-weight:600;line-height:1.25}.ptop p{font-size:14px;color:var(--mute)}
+.list{background:var(--card);border-radius:22px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:13px 16px;width:100%;text-align:left;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.li:last-child{border-bottom:0}
+.li .jic{width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none;font-size:19px}
+.li .mid{flex:1}.li .mid b{display:block;font-weight:600}.li .mid p{font-size:12.5px;color:var(--mute)}
+.li .chev{color:var(--mute);font-size:20px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);border-radius:15px;padding:4px;gap:4px}
+.seg button{border-radius:11px;min-height:42px;font-size:14.5px;color:var(--mute)}
+.seg button.on{background:var(--pri);color:var(--onpri);font-weight:600}
 /* bottom nav + fab */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav .in2{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:68px}
 .nav button,.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--mute);height:100%;text-decoration:none;position:relative}
 .nav button.on{color:var(--acc);font-weight:600}
@@ -377,6 +380,7 @@ h1,h2,h3,p{margin:0}
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M12 11v5M9.8 13.2 12 11l2.2 2.2"/></symbol>
 </defs></svg>
 <header class="top"><div class="wrap" id="topbar"></div></header>
@@ -681,6 +685,7 @@ function drawTop(){
 /* ---------------- routing ---------------- */
 function route(){ const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')); const s=h.split('/');
   if(s[0]==='p'&&s[1]) return {page:'p',id:s[1],tab:s[2]==='u'?'updates':(s[2]||'updates'),uid:s[2]==='u'?s[3]:''};
+  if(s[0]==='me') return {page:'me'};
   return {page:'home'}; }
 let lastRouteKey='';
 function render(keep){
@@ -688,6 +693,7 @@ function render(keep){
   document.body.classList.toggle('owner',OWNER);
   drawTop();
   if(r.page==='p'){ const p=P(r.id); if(p) renderProject(p,r); else renderMissing(); }
+  else if(r.page==='me') renderMe();
   else renderHome();
   const key=r.page+'/'+(r.id||'');
   if(keep&&key===lastRouteKey) scrollTo(0,y); else if(key!==lastRouteKey) scrollTo(0,0);
@@ -716,11 +722,11 @@ function renderHome(){
   if(all.length) h+='<div class="sec" style="margin-top:14px"><h2>โครงการ</h2></div><div id="plist">'+homeList(list)+'</div>';
   else if(OWNER){ h+='<div class="card empty"><div class="e">🏗️</div><b>เริ่มโครงการแรกกันเลย</b>สร้างโครงการ ใส่ขั้นตอนและงวดงานมาตรฐานให้อัตโนมัติ<br>แล้วถ่ายรูปอัปเดตจากหน้างานได้ทันที<br><br><button class="btn" data-act="demo">✨ ลองดูโครงการตัวอย่าง</button></div>'; }
   else { h+='<div class="card empty"><div class="e">🏡</div><b>ยังไม่มีโครงการที่เผยแพร่</b>หากคุณเป็นลูกค้า ขอลิงก์ติดตามงานจากทีมงานได้เลย</div>'; }
-  if((DATA.site.flow||[]).length){ h+='<div class="sec"><h2>🧭 ระบบการทำงานของเรา</h2></div><div class="flow">'+DATA.site.flow.map(t=>'<div>'+esc(t)+'</div>').join('')+'</div>'; }
+  if((DATA.site.flow||[]).length){ h+='<div class="sec" id="flowsec"><h2>🧭 ระบบการทำงานของเรา</h2></div><div class="flow">'+DATA.site.flow.map(t=>'<div>'+esc(t)+'</div>').join('')+'</div>'; }
   h+=contactCard();
   h+=footer();
   $('#app').innerHTML=h;
-  $('#bottom').innerHTML=OWNER?'<button class="fabx" data-act="newProject">'+ic('plus')+' โครงการใหม่</button>':'';
+  $('#bottom').innerHTML=homeNav('home');
   const hq=$('#hq'); if(hq){ hq.oninput=()=>{ UI.q=hq.value; LBG={}; $('#plist').innerHTML=homeList(homeFiltered()); }; }
 }
 function homeFiltered(){ const all=visibleProjects(); let list=all;
@@ -738,6 +744,33 @@ function contactCard(){ const s=DATA.site; const tel=telHref(s.phone), ln=lineHr
   if(!tel&&!ln&&!fb) return '';
   return '<div class="sec"><h2>💬 ติดต่อทีมงาน</h2></div><div class="card" style="padding:14px"><div class="muted">มีคำถามเรื่องงาน ทักมาได้ตลอด'+(s.phone?' · โทร '+esc(s.phone):'')+'</div><div class="contact">'+
     (tel?'<a class="btn" href="'+esc(tel)+'">📞 โทร</a>':'')+(ln?'<a class="btn ok" href="'+esc(ln)+'" target="_blank" rel="noopener">💬 LINE</a>':'')+(fb?'<a class="btn" href="'+esc(fb)+'" target="_blank" rel="noopener">📘 เพจ</a>':'')+'</div></div>'; }
+function homeNav(on){ const it=(k,t,i,act)=>'<button class="tab'+(on===k?' on':'')+'" data-act="'+act+'"'+(on===k?' aria-current="page"':'')+'>'+ic(i)+t+'</button>';
+  return '<nav class="nav" aria-label="เมนูหลัก"><div class="in2">'+it('home','หน้าหลัก','house','home')+it('flow','ระบบงาน','steps','flow')+
+    (OWNER?'<button class="fabw" data-act="newProject" aria-label="เพิ่มโครงการ"><span class="fab">'+ic('plus')+'</span></button>'
+          :'<button class="fabw" data-act="contact" aria-label="ติดต่อทีมงาน"><span class="fab">'+ic('chat')+'</span></button>')+
+    it('contact','ติดต่อ','phone','contact')+it('me','เมนู','menu','me')+'</div></nav>'; }
+function mainHref(){ const m=String(DATA.site.main||'').trim(); return /^(\.\.?\/|\/)/.test(m)?m:safeUrl(m); }
+function renderMe(){
+  const row=(ico,t,sub,attr)=>{ const tag=attr.startsWith('href')?'a':'button'; return '<'+tag+' class="li" '+attr+'><span class="jic">'+ico+'</span><span class="mid"><b>'+t+'</b>'+(sub?'<p>'+sub+'</p>':'')+'</span><span class="chev">›</span></'+tag+'>'; };
+  let th='auto'; try{ th=localStorage.getItem('kcsu_theme')||'auto'; }catch(e){}
+  const mh=mainHref();
+  let h='<div class="ptop"><h1>เมนู</h1><p>ตั้งค่าและลิงก์ต่าง ๆ</p></div>';
+  h+='<div class="list">'+(mh?row('🏠','เว็บหลัก '+esc(DATA.site.brand),'ดูแบบบ้าน ผลงาน และขอใบเสนอราคา','href="'+esc(mh)+'"'):'')+
+     row('💬','ติดต่อทีมงาน','โทร หรือ ทัก LINE','data-act="contact"')+row('📤','แชร์หน้านี้','ส่งลิงก์ให้คนในครอบครัว','data-act="share"')+'</div>';
+  h+='<div class="sec"><h2>หน้าตา</h2></div><div class="list" style="padding:12px"><div class="seg" id="themeSeg">'+[['auto','ตามเครื่อง'],['light','ขาว'],['dark','ดำ']].map(([k,t])=>'<button type="button" data-act="theme" data-t="'+k+'" class="'+(th===k?'on':'')+'">'+t+'</button>').join('')+'</div></div>';
+  h+='<div class="sec"><h2>สำหรับทีมงาน</h2></div><div class="list">'+(OWNER?
+      row('☁️','เผยแพร่ขึ้นเว็บ',DIRTY?'มีการแก้ไขที่ลูกค้ายังไม่เห็น':'ข้อมูลบนเว็บล่าสุดแล้ว','data-act="publish"')+
+      row('⚙️','ตั้งค่า','ข้อมูลบริษัท การเชื่อมต่อ GitHub สำรองข้อมูล','data-act="settings"')+
+      row('🔓','ออกจากโหมดเจ้าของ','','data-act="lock"')
+     : row('🔒','เข้าโหมดเจ้าของ','สำหรับทีมงานที่ลงอัปเดตหน้างาน','data-act="unlock"'))+'</div>';
+  h+='<div class="foot">© '+esc(DATA.site.brand)+' · ข้อมูลอัปเดตจากหน้างานจริง</div>';
+  $('#app').innerHTML=h; $('#bottom').innerHTML=homeNav('me');
+}
+function applyTheme(t){ const r=document.documentElement;
+  if(t==='light'||t==='dark') r.setAttribute('data-theme',t); else r.removeAttribute('data-theme');
+  try{ if(t==='light'||t==='dark') localStorage.setItem('kcsu_theme',t); else localStorage.removeItem('kcsu_theme'); }catch(e){}
+  const dark=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',dark?'#000000':'#ffffff'); }
 function footer(){ const m=String(DATA.site.main||'').trim();
   const mainHref=/^(\.\.?\/|\/)/.test(m)?m:safeUrl(m);
   return '<div class="foot">'+(mainHref?'<a href="'+esc(mainHref)+'">🏠 ดูแบบบ้านและผลงานทั้งหมดของเรา</a><br>':'')+
@@ -1176,6 +1209,10 @@ async function gh(path,o){ o=o||{}; const ctl=new AbortController(); const t=set
     return o.raw?r.text():r.json();
   }catch(e){ if(e&&e.name==='AbortError'){ const x=new Error('TIMEOUT'); throw x; } throw e; } finally{ clearTimeout(t); } }
 ACT.publish=()=>publish();
+ACT.me=()=>go('#/me');
+ACT.flow=()=>{ const sc=()=>{ const f=$('#flowsec'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); else toast('ยังไม่มีข้อมูลระบบการทำงาน'); };
+  if(route().page!=='home'){ go('#/'); setTimeout(sc,150); } else sc(); };
+ACT.theme=d=>{ applyTheme(d.t); document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===d.t)); };
 async function publish(){
   if(PUBLISHING) return;
   if(!cfgReady()){ toast('ตั้งค่าการเผยแพร่ครั้งแรกก่อน (ทำครั้งเดียว)',3500); ACT.settings(); return; }
