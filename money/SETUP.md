@@ -6,8 +6,8 @@
 
 ## รุ่น 13.11 เว็บของตัวเอง Aom T
 
-- เว็บ: https://chwratnsrisa-cloud.github.io/kcs-construction/aom-t/ (ไฟล์อยู่ในโฟลเดอร์ `aom-t/` ของสาขา main)
-- สร้างเว็บใหม่หลังแก้แอป: `cd money && python3 web/build.py` แล้วนำโฟลเดอร์ `aom-t/` ขึ้นสาขา main
+- เว็บหลัก: https://aom-t.github.io/ (repo aom-t/aom-t.github.io สาขา main) · สำรอง: https://chwratnsrisa-cloud.github.io/kcs-construction/aom-t/
+- สร้างเว็บใหม่หลังแก้แอป: `cd money && python3 web/build.py` แล้วคัดลอกไฟล์ในโฟลเดอร์ `aom-t/` ไปที่ repo aom-t/aom-t.github.io (และโฟลเดอร์ aom-t/ ของสาขา main ที่นี่)
 - บนเว็บ: บัญชีและข้อมูลเก็บในเครื่องนี้ (ไม่มีฐานข้อมูลของ Claude), ไม่มีปุ่ม AI, ราคาคริปโต ทองโลก ค่าเงิน ดึงสดจาก CoinGecko, open.er-api.com, gold-api.com ราคาอื่นใช้ข้อมูลล่าสุดที่ฝังในแอป
 - ติดตั้งลงมือถือได้ (เพิ่มไปยังหน้าจอหลัก) และเปิดได้แม้ไม่มีเน็ต
 - เมนูใหม่ "สำรองและกู้คืนข้อมูล": ดาวน์โหลดไฟล์สำรอง คัดลอกเป็นข้อความ และกู้คืนจากไฟล์ (ใช้ได้ทั้งเว็บและในลิงก์ Claude) บนเว็บจะเตือนให้สำรองถ้าเกิน 30 วัน
