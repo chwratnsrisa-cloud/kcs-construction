@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K.C.S ช่างก่อสร้าง</title>
+<meta name="claude:search" content="แอปและเว็บของแบรนด์รับเหมาก่อสร้าง ลูกค้าดูบริการ ผลงานแบบบ้าน ประเมินงบสร้างบ้าน งวดงาน และแชทถามผู้ช่วย AI ที่ตอบอัตโนมัติ เจ้าของมีโหมดผู้พัฒนาแก้ข้อความ รูป วิดีโอ ลิงก์ และสอนความรู้ให้ AI ได้ หน้าตาแบบแอปมือถือ สีส้มเซฟตี้กับเทาเหล็ก">
+<meta name="description" content="K.C.S ช่างก่อสร้าง รับสร้างบ้าน ต่อเติม ซ่อมแซม ทั่วไทย ดูผลงาน ประเมินงบ แชทถามได้ตลอด 24 ชม.">
+<meta name="theme-color" content="#16191c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a straight-talking site foreman — plain, sure, no fluff.
+   IDEA: the job-site board: steel-grey hoarding, safety orange, a blueprint you can read.
+   PICTURE: a house half-built under a crane, drawn on blueprint grid (replaced by the owner's cover photo/video).
+   COLOUR and TYPE: steel #16191c, warm concrete #f4f2ef, safety orange accent (owner-editable); Kanit titles, IBM Plex Sans Thai body.
+   LAYOUT: a phone app — top bar, one hero board, cards, bottom nav with the chat button in the middle; wider screens centre it. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f2ef,#0e1012);--card:light-dark(#ffffff,#181b1e);--card2:light-dark(#ece8e3,#22262a);
+  --ink:light-dark(#15181b,#eef0f2);--mute:light-dark(#646a71,#9aa1a8);--line:light-dark(#e3ded8,#2b3035);
+  --steel:#16191c;--steel2:#262b30;--acc:#e2560d;--onacc:#fff;
+  --accbg:light-dark(color-mix(in srgb,var(--acc) 12%,#fff),color-mix(in srgb,var(--acc) 22%,#000));
+  --accink:light-dark(color-mix(in srgb,var(--acc) 80%,#000),color-mix(in srgb,var(--acc) 60%,#fff));
+  --ok:light-dark(#11804a,#4ade80);--bad:light-dark(#c2261d,#f87171);
+  --f:"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;--h:"Kanit","IBM Plex Sans Thai",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:400 16px/1.6 var(--f);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p{margin:0}a{color:inherit}
+h1,h2{font-family:var(--h);font-weight:600;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(26px,7vw,34px)}h2{font-size:20px}h3{font-size:16px;font-weight:600}
+.mute{color:var(--mute)}.sm{font-size:14px}.xs{font-size:13px}
+[hidden]{display:none!important}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(104px + env(safe-area-inset-bottom))}
+body.dev .app{padding-top:46px}
+.page{display:none;animation:pg .22s ease}.page.on{display:block}@keyframes pg{from{opacity:0;transform:translateY(6px)}}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 12px;padding-top:max(14px,env(safe-area-inset-top))}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--steel);color:#fff;display:grid;place-items:center;font:700 13px var(--h);letter-spacing:.5px;flex:none;box-shadow:inset 0 -4px 0 var(--acc);overflow:hidden;border:0;padding:0}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand{flex:1;line-height:1.25}.brand b{display:block;font:600 17px var(--h)}.brand small{color:var(--mute);font-size:12.5px}
+.iconb{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);text-decoration:none;flex:none}
+/* hero board */
+.hero{position:relative;border-radius:26px;overflow:hidden;background:var(--steel);color:#fff;isolation:isolate;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .art{position:absolute;inset:0;z-index:-2}
+.hero .art svg,.hero .art img,.hero .art video{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 25%,rgba(14,16,18,.55) 55%,rgba(14,16,18,.94))}
+.hero .hin{padding:20px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:var(--acc);color:var(--onacc);border-radius:99px;padding:4px 11px}
+.hero h1{margin:10px 0 6px;color:#fff}.hero p{color:#d5d9dd;font-size:15px}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;font-size:15.5px;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.4}
+.btn.ghost{background:rgba(255,255,255,.13);color:#fff}
+.btn.soft{background:var(--card2);color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.red{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.btn.sm{min-height:38px;font-size:13.5px;padding:0 12px;border-radius:11px}.btn.w{width:100%}
+.btn .ic{width:19px;height:19px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.perk{background:var(--card);border-radius:16px;padding:12px 10px;border:1px solid var(--line)}
+.perk b{display:block;font-size:14px;line-height:1.3}.perk span{font-size:12.5px;color:var(--mute)}
+.perk i{display:block;width:22px;height:4px;border-radius:4px;background:var(--acc);margin-bottom:8px}
+.qact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.qact a,.qact button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);text-align:center}
+.qact .ic{color:var(--acc);width:26px;height:26px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 2px 10px}
+.sec small{display:block;color:var(--mute);font-size:13.5px;font-weight:400;font-family:var(--f)}
+.link{background:none;border:0;color:var(--accink);font-weight:600;font-size:14px;padding:6px 2px;white-space:nowrap}
+.card{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.card+.card{margin-top:10px}
+.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.svc .pic{aspect-ratio:16/10;background:var(--card2);display:grid;place-items:center;color:var(--acc)}
+.svc .pic img{width:100%;height:100%;object-fit:cover}.svc .pic .ic{width:34px;height:34px}
+.svc .t{padding:10px 12px 12px}.svc b{display:block;font-size:15px}.svc p{font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;margin:0 -16px;padding-inline:16px}
+.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start;flex:none}
+.work{width:min(76vw,300px);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;padding:0}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.works .work{width:auto}
+.work .pic{aspect-ratio:4/3;background:var(--card2);position:relative;overflow:hidden}
+.work .pic img,.work .pic video{width:100%;height:100%;object-fit:cover;display:block}
+.work .pic svg{width:100%;height:100%}
+.work .t{padding:10px 12px 12px}.work b{display:block;font-size:15px;line-height:1.3}
+.work .meta{font-size:12.5px;color:var(--mute);margin-top:2px}.work .pr{font-weight:700;color:var(--accink);margin-top:4px;font-size:14.5px}
+.tagc{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:600;background:rgba(14,16,18,.72);color:#fff;border-radius:99px;padding:3px 9px}
+.vplay{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+.vplay .ic{width:16px;height:16px;fill:#fff;stroke:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:13.5px;color:var(--ink)}
+.chip.on{background:var(--steel);border-color:var(--steel);color:#fff}
+:root[data-theme=dark] .chip.on{background:var(--acc);border-color:var(--acc)}
+.steps{counter-reset:s}.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.step:last-child{border:0}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--steel);color:#fff;display:grid;place-items:center;font:600 14px var(--h);box-shadow:inset 0 -3px 0 var(--acc)}
+.step b{display:block}.step p{font-size:14px;color:var(--mute)}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pay:last-child{border:0}
+.pay p{font-size:13px;color:var(--mute);grid-column:1/-1}.pay .pc{font:600 18px var(--h);color:var(--accink)}
+.bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;grid-column:1/-1}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.rev{display:flex;gap:12px}.rev .av{width:44px;height:44px;border-radius:50%;background:var(--card2);overflow:hidden;flex:none;display:grid;place-items:center;font-weight:700}
+.rev .av img{width:100%;height:100%;object-fit:cover}.stars{color:#f5a524;letter-spacing:1px;font-size:14px}
+.rev p{font-size:14.5px;margin-top:4px}
+.vids{display:grid;gap:10px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vid .pic{aspect-ratio:16/9;background:#000;position:relative}.vid .pic video,.vid .pic img,.vid .pic iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.vid .t{padding:10px 12px}.vid b{display:block}.vid p{font-size:13.5px;color:var(--mute)}
+.vlink{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--steel2),#000);font-weight:600}
+.vlink span{width:54px;height:54px;border-radius:50%;background:var(--acc);display:grid;place-items:center}.vlink .ic{fill:#fff;stroke:none}
+.list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;text-decoration:none;color:var(--ink)}
+.li:last-child{border-bottom:0}.li .mid{flex:1}.li .mid b{display:block;font-weight:600}.li .mid p{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.li .jic{width:40px;height:40px;border-radius:12px;background:var(--accbg);color:var(--accink);display:grid;place-items:center;flex:none}
+.li .chev{color:var(--mute);width:18px;height:18px}
+details.faq{border-bottom:1px solid var(--line);padding:2px 14px}details.faq:last-child{border:0}
+details.faq summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.faq summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}details.faq[open] summary::after{content:"−"}
+details.faq p{padding:0 0 12px;color:var(--mute);font-size:14.5px;white-space:pre-line}
+.empty{text-align:center;color:var(--mute);padding:22px 12px;font-size:14px;border:1.5px dashed var(--line);border-radius:18px}
+.samp{font-size:12.5px;color:var(--mute);margin:8px 4px 0}
+/* calculator */
+.calc .big{font:700 clamp(30px,9vw,44px)/1.1 var(--h);color:var(--accink);margin:6px 0 2px;white-space:nowrap}
+.calc label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card2);border-radius:14px;padding:4px}
+.seg button{border:0;background:none;border-radius:11px;min-height:42px;font-size:14px;color:var(--mute);padding:0 4px}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.in{width:100%;min-height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);padding:10px 13px;font-size:16px;outline:none;color:var(--ink)}
+textarea.in{min-height:96px;resize:vertical;line-height:1.5}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--accbg)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* chat */
+#p-chat.on{display:flex;flex-direction:column;height:calc(100dvh - 92px - env(safe-area-inset-bottom))}
+body.dev #p-chat.on{height:calc(100dvh - 138px - env(safe-area-inset-bottom))}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 0;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.aiav{width:44px;height:44px;border-radius:50%;background:var(--steel);color:#fff;display:grid;place-items:center;font:600 16px var(--h);flex:none;overflow:hidden;box-shadow:0 0 0 2px var(--acc)}
+.aiav img{width:100%;height:100%;object-fit:cover}
+.chead .mid{flex:1}.chead b{display:block}.chead span{font-size:12.5px;color:var(--ok)}
+.msgs{flex:1;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--acc);color:var(--onacc);border-bottom-right-radius:6px}
+.m.a,.m.d{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.d{border-color:var(--acc)}.m small{display:block;font-size:11.5px;opacity:.7;margin-top:2px}
+.m.typing{color:var(--mute)}
+.cchips{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}.cchips::-webkit-scrollbar{display:none}
+.cchips button{flex:none;border:1.5px solid var(--acc);background:var(--accbg);color:var(--accink);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.cin{display:flex;gap:8px;padding:8px 0 4px}.cin .in{min-height:46px;border-radius:23px}
+.cin .btn{width:46px;min-height:46px;padding:0;border-radius:50%;flex:none}
+.note{font-size:12px;color:var(--mute);text-align:center}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .w{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:66px}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--mute)}
+.nav button.on{color:var(--accink);font-weight:600}
+.nav .fab{width:58px;height:58px;border-radius:20px;background:var(--acc);color:#fff;display:grid;place-items:center;margin-top:-26px;box-shadow:0 10px 22px color-mix(in srgb,var(--acc) 45%,transparent);position:relative}
+.nav .fab .ic{width:28px;height:28px}
+.dot{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--card)}
+/* dev */
+.devbar{position:fixed;top:0;left:0;right:0;z-index:45;background:var(--steel);color:#fff;display:none;border-bottom:3px solid var(--acc)}
+body.dev .devbar{display:block}
+.devbar .w{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:13px}
+.devbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.devbar button{border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;padding:6px 10px;font-size:13px;font-weight:600;position:relative}
+.devbar button.p{background:var(--acc)}
+.ed{display:none;border:0;background:var(--accbg);color:var(--accink);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+body.dev .ed{display:inline-flex;align-items:center;gap:4px}
+.ed .ic{width:14px;height:14px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex;animation:fd .18s}.modal.top2{z-index:70}.modal.top3{z-index:80}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,.8,.2,1)}
+.sh{position:sticky;top:-8px;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;z-index:2}
+.sh h2{flex:1;font-size:19px}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--card2);display:grid;place-items:center;color:var(--ink);flex:none}
+.x .ic{width:18px;height:18px}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:24px;max-height:88vh}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}@keyframes fd{from{opacity:0}}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}.gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--card2)}
+.gal img,.gal video,.gal svg,.gal iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}
+.galnav{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.kv:last-child{border:0}
+.kv b{text-align:right}
+/* editor */
+.fld{margin-top:12px}.fld>label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:5px}
+.fld .hint{font-size:12.5px;color:var(--mute);margin-top:4px}
+.med{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.thumb{width:84px;height:64px;border-radius:12px;overflow:hidden;background:var(--card2);position:relative;flex:none;display:grid;place-items:center;font-size:11px;color:var(--mute);text-align:center}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;line-height:1;padding:0}
+.thumb .mv{left:3px;right:auto}
+.urlrow{display:flex;gap:6px;width:100%;margin-top:6px}.urlrow .in{min-height:40px;font-size:14px}
+.erow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.erow:last-child{border:0}
+.erow .mid{flex:1}.erow .mid b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.erow .mid p{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erow .ord{display:flex;flex-direction:column;gap:3px}.erow .ord button{width:30px;height:22px;border:0;border-radius:7px;background:var(--card2);font-size:11px;color:var(--ink)}
+.icpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.icpick button{aspect-ratio:1;border-radius:12px;border:2px solid transparent;background:var(--card2);display:grid;place-items:center;color:var(--ink)}
+.icpick button.on{border-color:var(--acc);color:var(--accink)}
+.swt{display:flex;align-items:center;gap:10px;font-size:15px}.swt input{width:22px;height:22px;accent-color:var(--acc)}
+.inbox .li .mid p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread{background:var(--bad);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--steel);color:#fff;padding:11px 16px;border-radius:14px;font-size:14.5px;opacity:0;pointer-events:none;transition:.22s;z-index:100;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--mute);font-size:12.5px;margin:26px 0 6px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 7 3 15l3 3 8-8"/></symbol>
+<symbol id="i-roof" viewBox="0 0 24 24"><path d="M2 13 12 5l10 8"/><path d="M5 11v8M19 11v8M8 19h8"/></symbol>
+<symbol id="i-paint" viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="6" rx="1.5"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 4a5 5 0 0 0-5 6L3 17l4 4 7-7a5 5 0 0 0 6-5l-3 1-2-2z"/></symbol>
+<symbol id="i-brick" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 14.5h18M9 5v5M15 10v4.5M9 14.5V19"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 5 13h4l-3 5h12l-3-5h4z"/><path d="M12 18v3"/></symbol>
+<symbol id="i-crane" viewBox="0 0 24 24"><path d="M6 21V4h2v17M3 21h8M8 5h13M8 5l6 4M18 5v5M17 10h2v2h-2z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-line" viewBox="0 0 24 24"><path d="M12 4C6.5 4 3 7.3 3 11c0 3.3 2.8 6 6.8 6.7.3.1.6.3.5.8l-.2 1.4c0 .4.3.6.7.4 3.7-2 8.2-5 8.2-9.3C21 7.3 17.5 4 12 4z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+</svg>
+
+<div class="devbar"><div class="w"><b>🛠 โหมดผู้พัฒนา · <span id="devWhere"></span></b><button id="dbInbox">กล่องแชท<span class="dot" id="dbDot" hidden></span></button><button class="p" id="dbEdit">แก้ไขทั้งหมด</button><button id="dbOff" aria-label="ออกจากโหมดผู้พัฒนา">ออก</button></div></div>
+
+<main class="app">
+  <!-- HOME -->
+  <section class="page on" id="p-home">
+    <div class="top"><button class="logo" id="logo" aria-label="โลโก้"></button><div class="brand"><b id="bName"></b><small id="bTag"></small></div><a class="iconb" id="topCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
+    <div class="hero" id="hero">
+      <div class="art" id="heroArt"></div>
+      <div class="hin"><span class="badge" id="hBadge"></span><h1 id="hTitle"></h1><p id="hSub"></p>
+        <div class="ctas"><button class="btn" data-go="quote"><svg class="ic"><use href="#i-doc"/></svg>ขอราคาฟรี</button><button class="btn ghost" data-go="chat"><svg class="ic"><use href="#i-chat"/></svg>แชทถามเลย</button></div>
+      </div>
+    </div>
+    <div style="text-align:right;margin-top:6px"><button class="ed" data-ed="brand"><svg class="ic"><use href="#i-edit"/></svg>แก้ปก ชื่อ สี โลโก้</button></div>
+    <div class="perks" id="perks"></div>
+    <div style="text-align:right;margin-top:6px"><button class="ed" data-ed="perks"><svg class="ic"><use href="#i-edit"/></svg>แก้จุดเด่น</button></div>
+    <div class="qact" id="qact"></div>
+    <div class="sec"><h2>รับงานอะไรบ้าง<small>ทีมช่างของเราเองทุกงาน</small></h2><button class="ed" data-ed="services"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="svcs" id="svcs"></div>
+    <div class="sec"><h2>ผลงานและแบบบ้าน</h2><span><button class="ed" data-ed="works"><svg class="ic"><use href="#i-edit"/></svg>แก้</button> <button class="link" data-go="works">ดูทั้งหมด</button></span></div>
+    <div class="rail" id="workRail"></div>
+    <div class="sec"><h2>วิดีโอและเรื่องน่ารู้</h2><button class="ed" data-ed="videos"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="vids" id="vids"></div>
+    <div class="sec"><h2>ทำงานกับเรายังไง</h2><button class="ed" data-ed="steps"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="card steps" id="steps"></div>
+    <div class="sec"><h2>รีวิวลูกค้า</h2><button class="ed" data-ed="reviews"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div id="reviews"></div>
+    <div class="foot" id="foot"></div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="page" id="p-works">
+    <div class="top"><div class="brand"><b style="font-size:22px">ผลงานและแบบบ้าน</b><small>แตะเพื่อดูรูป วิดีโอ และรายละเอียด</small></div><button class="ed" data-ed="works"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="chips" id="wCats"></div>
+    <div class="works" id="works"></div>
+    <p class="samp" id="wSamp" hidden>รายการที่มีป้าย "ตัวอย่าง" เป็นข้อมูลตั้งต้น เจ้าของเปลี่ยนเป็นงานจริงได้ในโหมดผู้พัฒนา</p>
+  </section>
+
+  <!-- CHAT -->
+  <section class="page" id="p-chat">
+    <div class="chead"><div class="aiav" id="aiAv"></div><div class="mid"><b id="aiName"></b><span id="aiState">ออนไลน์ ตอบทันที</span></div><button class="ed" data-ed="ai"><svg class="ic"><use href="#i-brain"/></svg>สอน AI</button><a class="iconb" id="chatCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="cchips" id="cchips"></div>
+    <form class="cin" id="cform"><input class="in" id="cmsg" placeholder="พิมพ์ข้อความ…" autocomplete="off" maxlength="1000"><button class="btn" aria-label="ส่ง"><svg class="ic"><use href="#i-send"/></svg></button></form>
+    <p class="note" id="cnote"></p>
+  </section>
+
+  <!-- CALC -->
+  <section class="page" id="p-calc">
+    <div class="top"><div class="brand"><b style="font-size:22px">ประเมินงบคร่าวๆ</b><small>ใส่ขนาดพื้นที่ ดูช่วงราคาก่อนคุยกัน</small></div><button class="ed" data-ed="rates"><svg class="ic"><use href="#i-edit"/></svg>แก้ราคา</button></div>
+    <div class="card calc">
+      <p class="sm mute">งบประมาณโดยประมาณ</p>
+      <div class="big" id="cRes">-</div>
+      <p class="xs mute" id="cPer"></p>
+      <label>ประเภทงาน</label><select class="in" id="cType"></select>
+      <label>พื้นที่ใช้สอย <b id="cAreaL" style="color:var(--ink)"></b></label>
+      <input type="range" id="cArea" min="10" max="500" step="5" value="120">
+      <label>ระดับวัสดุ</label><div class="seg" id="cTier"><button data-t="0">ประหยัด</button><button data-t="1" class="on">มาตรฐาน</button><button data-t="2">พรีเมียม</button></div>
+      <button class="btn w" style="margin-top:16px" id="cAsk"><svg class="ic"><use href="#i-chat"/></svg>ส่งตัวเลขนี้ให้ทีมงานประเมินจริง</button>
+      <p class="xs mute" style="margin-top:8px" id="cNote"></p>
+    </div>
+    <div class="sec"><h2>การแบ่งจ่ายงวดงาน<small>จ่ายตามงานที่เสร็จจริง ระบุในสัญญา</small></h2><button class="ed" data-ed="pay"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="card" id="pay"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="p-me">
+    <div class="top"><div class="brand"><b style="font-size:22px">ติดต่อเรา</b><small id="cArea2"></small></div><button class="ed" data-ed="contact"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="card"><h3 id="abName"></h3><p class="sm" id="about" style="margin-top:6px;white-space:pre-line"></p>
+      <div style="margin-top:10px" id="facts"></div></div>
+    <div class="sec"><h2>ช่องทางติดต่อ</h2><button class="ed" data-ed="links"><svg class="ic"><use href="#i-edit"/></svg>เพิ่มลิงก์</button></div>
+    <div class="list" id="chan"></div>
+    <div class="sec"><h2>ขอใบเสนอราคา</h2></div>
+    <form class="card" id="qform">
+      <div class="row2"><div><label class="xs mute">ชื่อ</label><input class="in" id="qName" required maxlength="60"></div><div><label class="xs mute">เบอร์โทร</label><input class="in" id="qTel" inputmode="tel" required maxlength="20"></div></div>
+      <label class="xs mute" style="display:block;margin-top:10px">งานที่สนใจ</label><select class="in" id="qJob"></select>
+      <div class="row2" style="margin-top:10px"><div><label class="xs mute">งบประมาณ</label><input class="in" id="qBud" placeholder="เช่น 1.5 ล้าน" maxlength="40"></div><div><label class="xs mute">จังหวัด/ที่ตั้ง</label><input class="in" id="qLoc" maxlength="60"></div></div>
+      <label class="xs mute" style="display:block;margin-top:10px">รายละเอียด</label><textarea class="in" id="qMore" maxlength="800"></textarea>
+      <p class="err" id="qErr"></p>
+      <button class="btn w">ส่งให้ทีมงาน</button>
+    </form>
+    <div class="sec"><h2>คำถามที่พบบ่อย</h2><button class="ed" data-ed="faq"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="list" id="faq"></div>
+    <div class="sec"><h2>ตั้งค่า</h2></div>
+    <div class="list">
+      <div class="li"><span class="mid"><b>หน้าตา</b></span><div class="seg" id="theme" style="width:210px"><button data-t="">ตามเครื่อง</button><button data-t="light">สว่าง</button><button data-t="dark">มืด</button></div></div>
+      <button class="li" id="devEnter"><span class="jic"><svg class="ic"><use href="#i-gear"/></svg></span><span class="mid"><b>โหมดผู้พัฒนา</b><p>สำหรับเจ้าของร้าน แก้ไขเว็บและสอน AI</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="foot" id="foot2"></div>
+  </section>
+</main>
+
+<nav class="nav"><div class="w">
+  <button data-go="home" class="on"><svg class="ic"><use href="#i-home"/></svg>หน้าแรก</button>
+  <button data-go="works"><svg class="ic"><use href="#i-grid"/></svg>ผลงาน</button>
+  <button data-go="chat" aria-label="แชท"><span class="fab"><svg class="ic"><use href="#i-chat"/></svg><span class="dot" id="navDot" hidden></span></span></button>
+  <button data-go="calc"><svg class="ic"><use href="#i-calc"/></svg>ประเมินงบ</button>
+  <button data-go="me"><svg class="ic"><use href="#i-user"/></svg>ติดต่อ</button>
+</div></nav>
+
+<div class="modal" id="m1"><div class="sheet" id="s1"></div></div>
+<div class="modal top2" id="m2"><div class="sheet" id="s2"></div></div>
+<div class="modal top3" id="m3"><div class="sheet" id="s3"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" hidden>
+
+<script type="application/json" id="seed">null</script>
+<script>
+{
+/* ---------- defaults (owner edits everything in developer mode) ---------- */
+const DEF={v:1,
+ brand:{name:"K.C.S ช่างก่อสร้าง",short:"KCS",tagline:"รับสร้างบ้าน ต่อเติม ซ่อมแซม ทั่วไทย",logo:"",color:"#e2560d",
+  badge:"รับเหมาก่อสร้างครบวงจร",title:"สร้างบ้านให้แข็งแรง ราคาชัด ทุกงวดงาน",sub:"ปรึกษาและประเมินราคาฟรี ดูแลงานเองทุกขั้นตอน รายงานความคืบหน้าพร้อมรูปทุกงวด",
+  cover:"",coverVideo:"",
+  about:"K.C.S ช่างก่อสร้าง รับสร้างบ้าน ต่อเติม ซ่อมแซม งานโครงสร้างและงานตกแต่ง ดูแลงานเองทุกขั้นตอน ใช้วัสดุตามสเปกที่ตกลงไว้ในสัญญา รายงานความคืบหน้าให้ลูกค้าทราบตลอดการก่อสร้าง",
+  area:"ดูหน้างานทั่วประเทศไทย",hours:"ทุกวัน 08:00–18:00",address:"",warranty:"รับประกันงานตามที่ระบุในสัญญา"},
+ contact:{phone:"083 431 7893",line:"0834317893",lineUrl:"",facebook:"",tiktok:"",youtube:"",email:"",map:""},
+ perks:[{t:"ประเมินราคาฟรี",d:"ไม่มีค่าใช้จ่าย"},{t:"สัญญาชัดเจน",d:"ระบุงวดงาน"},{t:"รายงานทุกงวด",d:"ส่งรูปให้ดู"}],
+ services:[
+  {t:"สร้างบ้านใหม่",d:"บ้านชั้นเดียว บ้าน 2 ชั้น ตั้งแต่ฐานรากจนส่งมอบ",ic:"house",img:""},
+  {t:"ต่อเติมบ้าน",d:"ครัว โรงรถ ห้องนอน ชั้นลอย",ic:"hammer",img:""},
+  {t:"รีโนเวท ซ่อมแซม",d:"ปรับปรุงบ้านเก่า แก้รั่วซึม ร้าว",ic:"wrench",img:""},
+  {t:"งานหลังคา",d:"เปลี่ยนหลังคา โครงเหล็ก กันร้อน",ic:"roof",img:""},
+  {t:"งานโครงสร้าง",d:"ฐานราก เสา คาน พื้น ก่ออิฐ",ic:"brick",img:""},
+  {t:"ตกแต่งภายใน",d:"ทาสี ปูกระเบื้อง ฝ้า บิวท์อิน",ic:"paint",img:""}],
+ works:[
+  {t:"บ้านชั้นเดียว 3 ห้องนอน",cat:"บ้านชั้นเดียว",price:"สอบถามราคา",area:"120",beds:"3",baths:"2",d:"แบบบ้านโมเดิร์น ใช้สอยคุ้มค่า เหมาะกับครอบครัว",imgs:[],video:"",sample:true},
+  {t:"บ้าน 2 ชั้น 4 ห้องนอน",cat:"บ้าน 2 ชั้น",price:"สอบถามราคา",area:"220",beds:"4",baths:"3",d:"บ้านสองชั้นหลังคาจั่ว พื้นที่กว้าง",imgs:[],video:"",sample:true},
+  {t:"ต่อเติมครัวหลังบ้าน",cat:"ต่อเติม",price:"สอบถามราคา",area:"18",beds:"",baths:"",d:"ต่อเติมครัวโครงสร้างแยก กันทรุด",imgs:[],video:"",sample:true}],
+ videos:[],reviews:[],
+ steps:[{t:"คุยรายละเอียด",d:"แชท โทร หรือไลน์ บอกงานที่อยากทำ"},{t:"ดูหน้างานและวัดพื้นที่",d:"ทีมงานเข้าไปดูจริง ฟรี"},{t:"เสนอราคาและแบบ",d:"แจกแจงวัสดุและค่าแรงชัดเจน"},{t:"ทำสัญญา",d:"ระบุงวดงาน ระยะเวลา และการรับประกัน"},{t:"ก่อสร้าง",d:"รายงานความคืบหน้าพร้อมรูปทุกงวด"},{t:"ส่งมอบงาน",d:"ตรวจรับงานร่วมกัน พร้อมรับประกัน"}],
+ pay:[{t:"งวดที่ 1 ทำสัญญา",p:10,d:"เริ่มเตรียมงาน ปรับพื้นที่"},{t:"งวดที่ 2 ฐานรากและเสา",p:20,d:"ฐานราก ตอม่อ คานคอดิน"},{t:"งวดที่ 3 โครงสร้างและหลังคา",p:25,d:"เสา คาน พื้น โครงหลังคา"},{t:"งวดที่ 4 ผนังและระบบ",p:25,d:"ก่ออิฐ ฉาบ ไฟฟ้า ประปา"},{t:"งวดที่ 5 งานตกแต่ง",p:15,d:"ฝ้า สี กระเบื้อง สุขภัณฑ์"},{t:"งวดที่ 6 ส่งมอบ",p:5,d:"ตรวจรับงานเรียบร้อย"}],
+ rates:[{t:"สร้างบ้านชั้นเดียว",min:9000,max:13000},{t:"สร้างบ้าน 2 ชั้น",min:10500,max:15000},{t:"ต่อเติม ครัว โรงรถ",min:7000,max:11000},{t:"รีโนเวทบ้านเก่า",min:4500,max:9000}],
+ rateNote:"ราคาต่อตารางเมตรเป็นตัวเลขตั้งต้น ราคาจริงขึ้นกับแบบ วัสดุ และหน้างาน",
+ faq:[{q:"ประเมินราคามีค่าใช้จ่ายไหม",a:"ไม่มีค่าใช้จ่าย ทีมงานเข้าไปดูหน้างานและวัดพื้นที่ให้ฟรี"},{q:"รับงานพื้นที่ไหนบ้าง",a:"ดูหน้างานได้ทั่วประเทศ ทักมาบอกจังหวัดได้เลย"},{q:"จ่ายเงินยังไง",a:"แบ่งจ่ายตามงวดงานที่เสร็จจริง ระบุไว้ในสัญญา ไม่ต้องจ่ายล่วงหน้าทั้งหมด"},{q:"ใช้เวลาสร้างนานไหม",a:"ขึ้นกับขนาดและแบบ จะแจ้งระยะเวลาในสัญญาก่อนเริ่มงาน"},{q:"มีรับประกันไหม",a:"มีรับประกันงานตามที่ระบุในสัญญา"}],
+ links:[],
+ ai:{on:true,name:"น้องเค",avatar:"",greet:"สวัสดีครับ ผมน้องเค ผู้ช่วยของ K.C.S ช่างก่อสร้าง อยากสร้าง ต่อเติม หรือซ่อมอะไร ถามได้เลยครับ",
+  persona:"พูดสุภาพ เป็นกันเอง ลงท้ายด้วยครับ ตอบสั้น ตรงประเด็น ชวนลูกค้าให้ส่งรูปหน้างาน ขนาดพื้นที่ และจังหวัด เพื่อประเมินราคา",
+  handoff:"เรื่องนี้ขอให้ทีมช่างติดต่อกลับเพื่อให้ข้อมูลที่ถูกต้องนะครับ ฝากชื่อกับเบอร์โทรไว้ได้เลย หรือโทร 083 431 7893",
+  chips:["สร้างบ้านเริ่มต้นเท่าไร","รับงานจังหวัดไหน","แบ่งจ่ายกี่งวด","ขอดูผลงาน","อยากต่อเติมครัว"],
+  kb:[{q:"พื้นที่ให้บริการ",k:"จังหวัด,พื้นที่,ต่างจังหวัด,ไกล,รับงานที่ไหน",a:"เรารับงานและดูหน้างานได้ทั่วประเทศครับ บอกจังหวัดและอำเภอมาได้เลย"},
+   {q:"ค่าประเมินราคา",k:"ประเมิน,ดูหน้างาน,ฟรี,ค่าใช้จ่าย",a:"ประเมินราคาและดูหน้างานฟรีครับ ไม่มีค่าใช้จ่าย"},
+   {q:"การจ่ายเงิน",k:"จ่าย,งวด,มัดจำ,ผ่อน,แบ่งจ่าย",a:"แบ่งจ่ายตามงวดงานที่เสร็จจริง ทั้งหมด 6 งวด ระบุไว้ในสัญญาครับ"},
+   {q:"ข้อมูลที่ต้องใช้ประเมินราคา",k:"ราคา,เท่าไร,งบ,ค่าใช้จ่าย",a:"ส่งรูปหน้างาน ขนาดพื้นที่ (กว้าง x ยาว) แบบที่ชอบ และจังหวัดมาได้เลยครับ เดี๋ยวทีมงานคิดราคาให้ ลองใช้หน้า 'ประเมินงบ' ดูตัวเลขคร่าวๆ ก่อนก็ได้"}]},
+ dev:{pin:"1234"}};
+const ICONS=["house","hammer","wrench","roof","brick","paint","ruler","plug","drop","tree","crane","shield"];
+const TIER=[.88,1,1.25];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const fmt=n=>Math.round(n).toLocaleString("th-TH");
+const money=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,"")+" ล้าน":fmt(n);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const ls={get(k){try{return JSON.parse(localStorage.getItem("kcs:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("kcs:"+k,JSON.stringify(v))}catch(e){}}};
+const toastEl=$("#toast");let tt;function toast(t){toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2600)}
+const safeUrl=u=>{u=String(u||"").trim();return /^(https:\/\/|\/_blob\/|data:image\/|data:video\/|blob:)/i.test(u)?u:""};
+const linkUrl=u=>{u=String(u||"").trim();return /^https:\/\//i.test(u)?u:""};
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))]);
+const ART=!!window.claude;
+function merge(def,v){ if(Array.isArray(def)) return Array.isArray(v)?v:def;
+  if(def&&typeof def==="object"){const o={};for(const k in def)o[k]=merge(def[k],v?v[k]:undefined);if(v&&typeof v==="object")for(const k in v)if(!(k in o))o[k]=v[k];return o}
+  return v===undefined||v===null?def:v }
+let seed=null;try{seed=JSON.parse($("#seed").textContent)}catch(e){}
+let S=merge(DEF,ls.get("site")||seed||{});
+
+/* ---------- media ---------- */
+const isVid=u=>/\.(mp4|webm|mov)(\?|$)/i.test(u)||/^data:video/.test(u);
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);return m?m[1]:""};
+function mediaHTML(src,opt={}){ const u=safeUrl(src)||linkUrl(src); if(!u) return "";
+  const y=ytId(u);
+  if(y){ if(!ART&&opt.embed) return `<iframe src="https://www.youtube.com/embed/${esc(y)}" allow="encrypted-media;picture-in-picture" allowfullscreen loading="lazy" title="วิดีโอ"></iframe>`;
+    return `<a class="vlink" href="${esc(u)}" target="_blank" rel="noopener"><span>${ic("play")}</span>เปิดดูวิดีโอ</a>` }
+  if(/^https:\/\//.test(u)&&/(tiktok|facebook|fb\.watch|instagram|vimeo)\./i.test(u)) return `<a class="vlink" href="${esc(u)}" target="_blank" rel="noopener"><span>${ic("play")}</span>เปิดดูวิดีโอ</a>`;
+  if(isVid(u)||opt.video) return `<video src="${esc(u)}" ${opt.auto?"autoplay muted loop playsinline":"controls playsinline preload=\"metadata\""}></video>`;
+  return `<img src="${esc(u)}" alt="${esc(opt.alt||"")}" loading="lazy">` }
+function houseSVG(seedN=0){ const h=["#e2560d","#3b82a0","#7a8b55"][seedN%3];
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#dfe6ea"/><rect y="220" width="400" height="80" fill="#c9c1b4"/><path d="M90 220V140l110-70 110 70v80z" fill="#f4f2ef"/><path d="M70 146 200 60l130 86" fill="none" stroke="${h}" stroke-width="16" stroke-linejoin="round"/><rect x="175" y="160" width="50" height="60" fill="#2c3238"/><rect x="115" y="150" width="40" height="34" fill="#9cc3d5"/><rect x="245" y="150" width="40" height="34" fill="#9cc3d5"/><rect x="0" y="232" width="400" height="6" fill="#b3aa9b"/></svg>`}
+function heroSVG(){ return `<svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="bp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#2c3a46" stroke-width="1"/></pattern>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a35"/><stop offset="1" stop-color="#16191c"/></linearGradient></defs>
+<rect width="560" height="420" fill="url(#sk)"/><rect width="560" height="420" fill="url(#bp)"/>
+<circle cx="440" cy="70" r="34" fill="var(--acc)" opacity=".85"/>
+<g stroke="#f5b041" stroke-width="5" fill="none"><path d="M120 250V40M120 40h330M120 40l60 40M120 80l60-40M120 120l60-40"/><path d="M150 40V250M120 250h30"/></g>
+<path d="M380 40v95" stroke="#cfd6dc" stroke-width="2"/><rect x="366" y="135" width="28" height="18" fill="var(--acc)"/>
+<path d="M230 250V175l110-65 110 65v75z" fill="#2a3036"/>
+<path d="M230 175l110-65 110 65" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linejoin="round"/>
+<g fill="#5b4a3d"><rect x="240" y="200" width="40" height="14"/><rect x="284" y="200" width="40" height="14"/><rect x="262" y="218" width="40" height="14"/><rect x="240" y="236" width="40" height="14"/><rect x="306" y="218" width="40" height="14"/><rect x="284" y="236" width="40" height="14"/></g>
+<g stroke="#8a949c" stroke-width="4"><path d="M360 180v70M400 180v70M440 180v70M355 205h90M355 230h90"/></g>
+<rect y="250" width="560" height="170" fill="#121416"/><path d="M0 250h560" stroke="var(--acc)" stroke-width="3" stroke-dasharray="18 12"/>
+</svg>`}
+
+/* ---------- theme & brand ---------- */
+function applyTheme(){ const t=ls.get("theme")||""; if(t)document.documentElement.dataset.theme=t; else delete document.documentElement.dataset.theme;
+  $$("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.t===t)) }
+function applyBrand(){ const c=/^#[0-9a-f]{6}$/i.test(S.brand.color)?S.brand.color:"#e2560d"; document.documentElement.style.setProperty("--acc",c);
+  document.title=S.brand.name; }
+
+/* ---------- render ---------- */
+function telHref(){return "tel:"+String(S.contact.phone).replace(/[^\d+]/g,"")}
+function lineHref(){return linkUrl(S.contact.lineUrl)||(S.contact.line?"https://line.me/ti/p/~"+encodeURIComponent(S.contact.line.replace(/^@/,"")):"")}
+function render(){
+  applyBrand(); const B=S.brand,C=S.contact;
+  const logo=safeUrl(B.logo); $("#logo").innerHTML=logo?`<img src="${esc(logo)}" alt="">`:esc(B.short||"KCS");
+  $("#bName").textContent=B.name; $("#bTag").textContent=B.tagline;
+  $$("#topCall,#chatCall").forEach(a=>a.href=telHref());
+  const cv=safeUrl(B.coverVideo)||"", cimg=safeUrl(B.cover);
+  $("#heroArt").innerHTML= cv&&isVid(cv)?`<video src="${esc(cv)}" autoplay muted loop playsinline ${cimg?`poster="${esc(cimg)}"`:""}></video>`:(cimg?`<img src="${esc(cimg)}" alt="">`:heroSVG());
+  $("#hBadge").textContent=B.badge; $("#hBadge").hidden=!B.badge; $("#hTitle").textContent=B.title; $("#hSub").textContent=B.sub;
+  $("#perks").innerHTML=S.perks.slice(0,6).map(p=>`<div class="perk"><i></i><b>${esc(p.t)}</b><span>${esc(p.d)}</span></div>`).join("");
+  const lh=lineHref();
+  $("#qact").innerHTML=`<a href="${esc(telHref())}">${ic("phone")}โทรเลย</a>`+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">${ic("line")}LINE</a>`:"")+
+    `<button data-go="quote">${ic("doc")}ขอราคา</button><button data-go="calc">${ic("calc")}ประเมินงบ</button>`;
+  $("#qact").style.gridTemplateColumns=`repeat(${lh?4:3},minmax(0,1fr))`;
+  $("#svcs").innerHTML=S.services.map((s,i)=>`<button class="svc" data-svc="${i}"><div class="pic">${safeUrl(s.img)?mediaHTML(s.img):ic(ICONS.includes(s.ic)?s.ic:"house")}</div><div class="t"><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div></button>`).join("")||`<div class="empty">ยังไม่มีบริการ</div>`;
+  $("#workRail").innerHTML=S.works.slice(0,8).map((w,i)=>workCard(w,i)).join("")||`<div class="empty" style="width:100%">ยังไม่มีผลงาน</div>`;
+  renderWorks();
+  $("#vids").innerHTML=S.videos.map(v=>`<div class="vid"><div class="pic">${mediaHTML(v.url,{embed:1,alt:v.t})||""}</div><div class="t"><b>${esc(v.t)}</b>${v.d?`<p>${esc(v.d)}</p>`:""}</div></div>`).join("")||`<div class="empty">ยังไม่มีวิดีโอ${devOn?" — แตะ “แก้” เพื่อเพิ่มคลิปหรือรูป":""}</div>`;
+  $("#steps").innerHTML=S.steps.map(s=>`<div class="step"><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div></div>`).join("");
+  $("#reviews").innerHTML=S.reviews.map(r=>`<div class="card rev"><div class="av">${safeUrl(r.img)?mediaHTML(r.img):esc((r.n||"?").slice(0,1))}</div><div class="mid"><b>${esc(r.n)}</b><div class="stars">${"★".repeat(Math.max(0,Math.min(5,+r.s||5)))}</div><p>${esc(r.t)}</p>${safeUrl(r.photo)?`<div style="margin-top:8px;border-radius:12px;overflow:hidden">${mediaHTML(r.photo)}</div>`:""}</div></div>`).join("")||`<div class="empty">ยังไม่มีรีวิว${devOn?" — ใส่เฉพาะรีวิวจริงจากลูกค้า":""}</div>`;
+  const ft=`© ${esc(B.name)} · ${esc(B.area)}`; $("#foot").innerHTML=ft; $("#foot2").innerHTML=ft;
+  renderCalc(); renderPay(); renderContact(); renderChatHead();
+}
+function workCard(w,i){ const m=(w.imgs||[]).map(safeUrl).find(Boolean)||"", v=w.video;
+  return `<button class="work" data-work="${i}"><div class="pic">${m?mediaHTML(m,{alt:w.t}):houseSVG(i)}${w.cat?`<span class="tagc">${esc(w.cat)}${w.sample?" · ตัวอย่าง":""}</span>`:""}${v?`<span class="vplay">${ic("play")}</span>`:""}</div>
+  <div class="t"><b>${esc(w.t)}</b><div class="meta">${[w.area&&w.area+" ตร.ม.",w.beds&&w.beds+" ห้องนอน",w.baths&&w.baths+" ห้องน้ำ"].filter(Boolean).map(esc).join(" · ")}</div>${w.price?`<div class="pr">${esc(w.price)}</div>`:""}</div></button>`}
+let wCat="";
+function renderWorks(){ const cats=[...new Set(S.works.map(w=>w.cat).filter(Boolean))];
+  if(wCat&&!cats.includes(wCat)) wCat="";
+  $("#wCats").innerHTML=cats.length>1?[["","ทั้งหมด"],...cats.map(c=>[c,c])].map(([v,t])=>`<button class="chip ${v===wCat?"on":""}" data-cat="${esc(v)}">${esc(t)}</button>`).join(""):"";
+  const list=S.works.map((w,i)=>[w,i]).filter(([w])=>!wCat||w.cat===wCat);
+  $("#works").innerHTML=list.map(([w,i])=>workCard(w,i)).join("")||`<div class="empty" style="grid-column:1/-1">ยังไม่มีผลงาน</div>`;
+  $("#wSamp").hidden=!S.works.some(w=>w.sample) }
+let tier=1;
+function renderCalc(){ const sel=$("#cType"), cur=sel.value; sel.innerHTML=S.rates.map((r,i)=>`<option value="${i}">${esc(r.t)}</option>`).join(""); if(cur&&S.rates[cur])sel.value=cur;
+  const r=S.rates[+sel.value||0], a=+$("#cArea").value; $("#cAreaL").textContent=a+" ตร.ม.";
+  $$("#cTier button").forEach(b=>b.classList.toggle("on",+b.dataset.t===tier));
+  if(!r){$("#cRes").textContent="-";return}
+  const lo=r.min*a*TIER[tier], hi=r.max*a*TIER[tier];
+  $("#cRes").textContent=money(lo)+" – "+money(hi)+" บาท";
+  $("#cPer").textContent=`ประมาณ ${fmt(r.min*TIER[tier])}–${fmt(r.max*TIER[tier])} บาท/ตร.ม.`;
+  $("#cNote").textContent=S.rateNote }
+function renderPay(){ const a=+$("#cArea").value, r=S.rates[+$("#cType").value||0], tot=r?(r.min+r.max)/2*a*TIER[tier]:0;
+  const sum=S.pay.reduce((s,p)=>s+(+p.p||0),0);
+  $("#pay").innerHTML=S.pay.map(p=>`<div class="pay"><b>${esc(p.t)}</b><span class="pc">${esc(p.p)}%</span><div class="bar"><i style="width:${Math.min(100,+p.p||0)}%"></i></div><p>${esc(p.d)}${tot?` · ประมาณ ${money(tot*(+p.p||0)/100)} บาท`:""}</p></div>`).join("")+(sum!==100&&devOn?`<p class="err">รวม ${sum}% (ควรเป็น 100%)</p>`:"") }
+function renderContact(){ const B=S.brand,C=S.contact;
+  $("#cArea2").textContent=B.area; $("#abName").textContent=B.name; $("#about").textContent=B.about;
+  $("#facts").innerHTML=[["clock","เวลาทำการ",B.hours],["pin","พื้นที่",B.area],["shield","รับประกัน",B.warranty],["home","ที่อยู่",B.address]].filter(x=>x[2]).map(([i,k,v])=>`<div class="kv"><span class="mute">${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+  const rows=[]; const lh=lineHref();
+  if(C.phone) rows.push(["phone","โทร "+C.phone,"แตะเพื่อโทร",telHref()]);
+  if(lh) rows.push(["line","LINE "+(C.line||""),"เพิ่มเพื่อนแล้วทักได้เลย",lh]);
+  if(linkUrl(C.facebook)) rows.push(["fb","เพจเฟซบุ๊ก","ดูผลงานและรีวิว",C.facebook]);
+  if(linkUrl(C.tiktok)) rows.push(["video","TikTok","คลิปหน้างานจริง",C.tiktok]);
+  if(linkUrl(C.youtube)) rows.push(["play","YouTube","ช่องวิดีโอของเรา",C.youtube]);
+  if(linkUrl(C.map)) rows.push(["pin","แผนที่","เปิดใน Google Maps",C.map]);
+  if(C.email) rows.push(["mail",C.email,"อีเมล","mailto:"+C.email]);
+  S.links.forEach(l=>{ if(linkUrl(l.url)) rows.push(["link",l.t||l.url,l.d||l.url,l.url]) });
+  $("#chan").innerHTML=rows.map(([i,t,d,h])=>`<a class="li" href="${esc(h)}" ${/^https/.test(h)?'target="_blank" rel="noopener"':""}><span class="jic">${ic(i)}</span><span class="mid"><b>${esc(t)}</b><p>${esc(d)}</p></span>${ic("right").replace('class="ic"','class="ic chev"')}</a>`).join("")||`<div class="empty">ยังไม่มีช่องทางติดต่อ</div>`;
+  $("#qJob").innerHTML=[...S.services.map(s=>s.t),"อื่นๆ"].map(t=>`<option>${esc(t)}</option>`).join("");
+  $("#faq").innerHTML=S.faq.map(f=>`<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")||`<div class="empty">ยังไม่มีคำถาม</div>` }
+
+/* ---------- navigation ---------- */
+let page="home";
+function go(p){ if(p==="quote"){go("me");setTimeout(()=>$("#qform").scrollIntoView({behavior:"smooth",block:"start"}),60);return}
+  page=p; $$(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p)); $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  if(p==="chat"){openChat()} else window.scrollTo({top:0});
+  try{history.replaceState(null,"",p==="home"?location.pathname+location.search:"#"+p)}catch(e){} }
+
+/* ---------- modals ---------- */
+function openM(n,html){ $("#s"+n).innerHTML=html; $("#m"+n).classList.add("on"); document.body.style.overflow="hidden" }
+function closeM(n){ $("#m"+n).classList.remove("on"); if(!$$(".modal.on").length)document.body.style.overflow="" }
+$$(".modal").forEach((m,i)=>m.addEventListener("click",e=>{ if(e.target===m||e.target.closest("[data-close]")) closeM(i+1) }));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){const o=$$(".modal.on").pop(); if(o) closeM(+o.id.slice(1))} });
+const head=(t,extra="")=>`<div class="sh"><h2>${esc(t)}</h2>${extra}<button class="x" data-close aria-label="ปิด">${ic("x")}</button></div>`;
+
+function showWork(i){ const w=S.works[i]; if(!w) return;
+  const media=[...(w.imgs||[]).map(safeUrl).filter(Boolean).map(u=>mediaHTML(u,{alt:w.t})),...(w.video?[mediaHTML(w.video,{embed:1,video:isVid(w.video)})]:[])];
+  if(!media.length) media.push(houseSVG(i));
+  openM(1,head(w.t)+`<div class="gal" id="gal">${media.map(m=>`<div>${m}</div>`).join("")}</div>
+   ${media.length>1?`<div class="galnav"><button class="btn sm soft" data-gal="-1">${ic("left")}</button><span class="xs mute">${media.length} รายการ เลื่อนดูได้</span><button class="btn sm soft" data-gal="1">${ic("right")}</button></div>`:""}
+   <div class="card" style="margin-top:12px">${[["ประเภท",w.cat],["พื้นที่ใช้สอย",w.area&&w.area+" ตร.ม."],["ห้องนอน",w.beds],["ห้องน้ำ",w.baths],["ราคา",w.price]].filter(x=>x[1]).map(([k,v])=>`<div class="kv"><span class="mute">${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+   ${w.d?`<p style="margin-top:12px;white-space:pre-line">${esc(w.d)}</p>`:""}${w.sample?`<p class="samp">ข้อมูลตัวอย่าง เจ้าของจะเปลี่ยนเป็นงานจริง</p>`:""}
+   <div class="row2" style="margin-top:14px"><button class="btn" data-askwork="${i}">${ic("chat")}ถามเรื่องแบบนี้</button><a class="btn soft" href="${esc(telHref())}">${ic("phone")}โทร</a></div>`) }
+function showSvc(i){ const s=S.services[i]; if(!s) return; askChat(`สนใจงาน "${s.t}" ครับ อยากทราบรายละเอียดและราคา`) }
+
+/* ---------- storage: cloud (Claude db) or this device ---------- */
+let DB=null,USER=null,ASSETS=null,SAMPLE=null,MYID=null,CAN_EDIT=false;
+async function loadCloud(){ if(!ART) return;
+  try{ USER=await window.claude.use("user") }catch(e){}
+  try{ DB=await window.claude.use("db") }catch(e){}
+  try{ SAMPLE=await window.claude.use("sample") }catch(e){}
+  try{ ASSETS=await window.claude.use("assets") }catch(e){}
+  try{ if(USER){ CAN_EDIT=!!((await USER.isOwner())||(await USER.canEdit())); MYID=String(await USER.id()||"")||null } }catch(e){}
+  if(DB){ try{ const s=await withTO(DB.doc("site/main").get(),10000); if(s.exists){ const d=s.data(); if(d&&d.data){ S=merge(DEF,d.data); ls.set("site",S); render() } } }catch(e){} }
+  if(CAN_EDIT&&ls.get("dev")) setDev(true);
+  updateNote(); if(DB&&MYID) listenMine(); if(devOn) listenInbox() }
+let saving=null;
+async function saveSite(msg="บันทึกแล้ว"){ ls.set("site",S); render();
+  if(DB&&CAN_EDIT){ try{ await withTO(DB.doc("site/main").set({data:S,at:Date.now()}),15000); toast(msg+" · ลูกค้าเห็นทันที") }catch(e){ toast("บันทึกในเครื่องแล้ว แต่ขึ้นเว็บไม่สำเร็จ ลองอีกครั้ง") } }
+  else toast(msg+(ART?"":" (ในเครื่องนี้ กด 'สร้างไฟล์เว็บ' เพื่ออัปขึ้นโฮสต์)")) }
+
+/* ---------- upload ---------- */
+function pickFile(accept){ return new Promise(res=>{ const f=$("#file"); f.value=""; f.accept=accept; f.onchange=()=>res(f.files[0]||null); f.click() }) }
+async function uploadFile(file){ if(!file) return "";
+  if(ASSETS){ toast("กำลังอัปโหลด…"); const r=await ASSETS.upload(file); return r.url||("/_blob/"+r.id) }
+  if(/^image\//.test(file.type)) return await shrink(file);
+  if(/^video\//.test(file.type)){ if(file.size>8e6) throw new Error("ไฟล์วิดีโอใหญ่เกิน ให้อัปขึ้น YouTube/TikTok แล้ววางลิงก์แทน"); return await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(file)}) }
+  throw new Error("ไฟล์ชนิดนี้ใช้ไม่ได้") }
+function shrink(file,max=1400){ return new Promise((res,rej)=>{ const img=new Image(),u=URL.createObjectURL(file); img.onload=()=>{ const k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg",.82)) }; img.onerror=rej; img.src=u }) }
+
+/* ---------- developer mode ---------- */
+let devOn=false;
+function setDev(on){ devOn=on; document.body.classList.toggle("dev",on); ls.set("dev",on); $("#devWhere").textContent=ART?(DB&&CAN_EDIT?"บันทึกขึ้นเว็บทันที":"ดูอย่างเดียว"):"แก้ในเครื่องนี้"; render(); if(on&&DB) listenInbox() }
+$("#devEnter").onclick=()=>{ if(devOn){openDev();return}
+  if(ART&&CAN_EDIT){setDev(true);openDev();return}
+  openM(2,head("โหมดผู้พัฒนา")+`<p class="sm mute">${ART?"ต้องเปิดจากบัญชีเจ้าของเว็บ ถ้าคุณเป็นลูกค้า กดปิดแล้วใช้งานต่อได้เลย":"ใส่รหัสผู้พัฒนา (ตั้งได้ในหน้าแก้ไข)"}</p>
+   ${ART?"":`<input class="in" id="pin" type="password" inputmode="numeric" style="margin-top:12px" placeholder="รหัส"><p class="err" id="pinErr"></p><button class="btn w" id="pinGo">เข้าโหมดผู้พัฒนา</button>`}`);
+  const g=$("#pinGo"); if(g){ const tryPin=()=>{ if($("#pin").value===String(S.dev.pin)){closeM(2);setDev(true);openDev()} else $("#pinErr").textContent="รหัสไม่ถูกต้อง" }; g.onclick=tryPin; $("#pin").onkeydown=e=>{if(e.key==="Enter")tryPin()}; $("#pin").focus() } };
+$("#dbOff").onclick=()=>{setDev(false);toast("ออกจากโหมดผู้พัฒนาแล้ว")};
+$("#dbEdit").onclick=()=>openDev(); $("#dbInbox").onclick=()=>openInbox();
+let taps=0,tapT; $("#logo").onclick=()=>{ taps++; clearTimeout(tapT); tapT=setTimeout(()=>taps=0,1500); if(taps>=5){taps=0;$("#devEnter").click()} };
+
+/* schema for every editable part */
+const F={
+ brand:[["name","ชื่อร้าน"],["short","ตัวย่อบนโลโก้ (ถ้าไม่มีรูป)"],["tagline","คำโปรยใต้ชื่อ"],["logo","โลโก้","img"],["color","สีหลักของแบรนด์","color"],["badge","ป้ายเล็กบนปก"],["title","หัวข้อใหญ่บนปก","area"],["sub","คำอธิบายใต้หัวข้อ","area"],["cover","รูปหน้าปก","img"],["coverVideo","วิดีโอหน้าปก (MP4 เล่นวนเงียบ)","vid"],["about","เกี่ยวกับเรา","area"],["area","พื้นที่ให้บริการ"],["hours","เวลาทำการ"],["address","ที่อยู่"],["warranty","การรับประกัน"]],
+ contact:[["phone","เบอร์โทร"],["line","LINE ID"],["lineUrl","ลิงก์ LINE (ถ้ามี เช่น lin.ee/…)","url"],["facebook","ลิงก์เพจเฟซบุ๊ก","url"],["tiktok","ลิงก์ TikTok","url"],["youtube","ลิงก์ YouTube","url"],["map","ลิงก์ Google Maps","url"],["email","อีเมล"]],
+ perks:{label:"จุดเด่นใต้ปก",f:[["t","หัวข้อ"],["d","คำอธิบายสั้น"]]},
+ services:{label:"บริการ",f:[["t","ชื่อบริการ"],["d","คำอธิบาย","area"],["ic","ไอคอน","icon"],["img","รูป (แทนไอคอน)","img"]]},
+ works:{label:"ผลงาน / แบบบ้าน",f:[["t","ชื่องาน"],["cat","หมวด (เช่น บ้านชั้นเดียว, ต่อเติม)"],["price","ราคา (ข้อความ)"],["area","พื้นที่ ตร.ม."],["beds","ห้องนอน"],["baths","ห้องน้ำ"],["d","รายละเอียด","area"],["imgs","รูปภาพ (หลายรูป)","imgs"],["video","วิดีโอ (อัปโหลด หรือลิงก์ YouTube/TikTok)","vid"],["sample","แสดงป้าย 'ตัวอย่าง'","bool"]]},
+ videos:{label:"วิดีโอและเรื่องน่ารู้",f:[["t","หัวข้อ"],["d","คำอธิบาย","area"],["url","วิดีโอหรือรูป (อัปโหลด หรือลิงก์)","vid"]]},
+ steps:{label:"ขั้นตอนการทำงาน",f:[["t","ขั้นตอน"],["d","รายละเอียด","area"]]},
+ reviews:{label:"รีวิวลูกค้า (ใส่เฉพาะของจริง)",f:[["n","ชื่อลูกค้า"],["s","ดาว 1-5","num"],["t","ข้อความรีวิว","area"],["img","รูปลูกค้า","img"],["photo","รูปงาน","img"]]},
+ pay:{label:"งวดงาน",f:[["t","ชื่องวด"],["p","เปอร์เซ็นต์","num"],["d","งานในงวดนี้","area"]]},
+ rates:{label:"ราคาประเมินต่อ ตร.ม.",f:[["t","ประเภทงาน"],["min","ราคาต่ำสุด บาท/ตร.ม.","num"],["max","ราคาสูงสุด บาท/ตร.ม.","num"]],extra:"rateNote"},
+ faq:{label:"คำถามที่พบบ่อย",f:[["q","คำถาม"],["a","คำตอบ","area"]]},
+ links:{label:"ลิงก์เพิ่มเติม",f:[["t","ชื่อปุ่ม"],["d","คำอธิบาย"],["url","ลิงก์ (https://…)","url"]]},
+ kb:{label:"ความรู้ของ AI",f:[["q","หัวข้อ / คำถาม"],["k","คำสำคัญ คั่นด้วย , (ใช้ตอนไม่มี AI)"],["a","คำตอบที่ถูกต้อง","area"]]},
+ ai:[["on","เปิดให้ AI ตอบอัตโนมัติ","bool"],["name","ชื่อผู้ช่วย AI"],["avatar","รูปผู้ช่วย","img"],["greet","ข้อความทักทาย","area"],["persona","บุคลิกและวิธีตอบ (คำสั่งถึง AI)","area"],["handoff","ข้อความเมื่อ AI ไม่แน่ใจ / ส่งต่อทีมงาน","area"],["chips","ปุ่มคำถามด่วน (บรรทัดละ 1 ข้อ)","lines"]],
+ dev:[["pin","รหัสเข้าโหมดผู้พัฒนา (ใช้ตอนขึ้นเว็บเอง)"]]};
+
+function openDev(){ const n=(k)=>(k==="kb"?S.ai.kb:S[k]||[]).length;
+  const item=(k,icn,t,p)=>`<button class="li" data-ed="${k}"><span class="jic">${ic(icn)}</span><span class="mid"><b>${t}</b><p>${p}</p></span>${ic("right").replace('class="ic"','class="ic chev"')}</button>`;
+  openM(1,head("แก้ไขเว็บทั้งหมด")+`<p class="sm mute">${ART?(DB&&CAN_EDIT?"บันทึกแล้วลูกค้าเห็นทันที":"บัญชีนี้แก้เว็บจริงไม่ได้"):"แก้ในเครื่องนี้ แล้วกด “สร้างไฟล์เว็บ” เพื่อเอาไปอัปขึ้นโฮสต์"}</p>
+   <h3 style="margin:16px 0 8px">AI ตอบแชทอัตโนมัติ</h3><div class="list">${item("ai","brain","ตั้งค่า AI","ชื่อ บุคลิก คำทักทาย ปุ่มคำถาม")}${item("kb","doc","ป้อนความรู้ให้ AI",n("kb")+" เรื่อง · AI ตอบจากข้อมูลนี้")}<button class="li" id="dvInbox"><span class="jic">${ic("chat")}</span><span class="mid"><b>กล่องแชทลูกค้า</b><p>อ่าน ตอบเอง สอน AI จากบทสนทนา</p></span>${ic("right").replace('class="ic"','class="ic chev"')}</button>${item("aitest","send","ทดสอบถาม AI","ลองถามแบบลูกค้า")}</div>
+   <h3 style="margin:16px 0 8px">หน้าเว็บ</h3><div class="list">${item("brand","house","แบรนด์ ปก สี โลโก้","ชื่อ หัวข้อ รูป/วิดีโอปก เกี่ยวกับเรา")}${item("contact","phone","ช่องทางติดต่อ","เบอร์ LINE เพจ TikTok แผนที่")}${item("links","link","ลิงก์เพิ่มเติม",n("links")+" ลิงก์")}${item("perks","shield","จุดเด่น",n("perks")+" ข้อ")}${item("services","hammer","บริการ",n("services")+" รายการ")}${item("works","grid","ผลงาน / แบบบ้าน",n("works")+" รายการ · รูปหลายรูป + วิดีโอ")}${item("videos","video","วิดีโอและเรื่องน่ารู้",n("videos")+" รายการ")}${item("steps","ruler","ขั้นตอนการทำงาน",n("steps")+" ขั้น")}${item("reviews","user","รีวิวลูกค้า",n("reviews")+" รีวิว")}${item("rates","calc","ราคาประเมินต่อ ตร.ม.",n("rates")+" ประเภท")}${item("pay","doc","งวดงาน",n("pay")+" งวด")}${item("faq","chat","คำถามที่พบบ่อย",n("faq")+" ข้อ")}</div>
+   <h3 style="margin:16px 0 8px">ข้อมูลเว็บ</h3><div class="list">${item("dev","gear","รหัสผู้พัฒนา","ใช้ตอนเปิดเว็บนอก Claude")}<button class="li" id="dvExport"><span class="jic">${ic("doc")}</span><span class="mid"><b>สำรองข้อมูล (คัดลอก)</b><p>คัดลอกข้อมูลทั้งหมดเป็นข้อความเก็บไว้</p></span></button><button class="li" id="dvImport"><span class="jic">${ic("doc")}</span><span class="mid"><b>กู้คืนจากข้อมูลสำรอง</b><p>วางข้อความที่สำรองไว้</p></span></button>${ART?"":`<button class="li" id="dvBuild"><span class="jic">${ic("send")}</span><span class="mid"><b>สร้างไฟล์เว็บ (index.html)</b><p>ไฟล์เดียวมีข้อมูลทั้งหมด อัปทับไฟล์เดิมบนโฮสต์</p></span></button>`}<button class="li" id="dvReset" style="color:var(--bad)"><span class="jic">${ic("x")}</span><span class="mid"><b>คืนค่าเริ่มต้นทั้งหมด</b><p>ลบทุกอย่างที่แก้ไว้</p></span></button></div>`);
+  $("#dvInbox").onclick=openInbox;
+  $("#dvExport").onclick=()=>{ const t=JSON.stringify(S); copy(t,"คัดลอกข้อมูลแล้ว เก็บไว้ในโน้ตหรือไลน์ตัวเอง") };
+  $("#dvImport").onclick=()=>{ openM(2,head("กู้คืนข้อมูล")+`<textarea class="in" id="impT" placeholder="วางข้อมูลที่สำรองไว้"></textarea><p class="err" id="impE"></p><button class="btn w" id="impGo">กู้คืน</button>`);
+    $("#impGo").onclick=()=>{ try{ S=merge(DEF,JSON.parse($("#impT").value)); closeM(2); saveSite("กู้คืนแล้ว"); openDev() }catch(e){ $("#impE").textContent="ข้อมูลไม่ถูกต้อง" } } };
+  const b=$("#dvBuild"); if(b) b.onclick=buildFile;
+  $("#dvReset").onclick=()=>confirmBox("คืนค่าเริ่มต้นทั้งหมด?","รูป วิดีโอ และข้อความที่แก้ไว้จะหายทั้งหมด",()=>{ S=clone(DEF); saveSite("คืนค่าแล้ว"); openDev() }) }
+function confirmBox(t,d,ok){ openM(3,head(t)+`<p class="mute">${esc(d)}</p><div class="row2" style="margin-top:16px"><button class="btn soft" data-close>ยกเลิก</button><button class="btn red" id="cfOk">ยืนยัน</button></div>`); $("#cfOk").onclick=()=>{closeM(3);ok()} }
+async function copy(t,msg){ try{ await navigator.clipboard.writeText(t); toast(msg) }catch(e){ openM(3,head("คัดลอกข้อความ")+`<textarea class="in" readonly style="min-height:200px">${esc(t)}</textarea><p class="xs mute">กดค้างที่ข้อความ แล้วเลือกคัดลอก</p>`); $("#s3 textarea").select() } }
+function buildFile(){ const d=document.documentElement.cloneNode(true);
+  d.querySelectorAll(".sheet").forEach(x=>x.innerHTML=""); d.querySelectorAll(".modal").forEach(x=>x.classList.remove("on"));
+  const bd=d.querySelector("body"); bd.removeAttribute("class"); bd.removeAttribute("style"); d.removeAttribute("data-theme");
+  d.querySelector("#seed").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+d.outerHTML],{type:"text/html"})); a.download="index.html"; document.body.appendChild(a); a.click(); a.remove(); toast("สร้างไฟล์แล้ว อัปไฟล์นี้ขึ้นโฮสต์ทับไฟล์เดิม") }
+
+/* generic form */
+function fieldHTML([k,label,type],v){ const id="f_"+k;
+  if(type==="area") return `<div class="fld"><label for="${id}">${label}</label><textarea class="in" id="${id}">${esc(v)}</textarea></div>`;
+  if(type==="lines") return `<div class="fld"><label for="${id}">${label}</label><textarea class="in" id="${id}">${esc((v||[]).join("\n"))}</textarea></div>`;
+  if(type==="num") return `<div class="fld"><label for="${id}">${label}</label><input class="in" id="${id}" type="number" inputmode="decimal" value="${esc(v)}"></div>`;
+  if(type==="color") return `<div class="fld"><label for="${id}">${label}</label><div class="med"><input type="color" id="${id}" value="${esc(v||"#e2560d")}" style="width:60px;height:44px;border:0;background:none;padding:0">${["#e2560d","#d97706","#0e7490","#1d4ed8","#15803d","#b91c1c","#16191c"].map(c=>`<button type="button" class="thumb" style="width:34px;height:34px;border-radius:50%;background:${c}" data-col="${c}" aria-label="${c}"></button>`).join("")}</div></div>`;
+  if(type==="bool") return `<div class="fld"><label class="swt"><input type="checkbox" id="${id}" ${v?"checked":""}>${label}</label></div>`;
+  if(type==="icon") return `<div class="fld"><label>${label}</label><div class="icpick" id="${id}" data-v="${esc(v||"house")}">${ICONS.map(n=>`<button type="button" data-icn="${n}" class="${n===v?"on":""}" aria-label="${n}">${ic(n)}</button>`).join("")}</div></div>`;
+  if(type==="img"||type==="vid"||type==="imgs") return `<div class="fld"><label>${label}</label><div class="med" id="${id}" data-type="${type}"></div><div class="urlrow"><input class="in" placeholder="หรือวางลิงก์ https://…" data-urlfor="${k}"><button type="button" class="btn sm soft" data-addurl="${k}">ใส่</button></div><button type="button" class="btn sm line" style="margin-top:6px" data-up="${k}">${ic("plus")}อัปโหลด${type==="vid"?"วิดีโอ/รูป":"รูป"}จากเครื่อง</button>${!ART&&type!=="img"?`<p class="hint">วิดีโอใหญ่: อัปขึ้น YouTube หรือ TikTok แล้ววางลิงก์</p>`:""}${ART?`<p class="hint">บนหน้านี้รูปจากลิงก์เว็บอื่นอาจไม่แสดง ให้อัปโหลดจากเครื่องแทน ลิงก์ YouTube/TikTok แสดงเป็นปุ่มเปิดดู</p>`:""}</div>`;
+  return `<div class="fld"><label for="${id}">${label}</label><input class="in" id="${id}" value="${esc(v)}" ${type==="url"?'inputmode="url" placeholder="https://…"':""}></div>` }
+function form(n,title,fields,obj,onSave,onDel){ const tmp=clone(obj);
+  openM(n,head(title)+fields.map(f=>fieldHTML(f,tmp[f[0]])).join("")+`<p class="err" id="fErr${n}"></p><button class="btn w" id="fSave${n}" style="margin-top:10px">บันทึก</button>${onDel?`<button class="btn w red" id="fDel${n}" style="margin-top:8px">ลบรายการนี้</button>`:""}`);
+  const box=$("#s"+n);
+  const drawMed=k=>{ const el=box.querySelector("#f_"+k); if(!el) return; const t=el.dataset.type, arr=t==="imgs"?(tmp[k]||[]):(tmp[k]?[tmp[k]]:[]);
+    el.innerHTML=arr.map((u,i)=>`<div class="thumb">${/youtu|tiktok|facebook|instagram|vimeo/i.test(u)?"ลิงก์วิดีโอ":(isVid(u)?`<video src="${esc(safeUrl(u)||linkUrl(u))}" muted></video>`:`<img src="${esc(safeUrl(u)||linkUrl(u))}" alt="">`)}<button type="button" data-rm="${k}" data-i="${i}" aria-label="ลบ">✕</button>${t==="imgs"&&i?`<button type="button" class="mv" data-mv="${k}" data-i="${i}" aria-label="ย้ายขึ้นก่อน">◀</button>`:""}</div>`).join("")||`<div class="thumb">ยังไม่มี</div>` };
+  fields.filter(f=>["img","vid","imgs"].includes(f[2])).forEach(f=>drawMed(f[0]));
+  const put=(k,u)=>{ const f=fields.find(x=>x[0]===k); if(f[2]==="imgs") tmp[k]=[...(tmp[k]||[]),u]; else tmp[k]=u; drawMed(k) };
+  box.onclick=async e=>{ const t=e.target.closest("button"); if(!t) return;
+    if(t.dataset.icn){ const p=t.parentElement; p.dataset.v=t.dataset.icn; p.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t)) }
+    if(t.dataset.col){ box.querySelector("#f_color").value=t.dataset.col }
+    if(t.dataset.rm){ const k=t.dataset.rm; if(Array.isArray(tmp[k])) tmp[k].splice(+t.dataset.i,1); else tmp[k]=""; drawMed(k) }
+    if(t.dataset.mv){ const k=t.dataset.mv,i=+t.dataset.i,a=tmp[k]; [a[i-1],a[i]]=[a[i],a[i-1]]; drawMed(k) }
+    if(t.dataset.addurl){ const k=t.dataset.addurl, inp=box.querySelector(`[data-urlfor="${k}"]`), u=inp.value.trim(); if(!/^https:\/\//i.test(u)){toast("ลิงก์ต้องขึ้นต้นด้วย https://");return} put(k,u); inp.value="" }
+    if(t.dataset.up){ const k=t.dataset.up, f=fields.find(x=>x[0]===k); const file=await pickFile(f[2]==="vid"?"video/*,image/*":"image/*"); if(!file) return;
+      try{ t.disabled=true; put(k,await uploadFile(file)); toast("เพิ่มแล้ว") }catch(err){ toast(err.message||"อัปโหลดไม่สำเร็จ") } finally{ t.disabled=false } } };
+  $("#fSave"+n).onclick=()=>{ fields.forEach(([k,,type])=>{ const el=box.querySelector("#f_"+k); if(!el) return;
+      if(type==="bool") tmp[k]=el.checked; else if(type==="num") tmp[k]=el.value===""?"":+el.value; else if(type==="lines") tmp[k]=el.value.split("\n").map(s=>s.trim()).filter(Boolean);
+      else if(type==="icon") tmp[k]=el.dataset.v; else if(!["img","vid","imgs"].includes(type)) tmp[k]=el.value.trim() });
+    closeM(n); onSave(tmp) };
+  if(onDel) $("#fDel"+n).onclick=()=>confirmBox("ลบรายการนี้?","ลบแล้วกู้คืนไม่ได้",()=>{closeM(n);onDel()}) }
+function listEd(key){ const sc=F[key], arr=key==="kb"?S.ai.kb:S[key];
+  const sub=it=>it.d||it.a||it.cat||it.url||(it.min?`${fmt(it.min)}–${fmt(it.max)} บาท/ตร.ม.`:"")||(it.p!==undefined?it.p+"%":"");
+  openM(1,head(sc.label)+(key==="kb"?`<p class="sm mute">AI จะตอบลูกค้าจากความรู้ตรงนี้ บวกข้อมูลทั้งหน้าเว็บ (บริการ ราคา งวดงาน คำถามที่พบบ่อย ช่องทางติดต่อ) ยิ่งป้อนละเอียด ยิ่งตอบตรง</p>`:"")+
+   `<div class="list" style="margin-top:10px">${arr.map((it,i)=>`<div class="erow"><div class="ord"><button data-up2="${i}" ${i?"":"disabled"} aria-label="เลื่อนขึ้น">▲</button><button data-dn="${i}" ${i<arr.length-1?"":"disabled"} aria-label="เลื่อนลง">▼</button></div><div class="mid"><b>${esc(it.t||it.q||it.n||"(ไม่มีชื่อ)")}</b><p>${esc(sub(it))}</p></div><button class="btn sm soft" data-edit="${i}">${ic("edit")}แก้</button></div>`).join("")||`<div class="empty" style="border:0">ยังไม่มีรายการ</div>`}</div>
+   <button class="btn w" id="leAdd" style="margin-top:12px">${ic("plus")}เพิ่มรายการ</button>${sc.extra?`<div class="fld"><label>หมายเหตุใต้ผลประเมิน</label><textarea class="in" id="leExtra">${esc(S[sc.extra])}</textarea><button class="btn sm soft" id="leExtraSave" style="margin-top:6px">บันทึกหมายเหตุ</button></div>`:""}`);
+  const re=()=>{saveSite();listEd(key)};
+  $("#s1").onclick=e=>{ const t=e.target.closest("button"); if(!t) return;
+    if(t.dataset.up2){ const i=+t.dataset.up2; [arr[i-1],arr[i]]=[arr[i],arr[i-1]]; re() }
+    if(t.dataset.dn){ const i=+t.dataset.dn; [arr[i+1],arr[i]]=[arr[i],arr[i+1]]; re() }
+    if(t.dataset.edit){ const i=+t.dataset.edit; form(2,"แก้ไข",sc.f,arr[i],v=>{arr[i]=v;re()},()=>{arr.splice(i,1);re()}) } };
+  $("#leAdd").onclick=()=>{ const blank={}; sc.f.forEach(([k,,t])=>blank[k]=t==="imgs"?[]:t==="bool"?false:""); form(2,"เพิ่มรายการ",sc.f,blank,v=>{arr.push(v);re()}) };
+  const xs=$("#leExtraSave"); if(xs) xs.onclick=()=>{ S[sc.extra]=$("#leExtra").value.trim(); saveSite() } }
+function edit(key){ if(!devOn) return;
+  if(key==="aitest") return aiTest();
+  if(F[key]&&F[key].label) return listEd(key);
+  const tgt=key==="brand"?S.brand:key==="contact"?S.contact:key==="ai"?S.ai:S.dev;
+  form(1,{brand:"แบรนด์ ปก สี โลโก้",contact:"ช่องทางติดต่อ",ai:"ตั้งค่า AI",dev:"รหัสผู้พัฒนา"}[key],F[key],tgt,v=>{ Object.assign(tgt,v); saveSite() }) }
+function aiTest(){ openM(1,head("ทดสอบถาม AI")+`<p class="sm mute">ลองพิมพ์แบบลูกค้า ดูว่า AI ตอบยังไง (ไม่บันทึกเป็นแชท)</p><textarea class="in" id="atQ" style="margin-top:10px">สร้างบ้าน 2 ชั้น 150 ตารางเมตร ประมาณเท่าไรครับ</textarea><button class="btn w" id="atGo" style="margin-top:8px">ถาม</button><div class="card" id="atA" style="margin-top:12px;white-space:pre-wrap">-</div>`);
+  $("#atGo").onclick=async()=>{ const q=$("#atQ").value.trim(); if(!q) return; $("#atA").textContent="กำลังคิด…"; const r=await aiAnswer([{r:"u",t:q}],t=>$("#atA").textContent=t); $("#atA").textContent=r.text+"\n\n— "+(r.how==="ai"?"ตอบโดย AI":"ตอบจากคำสำคัญในความรู้ (ไม่มี AI ในหน้านี้)") } }
+
+/* ---------- AI answering ---------- */
+function knowledge(){ const B=S.brand,C=S.contact;
+  return [`ร้าน: ${B.name} — ${B.tagline}`,`เกี่ยวกับ: ${B.about}`,`พื้นที่ให้บริการ: ${B.area}`,`เวลาทำการ: ${B.hours}`,B.address&&`ที่อยู่: ${B.address}`,`รับประกัน: ${B.warranty}`,
+   `ติดต่อ: โทร ${C.phone}`+(C.line?` · LINE ${C.line}`:"")+(C.facebook?` · เพจ ${C.facebook}`:""),
+   "จุดเด่น: "+S.perks.map(p=>p.t+" ("+p.d+")").join(", "),
+   "บริการ: "+S.services.map(s=>s.t+" — "+s.d).join(" | "),
+   "ผลงาน/แบบบ้าน: "+S.works.map(w=>`${w.t} [${w.cat}] ${w.area?w.area+" ตร.ม.":""} ${w.price||""}${w.sample?" (ตัวอย่าง)":""}`).join(" | "),
+   "ราคาประเมินคร่าวๆ ต่อ ตร.ม. (ระดับมาตรฐาน): "+S.rates.map(r=>`${r.t} ${fmt(r.min)}–${fmt(r.max)} บาท`).join(" | ")+` · ระดับประหยัด x${TIER[0]} พรีเมียม x${TIER[2]} · หมายเหตุ: ${S.rateNote}`,
+   "งวดงาน: "+S.pay.map(p=>`${p.t} ${p.p}% (${p.d})`).join(" | "),
+   "ขั้นตอน: "+S.steps.map((s,i)=>`${i+1}.${s.t}`).join(" "),
+   "คำถามที่พบบ่อย:\n"+S.faq.map(f=>`ถาม: ${f.q}\nตอบ: ${f.a}`).join("\n"),
+   "ความรู้ที่เจ้าของป้อนไว้ (สำคัญที่สุด):\n"+S.ai.kb.map(k=>`- ${k.q}: ${k.a}`).join("\n")].filter(Boolean).join("\n") }
+function keywordAnswer(q){ q=q.toLowerCase(); let best=null,bs=0;
+  const pool=[...S.ai.kb.map(k=>({keys:(k.k||"").split(/[,，]/).concat(k.q),a:k.a})),...S.faq.map(f=>({keys:[f.q,...f.q.split(/\s+/)],a:f.a}))];
+  for(const p of pool){ let s=0; for(let k of p.keys){ k=String(k||"").trim().toLowerCase(); if(k.length>=2&&q.includes(k)) s+=k.length>4?2:1 } if(s>bs){bs=s;best=p} }
+  return best?best.a:"" }
+async function aiAnswer(hist,onText){ const last=hist.filter(m=>m.r==="u").pop()?.t||"";
+  if(SAMPLE&&S.ai.on){ const convo=hist.slice(-14).map(m=>(m.r==="u"?"ลูกค้า: ":m.r==="d"?"ทีมงาน: ":"ผู้ช่วย: ")+m.t).join("\n");
+    const prompt=`คุณคือ "${S.ai.name}" ผู้ช่วยตอบแชทลูกค้าของ ${S.brand.name} ซึ่งเป็นผู้รับเหมาก่อสร้าง
+บุคลิกและวิธีตอบที่เจ้าของกำหนด: ${S.ai.persona}
+กฎ:
+- ตอบเป็นภาษาไทย สั้น กระชับ ไม่เกิน 6 บรรทัด ไม่ใช้ markdown
+- ใช้เฉพาะข้อมูลด้านล่าง ห้ามแต่งราคา ระยะเวลา โปรโมชัน หรือสัญญาที่ไม่มีในข้อมูล
+- ถ้าถามราคา ให้ช่วงราคาคร่าวๆ จากราคาต่อ ตร.ม. พร้อมบอกว่าราคาจริงต้องดูหน้างาน
+- ถ้าไม่มีข้อมูล หรือเรื่องต้องให้คนตัดสินใจ ให้ตอบประมาณนี้: ${S.ai.handoff}
+- ชวนให้ลูกค้าบอกจังหวัด ขนาดพื้นที่ และเบอร์โทร เมื่อเหมาะสม
+
+ข้อมูลร้าน:
+${knowledge()}
+
+บทสนทนา:
+${convo}
+
+เขียนเฉพาะคำตอบถัดไปของผู้ช่วยถึงลูกค้า`;
+    try{ const r=await SAMPLE(prompt,{cache:false,onText:o=>onText&&onText(o.text)}); const t=(r.text||"").trim(); if(t) return {text:t,how:"ai"} }
+    catch(e){ if(e&&e.code==="not_granted") SAMPLE=null }
+  }
+  const k=keywordAnswer(last); return {text:k||S.ai.handoff,how:"kw"} }
+
+/* ---------- customer chat ---------- */
+let chat=ls.get("chat")||{id:uid(),msgs:[],name:"",tel:""}, busy=false;
+function renderChatHead(){ const a=safeUrl(S.ai.avatar); $("#aiAv").innerHTML=a?`<img src="${esc(a)}" alt="">`:esc(S.ai.name.slice(0,2)); $("#aiName").textContent=S.ai.name+" · "+S.brand.name;
+  $("#aiState").textContent=S.ai.on?"ผู้ช่วย AI ตอบทันที 24 ชม.":"ทีมงานจะตอบกลับโดยเร็ว";
+  $("#cchips").innerHTML=(S.ai.chips||[]).map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("") }
+function updateNote(){ $("#cnote").textContent=DB&&MYID?"ข้อความส่งถึงทีมงานด้วย ทีมงานอ่านและตอบต่อได้":`คุยกับผู้ช่วยได้เลย ถ้าต้องการให้ทีมงานติดต่อกลับ โทร ${S.contact.phone}` }
+function renderMsgs(typing){ const all=[{r:"a",t:S.ai.greet,id:"g"},...chat.msgs];
+  $("#msgs").innerHTML=all.map(m=>`<div class="m ${m.r}">${esc(m.t)}${m.r==="d"?"<small>ทีมงาน</small>":""}</div>`).join("")+(typing!==undefined?`<div class="m a ${typing?"":"typing"}">${esc(typing||"กำลังพิมพ์…")}</div>`:"");
+  const box=$("#msgs"); box.scrollTop=box.scrollHeight }
+function openChat(){ renderMsgs(); seenCount=chat.msgs.length; ls.set("seen",seenCount); $("#navDot").hidden=true; setTimeout(()=>$("#cmsg").focus({preventScroll:true}),50) }
+async function pushChat(){ ls.set("chat",chat); if(!(DB&&MYID)) return;
+  try{ const ref=DB.doc("chats/"+MYID); const s=await withTO(ref.get(),10000); const cur=s.exists?s.data():{};
+    const ids=new Set(chat.msgs.map(m=>m.id)); const merged=[...chat.msgs,...((cur.msgs||[]).filter(m=>!ids.has(m.id)))].sort((a,b)=>a.at-b.at).slice(-200);
+    chat.msgs=merged; await withTO(ref.set({msgs:merged,name:chat.name||cur.name||"",tel:chat.tel||cur.tel||"",aiOff:!!cur.aiOff,at:Date.now(),seenDev:cur.seenDev||0}),10000); ls.set("chat",chat) }catch(e){} }
+let aiOffHere=false;
+async function send(text){ text=String(text||"").trim(); if(!text||busy) return; $("#cmsg").value="";
+  const tel=text.match(/0\d[\d\s-]{7,11}\d/); if(tel&&!chat.tel) chat.tel=tel[0].replace(/\D/g,"");
+  chat.msgs.push({id:uid(),r:"u",t:text,at:Date.now()}); renderMsgs(); pushChat();
+  if(!S.ai.on||aiOffHere) return;
+  busy=true; renderMsgs("");
+  const r=await aiAnswer(chat.msgs,t=>renderMsgs(t)); busy=false;
+  chat.msgs.push({id:uid(),r:"a",t:r.text,at:Date.now()}); renderMsgs(); pushChat() }
+function askChat(t){ go("chat"); setTimeout(()=>send(t),120) }
+$("#cform").onsubmit=e=>{e.preventDefault();send($("#cmsg").value)};
+let seenCount=ls.get("seen")||0;
+function listenMine(){ const ref=DB.doc("chats/"+MYID);
+  const apply=s=>{ if(!s||!s.exists) return; const d=s.data()||{}; aiOffHere=!!d.aiOff; const ids=new Set(chat.msgs.map(m=>m.id)); const add=(d.msgs||[]).filter(m=>!ids.has(m.id)); if(!add.length) return;
+    chat.msgs=[...chat.msgs,...add].sort((a,b)=>a.at-b.at); ls.set("chat",chat);
+    if(page==="chat") openChat(); else if(add.some(m=>m.r==="d")){ $("#navDot").hidden=false; $("#navDot").textContent=add.length; toast("ทีมงานตอบแชทแล้ว") } };
+  try{ if(ref.onSnapshot) ref.onSnapshot(apply,()=>{}); else setInterval(()=>ref.get().then(apply).catch(()=>{}),15000) }catch(e){} }
+
+/* ---------- quote form ---------- */
+$("#qform").onsubmit=e=>{ e.preventDefault(); const n=$("#qName").value.trim(),t=$("#qTel").value.trim();
+  if(!n||!/\d{9,}/.test(t.replace(/\D/g,""))){ $("#qErr").textContent="ใส่ชื่อและเบอร์โทรให้ครบ"; return } $("#qErr").textContent="";
+  chat.name=n; chat.tel=t.replace(/\D/g,"");
+  const msg=`📋 ขอใบเสนอราคา\nชื่อ: ${n}\nโทร: ${t}\nงาน: ${$("#qJob").value}\nงบ: ${$("#qBud").value||"-"}\nที่ตั้ง: ${$("#qLoc").value||"-"}\nรายละเอียด: ${$("#qMore").value||"-"}`;
+  e.target.reset(); askChat(msg);
+  if(!(DB&&MYID)){ const lh=lineHref(); openM(2,head("ส่งให้ทีมงาน")+`<p class="mute">ส่งรายละเอียดนี้ทางไลน์ หรือโทรหาเราได้เลย</p><pre class="card" style="white-space:pre-wrap;font:inherit;margin-top:10px">${esc(msg)}</pre><div class="row2" style="margin-top:10px"><button class="btn soft" id="qCopy">คัดลอก</button>${lh?`<a class="btn" href="${esc(lh)}" target="_blank" rel="noopener">${ic("line")}เปิด LINE</a>`:`<a class="btn" href="${esc(telHref())}">โทร</a>`}</div>`); $("#qCopy").onclick=()=>copy(msg,"คัดลอกแล้ว วางในไลน์ได้เลย") } };
+
+/* ---------- developer inbox ---------- */
+let INBOX=[],inboxOn=false;
+function listenInbox(){ if(inboxOn||!DB||!CAN_EDIT) return; inboxOn=true; const col=DB.collection("chats");
+  const apply=q=>{ INBOX=(q.docs||[]).map(d=>({id:d.id,...(d.data()||{})})).sort((a,b)=>(b.at||0)-(a.at||0)); const un=INBOX.filter(c=>unreadOf(c)).length; $("#dbDot").hidden=!un; $("#dbDot").textContent=un; if($("#m1").classList.contains("on")&&$("#ibx")) openInbox(); if(cur&&$("#thr")) openThread(cur,true) };
+  try{ if(col.onSnapshot) col.onSnapshot(apply,()=>{}); else { const p=()=>col.get().then(apply).catch(()=>{}); p(); setInterval(p,15000) } }catch(e){} }
+const unreadOf=c=>(c.msgs||[]).filter(m=>m.r==="u"&&m.at>(c.seenDev||0)).length;
+function openInbox(){ if(!devOn) return;
+  if(!DB){ openM(1,head("กล่องแชทลูกค้า")+`<p class="mute">${ART?"บัญชีนี้ยังเข้าฐานข้อมูลไม่ได้":"กล่องแชทใช้ได้เมื่อเปิดเว็บนี้บน Claude (เว็บที่ขึ้นโฮสต์เอง แชทจะเก็บในเครื่องลูกค้า และ AI ตอบจากคำสำคัญ)"}</p>`); return }
+  openM(1,head("กล่องแชทลูกค้า")+`<div class="list inbox" id="ibx">${INBOX.map(c=>{ const last=(c.msgs||[]).slice(-1)[0]||{}, un=unreadOf(c);
+    return `<button class="li" data-thr="${esc(c.id)}"><span class="jic">${ic("user")}</span><span class="mid"><b>${esc(c.name||"ลูกค้า")} ${c.tel?`· ${esc(c.tel)}`:""} ${c.aiOff?'<span class="xs mute">(ทีมงานตอบเอง)</span>':""}</b><p>${esc(last.t||"")}</p><p class="xs">${c.at?new Date(c.at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}):""}</p></span>${un?`<span class="unread">${un}</span>`:""}</button>` }).join("")||`<div class="empty" style="border:0">ยังไม่มีแชทจากลูกค้า</div>`}</div>`) }
+let cur=null;
+async function openThread(id,quiet){ const c=INBOX.find(x=>x.id===id); if(!c) return; cur=id;
+  openM(2,head(c.name||"ลูกค้า",c.tel?`<a class="iconb" href="tel:${esc(c.tel)}" aria-label="โทร">${ic("phone")}</a>`:"")+`<label class="swt" style="margin-bottom:8px"><input type="checkbox" id="thAi" ${c.aiOff?"checked":""}>หยุด AI ในแชทนี้ (ทีมงานตอบเอง)</label>
+   <div class="msgs" id="thr" style="max-height:52dvh;background:var(--card2);border-radius:16px;padding:10px">${(c.msgs||[]).map((m,i)=>`<div class="m ${m.r}">${esc(m.t)}${m.r==="u"?`<small><button class="link" style="padding:0;font-size:12px" data-teach="${i}">สอน AI จากคำถามนี้</button></small>`:m.r==="d"?"<small>ทีมงาน</small>":"<small>AI</small>"}</div>`).join("")}</div>
+   <form class="cin" id="thF"><input class="in" id="thM" placeholder="ตอบลูกค้าในนามทีมงาน…"><button class="btn" aria-label="ส่ง">${ic("send")}</button></form>`);
+  const t=$("#thr"); t.scrollTop=t.scrollHeight;
+  const write=async mut=>{ try{ const ref=DB.doc("chats/"+id), s=await withTO(ref.get(),10000), d=s.exists?s.data():{}; mut(d); await withTO(ref.set(d),10000) }catch(e){ toast("บันทึกไม่สำเร็จ") } };
+  if(!quiet&&unreadOf(c)) write(d=>{d.seenDev=Date.now()});
+  $("#thAi").onchange=e=>write(d=>{d.aiOff=e.target.checked});
+  $("#thF").onsubmit=ev=>{ ev.preventDefault(); const v=$("#thM").value.trim(); if(!v) return; $("#thM").value=""; write(d=>{ d.msgs=[...(d.msgs||[]),{id:uid(),r:"d",t:v,at:Date.now()}]; d.at=Date.now(); d.seenDev=Date.now() }) };
+  $("#thr").onclick=e=>{ const b=e.target.closest("[data-teach]"); if(!b) return; const i=+b.dataset.teach, m=c.msgs[i], next=(c.msgs||[]).slice(i+1).find(x=>x.r!=="u");
+    form(3,"สอน AI เรื่องนี้",F.kb.f,{q:m.t.slice(0,120),k:"",a:next?next.t:""},v=>{ S.ai.kb.push(v); saveSite("AI จำเรื่องนี้แล้ว") }) } }
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-go],[data-ed],[data-work],[data-svc],[data-askwork],[data-chip],[data-cat],[data-gal],[data-thr]"); if(!t) return;
+  if(t.dataset.go){ closeM(1); go(t.dataset.go) }
+  else if(t.dataset.ed){ edit(t.dataset.ed) }
+  else if(t.dataset.work){ showWork(+t.dataset.work) }
+  else if(t.dataset.svc){ showSvc(+t.dataset.svc) }
+  else if(t.dataset.askwork){ const w=S.works[+t.dataset.askwork]; closeM(1); askChat(`สนใจ "${w.t}" ครับ อยากทราบราคาและรายละเอียด`) }
+  else if(t.dataset.chip){ send(t.dataset.chip) }
+  else if(t.dataset.cat!==undefined){ wCat=t.dataset.cat; renderWorks() }
+  else if(t.dataset.gal){ const g=$("#gal"); g.scrollBy({left:+t.dataset.gal*g.clientWidth,behavior:"smooth"}) }
+  else if(t.dataset.thr){ openThread(t.dataset.thr) } });
+$("#cType").onchange=()=>{renderCalc();renderPay()}; $("#cArea").oninput=()=>{renderCalc();renderPay()};
+$("#cTier").onclick=e=>{const b=e.target.closest("button");if(!b)return;tier=+b.dataset.t;renderCalc();renderPay()};
+$("#cAsk").onclick=()=>{ const r=S.rates[+$("#cType").value||0]; askChat(`ประเมินงบ: ${r?r.t:""} พื้นที่ ${$("#cArea").value} ตร.ม. วัสดุระดับ${["ประหยัด","มาตรฐาน","พรีเมียม"][tier]} ได้ประมาณ ${$("#cRes").textContent} อยากให้ช่วยประเมินจริงครับ`) };
+$("#theme").onclick=e=>{const b=e.target.closest("button");if(!b)return;ls.set("theme",b.dataset.t);applyTheme()};
+
+/* ---------- start ---------- */
+applyTheme(); render(); updateNote();
+if(ls.get("dev")&&!ART) setDev(true);
+const h=location.hash.slice(1); if(["works","chat","calc","me"].includes(h)) go(h);
+if(chat.msgs.length>seenCount&&chat.msgs.slice(seenCount).some(m=>m.r==="d")) $("#navDot").hidden=false;
+loadCloud();
+if(!ART&&"serviceWorker" in navigator&&location.protocol==="https:"){ try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){} }
+}
+</script>
+</body>
+</html>
