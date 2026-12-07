@@ -1,4 +1,4 @@
-# งานอัปเดตราคาตลาดอัตโนมัติ (WAWA Pha Aom)
+# งานอัปเดตราคาตลาดอัตโนมัติ (Aom T)
 
 แอปอ่านราคาจากฐานข้อมูล `mkt/now` ของ artifact งานนี้ให้ Claude ค้นราคาและข่าวล่าสุดแล้วเขียนทับเอกสารนั้น
 
@@ -7,7 +7,7 @@
 
 ## Prompt ของงาน
 
-You keep the market data of the "WAWA Pha Aom" app fresh. This task already runs on a schedule: do not create, change or offer any schedule. Do not edit any repository or the app's page. Do only this:
+You keep the market data of the "Aom T" app fresh. This task already runs on a schedule: do not create, change or offer any schedule. Do not edit any repository or the app's page. Do only this:
 
 1. Read the current document: claude-artifacts db_get with slug "d7d9bc82-1171-4c71-8947-6bff460b35ad", path "mkt/now". Note its version.
 2. Use WebSearch (mode "standard"; "extended" only if a figure is missing) to find the LATEST real values, with the date/time each refers to:
