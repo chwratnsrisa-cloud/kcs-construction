@@ -1373,11 +1373,33 @@ function deviceDb(){
       async get(){ const docs=lsKeys(P+c+"/").map(k=>snap(k.slice((P+c+"/").length),lsGet(k))).filter(d=>d.exists&&(!q.f||d.data()[q.f]===q.val)); return {docs}; } }; return q; }
   };
 }
+/* "web": the website's online database (Supabase functions). The same locked layout as "cloud",
+   plus a copy in this browser so it opens fast and keeps working offline. Writing needs the
+   account's write secret (kept inside the password-locked account box). */
+function webDb(){
+  const P="aomtc:", snap=(id,v)=>({id,exists:!!v,data:()=>v}), net=e=>!(e&&/^rpc 4/.test(e.message||""));
+  const db={kind:"web",w:null,live:true,
+    doc(path){ const id=path.split("/").pop(); return {
+      async get(){ try{ const v=await webRpc("aomt_doc_get",{p_path:path}); db.live=true; if(v) lsSet(P+path,v); else lsDel(P+path); return snap(id,v); }
+        catch(e){ if(!net(e)) throw e; db.live=false; const c=lsGet(P+path); if(c) return snap(id,c); throw e; } },
+      async set(v){ await webRpc("aomt_doc_set",{p_path:path,p_data:v,p_secret:db.w||""}); db.live=true; lsSet(P+path,v); },
+      async delete(){ await webRpc("aomt_doc_del",{p_path:path,p_secret:db.w||""}); lsDel(P+path); } }; },
+    collection(c){ const q={ where(f,op,val){ q.f=f; q.val=val; return q; },
+      async get(){
+        try{ const rows=await webRpc("aomt_doc_list",{p_coll:c,p_acc:q.val||null}); db.live=true;
+          const docs=(rows||[]).map(x=>{ if(c==="v") lsSet(P+x.path,x.data); return snap(x.path.split("/").pop(),x.data); }); return {docs}; }
+        catch(e){ if(!net(e)) throw e; db.live=false;
+          return {docs:lsKeys(P+c+"/").map(k=>snap(k.slice((P+c+"/").length),lsGet(k))).filter(d=>d.exists&&(!q.f||d.data()[q.f]===q.val))}; } } }; return q; }
+  };
+  return db;
+}
 function vaultStore(db,accId,key){
-  const ref = k => db.doc("v/"+accId+"-"+k);
-  return { kind:"vault",
-    async get(k){ const s=await ref(k).get(); if(!s.exists) return null; const d=s.data(); return d&&d.ct ? await open_(key,d) : null; },
-    async set(k,v){ const box=await seal(key,v); await ref(k).set({acc:accId,k,iv:box.iv,ct:box.ct,at:Date.now()}); },
+  const ref = k => db.doc("v/"+accId+"-"+k), seen={};
+  return { kind:"vault", seen,
+    async get(k){ const s=await ref(k).get(); if(!s.exists) return null; const d=s.data(); if(d&&d.ct) seen[k]=d.ct; return d&&d.ct ? await open_(key,d) : null; },
+    /* only when another device changed it since we last saw it */
+    async newer(k){ const s=await ref(k).get(); const d=s.exists&&s.data(); if(!d||!d.ct||d.ct===seen[k]) return undefined; seen[k]=d.ct; return await open_(key,d); },
+    async set(k,v){ const box=await seal(key,v); await ref(k).set({acc:accId,k,iv:box.iv,ct:box.ct,at:Date.now()}); seen[k]=box.ct; },
     async del(k){ await ref(k).delete(); },
     async keys(){ const q=await db.collection("v").where("acc","==",accId).get(); return q.docs.map(d=>(d.data()||{}).k).filter(Boolean); } };
 }
@@ -1456,8 +1478,11 @@ function showAuth(){
   $("aUser").type = email?"email":"text";
   $("aWhere").innerHTML = MODE==="cloud"
     ? ic("lock")+"<span>ข้อมูลของแต่ละบัญชีถูกล็อกด้วยรหัสผ่านของเจ้าของบัญชี คนอื่นเปิดดูไม่ได้ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม · แอปส่งสถิติรวมแบบไม่ระบุตัวตนให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน</span>"
+    : MODE==="web" ? ic("cloud")+"<span>บัญชีออนไลน์: สมัครครั้งเดียว เข้าจากลิงก์ไหน แอปไหน เครื่องไหนก็เจอข้อมูลเดิม (Facebook, IG, LINE, Chrome, Safari) ข้อมูลถูกล็อกด้วยรหัสผ่านของคุณก่อนส่งขึ้นระบบ ไม่มีใครเปิดดูได้ · มีสถิติรวมแบบไม่ระบุตัวตนส่งให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน</span>"
     : MODE==="supabase" ? ic("cloud")+"<span>ข้อมูลเก็บบนเซิร์ฟเวอร์ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม คนอื่นเห็นข้อมูลของคุณไม่ได้</span>"
     : ic("phone")+"<span>"+esc(modeNote||(WEB?(webSt()?"บัญชีและรายการเงินเก็บในเครื่องนี้ ไม่ส่งขึ้นอินเทอร์เน็ต มีแค่สถิติรวมแบบไม่ระบุตัวตนส่งให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน · ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล":"ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต หลายคนใช้เครื่องเดียวกันได้ ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล"):"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"))+"</span>";
+  /* inside Facebook / IG / LINE before online accounts are switched on: each app keeps its own copy */
+  if(WEB&&MODE==="device"&&/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly/i.test(navigator.userAgent)) $("aWhere").innerHTML+=`<span style="display:block;margin-top:6px"><b>เปิดอยู่ในแอป Facebook / IG / LINE</b> บัญชีจะอยู่แค่ในแอปนี้ กด ⋯ แล้วเลือก "เปิดในเบราว์เซอร์" (Chrome/Safari) เพื่อใช้บัญชีเดียวกันทุกครั้ง</span>`;
   setAuthMode(authMode);
 }
 function setAuthMode(m){
@@ -1511,24 +1536,35 @@ async function vaultSignUp(u,p,name){
   const id=await accIdOf(u), ref=DB.doc("accounts/"+id);
   const ex=await withTimeout(ref.get(),12000);
   if(ex.exists) throw thx("ชื่อผู้ใช้นี้มีคนใช้แล้ว ลองชื่ออื่น หรือกด \"เข้าสู่ระบบ\"");
+  if(MODE==="web"&&!DB.live) throw thx("ต้องต่ออินเทอร์เน็ตตอนสมัคร ลองใหม่เมื่อออนไลน์");
+  if(MODE==="web"&&lsGet("jar6db:accounts/"+id)) throw thx("ชื่อนี้มีบัญชีเดิมในเครื่องนี้ กด \"เข้าสู่ระบบ\" ด้วยรหัสเดิม แล้วระบบจะย้ายขึ้นออนไลน์ให้");
   const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
   const key=await deriveKey(p,salt);
-  const check=await seal(key,{ok:1,u:normUser(u)});
+  const w=MODE==="web"?webSecret():undefined; if(w) DB.w=w;
+  const check=await seal(key,{ok:1,u:normUser(u),w});
   await withTimeout(ref.set({u:normUser(u),salt,iv:check.iv,ct:check.ct,at:Date.now()}),12000);
   await enterVault(id,normUser(u),key,name||u);
 }
 async function vaultSignIn(u,p){
   const id=await accIdOf(u);
   const s=await withTimeout(DB.doc("accounts/"+id).get(),12000);
-  if(!s.exists) throw thx("ไม่พบชื่อผู้ใช้นี้ ตรวจตัวสะกด หรือกด \"สมัครใหม่\"");
-  const a=s.data(), key=await deriveKey(p,a.salt);
-  try{ await open_(key,a); }catch(e){ throw thx("รหัสผ่านไม่ถูกต้อง"); }
+  if(!s.exists){
+    const loc=MODE==="web"&&lsGet("jar6db:accounts/"+id);
+    if(loc){ const k0=await deriveKey(p,loc.salt); try{ await open_(k0,loc); }catch(e){ throw thx("รหัสผ่านไม่ถูกต้อง"); }
+      if(!DB.live) throw thx("ต้องต่ออินเทอร์เน็ตครั้งแรก เพื่อย้ายบัญชีนี้ขึ้นออนไลน์");
+      await webMove(id,loc,k0); return enterVault(id,loc.u,k0,null); }
+    throw thx(MODE==="web"&&!DB.live?"ยังต่ออินเทอร์เน็ตไม่ได้ และเครื่องนี้ยังไม่เคยเข้าบัญชีนี้ ลองใหม่เมื่อออนไลน์":"ไม่พบชื่อผู้ใช้นี้ ตรวจตัวสะกด หรือกด \"สมัครใหม่\"");
+  }
+  const a=s.data(), key=await deriveKey(p,a.salt); let o;
+  try{ o=await open_(key,a); }catch(e){ throw thx("รหัสผ่านไม่ถูกต้อง"); }
+  if(MODE==="web") DB.w=o.w||null;
   await enterVault(id,a.u,key,null);
 }
 async function enterVault(id,u,key,newName){
   if($("aRemember").checked){ const jwk=await crypto.subtle.exportKey("jwk",key); lsSet(SESS+":"+MODE,{id,u,jwk}); }
   else lsDel(SESS+":"+MODE);
   acct={kind:MODE,id,user:u};
+  if(MODE==="web") LBID=id;
   store=vaultStore(DB,id,key);
   $("auth").classList.remove("on"); $("aPass").value=""; $("aPass2").value=""; $("aName").value="";
   await startSession(newName);
@@ -1539,10 +1575,33 @@ async function resumeVault(){
     const key=await crypto.subtle.importKey("jwk",s.jwk,{name:"AES-GCM"},true,["encrypt","decrypt"]);
     const a=await withTimeout(DB.doc("accounts/"+s.id).get(),12000);
     if(!a.exists){ lsDel(SESS+":"+MODE); return false; }
-    await open_(key,a.data());
+    const o=await open_(key,a.data());
+    if(MODE==="web"){ DB.w=o.w||null; LBID=s.id; }
     acct={kind:MODE,id:s.id,user:s.u}; store=vaultStore(DB,s.id,key);
     await startSession(null); return true;
   }catch(e){ if(!(e&&e.message==="timeout")) lsDel(SESS+":"+MODE); return false; }
+}
+
+const webSecret=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,"0")).join("");
+/* an account made earlier only inside this browser goes online: same name, same password, same data */
+async function webMove(id,loc,key){
+  setLoading(true,"กำลังย้ายบัญชีขึ้นระบบออนไลน์…");
+  const w=webSecret(); DB.w=w;
+  const chk=await seal(key,{ok:1,u:loc.u,w});
+  await withTimeout(DB.doc("accounts/"+id).set({u:loc.u,salt:loc.salt,iv:chk.iv,ct:chk.ct,at:Date.now()}),15000);
+  for(const k of lsKeys("jar6db:v/"+id+"-")){ const v=lsGet(k); if(v&&v.ct) await withTimeout(DB.doc(k.slice(7)).set(v),15000); }
+  const ses=lsGet(SESS+":device"); if(ses&&ses.id===id){ lsSet(SESS+":web",ses); lsDel(SESS+":device"); }
+  setTimeout(()=>toast("ย้ายบัญชีขึ้นออนไลน์แล้ว เข้าจากเครื่องไหนก็เจอข้อมูลนี้"),1500);
+}
+/* someone who stayed signed in on this browser before accounts went online: move it without asking for the password */
+async function webAutoMove(){
+  const s=lsGet(SESS+":device"); if(!s||!s.jwk||!s.id) return false;
+  const loc=lsGet("jar6db:accounts/"+s.id); if(!loc) return false;
+  try{
+    const key=await crypto.subtle.importKey("jwk",s.jwk,{name:"AES-GCM"},true,["encrypt","decrypt"]); await open_(key,loc);
+    const on=await withTimeout(DB.doc("accounts/"+s.id).get(),12000); if(on.exists||!DB.live) return false;
+    await webMove(s.id,loc,key); $("aRemember").checked=true; await enterVault(s.id,loc.u,key,null); return true;
+  }catch(e){ console.warn("move",e); setLoading(false); return false; }
 }
 
 /* ---- email accounts (only when Supabase keys are set) ---- */
@@ -1584,6 +1643,14 @@ function askNewEmailPass(){
 async function boot(){
   if(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey){ MODE="supabase"; await initSupabase(); return; }
   setLoading(true,"กำลังเชื่อมต่อ…");
+  if(WEB&&webSt()){
+    /* online accounts: one account for every link and device (Facebook, Instagram, LINE, Chrome, phone, computer) */
+    let ok=true; try{ await webRpc("aomt_doc_get",{p_path:"accounts/a"+"0".repeat(30)}); }catch(e){ ok=!/^rpc 4/.test(e.message||""); }
+    if(ok){ DB=webDb(); MODE="web"; LBID=null;
+      if(await resumeVault()) return;
+      if(await webAutoMove()) return;
+      showAuth(); return; }
+  }
   for(let i=0;i<10&&!WEB&&!window.claude;i++) await new Promise(r=>setTimeout(r,100));
   if(window.claude&&typeof window.claude.use==="function"){
     try{
@@ -1617,7 +1684,8 @@ async function startSession(newName){
   setLoading(false); go("home"); syncUI();
   banner(offline?"ยังเชื่อมต่อไม่ได้ กำลังแสดงข้อมูลล่าสุดในเครื่องนี้":"");
   if(!data) offerOld();
-  else if(WEB&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
+  else if(MODE==="web"&&!DB.live) banner("ยังไม่ได้ต่ออินเทอร์เน็ต ใช้ต่อได้ตามปกติ ข้อมูลจะขึ้นระบบเองเมื่อออนไลน์");
+  else if(WEB&&MODE==="device"&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
   if(!S.income) onboarding(); else checkBadges();
   setTimeout(()=>{ stPush(true); webStPush(true); if(DEVOK===null) devCheck(); },4000);
 }
@@ -2301,7 +2369,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.14";
+const APPV="13.15";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2329,7 +2397,7 @@ function renderMe(){
     <div class="badges">${BADGES.map(b=>`<button class="bdg${S.badges[b.id]?"":" lock"}" data-b="${b.id}"><span class="coin">${S.badges[b.id]?ic(b.ic):ic("lock")}</span>${b.n}</button>`).join("")}</div>`;
   $("meWhere").innerHTML = acct.kind==="device"
     ? ic("phone")+`<div><b>เก็บในเครื่องนี้</b>${esc(modeNote||"ถ้าเปลี่ยนเครื่องหรือล้างเบราว์เซอร์ ข้อมูลจะไม่ตามไป")}</div>`
-    : ic("lock")+`<div><b>ข้อมูลอยู่ในบัญชีของคุณ</b>เข้าจากเครื่องไหนก็เจอข้อมูลเดิม ${acct.kind==="cloud"?"ข้อมูลถูกล็อกด้วยรหัสผ่านของคุณ คนอื่นเปิดดูไม่ได้":"คนอื่นเห็นข้อมูลของคุณไม่ได้"}</div>`;
+    : ic("lock")+`<div><b>ข้อมูลอยู่ในบัญชีของคุณ</b>เข้าจากเครื่องไหนก็เจอข้อมูลเดิม ${acct.kind==="cloud"||acct.kind==="web"?"ข้อมูลถูกล็อกด้วยรหัสผ่านของคุณ คนอื่นเปิดดูไม่ได้":"คนอื่นเห็นข้อมูลของคุณไม่ได้"}</div>`;
   $("meWhere").className="tip"+(acct.kind==="device"?" bad":"");
 }
 $("lvlCard").addEventListener("click",e=>{ const b=e.target.closest("[data-b]"); if(!b) return; const x=BADGES.find(q=>q.id===b.dataset.b), got=S.badges[x.id];
@@ -2409,7 +2477,7 @@ function passSheet(){
         for(const k of await oldStore.keys()) all[k]=await oldStore.get(k);
         const salt=b64(crypto.getRandomValues(new Uint8Array(16))), key=await deriveKey(p1,salt), ns=vaultStore(DB,acct.id,key);
         for(const k in all) await ns.set(k,all[k]);
-        const chk=await seal(key,{ok:1,u:acct.user}); await ref.set({u:acct.user,salt,iv:chk.iv,ct:chk.ct,at:Date.now()});
+        const chk=await seal(key,{ok:1,u:acct.user,w:MODE==="web"?DB.w:undefined}); await ref.set({u:acct.user,salt,iv:chk.iv,ct:chk.ct,at:Date.now()});
         store=ns; if(lsGet(SESS+":"+MODE)) lsSet(SESS+":"+MODE,{id:acct.id,u:acct.user,jwk:await crypto.subtle.exportKey("jwk",key)});
         closeSheet(); toast("เปลี่ยนรหัสผ่านแล้ว");
       }catch(x){ $("pE").textContent=x.th||thErr(x); }
@@ -2881,7 +2949,9 @@ let devTap=0, devTapT=0;
 function devWeb(){
   if(!webSt()) return toast("ยังไม่ได้ตั้งค่าฐานข้อมูลสถิติ");
   const go=async key=>{ const box=$("dvB"); box.innerHTML=`<p class="mute sm">กำลังโหลด…</p>`;
-    try{ const R=await webRpc("aomt_stats_read",{p_key:key}); if(!Array.isArray(R)) throw new Error("key"); lsSet("aomt:devkey",key); devRender(box,R,"ผู้ใช้บนเว็บ aom-t.github.io ที่เปิดแบ่งปันสถิติ"); }
+    try{ const R=await webRpc("aomt_stats_read",{p_key:key}); if(!Array.isArray(R)) throw new Error("key"); lsSet("aomt:devkey",key);
+      let on=null; try{ on=await webRpc("aomt_accounts_count",{p_key:key}); }catch(e){}
+      devRender(box,R,"ผู้ใช้บนเว็บ aom-t.github.io ที่เปิดแบ่งปันสถิติ"+(on!=null&&+on>=0?" · บัญชีออนไลน์ทั้งหมด "+fmt(+on)+" บัญชี (นับรวมคนที่ปิดสถิติ)":"")); }
     catch(e){ lsDel("aomt:devkey"); box.innerHTML=`<p class="err">รหัสผู้พัฒนาไม่ถูกต้อง หรือยังเชื่อมต่อไม่ได้</p>`; } };
   const k=lsGet("aomt:devkey");
   sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB">${k?"":`<label class="f" for="dvK">รหัสผู้พัฒนา</label><input class="in" id="dvK" type="password" autocomplete="off"><button class="btn w" id="dvGo" style="margin-top:10px">เปิดแดชบอร์ด</button>`}</div>`,()=>{
@@ -2925,7 +2995,7 @@ function lbRow(x,i){
 }
 async function renderLB(){
   const box=$("lbBox"); if(!box) return;
-  $("lbTitle").textContent = MODE==="cloud"?"อันดับออนไลน์":"อันดับในเครื่องนี้";
+  $("lbTitle").textContent = MODE==="cloud"||MODE==="web"?"อันดับออนไลน์":"อันดับในเครื่องนี้";
   if(acct.kind==="supabase"||!DB){ box.innerHTML=`<p class="sm mute">ตารางอันดับใช้ได้เมื่อเปิดแอปบน claude.ai</p>`; return; }
   if(!LBC.rows) box.innerHTML=`<p class="sm mute">กำลังโหลดอันดับ…</p>`;
   const all=await loadLB(); if(tab!=="learn") return;
@@ -4432,6 +4502,45 @@ JSON shape: one choice object
   return c;
 }
 
+/* a choice the player typed, judged without AI: read the words, give a fair result for this person's money */
+function lpOwnLocal(r,ev,text){
+  const t=String(text||"").toLowerCase(), has=re=>re.test(t), I=Math.max(r.inc,3000), cash=Math.max(0,r.cash), liq=Math.max(0,lpLiq(r));
+  const kid=r.age<13, young=r.age<18; let pay=0; const R=x=>Math.round(x/100)*100, o={money:0,income_pct:0,debt:0,save:0,invest:0,health:0,happy:0,skill:0,relation:0,wise:0}, said=[];
+  const not=re=>new RegExp("(ไม่|ไม่ได้|ไม่ต้อง|ห้าม|เลิก|งด)\\s*("+re+")").test(t);
+  if(has(/โกง|ขโมย|หลอก|พนัน|บ่อน|แทงบอล|หวยใต้ดิน|ของปลอม|ยาเสพติด|ลักขโมย/)&&!not("โกง|ขโมย|หลอก|พนัน|เล่น")){
+    o.money=-R(Math.min(liq*.3,I)); o.relation=-12; o.happy=-8; o.wise=-3; said.push("ทางนี้ผิดกฎหมายหรือเสี่ยงหลอกคนอื่น สุดท้ายเสียเงินและเสียความไว้ใจ");
+  } else {
+    if(has(/ประหยัด|ออม|เก็บเงิน|เก็บไว้|ฝาก|กระปุก/)&&!not("ออม|เก็บ|ฝาก")){ const v=R(Math.min(cash*.3,I*(kid?.5:1))); if(v>0){ o.save+=v; said.push("เก็บเงินเพิ่ม "+fmt(v)+" บาท"); } else said.push("อยากออมแต่ตอนนี้ยังไม่มีเงินสด เริ่มจากเงินก้อนเล็กเดือนหน้าได้"); o.wise+=2; o.happy+=2; }
+    if(has(/ลงทุน|หุ้น|กองทุน|ทองคำ|ซื้อทอง|dca|พันธบัตร/)&&!not("ลงทุน|ซื้อหุ้น|ซื้อทอง")){ const v=R(Math.min(cash*.25,I)); if(v>0){ if(kid){ o.save+=v; said.push("ยังเด็กเลยให้ผู้ใหญ่ช่วยเก็บไว้ในบัญชีออม "+fmt(v)+" บาท"); } else { o.invest+=v; said.push("ลงทุนแบ่งเงิน "+fmt(v)+" บาท ระยะยาวมีโอกาสงอกเงย"); } } else said.push("อยากลงทุน แต่ต้องมีเงินเย็นก่อน ลองออมให้ได้ก่อนนะ"); o.wise+=2; o.skill+=2; }
+    if(has(/งานเสริม|ขายของ|ขาย|รับจ้าง|ทำงาน|ฟรีแลนซ์|พาร์ทไทม์|ค้าขาย|เปิดร้าน|หารายได้|ทำขนม|รับสอน/)&&!not("ทำงาน|ขาย")){
+      if(kid){ o.money+=R(Math.min(I*.3,500)); o.skill+=4; said.push("ช่วยงานแลกเงินค่าขนมเพิ่ม ได้ทั้งเงินและฝีมือ"); }
+      else { o.income_pct+=young?5:8; o.skill+=4; o.health-=3; said.push("หารายได้เพิ่ม รายได้ต่อเดือนโตขึ้น แต่เหนื่อยขึ้นนิดหน่อย"); }
+      o.wise+=2; }
+    if(has(/เรียน|ฝึก|อ่านหนังสือ|คอร์ส|อบรม|ศึกษา|หาความรู้|ทักษะ/)&&!not("เรียน|ฝึก")){ const v=R(Math.min(cash*.1,I*.2)); o.money-=v; o.skill+=7; o.wise+=2; said.push("ลงทุนกับตัวเอง ได้ทักษะเพิ่ม"+(v>0?" ใช้เงิน "+fmt(v)+" บาท":"")); }
+    if(has(/ปรึกษา|ครอบครัว|พ่อ|แม่|เพื่อน|ช่วยเหลือ|แบ่งปัน|บริจาค|คุยกัน|ขอคำแนะนำ/)){ o.relation+=8; o.happy+=4; o.wise+=1; said.push("คุยกับคนที่ไว้ใจ ใจเบาลงและได้มุมมองดี ๆ"); }
+    if(has(/ออกกำลัง|วิ่ง|นอนพัก|พักผ่อน|หาหมอ|ไปหาหมอ|กินผัก|สุขภาพ|โยคะ/)&&!not("ออกกำลัง|พัก|หาหมอ")){ o.health+=8; o.happy+=2; o.wise+=1; said.push("ดูแลสุขภาพ ร่างกายแข็งแรงขึ้น"); }
+    if(has(/ประกัน/)&&!kid&&!not("ทำประกัน|ซื้อประกัน|ประกัน")){ o.insurance=true; o.money-=R(Math.min(cash*.1,I*.1)); o.wise+=2; said.push("ทำประกันไว้ ถ้าเกิดเรื่องไม่คาดฝันจะมีคนช่วยจ่าย"); }
+    const borrow=has(/ยืม|กู้|ผ่อน|บัตรเครดิต|รูดบัตร|เงินด่วน/)&&!not("ยืม|กู้|ผ่อน|รูด");
+    if(has(/ซื้อ|เที่ยว|ช้อป|กินหรู|ปาร์ตี้|ฉลอง|เปลี่ยนมือถือ|ใช้เงิน|ของขวัญ/)&&!not("ซื้อ|เที่ยว|ช้อป|ใช้เงิน|ฉลอง")&&!/ซื้อ(หุ้น|ทอง|ประกัน|กองทุน)/.test(t)){
+      const want=R(I*(kid?.15:.4)), v=Math.min(want,R(cash*.5));
+      if(borrow&&kid){ o.wise+=0; said.push("เด็กยังกู้เงินไม่ได้ ลองเก็บเงินซื้อเอง หรือคุยกับผู้ใหญ่ก่อนนะ"); }
+      else if(borrow&&!kid&&want>v){ o.money-=want; o.debt+=want-v; o.happy+=8; o.wise-=2; said.push("ซื้อด้วยการกู้/ผ่อน "+fmt(want-v)+" บาท สนุกตอนนี้ แต่มีหนี้พร้อมดอกเบี้ยตามมา"); }
+      else if(v>0){ o.money-=v; o.happy+=8; o.wise+=v>cash*.3?-1:0; said.push("ใช้เงิน "+fmt(v)+" บาท มีความสุขขึ้น"+(v>cash*.3?" แต่เงินเก็บบางลง":"")); }
+      else { o.happy-=2; said.push("เงินสดไม่พอซื้อ ต้องรอเก็บเงินก่อน"); }
+    } else if(borrow){
+      if(kid){ o.relation-=2; said.push("เด็กยังกู้เงินไม่ได้ ลองคุยกับผู้ใหญ่ดีกว่า"); }
+      else { const d=R(I*(young?.5:1)); o.money+=d; o.debt+=d; o.wise-=1; said.push("ได้เงินมา "+fmt(d)+" บาท แต่เป็นหนี้ที่ต้องคืนพร้อมดอกเบี้ย"); }
+    }
+    if(has(/โปะหนี้|ใช้หนี้|จ่ายหนี้|ปิดหนี้|คืนเงิน/)&&r.debt>0){ const v=R(Math.min(cash*.5,r.debt)); if(v>0){ pay=v; said.push("จ่ายหนี้ "+fmt(v)+" บาท ดอกเบี้ยลดลง"); o.wise+=2; } }
+    if(!said.length&&has(/ไม่|ปฏิเสธ|รอ|เลื่อน|คิดก่อน|ใจเย็น/)){ o.wise+=1; o.happy-=1; said.push("ใจเย็นไว้ก่อน ไม่เสียเงินโดยไม่จำเป็น"); }
+  }
+  if(!said.length){ o.happy+=1; said.push("ลองทำตามที่คิดดู ผลยังไม่ชัด ไม่ได้เสียหรือได้อะไรมาก ครั้งหน้าลองบอกให้ชัดขึ้น เช่น ออม ลงทุน ขายของ เรียนเพิ่ม"); }
+  if(o.money<0&&o.money<-liq) o.money=-R(liq);
+  const c=lpChoiceFromAI(Object.assign(o,{label:text,result:said.join(" · ")}),r);
+  if(c){ c.l=lpS(text,70); if(pay) c.fx.payDebt=pay; c.own=1; }
+  return c;
+}
+
 /* ---------- apply a choice ---------- */
 function lpApply(r,c){
   let fx=c.fx||{}, txt=c.r, luck=null;
@@ -4582,9 +4691,9 @@ function lpShow(r){
     ${lpScene(r,sc,[],{label:lpClean(ev.t)})}
     <div class="card evc"><div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${lpT(ev.t,r)}</b><p class="sm mute">${lpT(ev.d,r)}</p>
       <p class="xs lpmoney">${lpMoney(r)}</p></div></div>
-    <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${lpT(c.l,r)}${lpCost(c,r)}</button>`).join("")}${r.ai&&SAMPLE?`<button class="qopt lpown" id="lpOwnB">✏️ เลือกทางของฉันเอง</button>`:""}</div>
+    <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${lpT(c.l,r)}${lpCost(c,r)}</button>`).join("")}<button class="qopt lpown" id="lpOwnB">✏️ เลือกทางของฉันเอง (พิมพ์เอง)</button></div>
     <div id="lpOwn" hidden style="margin-top:8px"><textarea id="lpOwnT" maxlength="120" rows="2" placeholder="เช่น ขอทำงานแลกเงินแทน หรือ ชวนเพื่อนลงขันกัน" style="width:100%;border-radius:14px;padding:10px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical"></textarea>
-      <div class="acts" style="margin-top:8px"><button class="btn soft" id="lpOwnX">ยกเลิก</button><button class="btn acc" id="lpOwnGo">ให้ AI บอกผลลัพธ์</button></div><p class="hint" id="lpOwnE"></p></div>
+      <div class="acts" style="margin-top:8px"><button class="btn soft" id="lpOwnX">ยกเลิก</button><button class="btn acc" id="lpOwnGo">${r.ai&&SAMPLE?"ให้ AI บอกผลลัพธ์":"ดูผลลัพธ์"}</button></div><p class="hint" id="lpOwnE"></p></div>
     <div class="tip" id="lpR" hidden style="margin-top:12px"></div>
     <div class="dl" id="lpD" hidden></div>
     <button class="btn w acc" id="lpN" hidden style="margin-top:12px">ใช้ชีวิตต่อ →</button>
@@ -4621,10 +4730,12 @@ function lpShow(r){
       $("lpOwnX").onclick=()=>{ if(busy) return; $("lpOwn").hidden=true; };
       $("lpOwnGo").onclick=async()=>{ const t=$("lpOwnT").value.trim(); if(done||busy) return;
         if(t.length<4){ $("lpOwnE").textContent="เขียนสั้น ๆ ว่าจะทำอะไร อย่างน้อย 4 ตัวอักษร"; return; }
-        busy=true; const g=$("lpOwnGo"); g.disabled=true; g.textContent="AI กำลังคิดผลลัพธ์…"; $("lpOwnE").textContent="";
-        const c=await lpOwn(r,ev,t); busy=false;
-        if(S.life.run!==r||!$("lpOwnGo")) return;
-        if(!c){ g.disabled=false; g.textContent="ให้ AI บอกผลลัพธ์"; $("lpOwnE").textContent="ตอนนี้ AI ตอบไม่ได้ ลองอีกครั้ง หรือเลือกจากตัวเลือกด้านบน"; return; }
+        const ai=r.ai&&SAMPLE; let c=null;
+        if(ai){ busy=true; const g=$("lpOwnGo"); g.disabled=true; g.textContent="AI กำลังคิดผลลัพธ์…"; $("lpOwnE").textContent="";
+          c=await lpOwn(r,ev,t).catch(()=>null); busy=false;
+          if(S.life.run!==r||!$("lpOwnGo")) return; }
+        if(!c) c=lpOwnLocal(r,ev,t); /* no AI (website) or AI busy: the game still answers */
+        if(!c){ $("lpOwnE").textContent="ลองเขียนใหม่อีกนิด หรือเลือกจากตัวเลือกด้านบน"; const g=$("lpOwnGo"); g.disabled=false; return; }
         pick(c,null); };
     }
   });
@@ -4953,8 +5064,24 @@ async function installApp(){
 document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp(); });
 /* live while online: prices refresh every few minutes, and right away when the connection comes back */
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
-window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; });
-window.addEventListener("offline",()=>{ if(!store) return; toast(MODE==="cloud"?"ออฟไลน์อยู่ ใช้ต่อได้ ข้อมูลจะบันทึกขึ้นระบบเมื่อกลับมาออนไลน์":"ออฟไลน์อยู่ ใช้ต่อได้ตามปกติ ข้อมูลอยู่ในเครื่องนี้"); });
+window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
+/* live between devices: what you change on the phone shows on the computer within moments */
+let pullBusy=false;
+async function livePull(){
+  if(pullBusy||!store||!store.newer||!(MODE==="web"||MODE==="cloud")||document.hidden||!navigator.onLine) return;
+  if(SV.dirty.size||Object.keys(SV.timers).length||$("modal").classList.contains("on")) return;
+  pullBusy=true; const st=store; let got=false;
+  try{
+    const ks=["state","log-"+viewM]; if(viewM!==curM()) ks.push("log-"+curM());
+    for(const k of ks){ const v=await withTimeout(st.newer(k),10000); if(v===undefined||st!==store||SV.dirty.has(k)) continue;
+      if(k==="state"){ S=normalize(v); got=true; } else { LOG[k.slice(4)]=(v&&Array.isArray(v.items))?v.items.filter(x=>x&&x.id&&x.d&&x.j):[]; got=true; } }
+    if(got&&st===store&&!$("modal").classList.contains("on")){ renderAll(); toast("อัปเดตจากอีกเครื่องแล้ว"); }
+  }catch(e){ console.warn("pull",e); }
+  finally{ pullBusy=false; }
+}
+setInterval(livePull,20e3);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) livePull(); });
+window.addEventListener("offline",()=>{ if(!store) return; toast(MODE==="cloud"||MODE==="web"?"ออฟไลน์อยู่ ใช้ต่อได้ ข้อมูลจะบันทึกขึ้นระบบเมื่อกลับมาออนไลน์":"ออฟไลน์อยู่ ใช้ต่อได้ตามปกติ ข้อมูลอยู่ในเครื่องนี้"); });
 if(WEB&&"serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 boot();
 </script>
