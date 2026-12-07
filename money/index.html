@@ -40,7 +40,7 @@ h3{font-size:16px;font-weight:600}
 [hidden]{display:none!important}
 .app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
 .page{display:none;padding-top:4px}.page.on{display:block;animation:pg .25s ease}
-@keyframes pg{from{opacity:0;transform:translateY(6px)}}
+@keyframes pg{from{opacity:0}}
 .card{background:var(--card);border-radius:22px;padding:18px}
 .card+.card,.sec+.card,.card+.sec{margin-top:12px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 4px 10px}
@@ -319,6 +319,18 @@ canvas.chart{display:block;width:100%}
 .masc .coin-drop{animation:drop 2.4s ease-in infinite}
 @keyframes drop{0%,40%{transform:translateY(-6px);opacity:0}55%{opacity:1}85%{transform:translateY(16px);opacity:1}100%{transform:translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.masc,.masc .coin-drop{animation:none}}
+/* characters you can pick up and put anywhere */
+.pal{display:inline-block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:50%}
+.pal.free{position:fixed;z-index:39;margin:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.pal.held{cursor:grabbing;z-index:60}
+.pal.held .masc{animation:wig .35s ease-in-out infinite;transform-origin:50% 90%;scale:1.15}
+.pal.land .masc{animation:land .45s cubic-bezier(.3,1.6,.5,1)}
+.pal.hop .masc{animation:hop .5s ease}
+.pal.slot{outline:3px dashed var(--acc);outline-offset:4px}
+@keyframes wig{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+@keyframes land{0%{scale:1.25 .7}45%{scale:.9 1.12}100%{scale:1}}
+@keyframes hop{0%,100%{translate:0}40%{translate:0 -18px}60%{translate:0 -18px;rotate:8deg}}
+@media (prefers-reduced-motion:reduce){.pal.held .masc,.pal.land .masc,.pal.hop .masc{animation:none}}
 .say{display:flex;gap:10px;align-items:flex-end}
 .say .bub{flex:1;background:var(--accbg);color:var(--ink);border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14.5px}
 .say .bub b{display:block;color:var(--accink);margin-bottom:2px}
@@ -499,7 +511,7 @@ canvas.chart{display:block;width:100%}
       <button class="pill" id="sync"><i></i><span id="syncTxt">พร้อม</span></button>
       <button class="av" id="av" aria-label="บัญชีของฉัน">?</button>
     </div>
-    <div class="hello"><div><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1></div><span id="hiPal"></span></div>
+    <div class="hello"><div><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1></div><span id="hiPal" class="pal" data-pal="home" title="ลากไปวางตรงไหนก็ได้"></span></div>
     <div class="bal">
       <div class="mnav">
         <button class="arr" id="mPrev" aria-label="เดือนก่อน"><svg class="ic"><use href="#i-left"/></svg></button>
@@ -528,7 +540,7 @@ canvas.chart{display:block;width:100%}
 
   <!-- GOALS -->
   <section class="page" id="p-goals">
-    <div class="top"><div class="grow"><h1>เป้าหมาย</h1><p class="sm mute">แตะ "แก้ไข" เปลี่ยนตัวเลขได้ทุกช่อง</p></div><span id="goalsPal"></span></div>
+    <div class="top"><div class="grow"><h1>เป้าหมาย</h1><p class="sm mute">แตะ "แก้ไข" เปลี่ยนตัวเลขได้ทุกช่อง</p></div><span id="goalsPal" class="pal" data-pal="goals" title="ลากไปวางตรงไหนก็ได้"></span></div>
     <div id="goalsBox"></div>
   </section>
 
@@ -593,6 +605,8 @@ canvas.chart{display:block;width:100%}
     <div class="list">
       <div class="li"><span class="jic"><svg class="ic"><use href="#i-moon"/></svg></span><span class="mid"><b>หน้าตา</b></span></div>
       <div style="padding:0 16px 14px"><div class="seg" id="themeSeg"><button data-t="auto">ตามเครื่อง</button><button data-t="light">ขาว</button><button data-t="dark">ดำ</button></div></div>
+      <label class="li" style="cursor:pointer"><span class="jic gemo">🔔</span><span class="mid"><b>เสียงตัวละคร</b><p>ลากน้องวาวา น้องออม ไปวางมุมไหนของจอก็ได้</p></span><input type="checkbox" id="palSnd" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <button class="li" id="palHome" hidden><span class="jic gemo">🏠</span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายน้อง ๆ กลับไปอยู่ข้างชื่อเหมือนเดิม</p></span></button>
       <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="mid"><b>แสดงชื่อในตารางอันดับ</b><p>คนอื่นจะเห็นชื่อที่แสดงและคะแนนควิซ ไม่เห็นข้อมูลเงิน</p></span><input type="checkbox" id="lbShow" style="width:22px;height:22px;accent-color:var(--acc)"></label>
     </div>
     <div class="sec"><h2>บัญชี</h2></div>
@@ -756,7 +770,8 @@ const TIPS = [
   ["ใจ","สุขภาพคือทรัพย์สินที่ซื้อคืนไม่ได้ นอนพอ กินดี ออกกำลังกาย"],
   ["แอป","ลองเล่นเกมเส้นทางชีวิตในหน้า เรียนรู้ ดูว่าการตัดสินใจวันนี้ส่งผลถึงอายุ 100 อย่างไร"],
   ["แอป","ตอบคำถามประจำวันทุกวัน ความรู้การเงินจะเพิ่มขึ้นทีละนิด"],
-  ["แอป","ตั้งเป้าหมายในหน้า เป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร"]
+  ["แอป","ตั้งเป้าหมายในหน้า เป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร"],
+  ["แอป","ลากน้องวาวาข้างชื่อไปวางมุมไหนของจอก็ได้ แตะทีเดียวน้องจะกระโดด ปิดเสียงได้ที่หน้า ฉัน"]
 ];
 /* ================== HOW TO USE THE APP ==================
    Short lessons a primary-school child can follow: what it is, steps with the real button names, a tip,
@@ -942,6 +957,57 @@ function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("on"); c
 function lsGet(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+/* ---- cute sounds, made in the browser (no files) ---- */
+let AC=null;
+function sndOn(){ return lsGet("wawa:palSnd")!==false; }
+function chirp(kind){
+  if(!sndOn()) return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume();
+    const t=AC.currentTime, note=(f1,f2,at,len,type,vol)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||"sine";
+      o.frequency.setValueAtTime(f1,t+at); o.frequency.exponentialRampToValueAtTime(f2,t+at+len);
+      g.gain.setValueAtTime(.0001,t+at); g.gain.exponentialRampToValueAtTime(vol||.16,t+at+.015); g.gain.exponentialRampToValueAtTime(.0001,t+at+len);
+      o.connect(g); g.connect(AC.destination); o.start(t+at); o.stop(t+at+len+.02); };
+    if(kind==="up"){ note(420,900,0,.13,"sine"); note(900,1300,.1,.09,"triangle",.1); }            /* "wheee" */
+    else if(kind==="down"){ note(700,260,0,.12,"triangle"); note(330,520,.11,.09,"sine",.12); note(520,390,.19,.08,"sine",.08); } /* "boing" */
+    else if(kind==="home"){ [660,880,1100].forEach((f,k)=>note(f,f*1.02,k*.07,.1,"sine",.11)); }   /* back in place */
+    else { [880,1180,980].forEach((f,k)=>note(f,f*1.15,k*.08,.07,"square",.05)); }               /* giggle on tap */
+  }catch(e){}
+}
+/* ---- draggable characters ---- */
+function palPos(){ return lsGet("wawa:pals")||{}; }
+function palPlace(el){
+  const p=palPos()[el.dataset.pal];
+  if(!p){ el.classList.remove("free"); el.style.left=el.style.top=""; return; }
+  const w=el.offsetWidth||60, h=el.offsetHeight||60, nav=$("nav"), nb=nav&&!nav.hidden?nav.getBoundingClientRect().top:innerHeight;
+  const x=Math.min(Math.max(4,p.x*innerWidth),innerWidth-w-4), y=Math.min(Math.max(4,p.y*innerHeight),Math.max(4,nb-h-4));
+  el.classList.add("free"); el.style.left=x+"px"; el.style.top=y+"px";
+}
+function palsPlace(){ document.querySelectorAll(".pal").forEach(palPlace); $("palHome").hidden=!Object.keys(palPos()).length; }
+function palBind(el){
+  let st=null;
+  el.addEventListener("pointerdown",e=>{ if(e.button>0) return;
+    if(sndOn()) try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(_){} /* unlock sound inside the touch */
+    const r=el.getBoundingClientRect();
+    st={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,mv:false};
+    try{ el.setPointerCapture(e.pointerId); }catch(_){} });
+  el.addEventListener("pointermove",e=>{ if(!st||e.pointerId!==st.id) return;
+    if(!st.mv){ if(Math.hypot(e.clientX-st.sx,e.clientY-st.sy)<6) return;
+      st.mv=true; const r=el.getBoundingClientRect(); el.classList.add("free","held"); el.classList.remove("land","hop");
+      el.style.left=r.left+"px"; el.style.top=r.top+"px"; chirp("up"); buzz(); }
+    el.style.left=(e.clientX-st.dx)+"px"; el.style.top=(e.clientY-st.dy)+"px"; e.preventDefault(); });
+  const end=e=>{ if(!st||e.pointerId!==st.id) return; const moved=st.mv; st=null; el.classList.remove("held");
+    if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); return; }
+    const r=el.getBoundingClientRect(), P=palPos();
+    /* dropped back near its first spot: it goes home */
+    el.classList.remove("free"); const h=el.getBoundingClientRect(); el.classList.add("free");
+    if(Math.hypot(r.left-h.left,r.top-h.top)<40){ delete P[el.dataset.pal]; lsSet("wawa:pals",P); el.classList.remove("free"); el.style.left=el.style.top=""; chirp("home"); }
+    else { P[el.dataset.pal]={x:r.left/innerWidth,y:r.top/innerHeight}; lsSet("wawa:pals",P); palPlace(el); chirp("down"); }
+    buzz(); void el.offsetWidth; el.classList.add("land"); palsPlace(); };
+  el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end);
+  el.addEventListener("contextmenu",e=>e.preventDefault());
+  el.addEventListener("animationend",()=>el.classList.remove("land","hop"));
+}
 function lsKeys(p){ const o=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(p)) o.push(k); } }catch(e){} return o; }
 function withTimeout(p,ms){ let h; return Promise.race([p,new Promise((_,r)=>{ h=setTimeout(()=>r(new Error("timeout")),ms); })]).finally(()=>clearTimeout(h)); }
 const uid8 = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
@@ -1413,7 +1479,7 @@ function changed(month){ if(month) saveMonth(month); saveState(); renderAll(); c
 /* ================== NAV ================== */
 let tab="home";
 function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
-  document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); window.scrollTo(0,0); renderAll(); }
+  document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); window.scrollTo(0,0); renderAll(); palsPlace(); }
 $("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) go(b.dataset.tab); });
 $("fab").addEventListener("click",()=>{ if(!store) return; buzz(); addSheet(); });
 $("av").addEventListener("click",()=>go("me"));
@@ -1828,6 +1894,10 @@ $("p-me").addEventListener("click",e=>{
   ({income:incomeSheet,pct:pctSheet,hist:()=>go("hist"),
     rename:renameSheet,pass:passSheet,guide:guideList,backup:backup,logout:logout,wipe:wipeSheet})[b.dataset.act]();
 });
+document.querySelectorAll(".pal").forEach(palBind); addEventListener("resize",palsPlace); palsPlace();
+$("palSnd").checked=sndOn();
+$("palSnd").addEventListener("change",()=>{ lsSet("wawa:palSnd",$("palSnd").checked); if($("palSnd").checked) chirp("tap"); });
+$("palHome").addEventListener("click",()=>{ lsDel("wawa:pals"); palsPlace(); chirp("home"); toast("น้อง ๆ กลับที่เดิมแล้ว"); });
 $("lbShow").addEventListener("change",async()=>{ S.lbHide=!$("lbShow").checked; saveState(); await lbPush(); LBC.at=0; toast(S.lbHide?"ซ่อนชื่อจากตารางอันดับแล้ว":"แสดงชื่อในตารางอันดับแล้ว"); });
 function renameSheet(){
   let e=S.prof.e, c=S.prof.c, img=S.prof.img; const y=new Date().getFullYear();
