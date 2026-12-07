@@ -1,4 +1,4 @@
-/* Aom T: works offline. Pages: network first (new versions show up), cache as fallback. Fonts: cache first. */
+/* Aom-T: works offline. Pages: network first (new versions show up), cache as fallback. Fonts: cache first. */
 const C="aomt-v2";
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./manifest.webmanifest","./icon-192.png","./icon-512.png"])).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
