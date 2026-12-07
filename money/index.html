@@ -115,6 +115,8 @@ a.btn{text-decoration:none}
 .bpick{display:grid;gap:8px}
 .bpick button{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:10px 12px;min-height:58px;text-align:left;color:var(--ink);font-size:15.5px;font-weight:600}
 .bpick button.on{border-color:var(--acc)}
+.bpick .mid{flex:1;min-width:0}.bpick .mid b{display:block;font-weight:600}.bpick .mid p{margin:0}
+.bgh{margin:10px 2px 2px;font-size:14.5px;color:var(--mute)}.bgh:first-child{margin-top:0}
 .bnow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;margin-top:14px}
 .bnow .mid{flex:1}
 .jacts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px}
@@ -1082,6 +1084,8 @@ function normalize(o){
   { const b=s.bank; s.bank=null;
     if(b&&typeof b==="object"){ if(b.id==="custom"&&typeof b.n==="string"&&b.n.trim()) s.bank={id:"custom",n:b.n.trim().slice(0,30),url:typeof b.url==="string"&&okLink(b.url)?b.url.trim():""};
       else if(BANKS.some(x=>x.id===b.id)) s.bank={id:b.id}; } }
+  { const m=s.bankJ&&typeof s.bankJ==="object"&&!Array.isArray(s.bankJ)?s.bankJ:{}; s.bankJ={};
+    JARS.forEach(j=>{ if(typeof m[j.k]==="string"&&BANKS.some(x=>x.id===m[j.k])) s.bankJ[j.k]=m[j.k]; }); }
   { const pf=s.prof&&typeof s.prof==="object"?s.prof:{}, y=new Date().getFullYear();
     s.prof={e:PEMO.includes(pf.e)?pf.e:"",c:Math.max(0,Math.min(PCOL.length-1,pf.c|0)),bio:String(pf.bio||"").replace(/\s+/g," ").trim().slice(0,60),
       by:(+pf.by>=y-100&&+pf.by<=y-4)?+pf.by:0,since:/^\d{4}-\d{2}-\d{2}$/.test(pf.since)?pf.since:(s.days&&s.days[0])||"",
@@ -1596,64 +1600,101 @@ function jarSheet(k){
   });
 }
 /* ================== BANK APP · TRANSFER · SCAN · MOVE ================== */
-/* the app only opens the bank app's front page: no amounts or accounts are sent to it */
+/* The viewer only lets web (https) links leave the page, so a bank app is opened through its
+   own Play Store / App Store page, which has an "Open" button. No amount or account is sent. */
 const BANKS=[
-  {id:"kplus",n:"K PLUS",s:"K+",c:"#00a950",pkg:"com.kasikorn.retail.mbanking.wap",sch:"kplus"},
-  {id:"scb",n:"SCB EASY",s:"SCB",c:"#4e2a84",pkg:"com.scb.phone",sch:"scbeasy"},
-  {id:"ktb",n:"Krungthai NEXT",s:"KTB",c:"#00a4e4",pkg:"ktbcs.netbank"},
-  {id:"bbl",n:"Bangkok Bank",s:"BBL",c:"#1e4598",pkg:"com.bbl.mobilebanking"},
-  {id:"kma",n:"Krungsri",s:"KS",c:"#c9a400",pkg:"com.krungsri.kma"},
-  {id:"ttb",n:"ttb touch",s:"ttb",c:"#0050f0",pkg:"com.TMBTOUCH.PRODUCTION"},
-  {id:"paotang",n:"เป๋าตัง",s:"เป๋า",c:"#1a4fa3",pkg:"com.ktb.customer.qr"},
-  {id:"tmn",n:"TrueMoney",s:"TM",c:"#f15a22",pkg:"th.co.truemoney.wallet"}];
+  {id:"kplus",g:"b",n:"K PLUS",t:"กสิกรไทย",s:"K+",c:"#00a950",pkg:"com.kasikorn.retail.mbanking.wap",ios:"361170631"},
+  {id:"scb",g:"b",n:"SCB EASY",t:"ไทยพาณิชย์",s:"SCB",c:"#4e2a84",pkg:"com.scb.phone",ios:"568388474"},
+  {id:"ktb",g:"b",n:"Krungthai NEXT",t:"กรุงไทย",s:"KTB",c:"#00a4e4",pkg:"ktbcs.netbank",ios:"436753378"},
+  {id:"bbl",g:"b",n:"Bangkok Bank",t:"กรุงเทพ",s:"BBL",c:"#1e4598",pkg:"com.bbl.mobilebanking",ios:"660238716"},
+  {id:"kma",g:"b",n:"krungsri",t:"กรุงศรีอยุธยา",s:"KS",c:"#b8960b",pkg:"com.krungsri.kma",ios:"571873195"},
+  {id:"ttb",g:"b",n:"ttb touch",t:"ทีทีบี",s:"ttb",c:"#0050f0",pkg:"com.TMBTOUCH.PRODUCTION",ios:"884079963"},
+  {id:"gsb",g:"b",n:"MyMo",t:"ออมสิน",s:"GSB",c:"#e0218a",pkg:"com.mobilife.gsb.mymo",ios:"987047466"},
+  {id:"baac",g:"b",n:"BAAC Mobile",t:"ธ.ก.ส.",s:"ธกส",c:"#2e7d32",pkg:"com.baac.amobileplus",ios:"1591473167"},
+  {id:"ghb",g:"b",n:"GHB ALL GEN",t:"อาคารสงเคราะห์ (ธอส.)",s:"GHB",c:"#f57c00",pkg:"th.co.ghbank.allgen",ios:"6443715847"},
+  {id:"uob",g:"b",n:"UOB TMRW",t:"ยูโอบี",s:"UOB",c:"#0b3d91",pkg:"com.uob.mightyth2",ios:"1220331876"},
+  {id:"cimb",g:"b",n:"CIMB THAI",t:"ซีไอเอ็มบี ไทย",s:"CIMB",c:"#c4161c",pkg:"com.cimbthai.digital.mycimb",ios:"1437400271"},
+  {id:"kkp",g:"b",n:"KKP Better",t:"เกียรตินาคินภัทร",s:"KKP",c:"#5b4a9b",pkg:"com.kkp.kkpmobile",ios:"1505736485"},
+  {id:"tisco",g:"b",n:"TISCO My Wealth",t:"ทิสโก้",s:"TSC",c:"#1d5fa8",pkg:"com.tisconet.mba",ios:"1164843396"},
+  {id:"lhb",g:"b",n:"LHB You",t:"แลนด์ แอนด์ เฮ้าส์",s:"LHB",c:"#6d8b3a",pkg:"com.lh.lhbu",ios:"1632875085"},
+  {id:"tcr",g:"b",n:"alpha by Thai Credit",t:"ไทยเครดิต",s:"TCR",c:"#ef6c00",pkg:"com.tcrbank.retail.mobilebanking",ios:"1554041397"},
+  {id:"ibank",g:"b",n:"ibank (ในแอปเป๋าตัง)",t:"อิสลามแห่งประเทศไทย",s:"IBK",c:"#0b7a3e",pkg:"com.ktb.customer.qr",ios:"1324902182"},
+  {id:"icbc",g:"b",n:"ICBC Mobile Banking",t:"ไอซีบีซี (ไทย)",s:"ICBC",c:"#c8102e",pkg:"com.icbc.mobile.abroadbank",ios:"584398176"},
+  {id:"paotang",g:"w",n:"เป๋าตัง",t:"กรุงไทย",s:"เป๋า",c:"#1a4fa3",pkg:"com.ktb.customer.qr",ios:"1324902182"},
+  {id:"tmn",g:"w",n:"TrueMoney",t:"ทรูมันนี่",s:"TM",c:"#f15a22",pkg:"th.co.truemoney.wallet",ios:"663885752"},
+  {id:"spay",g:"w",n:"ShopeePay",t:"ช้อปปี้เพย์",s:"SP",c:"#ee4d2d",pkg:"com.beeasy.airpay",ios:"908669202"},
+  {id:"make",g:"w",n:"MAKE by KBank",t:"กสิกรไทย",s:"MK",c:"#111111",pkg:"com.kasikornbank.makebykbank",ios:"1496532821"},
+  {id:"dime",g:"w",n:"Dime!",t:"เกียรตินาคินภัทร",s:"D!",c:"#2d2a6e",pkg:"com.dimekkp.dimeapp",ios:"1612798502"}];
 const UA=navigator.userAgent||"", IS_AND=/Android/i.test(UA), IS_IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
-const okLink = u => typeof u==="string"&&u.length<=300&&/^[a-z][a-z0-9+.\-]*:/i.test(u)&&!/^(javascript|data|vbscript|file|blob|about):/i.test(u.trim());
-function bankOf(){ const b=S.bank; if(!b) return null; if(b.id==="custom") return {id:"custom",n:b.n||"แอปธนาคาร",s:(b.n||"?").slice(0,3),c:"#16a34a",url:b.url}; return BANKS.find(x=>x.id===b.id)||null; }
-function bankStore(b){ return b&&b.pkg&&IS_AND?"https://play.google.com/store/apps/details?id="+b.pkg:""; }
+const okLink = u => typeof u==="string"&&u.length<=300&&/^[a-z][a-z0-9+.\-]*:/i.test(u.trim())&&!/^(javascript|data|vbscript|file|blob|about):/i.test(u.trim());
+function bankOf(j){
+  const id=j&&S.bankJ&&S.bankJ[j]; if(id){ const x=BANKS.find(q=>q.id===id); if(x) return x; }
+  const b=S.bank; if(!b) return null;
+  if(b.id==="custom") return {id:"custom",n:b.n||"แอปธนาคาร",t:"",s:(b.n||"?").slice(0,3),c:"#16a34a",url:b.url};
+  return BANKS.find(x=>x.id===b.id)||null; }
+const storeName = () => IS_AND?"Play Store":IS_IOS?"App Store":"";
 function bankHref(b){
   if(!b) return "";
   if(b.id==="custom") return okLink(b.url)?b.url.trim():"";
-  if(IS_AND&&b.pkg) return "intent://#Intent;"+(b.sch?"scheme="+b.sch+";":"")+"package="+b.pkg+";S.browser_fallback_url="+encodeURIComponent(bankStore(b))+";end";
-  if(IS_IOS&&b.sch) return b.sch+"://";
+  if(IS_AND&&b.pkg) return "https://play.google.com/store/apps/details?id="+b.pkg;
+  if(IS_IOS&&b.ios) return "https://apps.apple.com/th/app/id"+b.ios;
   return "";
 }
 const bdot = b => `<span class="bdot" style="--bc:${b?b.c:"var(--mute)"}">${b?esc(b.s):ic("bank")}</span>`;
 function bankLink(b,label,cls,id){ const h=bankHref(b); return h?`<a class="${cls}" ${id?`id="${id}"`:""} href="${esc(h)}" target="_blank" rel="noopener">${label}</a>`:`<button class="${cls}" ${id?`id="${id}"`:""} type="button">${label}</button>`; }
 
-function bankSheet(after){
-  const cur=S.bank||{}; let pick=cur.id||"";
+/* jarK: opened from a payment for that jar, so the choice can be kept for that jar only */
+function bankSheet(after,jarK){
+  const cur=bankOf(jarK); let pick=cur?cur.id:"", only=!!(jarK&&S.bankJ&&S.bankJ[jarK]);
+  const row=b=>`<button type="button" data-b="${b.id}" data-q="${esc((b.n+" "+b.t).toLowerCase())}">${bdot(b)}<span class="mid"><b>${esc(b.n)}</b><p class="xs mute">${esc(b.t)}</p></span></button>`;
   sheet(`<h2>แอปธนาคารที่เชื่อมไว้</h2>`,`
-    <p class="mute sm">เวลากดโอนหรือสแกนจ่าย แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารที่เลือกไว้ (เปิดแค่หน้าแรกของแอป ยอดเงินและบัญชีไม่ถูกส่งไปไหน)</p>
-    <div class="bpick" id="bPick" style="margin-top:14px">${BANKS.map(b=>`<button type="button" data-b="${b.id}">${bdot(b)}<span>${b.n}</span></button>`).join("")}
-      <button type="button" data-b="custom">${bdot(null)}<span>แอปอื่น ๆ</span></button>
-      <button type="button" data-b="">${bdot(null)}<span>ไม่เชื่อม (จดอย่างเดียว)</span></button></div>
-    <div id="bCus" hidden><label class="f" for="bN">ชื่อแอป</label><input class="in" id="bN" maxlength="30" value="${esc(cur.id==="custom"?cur.n||"":"")}" placeholder="เช่น MyMo, Dime">
-      <label class="f" for="bU">ลิงก์เปิดแอป (ไม่ใส่ก็ได้)</label><input class="in" id="bU" maxlength="300" value="${esc(cur.id==="custom"?cur.url||"":"")}" placeholder="เช่น mymo:// หรือ https://..." autocapitalize="off" spellcheck="false">
-      <p class="hint">ถ้าไม่ใส่ลิงก์ แอปจะจดรายจ่ายให้ แล้วเราเปิดแอปธนาคารเองได้เลย</p></div>
+    <p class="mute sm">กดโอนหรือสแกนจ่ายเมื่อไร แอปจะจดรายจ่ายให้ แล้วพาไปที่แอปธนาคารที่เลือก ยอดเงินและเลขบัญชีไม่ถูกส่งไปไหน</p>
+    <input class="in" id="bQ" placeholder="ค้นหา เช่น ออมสิน, kplus" style="margin-top:12px" autocomplete="off">
+    <div class="bpick" id="bPick" style="margin-top:12px">
+      <h3 class="bgh">ธนาคาร</h3>${BANKS.filter(b=>b.g==="b").map(row).join("")}
+      <h3 class="bgh">วอลเล็ตและแอปการเงิน</h3>${BANKS.filter(b=>b.g==="w").map(row).join("")}
+      <h3 class="bgh">อื่น ๆ</h3>
+      <button type="button" data-b="custom" data-q="อื่น custom">${bdot(null)}<span class="mid"><b>แอปอื่น ๆ</b><p class="xs mute">ใส่ชื่อและลิงก์เอง</p></span></button>
+      <button type="button" data-b="" data-q="ไม่เชื่อม none">${bdot(null)}<span class="mid"><b>ไม่เชื่อม</b><p class="xs mute">จดรายจ่ายอย่างเดียว</p></span></button></div>
+    <p class="empty sm" id="bNone" hidden>ไม่เจอ ลองพิมพ์ชื่ออื่น หรือเลือก "แอปอื่น ๆ"</p>
+    <div id="bCus" hidden><label class="f" for="bN">ชื่อแอป</label><input class="in" id="bN" maxlength="30" value="${esc(S.bank&&S.bank.id==="custom"?S.bank.n||"":"")}" placeholder="เช่น แอปของสหกรณ์">
+      <label class="f" for="bU">ลิงก์ของแอป (ไม่ใส่ก็ได้)</label><input class="in" id="bU" maxlength="300" value="${esc(S.bank&&S.bank.id==="custom"?S.bank.url||"":"")}" placeholder="เช่น ลิงก์ร้านค้าแอป https://..." autocapitalize="off" spellcheck="false">
+      <p class="hint">ลิงก์ที่ขึ้นต้นด้วย https:// ใช้ได้ดีที่สุด ถ้าไม่ใส่ แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารเองได้เลย</p></div>
+    ${jarK?`<label class="li" style="cursor:pointer;margin-top:12px;border-radius:16px;background:var(--card)"><span class="mid"><b>ใช้เฉพาะกระปุก${esc(jarBy(jarK).s)}</b><p>เช่น เงินออมใช้ MyMo ส่วนเงินใช้จ่ายใช้ K PLUS</p></span><input type="checkbox" id="bOnly" ${only?"checked":""} style="width:22px;height:22px;accent-color:var(--acc)"></label>`:""}
     <p class="err" id="bE"></p>
     <button class="btn w" id="bGo">บันทึก</button>
-    <p class="hint" style="margin-top:12px">${IS_AND?"บางแอปจะเปิดหน้าร้าน Play Store ก่อน กด \"เปิด\" ก็เข้าแอปได้เลย":IS_IOS?"ถ้าแอปไม่เปิดเอง ให้เปิดแอปธนาคารเองได้เลย รายจ่ายถูกจดไว้แล้ว":"ปุ่มเปิดแอปธนาคารใช้ได้ในมือถือ ในคอมพิวเตอร์แอปจะจดรายจ่ายให้อย่างเดียว"}</p>`,()=>{
-    const paint=()=>{ [...$("bPick").children].forEach(x=>x.classList.toggle("on",x.dataset.b===pick)); $("bCus").hidden=pick!=="custom"; };
+    <p class="hint" style="margin-top:12px">${IS_AND||IS_IOS?`แอปจะพาไปหน้าแอปธนาคารใน ${storeName()} แล้วกดปุ่ม "เปิด" ก็เข้าแอปได้เลย`:"ปุ่มไปแอปธนาคารใช้ได้ในมือถือ ในคอมพิวเตอร์แอปจะจดรายจ่ายให้อย่างเดียว"}</p>`,()=>{
+    const paint=()=>{ [...$("bPick").querySelectorAll("[data-b]")].forEach(x=>x.classList.toggle("on",x.dataset.b===pick)); $("bCus").hidden=pick!=="custom";
+      if($("bOnly")){ const lab=$("bOnly").closest("label"); lab.hidden=!pick||pick==="custom"; } };
     $("bPick").onclick=e=>{ const x=e.target.closest("[data-b]"); if(x){ pick=x.dataset.b; paint(); buzz(); } };
+    $("bQ").oninput=()=>{ const q=$("bQ").value.trim().toLowerCase(); let n=0;
+      [...$("bPick").querySelectorAll("[data-b]")].forEach(x=>{ const ok=!q||x.dataset.q.includes(q); x.hidden=!ok; if(ok) n++; });
+      [...$("bPick").querySelectorAll(".bgh")].forEach(h=>h.hidden=!!q); $("bNone").hidden=n>0; };
     paint();
     $("bGo").onclick=()=>{
-      if(pick==="custom"){ const n=$("bN").value.trim().slice(0,30), u=$("bU").value.trim();
-        if(!n) return $("bE").textContent="ใส่ชื่อแอปก่อน";
-        if(u&&!okLink(u)) return $("bE").textContent="ลิงก์นี้ใช้ไม่ได้ ลองแบบ mymo:// หรือ https://";
-        S.bank={id:"custom",n,url:u}; }
-      else S.bank=pick?{id:pick}:null;
-      saveState(); renderAll(); buzz(); toast(S.bank?"เชื่อม "+bankOf().n+" แล้ว":"เลิกเชื่อมแอปธนาคารแล้ว");
+      const one=$("bOnly")&&$("bOnly").checked&&pick&&pick!=="custom";
+      if(!S.bankJ) S.bankJ={};
+      if(one){ S.bankJ[jarK]=pick; }
+      else {
+        if(jarK) delete S.bankJ[jarK];
+        if(pick==="custom"){ const n=$("bN").value.trim().slice(0,30), u=$("bU").value.trim();
+          if(!n) return $("bE").textContent="ใส่ชื่อแอปก่อน";
+          if(u&&!okLink(u)) return $("bE").textContent="ลิงก์นี้ใช้ไม่ได้ ลองลิงก์ที่ขึ้นต้นด้วย https://";
+          S.bank={id:"custom",n,url:u}; }
+        else S.bank=pick?{id:pick}:null; }
+      saveState(); renderAll(); buzz();
+      const nb=bankOf(one?jarK:null); toast(nb?"เชื่อม "+nb.n+(one?" กับกระปุก"+jarBy(jarK).s:"")+" แล้ว":"เลิกเชื่อมแอปธนาคารแล้ว");
       if(after) after(); else closeSheet();
     };
   });
 }
 
 function paySheet(kind,preJar){
-  let payBusy=false; /* one record per tap, even on a double tap */
   if(!store) return;
-  let j=preJar||(kind==="tr"?lsGet("wawa:payJar")||"need":"need"); if(!jarBy(j)||j==="inc") j="need";
+  let payBusy=false; /* one record per tap, even on a double tap */
+  let j=preJar||(kind==="tr"?lsGet("wawa:payJar")||"need":"need"); if(!JARS.some(q=>q.k===j)) j="need";
   if(kind==="qr"&&KEEP.includes(j)) j="need";
-  const b=bankOf(), t=kind==="tr"?"โอนเงิน":"สแกนจ่าย", m=curM();
+  const t=kind==="tr"?"โอนเงิน":"สแกนจ่าย", m=curM();
   sheet(`<h2>${t}</h2>`,`
     <div class="amtbox"><input id="pA" inputmode="decimal" placeholder="0" aria-label="จำนวนเงิน"><span>บาท</span></div>
     <p class="hint" style="text-align:center;margin:0 0 14px;min-height:20px" id="pLeft"></p>
@@ -1661,21 +1702,15 @@ function paySheet(kind,preJar){
     <div class="jpick" id="pPick">${JARS.filter(q=>kind==="tr"||!KEEP.includes(q.k)).map(q=>`<button type="button" data-j="${q.k}">${jic(q.k)}<span>${q.s}</span></button>`).join("")}</div>
     <label class="f" for="pN">${kind==="tr"?"โอนให้ใคร / ค่าอะไร (ไม่ใส่ก็ได้)":"จ่ายร้านไหน (ไม่ใส่ก็ได้)"}</label>
     <input class="in" id="pN" maxlength="50" placeholder="${kind==="tr"?"เช่น แม่, ค่าหอ, บัญชีออม":"เช่น ร้านข้าวมันไก่, เซเว่น"}">
-    <div class="bnow">${bdot(b)}<span class="mid"><b>${b?esc(b.n):"ยังไม่ได้เลือกแอปธนาคาร"}</b><p class="xs mute">${b?(bankHref(b)?"กดบันทึกแล้วแอปนี้จะเปิดให้":"บันทึกแล้วเปิดแอปเองได้เลย"):"เลือกไว้ จะเปิดแอปให้ทุกครั้ง"}</p></span><button class="link" id="pBank" type="button">${b?"เปลี่ยน":"เลือก"}</button></div>
-    <p class="err" id="pE"></p>
-    ${bankLink(b,`${ic(kind==="tr"?"send":"qr")} ${b&&bankHref(b)?"บันทึก แล้วเปิด "+esc(b.n):"บันทึก"}`,"btn w","pGo")}`,sh=>{
-    const label=()=>KEEP.includes(j)?"โอนเก็บเข้าบัญชีออม/ลงทุน":"";
+    <div id="pBankBox"></div>`,sh=>{
     const paint=()=>{ [...$("pPick").children].forEach(x=>x.classList.toggle("on",x.dataset.j===j));
       const a=alloc(m), sp=spentBy(m), rest=a[j]-sp[j], v=num($("pA").value), keep=KEEP.includes(j);
-      $("pLeft").textContent = keep ? label()+" · ต้องเก็บอีก "+fmt(Math.max(0,rest))+" บาท"
+      $("pLeft").textContent = keep ? "โอนเก็บเข้าบัญชีออม/ลงทุน · ต้องเก็บอีก "+fmt(Math.max(0,rest))+" บาท"
         : v>rest ? (rest>0?"เกินงบกระปุกนี้ "+fmt(v-rest)+" บาท (เหลือ "+fmt(rest)+")":"กระปุกนี้หมดแล้ว ลองโยกเงินมาก่อน")
         : "กระปุกนี้เหลือ "+fmt(rest)+" บาท"+(v?" · จ่ายแล้วเหลือ "+fmt(rest-v):"");
       $("pLeft").style.color=!keep&&v>rest?"var(--bad)":""; };
-    $("pPick").onclick=e=>{ const x=e.target.closest("[data-j]"); if(x){ j=x.dataset.j; paint(); } };
-    $("pA").oninput=paint; paint(); setTimeout(()=>{ const f=$("pA"); if(f) f.focus(); },80);
-    $("pBank").onclick=()=>bankSheet(()=>paySheet(kind,j));
-    $("pGo").addEventListener("click",e=>{
-      const a=num($("pA").value), n=$("pN").value.trim().slice(0,50);
+    const go=e=>{
+      const b=bankOf(j), a=num($("pA").value), n=$("pN").value.trim().slice(0,50);
       if(payBusy){ e.preventDefault(); return; }
       if(!a){ e.preventDefault(); $("pE").textContent="ใส่จำนวนเงินก่อน"; return; }
       if(a>100000000){ e.preventDefault(); $("pE").textContent="จำนวนเงินมากเกินไป"; return; }
@@ -1688,7 +1723,15 @@ function paySheet(kind,preJar){
       const opened=!!bankHref(b);
       /* swap to the done view after the link has gone out */
       setTimeout(()=>payDone(it,kind,b,opened,copied),opened?250:0);
-    });
+    };
+    const drawBank=()=>{ const b=bankOf(j), h=bankHref(b);
+      $("pBankBox").innerHTML=`<div class="bnow">${bdot(b)}<span class="mid"><b>${b?esc(b.n):"ยังไม่ได้เลือกแอปธนาคาร"}</b><p class="xs mute">${b?(h?(b.id==="custom"?"กดบันทึกแล้วจะเปิดลิงก์ของแอปนี้":`กดบันทึกแล้วพาไปที่ ${storeName()} กด "เปิด" ก็เข้าแอปเลย`):"บันทึกแล้วเปิดแอปเองได้เลย"):"เลือกไว้ จะพาไปที่แอปให้ทุกครั้ง"}</p></span><button class="link" id="pBank" type="button">${b?"เปลี่ยน":"เลือก"}</button></div>
+        <p class="err" id="pE"></p>
+        ${bankLink(b,`${ic(kind==="tr"?"send":"qr")} ${b&&h?"บันทึก แล้วไปที่ "+esc(b.n):"บันทึก"}`,"btn w","pGo")}`;
+      $("pBank").onclick=()=>{ const keepA=$("pA").value, keepN=$("pN").value; bankSheet(()=>{ paySheet(kind,j); $("pA").value=keepA; $("pN").value=keepN; $("pA").dispatchEvent(new Event("input")); },j); };
+      $("pGo").addEventListener("click",go); };
+    $("pPick").onclick=e=>{ const x=e.target.closest("[data-j]"); if(x){ j=x.dataset.j; paint(); drawBank(); } };
+    $("pA").oninput=paint; paint(); drawBank(); setTimeout(()=>{ const f=$("pA"); if(f) f.focus(); },80);
   });
 }
 function payDone(it,kind,b,opened,copied){
@@ -1697,10 +1740,9 @@ function payDone(it,kind,b,opened,copied){
     <h2 style="margin-top:6px">จดไว้แล้ว!</h2>
     <p class="sm mute" style="margin-top:4px">${kind==="tr"?"โอน":"สแกนจ่าย"} ${fmt(it.a)} บาท ${keep?"เก็บเข้า":"จาก"}กระปุก${esc(j.s)}</p>
     <p class="b" style="margin-top:6px;color:${!keep&&rest<0?"var(--bad)":"var(--ink)"}">${keep?"ต้องเก็บอีก "+fmt(Math.max(0,rest)):rest<0?"เกินงบ "+fmt(-rest):"กระปุกนี้เหลือ "+fmt(rest)} บาท</p></div>
-    <div class="tip" style="margin-top:12px">${ic("bulb")}<div>${opened?`เปิด ${esc(b.n)} ให้แล้ว `:b?`เปิดแอป ${esc(b.n)} ได้เลย `:"เปิดแอปธนาคารได้เลย "}แล้ว${kind==="tr"?"โอน":"สแกน QR"} ${fmt(it.a)} บาทตามปกติ${copied?" (คัดลอกยอดเงินไว้แล้ว กดวางได้)":""}</div></div>
-    ${opened?bankLink(b,`${ic("bank")} เปิด ${esc(b.n)} อีกครั้ง`,"btn w soft","pAgain"):""}
-    ${bankStore(b)&&opened?`<p class="hint" style="text-align:center;margin-top:8px">ถ้าขึ้นหน้า Play Store กด "เปิด" ได้เลย</p>`:""}
-    ${b?"":`<button class="btn w soft" id="pPickBank" style="margin-top:8px">${ic("bank")} เลือกแอปธนาคาร ครั้งหน้าจะเปิดให้</button>`}
+    <div class="tip" style="margin-top:12px">${ic("bulb")}<div>${opened&&b.id!=="custom"?`ขั้นต่อไป: ใน ${storeName()} กด "เปิด" เพื่อเข้า ${esc(b.n)} `:b?`เปิดแอป ${esc(b.n)} `:"เปิดแอปธนาคาร "}แล้ว${kind==="tr"?"โอน":"สแกน QR"} ${fmt(it.a)} บาทตามปกติ${copied?" (คัดลอกยอดเงินไว้แล้ว กดวางได้)":""}</div></div>
+    ${opened?bankLink(b,`${ic("bank")} ไปที่ ${esc(b.n)} อีกครั้ง`,"btn w soft","pAgain"):""}
+    ${b?"":`<button class="btn w soft" id="pPickBank" style="margin-top:8px">${ic("bank")} เลือกแอปธนาคาร ครั้งหน้าจะพาไปให้</button>`}
     <button class="btn w" id="pOk" style="margin-top:8px">เสร็จแล้ว</button>
     <button class="btn w red" id="pUndo" style="margin-top:8px">ไม่ได้${kind==="tr"?"โอน":"จ่าย"}แล้ว ยกเลิกรายการนี้</button>`,()=>{
     $("pOk").onclick=()=>{ closeSheet(); toast(keep?"เก็บเงินแล้ว เก่งมาก":"บันทึกแล้ว"); };
@@ -2069,7 +2111,7 @@ function renderMe(){
   $("meBio").textContent=S.prof.bio?"“"+S.prof.bio+"”":""; $("meBio").hidden=!S.prof.bio;
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
-  { const b=bankOf(); $("meBank").textContent=b?b.n+" · กดโอน/สแกนแล้วจะเปิดแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะเปิดแอปให้ตอนโอน"; }
+  { const b=bankOf(), nj=Object.keys(S.bankJ||{}).length; $("meBank").textContent=(b?b.n+" · กดโอน/สแกนแล้วพาไปแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะพาไปแอปให้ตอนโอน")+(nj?" · ตั้งแยกกระปุก "+nj+" ใบ":""); }
   $("lbShow").checked=!S.lbHide; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
