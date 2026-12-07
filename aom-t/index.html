@@ -406,7 +406,7 @@ canvas.chart{display:block;width:100%}
 .lvb.l1{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
 .lvb.l2{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 65%,transparent)}
 .lvb.l3{box-shadow:inset 0 0 0 2px var(--acc)}
-.qhost{display:flex;gap:12px;align-items:flex-start;margin:4px 0 6px}
+.qhost{display:flex;gap:12px;align-items:flex-start;margin:4px 0 6px}.qhost>span:first-child{flex:none}.qhost>div{min-width:0;flex:1}
 .qhost h2{font-size:18px}
 .qopt:disabled{cursor:default;color:var(--ink)}
 .qopt.pick{border-color:var(--acc);background:var(--accbg)}
@@ -428,7 +428,36 @@ canvas.chart{display:block;width:100%}
 .lbr.me{background:var(--accbg);border-radius:14px;padding:10px;margin:2px -6px}
 .lbr .mid{flex:1}.lbr .mid b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--bg);flex:none}
-.rk.m1{background:#facc15;color:#422006}.rk.m2{background:#d4d4d8;color:#18181b}.rk.m3{background:#f59e0b;color:#451a03}
+.rk.m1{background:#facc15;color:#422006}
+.rtier{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;background:var(--tc);box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 30%,transparent)}
+.tag.rkb{background:#1f1235;color:#fde68a}
+.qtime{margin-left:auto;font-size:18px;min-width:26px;text-align:right}.qtime.hot{color:#ef4444;animation:qpulse .5s ease-in-out infinite alternate}
+@keyframes qpulse{to{transform:scale(1.25)}}
+.qtb{height:6px}.qtb i{transition:width .2s linear;background:linear-gradient(90deg,#ef4444,#f59e0b)}
+.rkcard{background:linear-gradient(150deg,#1f1235,#3b1a5c 60%,#5b1f3a);color:#fff;border:0}
+.rkcard .xs,.rkcard p{color:#e9d5ff}.rkcard b{color:#fff}
+.rkrow{display:flex;align-items:center;gap:12px;padding:10px 0}.rkrow+.rkrow{border-top:1px solid #ffffff22}
+.rkrow .mid{flex:1;min-width:0}.rkrow .ico{font-size:28px;width:40px;text-align:center}
+.rkrow .btn{flex:none}
+@media (prefers-reduced-motion:reduce){.qtime.hot{animation:none}}
+.lbr.king{position:relative;background:linear-gradient(100deg,#fff7d1,#fde68a 45%,#fff7d1);background-size:220% 100%;border-radius:16px;padding:12px 10px;margin:4px -6px 6px;box-shadow:0 0 0 2px #facc15,0 8px 24px -8px #f59e0bcc;animation:kshine 3.2s linear infinite}
+.lbr.king .mid b,.lbr.king .sc b{color:#422006}.lbr.king .xs,.lbr.king em{color:#78350f}
+.lbr.king .rk{background:#422006;color:#facc15;font-size:18px}
+.ktitle{display:inline-block;font-size:11px;font-weight:700;background:#422006;color:#fde68a;border-radius:99px;padding:1px 8px;margin-top:2px;letter-spacing:.02em}
+.kcrown{position:absolute;left:-4px;top:-14px;font-size:22px;transform:rotate(-18deg);animation:kbob 1.8s ease-in-out infinite}
+@keyframes kshine{to{background-position:-220% 0}}@keyframes kbob{50%{transform:rotate(-8deg) translateY(-3px)}}
+.know{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:#422006;color:#fde68a;font-size:13px}.know b{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kingFx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3b2a05ee,#0b0b0cf2);color:#fff;text-align:center;padding:24px;animation:kin .35s ease-out}
+#kingFx .kc{font-size:96px;line-height:1;animation:kdrop .9s cubic-bezier(.3,1.6,.5,1) both}
+#kingFx.lost .kc{animation:kfall 1.2s ease-in both}
+#kingFx h2{font-size:30px;margin:14px 0 4px;color:#fde68a;text-shadow:0 0 24px #f59e0b}
+#kingFx .kn{font-size:24px;font-weight:800;animation:kpop .6s .5s both}
+#kingFx p{color:#e5e7eb;margin-top:8px;font-size:15px}
+#kingFx .rays{position:absolute;width:520px;height:520px;left:50%;top:40%;margin:-260px 0 0 -260px;background:repeating-conic-gradient(#facc1522 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:kspin 12s linear infinite;pointer-events:none}
+#kingFx.lost .rays{background:repeating-conic-gradient(#64748b22 0 10deg,transparent 10deg 20deg)}
+@keyframes kin{from{opacity:0}}@keyframes kdrop{from{transform:translateY(-60vh) rotate(-40deg)}}@keyframes kpop{from{opacity:0;transform:scale(.6)}}
+@keyframes kfall{0%{transform:none}15%{transform:rotate(-12deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-8deg)}100%{transform:translateY(18px) rotate(28deg);filter:grayscale(1);opacity:.45}}@keyframes kspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lbr.king,.kcrown,#kingFx *{animation:none!important}}.rk.m2{background:#d4d4d8;color:#18181b}.rk.m3{background:#f59e0b;color:#451a03}
 .lvls{display:flex;gap:4px;margin-top:3px}
 .lvls i{font-style:normal;font-size:10.5px;padding:1px 7px;border-radius:99px;background:var(--bg);color:var(--mute)}
 .lvls i.on{background:var(--acc);color:#fff}
@@ -666,6 +695,8 @@ canvas.chart{display:block;width:100%}
     </div>
     <div class="sec"><h2>โหมดไม่สิ้นสุด</h2></div>
     <div class="card" id="lEndless"></div>
+    <div class="sec"><h2>⚔️ โหมดแรงค์ <span class="tag bad">โหด</span></h2></div>
+    <div class="card rkcard" id="lRank"></div>
     <div class="sec"><h2 id="lbTitle">อันดับ</h2><span><button class="link" id="lbInvite">ชวนเพื่อน</button><button class="link" id="lbRefresh">รีเฟรช</button></span></div>
     <div class="card" id="lbBox"></div>
     <div class="sec"><h2>ตลาดวันนี้ <span class="tag acc">อัปเดตอัตโนมัติ</span></h2></div>
@@ -713,7 +744,7 @@ canvas.chart{display:block;width:100%}
       <button class="li" id="palHome" hidden><span class="jic gemo">🏠</span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายน้อง ๆ กลับไปอยู่ข้างชื่อเหมือนเดิม</p></span></button>
       <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-trophy"/></svg></span><span class="mid"><b>แสดงชื่อในตารางอันดับ</b><p>คนอื่นจะเห็นชื่อที่แสดงและคะแนนควิซ ไม่เห็นข้อมูลเงิน</p></span><input type="checkbox" id="lbShow" style="width:22px;height:22px;accent-color:var(--acc)"></label>
       <label class="li" style="cursor:pointer" id="stRow" hidden><span class="jic gemo">📊</span><span class="mid"><b>ส่งสถิติช่วยผู้พัฒนา</b><p>ตัวเลขปัดเป็นช่วง ไม่มีรายการ ไม่มีรหัสผ่าน ปิดแล้วลบสถิติของคุณทันที</p></span><input type="checkbox" id="stShare" style="width:22px;height:22px;accent-color:var(--acc)"></label>
-      <label class="li" style="cursor:pointer" id="stNameRow" hidden><span class="jic gemo">👋</span><span class="mid"><b>ให้ผู้พัฒนาเห็นชื่อเล่นของฉัน</b><p id="stNameP">ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ</p></span><input type="checkbox" id="stName" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <label class="li" style="cursor:pointer" id="stNameRow" hidden><span class="jic gemo">👋</span><span class="mid"><b>ผู้พัฒนาเห็นชื่อเล่นของฉัน</b><p id="stNameP">ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ</p></span><input type="checkbox" id="stName" style="width:22px;height:22px;accent-color:var(--acc)"></label>
       <button class="li" id="devDash" hidden><span class="jic gemo">🛠️</span><span class="mid"><b>แดชบอร์ดผู้พัฒนา</b><p>จำนวนผู้ใช้และภาพรวมการเงิน (เห็นเฉพาะเจ้าของแอป)</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
     <div class="sec"><h2>บัญชี</h2></div>
@@ -1042,8 +1073,8 @@ const BADGES = [
   {id:"level",n:"ดาวรุ่ง",d:"เก็บเหรียญได้ 10 เหรียญ",ic:"star"}
 ];
 const LEVELS = [[0,"มือใหม่หัดออม"],[2,"นักเก็บเล็กผสมน้อย"],[5,"นักออมตัวยง"],[9,"โปรด้านการเงิน"],[14,"เซียนอิสรภาพ"]];
-const LDEF = {best:0,plays:0,maxAge:0,mt:0,gens:0,ai:true,lastAge:0,run:null,sv:2};
-const QDEF = {seen:{1:[],2:[],3:[]},best:{1:0,2:0,3:0},pass:{1:0,2:0,3:0},tests:0,endless:{best:0,combo:0,plays:0,answered:0,correct:0},daily:{}};
+const LDEF = {best:0,plays:0,maxAge:0,mt:0,gens:0,ai:true,lastAge:0,run:null,sv:2,rbest:0,ra:0,rplays:0};
+const QDEF = {seen:{1:[],2:[],3:[]},best:{1:0,2:0,3:0},pass:{1:0,2:0,3:0},tests:0,endless:{best:0,combo:0,plays:0,answered:0,correct:0},rank:{best:0,combo:0,plays:0,right:0},daily:{}};
 const DEFAULT = {v:5,name:"",income:0,period:"month",custom:null,jcfg:null,incH:{},days:[],nospend:[],badges:{},quizBest:0,
   quiz:QDEF,sim:{best:"",plays:0},life:LDEF,tax:{},lbHide:false,prof:{e:"",c:0,bio:"",by:0,since:"",img:""},guide:{},guideOff:false,
   emer:{monthly:null,months:6,target:null,saved:0,contrib:null},
@@ -1215,11 +1246,12 @@ function normalize(o){
   ["seen","best","pass"].forEach(k=>{ s.quiz[k]=Object.assign(clone(QDEF[k]),q[k]&&typeof q[k]==="object"?q[k]:{}); });
   [1,2,3].forEach(l=>{ if(!Array.isArray(s.quiz.seen[l])) s.quiz.seen[l]=[]; s.quiz.best[l]=+s.quiz.best[l]||0; s.quiz.pass[l]=+s.quiz.pass[l]||0; });
   s.quiz.endless=Object.assign(clone(QDEF.endless),q.endless&&typeof q.endless==="object"?q.endless:{});
+  s.quiz.rank=Object.assign(clone(QDEF.rank),q.rank&&typeof q.rank==="object"&&!Array.isArray(q.rank)?q.rank:{}); ["best","combo","plays","right"].forEach(k=>{ s.quiz.rank[k]=Math.max(0,Math.min(1e6,+s.quiz.rank[k]|0)); });
   if(!q.daily||typeof q.daily!=="object"||Array.isArray(q.daily)) s.quiz.daily={};
   s.sim=Object.assign({best:"",plays:0},(o&&o.sim)||{});
   const li=(o&&o.life&&typeof o.life==="object")?o.life:{};
   s.life=Object.assign(clone(LDEF),li);
-  ["best","plays","maxAge","mt","gens","lastAge"].forEach(k=>{ s.life[k]=Math.max(0,+s.life[k]||0); });
+  ["best","plays","maxAge","mt","gens","lastAge","rbest","ra","rplays"].forEach(k=>{ s.life[k]=Math.max(0,+s.life[k]||0); });
   s.life.ai=s.life.ai!==false;
   const lr=s.life.run;
   if(li.sv!==2){ s.life.best=Math.round(s.life.best*.15); if(lr&&typeof lr==="object"){ lr.score=Math.round((+lr.score||0)*.15); lr.total=Math.round((+lr.total||0)*.15); lr.prevBest=Math.round((+lr.prevBest||0)*.15); } s.life.sv=2; }
@@ -1480,10 +1512,10 @@ function showAuth(){
   $("aUser").placeholder = email?"name@example.com":"ภาษาอังกฤษหรือตัวเลข เช่น ton123";
   $("aUser").type = email?"email":"text";
   $("aWhere").innerHTML = MODE==="cloud"
-    ? ic("lock")+"<span>ข้อมูลของแต่ละบัญชีถูกล็อกด้วยรหัสผ่านของเจ้าของบัญชี คนอื่นเปิดดูไม่ได้ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม · แอปส่งสถิติรวมแบบไม่ระบุตัวตนให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน</span>"
-    : MODE==="web" ? ic("cloud")+"<span>บัญชีออนไลน์: สมัครครั้งเดียว เข้าจากลิงก์ไหน แอปไหน เครื่องไหนก็เจอข้อมูลเดิม (Facebook, IG, LINE, Chrome, Safari) ข้อมูลถูกล็อกด้วยรหัสผ่านของคุณก่อนส่งขึ้นระบบ ไม่มีใครเปิดดูได้ · มีสถิติรวมแบบไม่ระบุตัวตนส่งให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน</span>"
+    ? ic("lock")+"<span>ข้อมูลของแต่ละบัญชีถูกล็อกด้วยรหัสผ่านของเจ้าของบัญชี คนอื่นเปิดดูไม่ได้ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม · ผู้พัฒนาเห็นชื่อเล่นและภาพรวมการเงินแบบปัดเลข (ไม่เห็นรายการหรือรหัสผ่าน) ปิดได้ที่หน้า ฉัน</span>"
+    : MODE==="web" ? ic("cloud")+"<span>บัญชีออนไลน์: สมัครครั้งเดียว เข้าจากลิงก์ไหน แอปไหน เครื่องไหนก็เจอข้อมูลเดิม (Facebook, IG, LINE, Chrome, Safari) ข้อมูลถูกล็อกด้วยรหัสผ่านของคุณก่อนส่งขึ้นระบบ ไม่มีใครเปิดดูได้ · ผู้พัฒนาเห็นชื่อเล่นและภาพรวมการเงินแบบปัดเลข (ไม่เห็นรายการหรือรหัสผ่าน) ปิดได้ที่หน้า ฉัน</span>"
     : MODE==="supabase" ? ic("cloud")+"<span>ข้อมูลเก็บบนเซิร์ฟเวอร์ เข้าจากเครื่องไหนก็เจอข้อมูลเดิม คนอื่นเห็นข้อมูลของคุณไม่ได้</span>"
-    : ic("phone")+"<span>"+esc(modeNote||(WEB?(webSt()?"บัญชีและรายการเงินเก็บในเครื่องนี้ ไม่ส่งขึ้นอินเทอร์เน็ต มีแค่สถิติรวมแบบไม่ระบุตัวตนส่งให้ผู้พัฒนา ปิดได้ที่หน้า ฉัน · ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล":"ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต หลายคนใช้เครื่องเดียวกันได้ ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล"):"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"))+"</span>";
+    : ic("phone")+"<span>"+esc(modeNote||(WEB?(webSt()?"บัญชีและรายการเงินเก็บในเครื่องนี้ ไม่ส่งขึ้นอินเทอร์เน็ต ผู้พัฒนาเห็นชื่อเล่นและภาพรวมการเงินแบบปัดเลข (ไม่เห็นรายการหรือรหัสผ่าน) ปิดได้ที่หน้า ฉัน · ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล":"ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต หลายคนใช้เครื่องเดียวกันได้ ย้ายเครื่องได้ด้วยเมนู สำรองและกู้คืนข้อมูล"):"ตอนนี้บัญชีเก็บไว้ในเครื่องนี้เท่านั้น หลายคนใช้เครื่องเดียวกันได้ แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"))+"</span>";
   /* inside Facebook / IG / LINE before online accounts are switched on: each app keeps its own copy */
   if(WEB&&MODE==="device"&&/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly/i.test(navigator.userAgent)) $("aWhere").innerHTML+=`<span style="display:block;margin-top:6px"><b>เปิดอยู่ในแอป Facebook / IG / LINE</b> บัญชีจะอยู่แค่ในแอปนี้ กด ⋯ แล้วเลือก "เปิดในเบราว์เซอร์" (Chrome/Safari) เพื่อใช้บัญชีเดียวกันทุกครั้ง</span>`;
   setAuthMode(authMode);
@@ -1691,8 +1723,7 @@ async function startSession(newName){
   else if(WEB&&MODE==="device"&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
   if(!S.income) onboarding(); else checkBadges();
   setTimeout(()=>{ stPush(true); webStPush(true); if(DEVOK===null) devCheck(); },4000);
-  setTimeout(()=>{ if(store&&S.days.length>=2) stAsk(); },9000);
-  setTimeout(newVer,2500);
+  setTimeout(newVer,2500); setTimeout(lbLive,5000);
 }
 async function loadMonth(m){
   if(LOG[m]) return;
@@ -2375,7 +2406,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.16";
+const APPV="13.17";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2395,7 +2426,7 @@ function renderMe(){
   $("meInc").textContent=S.income?fmt(S.income)+" บาท "+PER[S.period]:"ยังไม่ได้ใส่";
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
   { const b=bankOf(), nj=Object.keys(S.bankJ||{}).length; $("meBank").textContent=(b?b.n+" · กดโอน/สแกนแล้วพาไปแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะพาไปแอปให้ตอนโอน")+(nj?" · ตั้งแยกกระปุก "+nj+" ใบ":""); }
-  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn()&&!webSt(); $("stShare").checked=!S.stOff; $("stNameRow").hidden=$("stRow").hidden||!!S.stOff; $("stName").checked=S.stName===true; $("stNameP").textContent=S.name?"ผู้พัฒนาจะเห็นชื่อ \""+S.name+"\" กับภาพรวมการเงินแบบปัดเลข":"ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ"; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
+  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn()&&!webSt(); $("stShare").checked=!S.stOff; $("stNameRow").hidden=$("stRow").hidden||!!S.stOff; $("stName").checked=S.stName!==false; $("stNameP").textContent=S.name?"ผู้พัฒนาจะเห็นชื่อ \""+S.name+"\" กับภาพรวมการเงินแบบปัดเลข":"ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ"; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
     <p class="xs mute">${lv.next?"อีก "+(lv.next[0]-lv.n)+" เหรียญถึงระดับ "+lv.next[1]:"ระดับสูงสุดแล้ว"}</p></div><b style="font-size:22px;white-space:nowrap">${lv.n}/${BADGES.length}</b></div>
@@ -2788,51 +2819,76 @@ function pickEndless(R){
   if(!any.length){ const q=genQ(lv); R.used.add(q.id); return q; }
   const q=any[Math.random()*any.length|0]; R.used.add(q.id); return q;
 }
+/* ranked: hard questions only, mostly level 3 and freshly made ones, so nobody can learn the bank by heart */
+function pickRank(R){
+  const lv=R.answered<3?(Math.random()<.5?2:3):(Math.random()<.85?3:2);
+  if(Math.random()<.45) for(let t=0;t<12;t++){ const q=genQ(lv); if(!R.used.has(q.id)){ R.used.add(q.id); return q; } }
+  const pool=QB.filter(q=>q.l===lv&&!R.used.has(q.id)), any=pool.length?pool:QB.filter(q=>q.l>=2&&!R.used.has(q.id));
+  if(!any.length){ const q=genQ(3); R.used.add(q.id); return q; }
+  const q=any[Math.random()*any.length|0]; R.used.add(q.id); return q;
+}
+const RKT=15; /* seconds for each ranked question */
+const RTIER=[[0,"บรอนซ์","#b07a4a"],[150,"ซิลเวอร์","#8e9aa8"],[350,"โกลด์","#d4a20b"],[650,"แพลทินัม","#2bb5a8"],[1000,"ไดมอนด์","#4f8df5"],[1600,"มาสเตอร์","#a35cf0"],[2500,"แกรนด์มาสเตอร์","#ef4444"]];
+const rTier=v=>{ let t=RTIER[0]; for(const x of RTIER) if(v>=x[0]) t=x; return t; };
+const rTierNext=v=>RTIER.find(x=>x[0]>v);
+const tierTag=v=>{ const t=rTier(v); return `<span class="rtier" style="--tc:${t[2]}">${t[1]}</span>`; };
 const dailyQ = () => { const [y,m,d]=today().split("-").map(Number); const n=Math.floor(Date.UTC(y,m-1,d)/864e5); return QB[(n*31)%QB.length]; };
 
 function quizRun(mode,opt){
   act("ทำแบบทดสอบความรู้การเงิน");
   opt=opt||{};
-  const R={mode,l:opt.l||0,topic:opt.topic||"",i:0,score:0,combo:0,bestC:0,lives:3,answered:0,used:new Set(),newBest:false};
+  const RK=mode==="rank", R={mode,l:opt.l||0,topic:opt.topic||"",i:0,score:0,right:0,combo:0,bestC:0,lives:RK?2:3,max:RK?2:3,answered:0,used:new Set(),newBest:false};
+  if(RK) act("เล่นโหมดแรงค์ ตอบคำถาม");
   if(mode==="test"){ R.list=pickTest(R.l,R.topic); saveState(); }
   if(mode==="daily"){ if(S.quiz.daily[today()]!=null) return; R.list=[dailyQ()]; }
-  const stat=()=>{ if(mode!=="endless") return;
-    $("qHearts").innerHTML=[0,1,2].map(k=>`<i class="${k<R.lives?"on":""}">${ic("give")}</i>`).join("");
+  const stat=()=>{ if(mode!=="endless"&&!RK) return;
+    $("qHearts").innerHTML=Array.from({length:R.max},(_,k)=>k).map(k=>`<i class="${k<R.lives?"on":""}">${ic("give")}</i>`).join("");
     $("qScore").textContent=R.score; $("qCombo").textContent="x"+R.combo; $("qComboBox").classList.toggle("hot",R.combo>=3); };
   const show=()=>{
-    const q = mode==="endless" ? pickEndless(R) : R.list[R.i]; let done=false; QCUR=q;
+    const q = mode==="endless" ? pickEndless(R) : RK ? pickRank(R) : R.list[R.i]; let done=false, tick=null; QCUR=q;
     const ord=shuffle(q.o.map((_,i)=>i));
     const head = mode==="test" ? `<div><p class="xs b mute">สอบระดับ${LV[R.l]} · ข้อ ${R.i+1} จาก ${TESTN}</p><div class="bar" style="margin-top:8px;height:6px"><i style="width:${R.i/TESTN*100}%"></i></div></div>`
       : mode==="endless" ? `<div class="qstat"><span class="hearts" id="qHearts"></span><span><b id="qScore"></b> ถูก</span><span class="combo" id="qComboBox">${ic("flame")}<b id="qCombo"></b></span></div>`
+      : RK ? `<div><div class="qstat"><span class="tag rkb">⚔️ แรงค์</span><span class="hearts" id="qHearts"></span><span><b id="qScore"></b> แต้ม</span><span class="combo" id="qComboBox">${ic("flame")}<b id="qCombo"></b></span><b class="qtime" id="qT">${RKT}</b></div><div class="bar qtb"><i id="qTB" style="width:100%"></i></div></div>`
       : `<div><p class="xs b mute">คำถามประจำวัน · ${dLabel(today())}</p></div>`;
     sheet(head,`<div class="qhost"><span id="qPal">${wawa("think",64)}</span><div><span class="tag">${LV[q.l]}</span> <span class="tag acc">${CATS[q.c]}</span><h2 style="margin-top:8px">${q.q}</h2></div></div>
       <div id="qO">${ord.map(i=>`<button class="qopt" data-i="${i}">${q.o[i]}</button>`).join("")}</div>
       <div class="tip" id="qW" hidden style="margin-top:12px"></div>
       <button class="btn w" id="qN" style="margin-top:12px" hidden></button>`,()=>{
       stat();
-      $("qO").onclick=e=>{
-        const b=e.target.closest("[data-i]"); if(!b||done) return; done=true;
-        const ok=+b.dataset.i===q.a; R.answered++;
-        b.classList.add(ok?"right":"wrong"); $("qO").querySelector(`[data-i="${q.a}"]`).classList.add("right");
+      const t0=Date.now();
+      const answer=b=>{
+        if(done) return; done=true; clearInterval(tick);
+        const ok=!!b&&+b.dataset.i===q.a, left=Math.max(0,Math.ceil(RKT-(Date.now()-t0)/1000)); R.answered++;
+        if(b) b.classList.add(ok?"right":"wrong"); $("qO").querySelector(`[data-i="${q.a}"]`).classList.add("right");
         [...$("qO").children].forEach(x=>x.disabled=true);
-        if(ok){ R.score++; R.combo++; R.bestC=Math.max(R.bestC,R.combo); } else { R.combo=0; if(mode==="endless") R.lives--; }
+        let pts=0;
+        if(ok){ R.right++; R.combo++; R.bestC=Math.max(R.bestC,R.combo); pts=RK?10+Math.min(10,(R.combo-1)*2)+left:1; R.score+=pts; } else { R.combo=0; if(mode==="endless"||RK) R.lives--; }
         buzz(); $("qPal").innerHTML=wawa(ok?"cheer":"sad",64);
         const W=$("qW"); W.hidden=false; W.className="tip "+(ok?"good":"bad");
-        W.innerHTML=ic(ok?"check":"alert")+`<div><b>${ok?"ถูกต้อง!":"ยังไม่ใช่"}</b>${q.w}</div>`;
+        W.innerHTML=ic(ok?"check":"alert")+`<div><b>${ok?(RK?"ถูกต้อง! +"+pts+" แต้ม":"ถูกต้อง!"):(b?"ยังไม่ใช่":"หมดเวลา!")}</b>${q.w}</div>`;
+        if(RK){ const E=S.quiz.rank; E.right+=ok?1:0; if(R.score>E.best){ E.best=R.score; R.newBest=true; } if(R.bestC>E.combo) E.combo=R.bestC; saveState(); if(R.newBest&&ok) lbSoon(); stat(); }
         if(mode==="endless"){ const E=S.quiz.endless; E.answered++; if(ok) E.correct++;
           if(R.score>E.best){ E.best=R.score; R.newBest=true; } if(R.bestC>E.combo) E.combo=R.bestC; saveState(); if(R.newBest) lbSoon(); stat(); }
         if(mode==="daily"){ S.quiz.daily[today()]=ok?1:0; const ks=Object.keys(S.quiz.daily).sort(); while(ks.length>120) delete S.quiz.daily[ks.shift()]; markDay(); saveState(); }
         const N=$("qN"); N.hidden=false;
-        N.textContent = mode==="test" ? (R.i+1<TESTN?"ข้อต่อไป":"ดูผลสอบ") : mode==="endless" ? (R.lives>0?"ข้อต่อไป":"ดูผล") : "เสร็จแล้ว";
+        N.textContent = mode==="test" ? (R.i+1<TESTN?"ข้อต่อไป":"ดูผลสอบ") : mode==="endless"||RK ? (R.lives>0?"ข้อต่อไป":"ดูผล") : "เสร็จแล้ว";
         N.onclick=()=>{
           if(mode==="test"){ R.i++; if(R.i<TESTN) show(); else finishTest(R); }
           else if(mode==="endless"){ if(R.lives>0) show(); else finishEndless(R); }
+          else if(RK){ if(R.lives>0) show(); else finishRank(R); }
           else { closeSheet(); changed(); toast(ok?"เก่งมาก พรุ่งนี้มาตอบใหม่นะ":"ไม่เป็นไร พรุ่งนี้มาลองใหม่"); }
         };
         N.scrollIntoView({block:"nearest",behavior:"smooth"});
       };
+      $("qO").onclick=e=>{ const b=e.target.closest("[data-i]"); if(b) answer(b); };
+      if(RK){ /* the clock: runs out = wrong. Stops if the sheet is closed. */
+        tick=setInterval(()=>{ const T=$("qT"), B=$("qTB"); if(!T||!B||!$("modal").classList.contains("on")){ clearInterval(tick); return; }
+          const s=Math.max(0,RKT-(Date.now()-t0)/1000); T.textContent=Math.ceil(s); B.style.width=(s/RKT*100)+"%"; T.classList.toggle("hot",s<=5);
+          if(s<=0) answer(null); },200); }
     });
   };
+  if(RK){ S.quiz.rank.plays++; saveState(); }
   show();
 }
 function finishTest(R){
@@ -2861,15 +2917,35 @@ async function finishEndless(R){
     <p style="font-size:52px;font-weight:700;line-height:1.1;margin-top:4px">${R.score}<span style="font-size:20px;color:var(--mute)"> ข้อถูก</span></p>
     ${R.newBest?`<span class="tag good" style="font-size:14px">สถิติใหม่!</span>`:`<p class="sm mute">สถิติดีที่สุด ${E.best} ข้อ</p>`}
   </div>
-  <div class="card" style="margin-top:14px"><div class="kv"><span>ตอบทั้งหมด</span><b>${R.answered} ข้อ</b></div><div class="kv"><span>ถูกติดกันมากสุด (คอมโบ)</span><b>${R.bestC} ข้อ</b></div><div class="kv"><span>อันดับของคุณ</span><b id="rRank">กำลังดู…</b></div></div>
+  <div class="card" style="margin-top:14px"><div class="kv"><span>ตอบทั้งหมด</span><b>${R.answered} ข้อ</b></div><div class="kv"><span>ถูกติดกันมากสุด (คอมโบ)</span><b>${R.bestC} ข้อ</b></div></div>
+  <p class="xs mute" style="margin-top:10px;text-align:center">อยากชิงอันดับ? ลอง <b>โหมดแรงค์</b> ในหน้าเรียนรู้</p>
   <div class="acts"><button class="btn soft" id="rShare">${ic("share")} แชร์ผล</button><button class="btn" id="rAgain">เล่นอีกครั้ง</button></div>`,()=>{
     $("rAgain").onclick=()=>quizRun("endless");
     $("rShare").onclick=()=>shareCard({mood:"cheer",kicker:"โหมดไม่สิ้นสุด ตอบถูก",big:R.score+" ข้อ",sub:"คอมโบสูงสุด "+R.bestC+" · มาแข่งกันไหม?"});
   });
   if(R.newBest) confetti();
   changed();
+}
+async function finishRank(R){
+  const E=S.quiz.rank, t=rTier(E.best), nx=rTierNext(E.best); saveState();
+  sheet(`<div></div>`,`<div style="text-align:center">
+    ${wawa(R.newBest?"cheer":"happy",110).replace('class="masc"','class="masc" style="margin:0 auto"')}
+    <p class="xs b mute" style="margin-top:6px">⚔️ โหมดแรงค์ · ตอบคำถาม</p>
+    <p style="font-size:52px;font-weight:700;line-height:1.1;margin-top:4px">${R.score}<span style="font-size:20px;color:var(--mute)"> แต้ม</span></p>
+    ${R.newBest?`<span class="tag good" style="font-size:14px">สถิติใหม่!</span>`:`<p class="sm mute">สถิติดีที่สุด ${E.best} แต้ม</p>`}
+    <p style="margin-top:8px">${tierTag(E.best)}</p>
+    ${nx?`<p class="xs mute" style="margin-top:6px">อีก ${nx[0]-E.best} แต้มขึ้น ${nx[1]}</p>`:`<p class="xs mute" style="margin-top:6px">แรงค์สูงสุดแล้ว!</p>`}
+  </div>
+  <div class="card" style="margin-top:14px"><div class="kv"><span>ตอบถูก</span><b>${R.right} จาก ${R.answered} ข้อ</b></div><div class="kv"><span>คอมโบสูงสุด</span><b>${R.bestC}</b></div><div class="kv"><span>อันดับของคุณ</span><b id="rRank">กำลังดู…</b></div></div>
+  <div class="acts"><button class="btn soft" id="rShare">${ic("share")} แชร์ผล</button><button class="btn acc" id="rAgain">ลุยอีกรอบ</button></div>`,()=>{
+    $("rAgain").onclick=()=>quizRun("rank");
+    $("rShare").onclick=()=>shareCard({mood:"cheer",kicker:"โหมดแรงค์ แรงค์ "+t[1],big:R.score+" แต้ม",sub:"ตอบถูก "+R.right+" ข้อ · มาโค่นฉันสิ!"});
+  });
+  if(R.newBest) confetti();
+  changed();
   await lbPush(); const rows=await loadLB(true); const el=$("rRank");
   if(el){ const s=rows?lbSort(rows,"q"):null, i=s?s.findIndex(x=>x.me):-1; el.textContent = !lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; }
+  if(rows) kingCheck(rows);
 }
 
 /* ================== LEADERBOARD ==================
@@ -2891,7 +2967,7 @@ function stEntry(){
     d30:S.days.filter(d=>d>=from).length,st:Math.min(999,streak()),
     g:g.length,gp:g.length?Math.round(g.reduce((t,x)=>t+Math.min(1,(+x.saved||0)/x.target),0)/g.length*100):null,
     inv:S.free.have>0?1:0,debt:+S.debt.amt>0?1:0,q:[1,2,3].filter(l=>S.quiz.pass[l]>0).length,lp:Math.min(9999,S.life.plays|0),
-    ac:String(ACT||"").slice(0,40),nm:S.stName===true&&S.name?String(S.name).slice(0,30):undefined};
+    ac:String(ACT||"").slice(0,40),nm:S.stName!==false&&S.name?String(S.name).slice(0,30):undefined};
 }
 /* what the person is doing right now, in a few words (no amounts, no item names) */
 let ACT="เปิดแอป";
@@ -2940,7 +3016,7 @@ function devRender(box,R,src){
     const onl=R.filter(x=>x.at&&now-x.at<4*60e3).length, named=R.filter(x=>x.nm).length;
     const ago=ms=>{ const m=Math.max(0,Math.round((now-ms)/60e3)); return m<4?"ออนไลน์อยู่":m<60?m+" นาทีก่อน":m<1440?Math.round(m/60)+" ชม.ก่อน":Math.round(m/1440)+" วันก่อน"; };
     const L=R.slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,300);
-    const people=`<div class="card" style="margin-top:12px"><h3>ผู้ใช้แต่ละคน <span class="xs mute">(ล่าสุดก่อน · ชื่อเห็นเฉพาะคนที่ยินยอม ${fmt(named)} คน)</span></h3>
+    const people=`<div class="card" style="margin-top:12px"><h3>ผู้ใช้แต่ละคน <span class="xs mute">(ล่าสุดก่อน · มีชื่อ ${fmt(named)} คน คนที่ปิดจะไม่แสดงชื่อ)</span></h3>
       <div class="list" id="dvPeople">${L.map((x,i)=>{ const on=x.at&&now-x.at<4*60e3;
         return `<div class="li" style="align-items:flex-start"><span class="jic gemo">${on?"🟢":"⚪"}</span><span class="mid"><b>${esc(x.nm||"ไม่ระบุชื่อ #"+(i+1))}</b>${x.ag?` <span class="xs mute">· ${esc(x.ag)}</span>`:""}
           <p>${esc(x.at?ago(x.at):"")}${x.ac?" · "+esc(x.ac):""}</p>
@@ -2990,28 +3066,17 @@ document.addEventListener("click",e=>{ if(!WEB||!e.target.closest("#appVer")) re
 $("devDash").addEventListener("click",devDash);
 $("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); renderMe(); await stPush(true); await webStPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
 $("stName").addEventListener("change",async()=>{ S.stName=$("stName").checked; saveState(); await stPush(true); await webStPush(true); toast(S.stName?"ผู้พัฒนาจะเห็นชื่อเล่นของคุณ ขอบคุณนะ":"ซ่อนชื่อจากผู้พัฒนาแล้ว"); });
-/* ask once, kindly, whether the developer may see this person's nickname */
-function stAsk(){
-  if(S.stName!==undefined||S.stOff||!(stOn()||webSt())||!S.income||$("modal").classList.contains("on")) return;
-  const kid=ageNow()&&ageNow()<13;
-  sheet(`<h2>ให้ผู้พัฒนารู้จักคุณไหม?</h2>`,`${say("wawa","happy",56,"ผู้พัฒนาอยากรู้ว่าใครใช้อยู่","จะได้ทำแอปให้ดีขึ้นตรงใจคุณ")}
-    <div class="tip">${ic("lock")}<div><b>ถ้ากด "ได้เลย" ผู้พัฒนาจะเห็น</b>ชื่อเล่น "${esc(S.name||"")}" · รายได้แบบปัดเลข · % ออม % ใช้จ่าย · ความคืบหน้าเป้าหมาย · กำลังทำอะไรในแอป · ออนไลน์ล่าสุดเมื่อไร<br><b>ไม่เห็นเลย</b> รหัสผ่าน รายการที่จด ชื่อผู้ใช้ และตัวเลขเงินจริง</div></div>
-    ${kid?`<p class="sm" style="margin-top:10px">👨‍👩‍👧 ถ้าอายุต่ำกว่า 13 ปี ให้พ่อแม่หรือผู้ปกครองช่วยเลือกนะ</p>`:""}
-    <p class="xs mute" style="margin-top:8px">เปลี่ยนใจได้ตลอดที่หน้า ฉัน</p>
-    <div class="acts" style="margin-top:14px"><button class="btn soft" id="saNo">ไม่ระบุชื่อ</button><button class="btn acc" id="saYes">ได้เลย</button></div>`,()=>{
-    const done=v=>{ S.stName=v; saveState(); closeSheet(); stPush(true); webStPush(true); toast(v?"ขอบคุณที่ช่วยกันนะ":"โอเค ไม่แสดงชื่อ"); };
-    $("saYes").onclick=()=>done(true); $("saNo").onclick=()=>done(false); });
-}
 let LBID=null, lbQ=Promise.resolve(), lbT=null, LBC={at:0,rows:null,err:false};
 const lbOn = () => !!DB && !!LBID && acct.kind!=="supabase" && !!store;
-function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),v:PEMO.indexOf(S.prof.e),k:S.prof.c|0,e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),l:Math.round(S.life.best)||0,a:Math.floor(S.life.maxAge)||0,at:Date.now()}; }
+function lbEntry(){ const Q=S.quiz; return {n:(S.name||acct.user||"").slice(0,30),v:PEMO.indexOf(S.prof.e),k:S.prof.c|0,e:Q.endless.best|0,c:Q.endless.combo|0,p:[1,2,3].filter(l=>Q.pass[l]>0).join(""),l:Math.round(S.life.best)||0,a:Math.floor(S.life.maxAge)||0,rq:Q.rank.best|0,rc:Q.rank.combo|0,rl:Math.round(S.life.rbest)||0,ra:Math.floor(S.life.ra)||0,at:Date.now()}; }
 function lbPush(remove){
   if(!lbOn()) return Promise.resolve();
   const id=acct.id, drop=remove||S.lbHide, ent=lbEntry();
   lbQ=lbQ.then(async()=>{
     const ref=DB.doc("lb/"+LBID), s=await withTimeout(ref.get(),10000), d=(s.exists&&s.data())||{}, en=Object.assign({},d.entries||{});
-    if(drop||(!ent.e&&!ent.p&&!ent.l)) { if(!(id in en)) return; delete en[id]; } else en[id]=ent;
+    if(drop||(!ent.e&&!ent.p&&!ent.l&&!ent.rq&&!ent.rl)) { if(!(id in en)) return; delete en[id]; } else en[id]=ent;
     await withTimeout(ref.set({entries:en,at:Date.now()}),10000); LBC.at=0;
+    setTimeout(lbLive,300);
   }).catch(e=>console.warn("lb",e));
   return lbQ;
 }
@@ -3022,31 +3087,75 @@ async function loadLB(force){
   try{
     const q=await withTimeout(DB.collection("lb").get(),10000), rows=[];
     q.docs.forEach(d=>{ const en=((d.data()||{}).entries)||{}; for(const k in en){ const x=en[k]; if(!x||typeof x!=="object") continue;
-      rows.push({me:d.id===LBID&&k===acct.id,n:String(x.n||"ไม่ระบุชื่อ").slice(0,30),e:Math.max(0,Math.min(9999,+x.e|0)),c:Math.max(0,Math.min(9999,+x.c|0)),p:String(x.p||"").replace(/[^123]/g,"").slice(0,3),
-        l:Math.max(0,Math.min(9999999,Math.round(+x.l||0))),a:Math.max(0,Math.min(120,+x.a|0)),v:PEMO[x.v|0]&&+x.v>=0?PEMO[x.v|0]:"",k:Math.max(0,Math.min(PCOL.length-1,x.k|0))}); } });
+      rows.push({id:d.id+"/"+k,me:d.id===LBID&&k===acct.id,n:String(x.n||"ไม่ระบุชื่อ").slice(0,30),e:Math.max(0,Math.min(9999,+x.e|0)),c:Math.max(0,Math.min(9999,+x.c|0)),p:String(x.p||"").replace(/[^123]/g,"").slice(0,3),
+        l:Math.max(0,Math.min(9999999,Math.round(+x.l||0))),a:Math.max(0,Math.min(120,+x.a|0)),v:PEMO[x.v|0]&&+x.v>=0?PEMO[x.v|0]:"",k:Math.max(0,Math.min(PCOL.length-1,x.k|0)),
+        rq:Math.max(0,Math.min(999999,+x.rq|0)),rc:Math.max(0,Math.min(9999,+x.rc|0)),rl:Math.max(0,Math.min(9999999,Math.round(+x.rl||0))),ra:Math.max(0,Math.min(120,+x.ra|0))}); } });
     rows.sort((a,b)=>b.e-a.e||b.c-a.c||b.p.length-a.p.length||a.n.localeCompare(b.n));
     LBC={at:Date.now(),rows,err:false}; return rows;
   }catch(e){ LBC.err=true; return null; }
 }
 let lbBoard="q";
-const lbSort=(rows,b)=>b==="l"?rows.filter(x=>x.l>0).sort((a,c)=>c.l-a.l||c.a-a.a||a.n.localeCompare(c.n)):rows.filter(x=>x.e>0||x.p).slice();
+/* the throne: who is number 1 on each board. Everyone's app checks every few seconds,
+   so a new king is announced to all, and the old king is told when they open the app */
+const kingK=()=>"aomt:king2:"+(acct&&acct.id||""); /* king2: the ranked boards (a fresh throne, no false alarms from the old boards) */
+let kingQ=[], kingBusy=false;
+function kingCheck(rows){
+  if(!rows||!store) return; const K=lsGet(kingK())||{}; let ch=false;
+  for(const b of ["q","l"]){
+    const top=lbSort(rows,b)[0]; if(!top) continue; const old=K[b];
+    if(old&&old.id!==top.id){
+      if(top.me) kingQ.push({t:"me",b,n:top.n});
+      else if(old.me&&!S.lbHide) kingQ.push({t:"lost",b,n:top.n});
+      else kingQ.push({t:"new",b,n:top.n});
+    }
+    if(!old||old.id!==top.id||old.me!==!!top.me||old.n!==top.n){ K[b]={id:top.id,n:top.n,me:!!top.me}; ch=true; }
+  }
+  if(ch) lsSet(kingK(),K);
+  kingNext();
+}
+function kingNext(){
+  if(kingBusy||!kingQ.length||document.hidden) return; const k=kingQ.shift(); kingBusy=true;
+  const T={me:["คุณคือราชาคนใหม่!","ขึ้นอันดับ 1 "+KT[k.b]+" แล้ว ทุกคนเห็นชื่อคุณบนบัลลังก์"],
+    lost:["คุณโดนโค่นแล้ว!",k.n+" แย่งบัลลังก์ "+KT[k.b]+" ไป ลุยกลับมาทวงคืนกัน!"],
+    new:["ราชาคนใหม่มาแล้ว!",k.n+" ขึ้นอันดับ 1 "+KT[k.b]+" ใครจะโค่นได้?"]}[k.t];
+  const el=document.createElement("div"); el.id="kingFx"; if(k.t==="lost") el.className="lost";
+  el.innerHTML=`<div class="rays"></div><div style="position:relative"><div class="kc">${k.t==="lost"?"👑":"👑"}</div><h2>${esc(T[0])}</h2>${k.t!=="me"?`<div class="kn">${esc(k.n)}</div>`:`<div class="kn">${esc(S.name||"")}</div>`}<p>${esc(T[1])}</p>
+    <button class="btn acc" style="margin-top:18px" id="kfGo">${k.t==="me"?"เยี่ยมไปเลย":k.t==="lost"?"ทวงบัลลังก์คืน":"ดูตารางอันดับ"}</button></div>`;
+  document.body.appendChild(el); if(k.t!=="lost") confetti(); try{ navigator.vibrate&&navigator.vibrate(k.t==="lost"?[80,60,80]:[40,40,120]); }catch(e){}
+  act(k.t==="me"?"ขึ้นเป็นราชาอันดับ 1":"ดูประกาศราชาคนใหม่");
+  const close=()=>{ if(!el.isConnected) return; el.remove(); kingBusy=false; setTimeout(kingNext,400); };
+  el.onclick=e=>{ if(e.target.closest("#kfGo")){ close(); if(k.t!=="me"){ lbBoard=k.b; go("learn"); setTimeout(()=>{ const b=$("lbBox"); if(b) b.scrollIntoView({block:"center",behavior:"smooth"}); },300); } } else close(); };
+  setTimeout(close,6500);
+}
+async function lbLive(){
+  if(!store||document.hidden||!navigator.onLine||!(MODE==="web"||MODE==="cloud")||$("kingFx")) return;
+  const rows=await loadLB(true); if(!rows) return; kingCheck(rows); if(tab==="learn") renderLB();
+}
+setInterval(lbLive,15e3);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ lbLive(); kingNext(); } });
+/* both boards are ranked mode only: q = ranked quiz points, l = ranked life score */
+const lbSort=(rows,b)=>b==="l"?rows.filter(x=>x.rl>0).sort((a,c)=>c.rl-a.rl||c.ra-a.ra||a.n.localeCompare(c.n)):rows.filter(x=>x.rq>0).sort((a,c)=>c.rq-a.rq||c.rc-a.rc||a.n.localeCompare(c.n));
+const KT={q:"ราชาความรู้การเงิน",l:"ราชาเส้นทางชีวิต"};
 function lbRow(x,i){
-  const medal=i<3?` m${i+1}`:"", me=`<b style="display:flex;align-items:center;gap:6px">${avHtml(x.n,x.v,x.k,24)}${esc(x.n)}${x.me?" (คุณ)":""}</b>`;
-  if(lbBoard==="l") return `<div class="lbr${x.me?" me":""}"><span class="rk${medal}">${i+1}</span><span class="mid">${me}<span class="xs mute">อายุสูงสุด ${x.a} ปี</span></span><span class="sc"><b>${fmt(x.l)}</b><em>คะแนน</em></span></div>`;
-  return `<div class="lbr${x.me?" me":""}"><span class="rk${medal}">${i+1}</span><span class="mid">${me}<span class="lvls">${[1,2,3].map(l=>`<i class="${x.p.includes(l)?"on":""}">${LV[l]}</i>`).join("")}</span></span><span class="sc"><b>${x.e}</b><em>คอมโบ ${x.c}</em></span></div>`;
+  const K=i===0, medal=i<3?` m${i+1}`:"", me=`<b style="display:flex;align-items:center;gap:6px">${avHtml(x.n,x.v,x.k,24)}${esc(x.n)}${x.me?" (คุณ)":""}</b>${K?`<span class="ktitle">👑 ${KT[lbBoard]}</span>`:""}`;
+  const html=lbRow0(x,i,medal,me); return K?html.replace('<div class="lbr','<div class="lbr king').replace('<span class="rk','<span class="kcrown">👑</span><span class="rk'):html;
+}
+function lbRow0(x,i,medal,me){
+  if(lbBoard==="l") return `<div class="lbr${x.me?" me":""}"><span class="rk${medal}">${i+1}</span><span class="mid">${me}<span class="xs mute">อายุสูงสุด ${x.ra} ปี</span></span><span class="sc"><b>${fmt(x.rl)}</b><em>คะแนน</em></span></div>`;
+  return `<div class="lbr${x.me?" me":""}"><span class="rk${medal}">${i+1}</span><span class="mid">${me}<span>${tierTag(x.rq)}</span></span><span class="sc"><b>${fmt(x.rq)}</b><em>แต้ม · คอมโบ ${x.rc}</em></span></div>`;
 }
 async function renderLB(){
   const box=$("lbBox"); if(!box) return;
-  $("lbTitle").textContent = MODE==="cloud"||MODE==="web"?"อันดับออนไลน์":"อันดับในเครื่องนี้";
+  $("lbTitle").textContent = (MODE==="cloud"||MODE==="web"?"อันดับแรงค์ออนไลน์":"อันดับแรงค์ในเครื่องนี้");
   if(acct.kind==="supabase"||!DB){ box.innerHTML=`<p class="sm mute">ตารางอันดับใช้ได้เมื่อเปิดแอปบน claude.ai</p>`; return; }
   if(!LBC.rows) box.innerHTML=`<p class="sm mute">กำลังโหลดอันดับ…</p>`;
   const all=await loadLB(); if(tab!=="learn") return;
-  const seg=`<div class="seg lbseg" id="lbSeg"><button data-b="q" class="${lbBoard==="q"?"on":""}">ตอบคำถาม</button><button data-b="l" class="${lbBoard==="l"?"on":""}">เส้นทางชีวิต</button></div>`;
+  const seg=`<div class="seg lbseg" id="lbSeg"><button data-b="q" class="${lbBoard==="q"?"on":""}">⚔️ ตอบคำถาม</button><button data-b="l" class="${lbBoard==="l"?"on":""}">⚔️ เส้นทางชีวิต</button></div>`;
   if(!all){ box.innerHTML=seg+`<p class="sm mute">โหลดอันดับไม่สำเร็จ แตะ "รีเฟรช" เพื่อลองใหม่</p>`; return; }
   const rows=lbSort(all,lbBoard);
-  if(!rows.length){ box.innerHTML=seg+say("wawa","happy",56,"ยังไม่มีใครติดอันดับ",lbBoard==="l"?"เล่นเส้นทางชีวิตเพื่อเป็นคนแรกบนตาราง":"เล่นโหมดไม่สิ้นสุดเพื่อเป็นคนแรกบนตาราง"); return; }
+  if(!rows.length){ box.innerHTML=seg+say("wawa","happy",56,"ยังไม่มีใครติดอันดับ",lbBoard==="l"?"เล่นแรงค์เส้นทางชีวิต แล้วขึ้นเป็นราชาคนแรก":"เล่นแรงค์ตอบคำถาม แล้วขึ้นเป็นราชาคนแรก"); return; }
   const mi=rows.findIndex(x=>x.me);
-  box.innerHTML=seg+`<p class="xs mute" style="margin-bottom:6px">${lbBoard==="l"?"เรียงตามคะแนนสูงสุดในเส้นทางชีวิต (รวมทุกรุ่นในตระกูล)":"เรียงตามจำนวนข้อที่ตอบถูกในโหมดไม่สิ้นสุด"}</p>`+rows.slice(0,20).map(lbRow).join("")+(mi>=20?`<div class="lbsep">…</div>`+lbRow(rows[mi],mi):"")+
+  box.innerHTML=seg+`<div class="know">👑 <span>${KT[lbBoard]}ตอนนี้</span> <b>${esc(rows[0].n)}${rows[0].me?" (คุณ)":""}</b></div><p class="xs mute" style="margin-bottom:6px">${lbBoard==="l"?"แรงค์เส้นทางชีวิต: เรียงตามคะแนนสูงสุด (รวมทุกรุ่นในตระกูล)":"แรงค์ตอบคำถาม: เรียงตามแต้มสูงสุด ยิ่งตอบเร็ว ยิ่งคอมโบ ยิ่งได้มาก"}</p>`+rows.slice(0,20).map(lbRow).join("")+(mi>=20?`<div class="lbsep">…</div>`+lbRow(rows[mi],mi):"")+
     (S.lbHide?`<p class="xs mute" style="margin-top:10px">คุณซ่อนชื่อจากตารางอยู่ เปิดได้ที่หน้า "ฉัน"</p>`:!LBID&&MODE==="cloud"?`<p class="xs mute" style="margin-top:10px">ดูอันดับได้ แต่ส่งคะแนนจากหน้านี้ไม่ได้</p>`:"");
 }
 
@@ -3067,13 +3176,23 @@ function renderLearn(){
     <div class="minis"><span>สถิติ <b>${E.best}</b> ข้อ</span><span>คอมโบ <b>${E.combo}</b></span><span>เล่น <b>${E.plays}</b> รอบ</span></div></div></div>
     <button class="btn w acc" id="eGoQ" style="margin-top:12px">${ic("flame")} เริ่มเล่น</button>`;
   $("eGoQ").onclick=()=>quizRun("endless");
+  const RQ=Q.rank, Lr=S.life, cr=Lr.run, nx=rTierNext(RQ.best);
+  $("lRank").innerHTML=`<p class="xs" style="margin-bottom:4px">ความรู้โหด ๆ แข่งกันจริง แยกตารางอันดับ ใครได้ที่ 1 ขึ้นเป็นราชา 👑</p>
+    <div class="rkrow"><span class="ico">🧠</span><div class="mid"><b>แรงค์ตอบคำถาม</b> ${tierTag(RQ.best)}<p class="xs">ข้อยากล้วน ข้อละ ${RKT} วินาที หัวใจ 2 ดวง ยิ่งเร็วยิ่งคอมโบยิ่งได้แต้ม</p>
+      <p class="xs">สถิติ <b>${fmt(RQ.best)}</b> แต้ม${nx?` · อีก ${fmt(nx[0]-RQ.best)} ขึ้น${nx[1]}`:""}</p></div><button class="btn sm acc" id="rkQ">ลุย</button></div>
+    <div class="rkrow"><span class="ico">🧬</span><div class="mid"><b>แรงค์เส้นทางชีวิต</b><p class="xs">เริ่มอายุ 22 ปี ไม่มีตัวช่วย ของแพงขึ้นเร็ว ค่าใช้จ่ายสูงกว่า</p>
+      <p class="xs">สถิติ <b>${fmt(Lr.rbest)}</b> คะแนน · อายุสูงสุด ${Math.floor(Lr.ra)||"–"} ปี</p></div><button class="btn sm acc" id="rkL">${cr&&cr.ranked&&!cr.over?"เล่นต่อ":"ลุย"}</button></div>`;
+  $("rkQ").onclick=()=>quizRun("rank");
+  if(cr&&cr.ranked&&!cr.over) $("rkL").onclick=()=>lpFresh(cr)?lpIntro(cr):lpTurn();
+  else if(cr&&!cr.over) twoTap($("rkL"),"แตะอีกครั้ง ชีวิตเดิมจะจบ",()=>{ cr.over={k:"quit",t:"เลือกเริ่มชีวิตแรงค์",d:""}; lpCount(cr); S.life.run=null; saveState(); lbSoon(); lpRankNew(); });
+  else $("rkL").onclick=()=>{ if(cr){ lpCount(cr); S.life.run=null; } lpRankNew(); };
   const sb=S.sim;
   $("lSim").innerHTML=`<div class="dq">${aom("happy",64)}<div class="mid"><b>1 ปีของฉัน</b><p class="xs mute">เลือกทางเดินเงิน 12 เดือน เจอทั้งโบนัส ของลดราคา มิจฉาชีพ และเรื่องฉุกเฉิน</p>
     <div class="minis"><span>เกรดดีสุด <b>${sb.best||"–"}</b></span><span>เล่น <b>${sb.plays}</b> รอบ</span></div></div></div>
     <button class="btn w" id="simGo" style="margin-top:12px">เริ่มเกม</button>`;
   $("simGo").onclick=simStart;
   const L=S.life, lr=L.run;
-  $("lLife").innerHTML=`<div class="dq">${wawa(lr?"happy":"cheer",64)}<div class="mid"><b>${lr?"ชีวิตหมายเลข #"+esc(lr.id):"ชีวิตที่ไม่มีใครเหมือน"}</b>
+  $("lLife").innerHTML=`<div class="dq">${wawa(lr?"happy":"cheer",64)}<div class="mid"><b>${lr?(lr.ranked?"⚔️ ":"")+"ชีวิตหมายเลข #"+esc(lr.id):"ชีวิตที่ไม่มีใครเหมือน"}</b>
     <p class="xs mute">${lr?(lr.over?"ชีวิตนี้จบแล้ว ดูสรุปและส่งต่อให้รุ่นลูกได้":`${esc(lr.title||"")} · อายุ ${lpAge(lr.age)} · ${esc(lStage(lr.age).n)}${lr.gen>1?" · รุ่นที่ "+lr.gen:""} · ${fmt(lr.total+lr.score)} คะแนน`):"กรอกอายุ แล้วใช้ชีวิตปีละ 5–8 เหตุการณ์ ตัวละครเติบโตตามทางที่เลือก เล่นได้ไม่มีวันจบ"}</p>
     <div class="minis"><span>สถิติ <b>${fmt(L.best)}</b></span><span>อายุสูงสุด <b>${Math.floor(L.maxAge)||"–"}</b></span><span>เล่น <b>${L.plays}</b> ชีวิต</span></div>
     </div></div>
@@ -3390,8 +3509,13 @@ function lpNew(age,dreamI,jar,ai,heir,real){
     if(real.dream) r.dream={n:real.dream.n,c:Math.max(1000,Math.round(real.dream.c))};
     r.notes=(r.notes||[]).concat("เริ่มจากตัวเลขจริงของคุณในแอป ลองดูว่าถ้าใช้ชีวิตแบบนี้ต่อไป อนาคตจะเป็นอย่างไร"); }
   if(heir&&heir.custom) r.custom=1;
+  if(heir&&heir.ranked) lpRankify(r);
   lpMixOK(r); lpClamp(r); r.title=lpTitle(r); r.hist=[lpSnap(r)]; return r;
 }
+/* ranked life: the same game, but hard and the same for everyone. Start at 22, no auto jars, no AI,
+   costs 12% higher, prices rise faster. Its score goes to its own board. */
+function lpRankify(r){ r.ranked=1; r.jar=false; r.ai=false; r.exp=Math.round(r.exp*1.12/50)*50; r.prevBest=(S.life&&S.life.rbest)||0; return r; }
+function lpRankNew(){ const r=lpRankify(lpNew(22,-1,false,false,null,null)); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์: ไม่มีกระปุกอัตโนมัติ ไม่มี AI ค่าใช้จ่ายสูงกว่าปกติ ของแพงขึ้นเร็วกว่า ทุกการตัดสินใจคือของจริง"); S.life.run=r; saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
 function lpClamp(r){
   ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100));
   ["cash","save","inv","debt","mort","sl"].forEach(k=>{ r[k]=Math.round(+r[k]||0); if(k!=="cash"&&r[k]<0) r[k]=0; });
@@ -3552,7 +3676,7 @@ function lpCause(r){
    Bank of Thailand's 1-3% target; BOT expects about 2.1% for 2026 and 1.3% for 2027). Policy rate 1.00% (2026),
    savings accounts 0.25%, 12-month deposits about 0.75-1.25%. A plate of kaphrao rice is about 60 baht today. */
 function lpInfl(r){
-  const shock=Math.random()<.08, base=.016, prev=isFinite(r.infl)?r.infl:.02;
+  const shock=Math.random()<(r.ranked?.14:.08), base=r.ranked?.026:.016, prev=isFinite(r.infl)?r.infl:.02;
   let x=prev*.35+base*.65+(Math.random()+Math.random()+Math.random()-1.5)*.012;
   if(shock) x+=lpR(.02,.035);
   r.infl=lpC(x,-.01,.07); r.ishock=shock;
@@ -4785,7 +4909,9 @@ function lpShow(r){
 }
 function lpBest(r){
   const L=S.life, t=r.total+r.score; let up=false;
-  if(!r.custom&&t>L.best){ L.best=t; up=true; } if(r.age>L.maxAge) L.maxAge=r.age; if(r.turn>L.mt) L.mt=r.turn;
+  if(r.ranked){ if(!r.custom&&t>L.rbest){ L.rbest=t; up=true; } if(!r.custom&&r.age>L.ra){ L.ra=r.age; up=true; } }
+  else if(!r.custom&&t>L.best){ L.best=t; up=true; }
+  if(r.age>L.maxAge) L.maxAge=r.age; if(r.turn>L.mt) L.mt=r.turn;
   if(up) lbSoon();
 }
 function lpLessons(r){
@@ -4811,14 +4937,14 @@ function lpLessons(r){
   if(r.over&&r.over.k==="joy") L.push("อย่าลืมกระปุกใช้สนุกและเวลาให้คนที่รัก");
   return L;
 }
-function lpCount(r){ if(r.counted) return; r.counted=1; S.life.plays++; if(r.over&&r.over.k==="100") r.score+=200; lpBest(r); markDay(); saveState(); }
+function lpCount(r){ if(r.counted) return; r.counted=1; S.life.plays++; if(r.ranked) S.life.rplays++; if(r.over&&r.over.k==="100") r.score+=200; lpBest(r); markDay(); saveState(); }
 function lpEnd(r){
   lpCount(r);
   const L=S.life, t=r.total+r.score, nw=lpNW(r), leave=Math.max(0,Math.round(nw*.5/1000)*1000);
   const o=r.over, good=o.k==="100";
   sheet(`<div></div>`,`${o.k==="hp"?lpScene(r,{bg:"heaven",pr:["🪷","🕊️"]},["peace"],{size:96,halo:1,calm:1,label:"ชีวิตนี้จบลงอย่างสงบ"}):lpScene(r,{bg:"party",pr:["🏆","🎉"]},["party","star"],{size:96,label:"ชีวิตที่ยืนยาว"})}<div style="text-align:center"><p class="b">${esc(r.title||lpTitle(r))}</p>
     <p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><h2 style="margin-top:4px">${esc(o.t)}</h2><p class="sm mute" style="margin-top:4px">${esc(o.d)}</p>
-    <p style="font-size:46px;font-weight:700;line-height:1.1;margin-top:10px">${fmt(r.total+r.score)}</p>${r.custom?`<span class="tag lpcus" style="font-size:13px">ชีวิตที่ปรับเอง · ไม่นับอันดับ</span>`:t>(r.prevBest||0)?`<span class="tag good" style="font-size:13px">สถิติใหม่!</span>`:""}<p class="xs mute">คะแนนรวม${r.gen>1?"ทั้งตระกูล":""} · สถิติดีสุด ${fmt(L.best)}</p></div>
+    <p style="font-size:46px;font-weight:700;line-height:1.1;margin-top:10px">${fmt(r.total+r.score)}</p>${r.custom?`<span class="tag lpcus" style="font-size:13px">ชีวิตที่ปรับเอง · ไม่นับอันดับ</span>`:t>(r.prevBest||0)?`<span class="tag good" style="font-size:13px">สถิติใหม่!</span>`:""}<p class="xs mute">${r.ranked?"⚔️ แรงค์ · ":""}คะแนนรวม${r.gen>1?"ทั้งตระกูล":""} · สถิติดีสุด${r.ranked?"แรงค์":""} ${fmt(r.ranked?L.rbest:L.best)}</p></div>
     <div class="card" style="margin-top:14px">
       <div class="kv"><span>อายุที่ไปถึง</span><b>${lpAge(r.age)} (เริ่มที่ ${lpAge(r.start)})</b></div>
       <div class="kv"><span>ความมั่งคั่งสุทธิ</span><b>${fmt(nw)} บาท</b></div>
@@ -4831,17 +4957,17 @@ function lpEnd(r){
     $("lpShare").onclick=()=>shareCard({mood:good?"cheer":"happy",pal:"aom",kicker:"เส้นทางชีวิต อายุ "+lpAge(r.age)+" · "+(r.title||""),big:fmt(r.total+r.score),sub:"คะแนน · ชีวิตของคุณจะไปได้ไกลแค่ไหน?"});
     $("lpEG").onclick=()=>lpGrowth(r,()=>lpEnd(r));
     $("lpAgain").onclick=()=>{ S.life.run=null; saveState(); lpStart(); };
-    $("lpHeir").onclick=()=>{ const kid=lpNew(lpI(6,12),-1,r.jar,r.ai,{gen:r.gen,total:r.total+r.score,leave,custom:r.custom}); S.life.gens=Math.max(S.life.gens,kid.gen-1); S.life.run=kid; saveState(); lpIntro(kid); checkBadges(); };
+    $("lpHeir").onclick=()=>{ const kid=lpNew(lpI(6,12),-1,r.jar,r.ai,{gen:r.gen,total:r.total+r.score,leave,custom:r.custom,ranked:r.ranked}); S.life.gens=Math.max(S.life.gens,kid.gen-1); S.life.run=kid; saveState(); lpIntro(kid); checkBadges(); };
   });
   if(!r.shown){ r.shown=1; if(good||(!r.custom&&o.k!=="hp"&&t>(r.prevBest||0))) confetti(); changed(); }
   (async()=>{ await lbPush(); const rows=await loadLB(true), el=$("lpRank"); if(!el) return;
     const s=rows?lbSort(rows,"l"):null, i=s?s.findIndex(x=>x.me):-1;
-    el.textContent=!lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; })();
+    el.textContent=!r.ranked?"ชิงอันดับได้ในโหมดแรงค์ ⚔️":!lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; })();
 }
 function lpIntro(r){
   lpFill(r);
   const row=(k,l,v)=>`<button type="button" class="kv lpkv" data-e="${k}"><span>${l}</span><b>${v}</b>${ic("edit")}</button>`;
-  sheet(`<h2>ชีวิตของคุณเริ่มแล้ว</h2>`,`<div class="lphero">${lpAvatar(r,80)}<div class="mid"><p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.custom?' <span class="tag lpcus">ปรับเอง</span>':""}</p><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">ไม่มีใครในโลกได้ชีวิตแบบนี้เหมือนคุณ ไม่ชอบตรงไหน แตะแก้ได้ทุกช่อง</p></div></div>
+  sheet(`<h2>ชีวิตของคุณเริ่มแล้ว</h2>`,`<div class="lphero">${lpAvatar(r,80)}<div class="mid"><p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.ranked?' <span class="tag rkb">⚔️ แรงค์</span>':""}${r.custom?' <span class="tag lpcus">ปรับเอง</span>':""}</p><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">ไม่มีใครในโลกได้ชีวิตแบบนี้เหมือนคุณ ไม่ชอบตรงไหน แตะแก้ได้ทุกช่อง</p></div></div>
     <div class="card lpcard" id="lpCard" style="margin-top:12px">
       ${row("age","อายุ",lpAge(r.age)+" · "+lpSt(r).n)}
       ${row("prov","บ้านเกิด",esc(r.prov))}
@@ -4854,6 +4980,7 @@ function lpIntro(r){
     ${(r.notes||[]).map(n=>`<div class="tip good" style="margin-top:10px">${ic("star")}<div>${esc(n)}</div></div>`).join("")}
     <div class="lpstedit" id="lpStE" role="button" tabindex="0" aria-label="แก้เงินและพลังชีวิต">${lpStats(r)}</div>
     <div class="acts" style="margin-top:10px"><button class="btn soft" id="lpReroll">🎲 สุ่มใหม่</button><button class="btn soft" id="lpEditB">✏️ ปรับเองทุกอย่าง</button></div>
+    ${r.ranked&&!r.custom?`<p class="hint" style="margin-top:8px">ชีวิตแรงค์: สุ่มใหม่ได้ แต่ถ้าปรับตัวเลขเอง คะแนนจะไม่ขึ้นอันดับแรงค์</p>`:""}
     ${r.custom?`<p class="hint" style="margin-top:8px">ชีวิตนี้ปรับตัวเลขเอง เล่นสนุกได้ตามปกติ แต่คะแนนไม่ขึ้นตารางอันดับ เพื่อความแฟร์กับเพื่อน ๆ</p>`:""}
     <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">ปีหนึ่งมี 5–8 เหตุการณ์ แต่ละครั้งเวลาผ่านไป 1–3 เดือน ครบปีมีรายงานวันเกิดให้ดูว่าเติบโตด้านไหน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง เลือกทางไหนก็ได้ ทั้งทางดีและทางพลาด พลาดแล้วชีวิตยังไปต่อได้ (มีคลินิกแก้หนี้ หมอ และคนที่รักช่วย) แต่ทุกการพลาดมีราคาที่ต้องจ่าย ชีวิตจบเมื่ออายุครบ 100 ปี หรือร่างกายทรุดหนักเกินไป</div></div>
     <button class="btn w acc" id="lpGo" style="margin-top:14px">เริ่มใช้ชีวิต</button>`,()=>{
@@ -4869,7 +4996,7 @@ const lpFresh=r=>r&&!r.over&&!r.began&&!r.turn&&!(r.log||[]).length;
 /* the same life again from a new random start: keeps who started it (generation, score so far, own-money mode) */
 function lpRedo(r,age){
   const n=lpNew(age,-1,r.jar,r.ai,r.gen>1?{gen:r.gen-1,total:r.total,custom:r.custom,leave:r.inh||0}:null,null);
-  n.custom=r.custom?1:0; return n;
+  n.custom=r.custom?1:0; if(r.ranked) lpRankify(n); return n;
 }
 const lpTxt=(v,old)=>{ const t=String(v||"").replace(/[\u0000-\u001f<>"`\\]/g,"").replace(/\s+/g," ").trim().slice(0,40); return t||old; };
 /* ---- edit everything about the starting life ---- */
@@ -5109,7 +5236,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.16":"ผู้พัฒนาเห็นชื่อเล่นเฉพาะคนที่ยินยอม · แอปบอกเองเมื่อมีรุ่นใหม่ · แดชบอร์ดอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
