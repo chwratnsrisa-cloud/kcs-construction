@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>K.C.S ช่างก่อสร้าง</title>
-<meta name="claude:search" content="แอปและเว็บของแบรนด์รับเหมาก่อสร้าง ลูกค้าดูบริการ ผลงานแบบบ้าน ประเมินงบสร้างบ้าน งวดงาน และแชทถามผู้ช่วย AI ที่ตอบอัตโนมัติ เจ้าของมีโหมดผู้พัฒนาแก้ข้อความ รูป วิดีโอ ลิงก์ และสอนความรู้ให้ AI ได้ หน้าตาแบบแอปมือถือ สีส้มเซฟตี้กับเทาเหล็ก">
+<meta name="claude:search" content="แอปและเว็บของแบรนด์รับเหมาก่อสร้าง ลูกค้าดูบริการ ผลงานแบบบ้าน ประเมินงบสร้างบ้าน งวดงาน และแชทถามผู้ช่วย AI ที่ตอบอัตโนมัติ เจ้าของมีโหมดผู้พัฒนาแก้ข้อความ รูป วิดีโอ ลิงก์ และสอนความรู้ให้ AI ได้ มีตัวละครช่างน้อยใส่หมวกนิรภัยที่แตะแล้วเล่าความรู้งานก่อสร้างไม่ซ้ำ มีเสียง และลากย้ายไปวางที่ไหนก็ได้ หน้าตาแบบแอปมือถือ สีส้มเซฟตี้กับเทาเหล็ก">
 <meta name="description" content="K.C.S ช่างก่อสร้าง รับสร้างบ้าน ต่อเติม ซ่อมแซม ทั่วไทย ดูผลงาน ประเมินงบ แชทถามได้ตลอด 24 ชม.">
 <meta name="theme-color" content="#16191c">
 <link rel="manifest" href="manifest.webmanifest">
@@ -205,6 +205,37 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .foot{text-align:center;color:var(--mute);font-size:12.5px;margin:26px 0 6px}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+/* mascot */
+.pal{position:fixed;z-index:39;width:80px;height:92px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none;left:0;top:0}
+.pal:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:20px}
+.pal svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}
+.pal .bod{animation:pfloat 3s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+.pal .eyes{animation:blink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+.pal .arm{animation:wave 2.6s ease-in-out infinite;transform-origin:20% 80%;transform-box:fill-box}
+.pal.held{cursor:grabbing;z-index:58}.pal.held .bod{animation:wig .32s ease-in-out infinite;scale:1.12}
+.pal.land .bod{animation:land .45s cubic-bezier(.3,1.6,.5,1)}
+.pal.hop .bod{animation:hop .55s ease}
+.pal.cheer .bod{animation:cheer .9s ease 2}
+body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
+@keyframes pfloat{50%{translate:0 -4px}}@keyframes blink{0%,92%,100%{scale:1 1}95%{scale:1 .1}}
+@keyframes wave{0%,70%,100%{rotate:0deg}80%{rotate:-18deg}90%{rotate:8deg}}
+@keyframes wig{0%,100%{rotate:-8deg}50%{rotate:8deg}}@keyframes land{0%{scale:1.25 .7}45%{scale:.9 1.12}100%{scale:1}}
+@keyframes hop{0%,100%{translate:0}40%{translate:0 -20px}60%{translate:0 -20px;rotate:8deg}}
+@keyframes cheer{0%,100%{translate:0;rotate:0deg}25%{translate:0 -16px;rotate:-10deg}50%{translate:0 0}75%{translate:0 -16px;rotate:10deg}}
+.say{position:fixed;z-index:57;width:min(300px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:20px;padding:12px 14px;font-size:15px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.22);animation:sayin .28s cubic-bezier(.3,1.5,.5,1)}
+.say b{display:block;color:var(--accink);font-size:13.5px;margin-bottom:2px}
+.say .sa{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.say .sa button{border:0;background:var(--accbg);color:var(--accink);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600}
+.say .pg{height:5px;border-radius:5px;background:var(--card2);margin-top:8px;overflow:hidden}.say .pg i{display:block;height:100%;background:var(--acc)}
+@keyframes sayin{from{opacity:0;scale:.6}}
+.promo{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#000));color:#fff;padding:16px;display:flex;gap:12px;align-items:center}
+.promo .pi{width:84px;height:84px;border-radius:14px;overflow:hidden;flex:none;background:rgba(255,255,255,.15)}.promo .pi img{width:100%;height:100%;object-fit:cover}
+.promo b{font:600 18px/1.2 var(--h);display:block}.promo p{font-size:14px;opacity:.92;margin:4px 0 8px}
+.promo .btn{min-height:36px;font-size:13.5px;background:#fff;color:var(--steel);padding:0 12px}
+.m img{display:block;max-width:220px;width:100%;border-radius:12px;margin-top:4px}
+.fav{border:0;background:var(--card2);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:600}.fav.on{background:var(--accbg);color:var(--accink)}
+.cin .att{background:var(--card2);color:var(--ink)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stat3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}.stat3 b{display:block;font:600 20px var(--h)}.stat3 span{font-size:12px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -230,6 +261,11 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
 <symbol id="i-line" viewBox="0 0 24 24"><path d="M12 4C6.5 4 3 7.3 3 11c0 3.3 2.8 6 6.8 6.7.3.1.6.3.5.8l-.2 1.4c0 .4.3.6.7.4 3.7-2 8.2-5 8.2-9.3C21 7.3 17.5 4 12 4z"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.7 12 20 12 20z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
@@ -252,7 +288,7 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
 <main class="app">
   <!-- HOME -->
   <section class="page on" id="p-home">
-    <div class="top"><button class="logo" id="logo" aria-label="โลโก้"></button><div class="brand"><b id="bName"></b><small id="bTag"></small></div><a class="iconb" id="topCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
+    <div class="top"><button class="logo" id="logo" aria-label="โลโก้"></button><div class="brand"><b id="bName"></b><small id="bTag"></small></div><button class="iconb" id="topShare" aria-label="แชร์เว็บ" hidden><svg class="ic"><use href="#i-share"/></svg></button><a class="iconb" id="topCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
     <div class="hero" id="hero">
       <div class="art" id="heroArt"></div>
       <div class="hin"><span class="badge" id="hBadge"></span><h1 id="hTitle"></h1><p id="hSub"></p>
@@ -262,6 +298,7 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
     <div style="text-align:right;margin-top:6px"><button class="ed" data-ed="brand"><svg class="ic"><use href="#i-edit"/></svg>แก้ปก ชื่อ สี โลโก้</button></div>
     <div class="perks" id="perks"></div>
     <div style="text-align:right;margin-top:6px"><button class="ed" data-ed="perks"><svg class="ic"><use href="#i-edit"/></svg>แก้จุดเด่น</button></div>
+    <div id="promo"></div>
     <div class="qact" id="qact"></div>
     <div class="sec"><h2>รับงานอะไรบ้าง<small>ทีมช่างของเราเองทุกงาน</small></h2><button class="ed" data-ed="services"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
     <div class="svcs" id="svcs"></div>
@@ -289,7 +326,7 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
     <div class="chead"><div class="aiav" id="aiAv"></div><div class="mid"><b id="aiName"></b><span id="aiState">ออนไลน์ ตอบทันที</span></div><button class="ed" data-ed="ai"><svg class="ic"><use href="#i-brain"/></svg>สอน AI</button><a class="iconb" id="chatCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="cchips" id="cchips"></div>
-    <form class="cin" id="cform"><input class="in" id="cmsg" placeholder="พิมพ์ข้อความ…" autocomplete="off" maxlength="1000"><button class="btn" aria-label="ส่ง"><svg class="ic"><use href="#i-send"/></svg></button></form>
+    <form class="cin" id="cform"><button type="button" class="btn att" id="cPic" aria-label="ส่งรูปหน้างาน"><svg class="ic"><use href="#i-cam"/></svg></button><input class="in" id="cmsg" placeholder="พิมพ์ข้อความ…" autocomplete="off" maxlength="1000"><button class="btn" aria-label="ส่ง"><svg class="ic"><use href="#i-send"/></svg></button></form>
     <p class="note" id="cnote"></p>
   </section>
 
@@ -332,6 +369,9 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
     <div class="sec"><h2>ตั้งค่า</h2></div>
     <div class="list">
       <div class="li"><span class="mid"><b>หน้าตา</b></span><div class="seg" id="theme" style="width:210px"><button data-t="">ตามเครื่อง</button><button data-t="light">สว่าง</button><button data-t="dark">มืด</button></div></div>
+      <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-user"/></svg></span><span class="mid"><b>ตัวละครช่างน้อย</b><p>แตะฟังความรู้ช่าง ลากไปวางที่ไหนก็ได้</p></span><input type="checkbox" id="optPal" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-play"/></svg></span><span class="mid"><b>เสียงตัวละคร</b><p>เสียงน่ารักตอนแตะ ยก และวาง</p></span><input type="checkbox" id="optSnd" style="width:22px;height:22px;accent-color:var(--acc)"></label>
+      <button class="li" id="palHome"><span class="jic"><svg class="ic"><use href="#i-home"/></svg></span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายกลับมุมขวาล่าง</p></span></button>
       <button class="li" id="devEnter"><span class="jic"><svg class="ic"><use href="#i-gear"/></svg></span><span class="mid"><b>โหมดผู้พัฒนา</b><p>สำหรับเจ้าของร้าน แก้ไขเว็บและสอน AI</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
     <div class="foot" id="foot2"></div>
@@ -349,6 +389,15 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
 <div class="modal" id="m1"><div class="sheet" id="s1"></div></div>
 <div class="modal top2" id="m2"><div class="sheet" id="s2"></div></div>
 <div class="modal top3" id="m3"><div class="sheet" id="s3"></div></div>
+<div class="pal" id="pal" role="button" tabindex="0" aria-label="ช่างน้อย แตะเพื่อฟังความรู้ ลากเพื่อย้าย"><svg viewBox="0 0 100 115" aria-hidden="true"><ellipse cx="50" cy="110" rx="26" ry="4.5" fill="#000" opacity=".18"/><g class="bod">
+<path d="M26 104c0-20 10-32 24-32s24 12 24 32z" fill="#e2560d" style="fill:var(--acc)"/><path d="M33 86h34M31 96h38" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"/><path d="M50 74v30" stroke="#b34508" stroke-width="2" opacity=".5"/>
+<g class="arm"><path d="M72 84c8-4 12-10 13-17" stroke="#ffd2a6" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M80 62l9-5 3 4-8 6z" fill="#8a949c"/><rect x="83" y="58" width="5" height="16" rx="2" transform="rotate(30 85 66)" fill="#6b4b2a"/></g>
+<path d="M28 84c-6-3-9-8-9-13" stroke="#ffd2a6" stroke-width="7" stroke-linecap="round" fill="none"/>
+<circle cx="50" cy="48" r="24" fill="#ffd9b3"/><circle cx="35" cy="55" r="4.5" fill="#ff9a9a" opacity=".7"/><circle cx="65" cy="55" r="4.5" fill="#ff9a9a" opacity=".7"/>
+<g class="eyes"><ellipse cx="41" cy="49" rx="3.2" ry="4.2" fill="#2a2420"/><ellipse cx="59" cy="49" rx="3.2" ry="4.2" fill="#2a2420"/><circle cx="42.2" cy="47.4" r="1.2" fill="#fff"/><circle cx="60.2" cy="47.4" r="1.2" fill="#fff"/></g>
+<path d="M44 58q6 6 12 0" stroke="#2a2420" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M24 40c0-17 12-26 26-26s26 9 26 26z" fill="#f7c21a"/><path d="M20 40h60" stroke="#e0a800" stroke-width="7" stroke-linecap="round"/><path d="M50 14v26" stroke="#e0a800" stroke-width="5"/><rect x="43" y="24" width="14" height="9" rx="2" fill="#fff" opacity=".9"/><text x="50" y="31.5" font-size="7" font-weight="700" text-anchor="middle" fill="#16191c" font-family="Arial">KCS</text></g></svg></div>
+<div class="say" id="say" hidden></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="file" hidden>
 
@@ -357,7 +406,7 @@ body.dev .ed{display:inline-flex;align-items:center;gap:4px}
 {
 /* ---------- defaults (owner edits everything in developer mode) ---------- */
 const DEF={v:1,
- brand:{name:"K.C.S ช่างก่อสร้าง",short:"KCS",tagline:"รับสร้างบ้าน ต่อเติม ซ่อมแซม ทั่วไทย",logo:"",color:"#e2560d",
+ brand:{url:"https://claude.ai/artifact/HmziDQXpkERHazAqU5HBFi",name:"K.C.S ช่างก่อสร้าง",short:"KCS",tagline:"รับสร้างบ้าน ต่อเติม ซ่อมแซม ทั่วไทย",logo:"",color:"#e2560d",
   badge:"รับเหมาก่อสร้างครบวงจร",title:"สร้างบ้านให้แข็งแรง ราคาชัด ทุกงวดงาน",sub:"ปรึกษาและประเมินราคาฟรี ดูแลงานเองทุกขั้นตอน รายงานความคืบหน้าพร้อมรูปทุกงวด",
   cover:"",coverVideo:"",
   about:"K.C.S ช่างก่อสร้าง รับสร้างบ้าน ต่อเติม ซ่อมแซม งานโครงสร้างและงานตกแต่ง ดูแลงานเองทุกขั้นตอน ใช้วัสดุตามสเปกที่ตกลงไว้ในสัญญา รายงานความคืบหน้าให้ลูกค้าทราบตลอดการก่อสร้าง",
@@ -390,7 +439,64 @@ const DEF={v:1,
    {q:"ค่าประเมินราคา",k:"ประเมิน,ดูหน้างาน,ฟรี,ค่าใช้จ่าย",a:"ประเมินราคาและดูหน้างานฟรีครับ ไม่มีค่าใช้จ่าย"},
    {q:"การจ่ายเงิน",k:"จ่าย,งวด,มัดจำ,ผ่อน,แบ่งจ่าย",a:"แบ่งจ่ายตามงวดงานที่เสร็จจริง ทั้งหมด 6 งวด ระบุไว้ในสัญญาครับ"},
    {q:"ข้อมูลที่ต้องใช้ประเมินราคา",k:"ราคา,เท่าไร,งบ,ค่าใช้จ่าย",a:"ส่งรูปหน้างาน ขนาดพื้นที่ (กว้าง x ยาว) แบบที่ชอบ และจังหวัดมาได้เลยครับ เดี๋ยวทีมงานคิดราคาให้ ลองใช้หน้า 'ประเมินงบ' ดูตัวเลขคร่าวๆ ก่อนก็ได้"}]},
- dev:{pin:"1234"}};
+ promo:{on:false,t:"",d:"",img:"",btn:"สนใจโปรนี้"},
+ pal:{on:true,name:"ช่างน้อย KCS",sound:true},
+ tips:["ก่อนสร้างบ้าน ควรสำรวจหรือทดสอบดินก่อน จะได้เลือกเสาเข็มที่เหมาะ บ้านไม่ทรุดทีหลัง",
+  "คอนกรีตต้อง 'บ่ม' คือรดน้ำหรือคลุมให้ชื้นต่อเนื่องอย่างน้อย 7 วัน จะแข็งแรงเต็มที่ ไม่แตกร้าวง่าย",
+  "ต่อเติมครัวหลังบ้าน ควรแยกโครงสร้างจากบ้านเดิม เพราะทรุดตัวไม่เท่ากัน ถ้ายึดติดกันมักร้าวตรงรอยต่อ",
+  "ก่อนฉาบผนังอิฐมอญ ควรรดน้ำให้อิฐชุ่มก่อน ปูนฉาบจะไม่แห้งเร็วจนแตกลายงา",
+  "รอยร้าวแนวทแยงที่มุมประตูหน้าต่าง มักเกิดจากไม่มีเสาเอ็นและทับหลัง ควรทำให้ครบทุกช่องเปิด",
+  "ร้าวที่เสาหรือคาน ไม่ใช่แค่ผนัง เป็นสัญญาณเตือน ควรให้วิศวกรเข้าตรวจ",
+  "หลังคาแต่ละชนิดมีความชันขั้นต่ำตามสเปกผู้ผลิต ถ้าชันน้อยไป น้ำฝนอาจไหลย้อนจนรั่ว",
+  "ติดฉนวนกันความร้อนใต้หลังคา ช่วยให้บ้านเย็นขึ้นและประหยัดค่าแอร์",
+  "แดดบ่ายฝั่งตะวันตกร้อนที่สุด ถ้าวางห้องนอนเลี่ยงฝั่งนี้ได้ ห้องจะเย็นสบายกว่า",
+  "ระบบไฟบ้านควรมีสายดินและเครื่องตัดไฟรั่ว ปลอดภัยกับทุกคนในบ้าน",
+  "ท่อน้ำทิ้งต้องวางให้มีความลาดเอียง น้ำจะไหลดีและไม่อุดตันง่าย",
+  "ห้องน้ำควรทำระบบกันซึมก่อนปูกระเบื้อง โดยเฉพาะพื้นและผนังโซนเปียก",
+  "พื้นห้องน้ำควรต่ำกว่าพื้นห้องข้างนอกเล็กน้อย และลาดไปทางรูระบายน้ำ น้ำจะไม่ไหลออกนอกห้อง",
+  "เก็บรูปหน้างานและใบเสร็จทุกงวดไว้ เป็นหลักฐานที่ดีมากเวลาต้องเคลมประกัน",
+  "สัญญาก่อสร้างที่ดี ควรระบุแบบ วัสดุ ยี่ห้อ งวดงาน ระยะเวลา และการรับประกันให้ชัดเจน",
+  "จ่ายเงินตามงวดงานที่เสร็จจริง ไม่ควรจ่ายล่วงหน้าเกินงานที่ทำไปแล้ว",
+  "งานต่อเติมบางแบบต้องขออนุญาตท้องถิ่น และต้องเว้นระยะจากแนวเขตที่ดินตามกฎหมาย เช็กก่อนเริ่มงานจะสบายใจกว่า",
+  "ผนังที่มีหน้าต่าง ประตู หรือช่องลม ต้องห่างแนวเขตที่ดินตามที่กฎหมายควบคุมอาคารกำหนด ควรเช็กตั้งแต่ตอนออกแบบ",
+  "เหล็กเสริมต้องมีคอนกรีตหุ้มรอบตามระยะที่กำหนด เพื่อกันสนิม อย่าให้เหล็กโผล่หรือชิดแบบหล่อ",
+  "ไม่ควรเติมน้ำลงคอนกรีตเพิ่มที่หน้างานเพื่อให้เทง่าย เพราะความแข็งแรงจะลดลง",
+  "ปูกระเบื้องด้วยปูนกาวให้เต็มแผ่น ช่วยลดปัญหากระเบื้องโก่งและเคาะแล้วเสียงกลวง",
+  "สีทาภายนอกควรเลือกชนิดสำหรับภายนอก และลงสีรองพื้นก่อนเสมอ สีจะทนแดดฝนนานขึ้น",
+  "ผนังที่เพิ่งฉาบ ควรรอให้ปูนแห้งตามที่ผู้ผลิตสีแนะนำก่อนทาสี ไม่อย่างนั้นสีอาจลอกหรือด่าง",
+  "หมั่นล้างใบไม้ในรางน้ำฝน ถ้าอุดตัน น้ำจะล้นย้อนเข้าฝ้าได้",
+  "ฝ้าเพดานมีคราบน้ำ มักมาจากหลังคารั่วหรือท่อน้ำทิ้งแอร์รั่ว รีบหาต้นเหตุก่อนฝ้าเสียหาย",
+  "วางแผนจุดปลั๊กให้พอใช้ตั้งแต่ตอนสร้าง ดีกว่ามาเดินสายลอยทีหลัง",
+  "กำหนดตำแหน่งแอร์และท่อน้ำทิ้งแอร์ตั้งแต่แรก จะซ่อนท่อได้เรียบร้อยสวยงาม",
+  "พื้นที่วางบนดินมักทรุดตามดินถม ถ้าดินยังไม่แน่นควรบดอัดให้ดี หรือเลือกพื้นแบบวางบนคาน",
+  "พื้นโรงรถควรหนาและเสริมเหล็กพอรับน้ำหนักรถ จะได้ไม่แตกร้าว",
+  "ประตูหน้าต่างที่โดนแดดฝนตรงๆ เลือกวัสดุที่ทนอากาศ เช่น อะลูมิเนียม หรือ uPVC จะดูแลง่ายกว่า",
+  "ทำช่องระบายอากาศใต้หลังคาหรือที่ชายคา ช่วยไล่ความร้อนที่สะสมใต้หลังคา",
+  "ปลูกต้นไม้ใหญ่ให้ห่างตัวบ้านพอสมควร รากบางชนิดดันพื้นและท่อจนเสียหายได้",
+  "ถังบำบัดน้ำเสียควรเลือกขนาดตามจำนวนคนในบ้าน และวางให้รถสูบส้วมเข้าถึงง่าย",
+  "ทำหลังคาบังแดดฝนให้ปั๊มน้ำ จะช่วยให้ปั๊มอายุยืนขึ้น",
+  "ก่อนเจาะผนัง ดูแนวสายไฟและท่อก่อน ส่วนใหญ่มักเดินแนวตรงขึ้นลงจากปลั๊กและสวิตช์",
+  "ปูนก่อ ปูนฉาบ และปูนเท ใช้คนละชนิดกัน เลือกให้ถูกงาน งานจะดีและไม่สิ้นเปลือง",
+  "ตรวจรับงานแต่ละงวด ดูทั้งความเรียบร้อย ระดับ ความตรงดิ่ง และเปิดน้ำเปิดไฟทดสอบจริง",
+  "หลังเทพื้น ลองราดน้ำดูว่ามีน้ำขังตรงไหน ก่อนปูวัสดุปิดทับ",
+  "ไม่ควรถอดไม้แบบท้องคานและพื้นเร็วเกินไป ต้องรอให้คอนกรีตรับน้ำหนักได้ก่อน",
+  "เหล็กโครงหลังคาควรทากันสนิมก่อนประกอบ และทาซ่อมตรงรอยเชื่อมอีกรอบ",
+  "รอยต่อระหว่างผนังกับวงกบ ควรยาแนวด้วยวัสดุยืดหยุ่น เช่น ซิลิโคน กันน้ำซึมเข้าบ้าน",
+  "ห้องที่ชื้นบ่อย ใช้สีกันเชื้อราและติดพัดลมระบายอากาศ ช่วยลดกลิ่นอับ",
+  "ทำหน้าต่างให้ลมเข้าและออกได้คนละฝั่งของห้อง ลมจะพัดผ่าน บ้านเย็นสบายขึ้น",
+  "ชายคายื่นยาว ช่วยกันแดดกันฝนให้ผนังและหน้าต่าง บ้านดูใหม่ได้นานขึ้น",
+  "ก่อนรีโนเวทบ้านเก่า ควรตรวจโครงสร้าง หลังคา ระบบไฟ และประปาก่อนลงมือตกแต่ง",
+  "ระดับพื้นบ้านควรสูงกว่าถนนและสูงกว่าระดับน้ำที่เคยท่วมในพื้นที่",
+  "เลือกกระเบื้องพื้นห้องน้ำแบบกันลื่น ปลอดภัยกับเด็กและผู้สูงอายุ",
+  "บ้านที่มีผู้สูงอายุ ติดราวจับในห้องน้ำและลดพื้นต่างระดับ ช่วยลดการหกล้ม",
+  "วางระบบกันปลวกตั้งแต่ตอนสร้าง ทำง่ายและคุ้มกว่ามาแก้ทีหลัง",
+  "ราวกันตกระเบียงและบันไดควรสูงพอ และช่องห่างไม่กว้างจนเด็กลอดได้",
+  "หน้าฝนควรคลุมวัสดุก่อสร้างให้ดี และเลี่ยงเทคอนกรีตตอนฝนตกหนัก",
+  "หลอดไฟ LED กินไฟน้อยกว่าหลอดไส้มาก ใช้นานๆ ประหยัดค่าไฟได้เยอะ",
+  "อยากรู้งบคร่าวๆ ลองหน้า 'ประเมินงบ' ในแอปนี้ได้เลย ใส่พื้นที่แล้วเห็นตัวเลขทันที",
+  "ส่งรูปหน้างานในแชทได้นะ ทีมช่างจะประเมินได้แม่นขึ้นเยอะ",
+  "กดหัวใจแบบบ้านที่ชอบเก็บไว้ได้ แล้วค่อยกลับมาดูหรือส่งให้ทีมงานทีหลัง"],
+ dev:{pin:"0834317893"}};
 const ICONS=["house","hammer","wrench","roof","brick","paint","ruler","plug","drop","tree","crane","shield"];
 const TIER=[.88,1,1.25];
 
@@ -413,9 +519,10 @@ function merge(def,v){ if(Array.isArray(def)) return Array.isArray(v)?v:def;
   return v===undefined||v===null?def:v }
 let seed=null;try{seed=JSON.parse($("#seed").textContent)}catch(e){}
 let S=merge(DEF,ls.get("site")||seed||{});
+function fix(){ if(!S.dev.pin||S.dev.pin==="1234") S.dev.pin=DEF.dev.pin; if(!Array.isArray(S.tips)||!S.tips.length) S.tips=clone(DEF.tips) } fix();
 
 /* ---------- media ---------- */
-const isVid=u=>/\.(mp4|webm|mov)(\?|$)/i.test(u)||/^data:video/.test(u);
+const isVid=u=>/\.(mp4|webm|mov)(\?|#|$)/i.test(u)||/^data:video/.test(u)||/#v$/.test(u);
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);return m?m[1]:""};
 function mediaHTML(src,opt={}){ const u=safeUrl(src)||linkUrl(src); if(!u) return "";
   const y=ytId(u);
@@ -430,14 +537,14 @@ function heroSVG(){ return `<svg viewBox="0 0 560 420" preserveAspectRatio="xMid
 <defs><pattern id="bp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#2c3a46" stroke-width="1"/></pattern>
 <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a35"/><stop offset="1" stop-color="#16191c"/></linearGradient></defs>
 <rect width="560" height="420" fill="url(#sk)"/><rect width="560" height="420" fill="url(#bp)"/>
-<circle cx="440" cy="70" r="34" fill="var(--acc)" opacity=".85"/>
+<circle cx="440" cy="70" r="34" style="fill:var(--acc)" opacity=".85"/>
 <g stroke="#f5b041" stroke-width="5" fill="none"><path d="M120 250V40M120 40h330M120 40l60 40M120 80l60-40M120 120l60-40"/><path d="M150 40V250M120 250h30"/></g>
-<path d="M380 40v95" stroke="#cfd6dc" stroke-width="2"/><rect x="366" y="135" width="28" height="18" fill="var(--acc)"/>
+<path d="M380 40v95" stroke="#cfd6dc" stroke-width="2"/><rect x="366" y="135" width="28" height="18" style="fill:var(--acc)"/>
 <path d="M230 250V175l110-65 110 65v75z" fill="#2a3036"/>
-<path d="M230 175l110-65 110 65" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linejoin="round"/>
+<path d="M230 175l110-65 110 65" fill="none" style="stroke:var(--acc)" stroke-width="10" stroke-linejoin="round"/>
 <g fill="#5b4a3d"><rect x="240" y="200" width="40" height="14"/><rect x="284" y="200" width="40" height="14"/><rect x="262" y="218" width="40" height="14"/><rect x="240" y="236" width="40" height="14"/><rect x="306" y="218" width="40" height="14"/><rect x="284" y="236" width="40" height="14"/></g>
 <g stroke="#8a949c" stroke-width="4"><path d="M360 180v70M400 180v70M440 180v70M355 205h90M355 230h90"/></g>
-<rect y="250" width="560" height="170" fill="#121416"/><path d="M0 250h560" stroke="var(--acc)" stroke-width="3" stroke-dasharray="18 12"/>
+<rect y="250" width="560" height="170" fill="#121416"/><path d="M0 250h560" style="stroke:var(--acc)" stroke-width="3" stroke-dasharray="18 12"/>
 </svg>`}
 
 /* ---------- theme & brand ---------- */
@@ -458,6 +565,8 @@ function render(){
   $("#heroArt").innerHTML= cv&&isVid(cv)?`<video src="${esc(cv)}" autoplay muted loop playsinline ${cimg?`poster="${esc(cimg)}"`:""}></video>`:(cimg?`<img src="${esc(cimg)}" alt="">`:heroSVG());
   $("#hBadge").textContent=B.badge; $("#hBadge").hidden=!B.badge; $("#hTitle").textContent=B.title; $("#hSub").textContent=B.sub;
   $("#perks").innerHTML=S.perks.slice(0,6).map(p=>`<div class="perk"><i></i><b>${esc(p.t)}</b><span>${esc(p.d)}</span></div>`).join("");
+  const P=S.promo; $("#promo").innerHTML=P.on&&P.t?`<div class="promo">${safeUrl(P.img)?`<div class="pi">${mediaHTML(P.img)}</div>`:""}<div><b>${esc(P.t)}</b>${P.d?`<p>${esc(P.d)}</p>`:""}<button class="btn" data-askpromo="1">${esc(P.btn||"สนใจ")}</button></div></div>`:(devOn?`<div style="margin-top:10px;text-align:right"><button class="ed" data-ed="promo">${ic("edit")}เพิ่มโปรโมชัน</button></div>`:"");
+  $("#topShare").hidden=!(linkUrl(B.url)||!ART);
   const lh=lineHref();
   $("#qact").innerHTML=`<a href="${esc(telHref())}">${ic("phone")}โทรเลย</a>`+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">${ic("line")}LINE</a>`:"")+
     `<button data-go="quote">${ic("doc")}ขอราคา</button><button data-go="calc">${ic("calc")}ประเมินงบ</button>`;
@@ -474,11 +583,15 @@ function render(){
 function workCard(w,i){ const m=(w.imgs||[]).map(safeUrl).find(Boolean)||"", v=w.video;
   return `<button class="work" data-work="${i}"><div class="pic">${m?mediaHTML(m,{alt:w.t}):houseSVG(i)}${w.cat?`<span class="tagc">${esc(w.cat)}${w.sample?" · ตัวอย่าง":""}</span>`:""}${v?`<span class="vplay">${ic("play")}</span>`:""}</div>
   <div class="t"><b>${esc(w.t)}</b><div class="meta">${[w.area&&w.area+" ตร.ม.",w.beds&&w.beds+" ห้องนอน",w.baths&&w.baths+" ห้องน้ำ"].filter(Boolean).map(esc).join(" · ")}</div>${w.price?`<div class="pr">${esc(w.price)}</div>`:""}</div></button>`}
-let wCat="";
+let wCat="", FAV=ls.get("fav")||[];
+const favKey=w=>w.t+"|"+(w.cat||"");
 function renderWorks(){ const cats=[...new Set(S.works.map(w=>w.cat).filter(Boolean))];
-  if(wCat&&!cats.includes(wCat)) wCat="";
+  if(wCat&&wCat!=="\u2665"&&!cats.includes(wCat)) wCat="";
   $("#wCats").innerHTML=cats.length>1?[["","ทั้งหมด"],...cats.map(c=>[c,c])].map(([v,t])=>`<button class="chip ${v===wCat?"on":""}" data-cat="${esc(v)}">${esc(t)}</button>`).join(""):"";
-  const list=S.works.map((w,i)=>[w,i]).filter(([w])=>!wCat||w.cat===wCat);
+  const nf=S.works.filter(w=>FAV.includes(favKey(w))).length;
+  if(nf) $("#wCats").innerHTML=(cats.length>1?$("#wCats").innerHTML:`<button class="chip ${wCat?"":"on"}" data-cat="">ทั้งหมด</button>`)+`<button class="chip ${wCat==="\u2665"?"on":""}" data-cat="\u2665">♥ ที่ชอบ ${nf}</button>`;
+  else if(wCat==="\u2665") wCat="";
+  const list=S.works.map((w,i)=>[w,i]).filter(([w])=>!wCat||(wCat==="\u2665"?FAV.includes(favKey(w)):w.cat===wCat));
   $("#works").innerHTML=list.map(([w,i])=>workCard(w,i)).join("")||`<div class="empty" style="grid-column:1/-1">ยังไม่มีผลงาน</div>`;
   $("#wSamp").hidden=!S.works.some(w=>w.sample) }
 let tier=1;
@@ -512,12 +625,12 @@ function renderContact(){ const B=S.brand,C=S.contact;
 /* ---------- navigation ---------- */
 let page="home";
 function go(p){ if(p==="quote"){go("me");setTimeout(()=>$("#qform").scrollIntoView({behavior:"smooth",block:"start"}),60);return}
-  page=p; $$(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p)); $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  page=p; document.body.classList.toggle("pg-chat",p==="chat"); if(p==="chat") palHide(); $$(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p)); $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
   if(p==="chat"){openChat()} else window.scrollTo({top:0});
   try{history.replaceState(null,"",p==="home"?location.pathname+location.search:"#"+p)}catch(e){} }
 
 /* ---------- modals ---------- */
-function openM(n,html){ $("#s"+n).innerHTML=html; $("#m"+n).classList.add("on"); document.body.style.overflow="hidden" }
+function openM(n,html){ $("#s"+n).onclick=null; $("#s"+n).innerHTML=html; $("#m"+n).classList.add("on"); document.body.style.overflow="hidden" }
 function closeM(n){ $("#m"+n).classList.remove("on"); if(!$$(".modal.on").length)document.body.style.overflow="" }
 $$(".modal").forEach((m,i)=>m.addEventListener("click",e=>{ if(e.target===m||e.target.closest("[data-close]")) closeM(i+1) }));
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){const o=$$(".modal.on").pop(); if(o) closeM(+o.id.slice(1))} });
@@ -530,7 +643,8 @@ function showWork(i){ const w=S.works[i]; if(!w) return;
    ${media.length>1?`<div class="galnav"><button class="btn sm soft" data-gal="-1">${ic("left")}</button><span class="xs mute">${media.length} รายการ เลื่อนดูได้</span><button class="btn sm soft" data-gal="1">${ic("right")}</button></div>`:""}
    <div class="card" style="margin-top:12px">${[["ประเภท",w.cat],["พื้นที่ใช้สอย",w.area&&w.area+" ตร.ม."],["ห้องนอน",w.beds],["ห้องน้ำ",w.baths],["ราคา",w.price]].filter(x=>x[1]).map(([k,v])=>`<div class="kv"><span class="mute">${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
    ${w.d?`<p style="margin-top:12px;white-space:pre-line">${esc(w.d)}</p>`:""}${w.sample?`<p class="samp">ข้อมูลตัวอย่าง เจ้าของจะเปลี่ยนเป็นงานจริง</p>`:""}
-   <div class="row2" style="margin-top:14px"><button class="btn" data-askwork="${i}">${ic("chat")}ถามเรื่องแบบนี้</button><a class="btn soft" href="${esc(telHref())}">${ic("phone")}โทร</a></div>`) }
+   <div style="margin-top:12px"><button class="fav ${FAV.includes(favKey(w))?"on":""}" data-fav="${i}">${FAV.includes(favKey(w))?"♥ เก็บไว้แล้ว":"♡ เก็บแบบนี้ไว้"}</button></div>
+   <div class="row2" style="margin-top:12px"><button class="btn" data-askwork="${i}">${ic("chat")}ถามเรื่องแบบนี้</button><a class="btn soft" href="${esc(telHref())}">${ic("phone")}โทร</a></div>`) }
 function showSvc(i){ const s=S.services[i]; if(!s) return; askChat(`สนใจงาน "${s.t}" ครับ อยากทราบรายละเอียดและราคา`) }
 
 /* ---------- storage: cloud (Claude db) or this device ---------- */
@@ -541,38 +655,38 @@ async function loadCloud(){ if(!ART) return;
   try{ SAMPLE=await window.claude.use("sample") }catch(e){}
   try{ ASSETS=await window.claude.use("assets") }catch(e){}
   try{ if(USER){ CAN_EDIT=!!((await USER.isOwner())||(await USER.canEdit())); MYID=String(await USER.id()||"")||null } }catch(e){}
-  if(DB){ try{ const s=await withTO(DB.doc("site/main").get(),10000); if(s.exists){ const d=s.data(); if(d&&d.data){ S=merge(DEF,d.data); ls.set("site",S); render() } } }catch(e){} }
-  if(CAN_EDIT&&ls.get("dev")) setDev(true);
+  if(DB){ try{ const s=await withTO(DB.doc("site/main").get(),10000); if(s.exists){ const d=s.data(); if(d&&d.data){ S=merge(DEF,d.data); fix(); ls.set("site",S); render(); palApply() } } }catch(e){} }
+  if(devOn||(CAN_EDIT&&ls.get("dev"))) setDev(true);
   updateNote(); if(DB&&MYID) listenMine(); if(devOn) listenInbox() }
 let saving=null;
 async function saveSite(msg="บันทึกแล้ว"){ ls.set("site",S); render();
   if(DB&&CAN_EDIT){ try{ await withTO(DB.doc("site/main").set({data:S,at:Date.now()}),15000); toast(msg+" · ลูกค้าเห็นทันที") }catch(e){ toast("บันทึกในเครื่องแล้ว แต่ขึ้นเว็บไม่สำเร็จ ลองอีกครั้ง") } }
-  else toast(msg+(ART?"":" (ในเครื่องนี้ กด 'สร้างไฟล์เว็บ' เพื่ออัปขึ้นโฮสต์)")) }
+  else toast(msg+(ART?" (เฉพาะเครื่องนี้ บัญชีนี้ไม่มีสิทธิ์แก้เว็บจริง)":" (ในเครื่องนี้ กด 'สร้างไฟล์เว็บ' เพื่ออัปขึ้นโฮสต์)")) }
 
 /* ---------- upload ---------- */
 function pickFile(accept){ return new Promise(res=>{ const f=$("#file"); f.value=""; f.accept=accept; f.onchange=()=>res(f.files[0]||null); f.click() }) }
 async function uploadFile(file){ if(!file) return "";
-  if(ASSETS){ toast("กำลังอัปโหลด…"); const r=await ASSETS.upload(file); return r.url||("/_blob/"+r.id) }
+  if(ASSETS){ toast("กำลังอัปโหลด…"); const r=await ASSETS.upload(file); return (r.url||("/_blob/"+r.id))+(/^video\//.test(file.type)?"#v":"") }
   if(/^image\//.test(file.type)) return await shrink(file);
   if(/^video\//.test(file.type)){ if(file.size>8e6) throw new Error("ไฟล์วิดีโอใหญ่เกิน ให้อัปขึ้น YouTube/TikTok แล้ววางลิงก์แทน"); return await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(file)}) }
   throw new Error("ไฟล์ชนิดนี้ใช้ไม่ได้") }
-function shrink(file,max=1400){ return new Promise((res,rej)=>{ const img=new Image(),u=URL.createObjectURL(file); img.onload=()=>{ const k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg",.82)) }; img.onerror=rej; img.src=u }) }
+function shrink(file,max=1400,q=.82){ return new Promise((res,rej)=>{ const img=new Image(),u=URL.createObjectURL(file); img.onload=()=>{ const k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg",q)) }; img.onerror=rej; img.src=u }) }
 
 /* ---------- developer mode ---------- */
 let devOn=false;
-function setDev(on){ devOn=on; document.body.classList.toggle("dev",on); ls.set("dev",on); $("#devWhere").textContent=ART?(DB&&CAN_EDIT?"บันทึกขึ้นเว็บทันที":"ดูอย่างเดียว"):"แก้ในเครื่องนี้"; render(); if(on&&DB) listenInbox() }
+function setDev(on){ devOn=on; document.body.classList.toggle("dev",on); if(typeof palX==="number") palPlace(palX,palY); ls.set("dev",on); $("#devWhere").textContent=ART?(DB&&CAN_EDIT?"บันทึกขึ้นเว็บทันที":"ดูอย่างเดียว"):"แก้ในเครื่องนี้"; render(); if(on&&DB) listenInbox() }
 $("#devEnter").onclick=()=>{ if(devOn){openDev();return}
   if(ART&&CAN_EDIT){setDev(true);openDev();return}
-  openM(2,head("โหมดผู้พัฒนา")+`<p class="sm mute">${ART?"ต้องเปิดจากบัญชีเจ้าของเว็บ ถ้าคุณเป็นลูกค้า กดปิดแล้วใช้งานต่อได้เลย":"ใส่รหัสผู้พัฒนา (ตั้งได้ในหน้าแก้ไข)"}</p>
-   ${ART?"":`<input class="in" id="pin" type="password" inputmode="numeric" style="margin-top:12px" placeholder="รหัส"><p class="err" id="pinErr"></p><button class="btn w" id="pinGo">เข้าโหมดผู้พัฒนา</button>`}`);
-  const g=$("#pinGo"); if(g){ const tryPin=()=>{ if($("#pin").value===String(S.dev.pin)){closeM(2);setDev(true);openDev()} else $("#pinErr").textContent="รหัสไม่ถูกต้อง" }; g.onclick=tryPin; $("#pin").onkeydown=e=>{if(e.key==="Enter")tryPin()}; $("#pin").focus() } };
+  openM(2,head("โหมดผู้พัฒนา")+`<p class="sm mute">สำหรับเจ้าของร้าน ถ้าคุณเป็นลูกค้า กดปิดแล้วใช้งานต่อได้เลย</p>
+   <input class="in" id="pin" type="password" inputmode="numeric" autocomplete="off" style="margin-top:12px" placeholder="รหัสผู้พัฒนา"><p class="err" id="pinErr"></p><button class="btn w" id="pinGo">เข้าโหมดผู้พัฒนา</button>`);
+  const g=$("#pinGo"); if(g){ const tryPin=()=>{ if($("#pin").value.replace(/\D/g,"")===String(S.dev.pin).replace(/\D/g,"")&&$("#pin").value.trim()){closeM(2);setDev(true);openDev()} else $("#pinErr").textContent="รหัสไม่ถูกต้อง" }; g.onclick=tryPin; $("#pin").onkeydown=e=>{if(e.key==="Enter")tryPin()}; $("#pin").focus() } };
 $("#dbOff").onclick=()=>{setDev(false);toast("ออกจากโหมดผู้พัฒนาแล้ว")};
 $("#dbEdit").onclick=()=>openDev(); $("#dbInbox").onclick=()=>openInbox();
 let taps=0,tapT; $("#logo").onclick=()=>{ taps++; clearTimeout(tapT); tapT=setTimeout(()=>taps=0,1500); if(taps>=5){taps=0;$("#devEnter").click()} };
 
 /* schema for every editable part */
 const F={
- brand:[["name","ชื่อร้าน"],["short","ตัวย่อบนโลโก้ (ถ้าไม่มีรูป)"],["tagline","คำโปรยใต้ชื่อ"],["logo","โลโก้","img"],["color","สีหลักของแบรนด์","color"],["badge","ป้ายเล็กบนปก"],["title","หัวข้อใหญ่บนปก","area"],["sub","คำอธิบายใต้หัวข้อ","area"],["cover","รูปหน้าปก","img"],["coverVideo","วิดีโอหน้าปก (MP4 เล่นวนเงียบ)","vid"],["about","เกี่ยวกับเรา","area"],["area","พื้นที่ให้บริการ"],["hours","เวลาทำการ"],["address","ที่อยู่"],["warranty","การรับประกัน"]],
+ brand:[["name","ชื่อร้าน"],["short","ตัวย่อบนโลโก้ (ถ้าไม่มีรูป)"],["tagline","คำโปรยใต้ชื่อ"],["logo","โลโก้","img"],["color","สีหลักของแบรนด์","color"],["url","ลิงก์เว็บสำหรับปุ่มแชร์","url"],["badge","ป้ายเล็กบนปก"],["title","หัวข้อใหญ่บนปก","area"],["sub","คำอธิบายใต้หัวข้อ","area"],["cover","รูปหน้าปก","img"],["coverVideo","วิดีโอหน้าปก (MP4 เล่นวนเงียบ)","vid"],["about","เกี่ยวกับเรา","area"],["area","พื้นที่ให้บริการ"],["hours","เวลาทำการ"],["address","ที่อยู่"],["warranty","การรับประกัน"]],
  contact:[["phone","เบอร์โทร"],["line","LINE ID"],["lineUrl","ลิงก์ LINE (ถ้ามี เช่น lin.ee/…)","url"],["facebook","ลิงก์เพจเฟซบุ๊ก","url"],["tiktok","ลิงก์ TikTok","url"],["youtube","ลิงก์ YouTube","url"],["map","ลิงก์ Google Maps","url"],["email","อีเมล"]],
  perks:{label:"จุดเด่นใต้ปก",f:[["t","หัวข้อ"],["d","คำอธิบายสั้น"]]},
  services:{label:"บริการ",f:[["t","ชื่อบริการ"],["d","คำอธิบาย","area"],["ic","ไอคอน","icon"],["img","รูป (แทนไอคอน)","img"]]},
@@ -586,18 +700,21 @@ const F={
  links:{label:"ลิงก์เพิ่มเติม",f:[["t","ชื่อปุ่ม"],["d","คำอธิบาย"],["url","ลิงก์ (https://…)","url"]]},
  kb:{label:"ความรู้ของ AI",f:[["q","หัวข้อ / คำถาม"],["k","คำสำคัญ คั่นด้วย , (ใช้ตอนไม่มี AI)"],["a","คำตอบที่ถูกต้อง","area"]]},
  ai:[["on","เปิดให้ AI ตอบอัตโนมัติ","bool"],["name","ชื่อผู้ช่วย AI"],["avatar","รูปผู้ช่วย","img"],["greet","ข้อความทักทาย","area"],["persona","บุคลิกและวิธีตอบ (คำสั่งถึง AI)","area"],["handoff","ข้อความเมื่อ AI ไม่แน่ใจ / ส่งต่อทีมงาน","area"],["chips","ปุ่มคำถามด่วน (บรรทัดละ 1 ข้อ)","lines"]],
- dev:[["pin","รหัสเข้าโหมดผู้พัฒนา (ใช้ตอนขึ้นเว็บเอง)"]]};
+ dev:[["pin","รหัสเข้าโหมดผู้พัฒนา"]],
+ promo:[["on","แสดงโปรโมชันบนหน้าแรก","bool"],["t","หัวข้อโปร"],["d","รายละเอียด","area"],["img","รูปโปร","img"],["btn","ข้อความบนปุ่ม"]],
+ pal:[["on","แสดงตัวละคร","bool"],["name","ชื่อตัวละคร"],["sound","เปิดเสียงเป็นค่าเริ่มต้น","bool"]],
+ tips:[["tips","ความรู้ที่ตัวละครเล่า (บรรทัดละ 1 เรื่อง ไม่ซ้ำจนกว่าจะครบ)","lines"]]};
 
 function openDev(){ const n=(k)=>(k==="kb"?S.ai.kb:S[k]||[]).length;
   const item=(k,icn,t,p)=>`<button class="li" data-ed="${k}"><span class="jic">${ic(icn)}</span><span class="mid"><b>${t}</b><p>${p}</p></span>${ic("right").replace('class="ic"','class="ic chev"')}</button>`;
   openM(1,head("แก้ไขเว็บทั้งหมด")+`<p class="sm mute">${ART?(DB&&CAN_EDIT?"บันทึกแล้วลูกค้าเห็นทันที":"บัญชีนี้แก้เว็บจริงไม่ได้"):"แก้ในเครื่องนี้ แล้วกด “สร้างไฟล์เว็บ” เพื่อเอาไปอัปขึ้นโฮสต์"}</p>
    <h3 style="margin:16px 0 8px">AI ตอบแชทอัตโนมัติ</h3><div class="list">${item("ai","brain","ตั้งค่า AI","ชื่อ บุคลิก คำทักทาย ปุ่มคำถาม")}${item("kb","doc","ป้อนความรู้ให้ AI",n("kb")+" เรื่อง · AI ตอบจากข้อมูลนี้")}<button class="li" id="dvInbox"><span class="jic">${ic("chat")}</span><span class="mid"><b>กล่องแชทลูกค้า</b><p>อ่าน ตอบเอง สอน AI จากบทสนทนา</p></span>${ic("right").replace('class="ic"','class="ic chev"')}</button>${item("aitest","send","ทดสอบถาม AI","ลองถามแบบลูกค้า")}</div>
-   <h3 style="margin:16px 0 8px">หน้าเว็บ</h3><div class="list">${item("brand","house","แบรนด์ ปก สี โลโก้","ชื่อ หัวข้อ รูป/วิดีโอปก เกี่ยวกับเรา")}${item("contact","phone","ช่องทางติดต่อ","เบอร์ LINE เพจ TikTok แผนที่")}${item("links","link","ลิงก์เพิ่มเติม",n("links")+" ลิงก์")}${item("perks","shield","จุดเด่น",n("perks")+" ข้อ")}${item("services","hammer","บริการ",n("services")+" รายการ")}${item("works","grid","ผลงาน / แบบบ้าน",n("works")+" รายการ · รูปหลายรูป + วิดีโอ")}${item("videos","video","วิดีโอและเรื่องน่ารู้",n("videos")+" รายการ")}${item("steps","ruler","ขั้นตอนการทำงาน",n("steps")+" ขั้น")}${item("reviews","user","รีวิวลูกค้า",n("reviews")+" รีวิว")}${item("rates","calc","ราคาประเมินต่อ ตร.ม.",n("rates")+" ประเภท")}${item("pay","doc","งวดงาน",n("pay")+" งวด")}${item("faq","chat","คำถามที่พบบ่อย",n("faq")+" ข้อ")}</div>
+   <h3 style="margin:16px 0 8px">หน้าเว็บ</h3><div class="list">${item("brand","house","แบรนด์ ปก สี โลโก้","ชื่อ หัวข้อ รูป/วิดีโอปก เกี่ยวกับเรา")}${item("contact","phone","ช่องทางติดต่อ","เบอร์ LINE เพจ TikTok แผนที่")}${item("links","link","ลิงก์เพิ่มเติม",n("links")+" ลิงก์")}${item("promo","star","โปรโมชันหน้าแรก",S.promo.on?"เปิดอยู่":"ปิดอยู่")}${item("pal","user","ตัวละครช่างน้อย","ชื่อ เปิด/ปิด เสียง")}${item("tips","bulb","ความรู้ที่ตัวละครเล่า",S.tips.length+" เรื่อง")}${item("perks","shield","จุดเด่น",n("perks")+" ข้อ")}${item("services","hammer","บริการ",n("services")+" รายการ")}${item("works","grid","ผลงาน / แบบบ้าน",n("works")+" รายการ · รูปหลายรูป + วิดีโอ")}${item("videos","video","วิดีโอและเรื่องน่ารู้",n("videos")+" รายการ")}${item("steps","ruler","ขั้นตอนการทำงาน",n("steps")+" ขั้น")}${item("reviews","user","รีวิวลูกค้า",n("reviews")+" รีวิว")}${item("rates","calc","ราคาประเมินต่อ ตร.ม.",n("rates")+" ประเภท")}${item("pay","doc","งวดงาน",n("pay")+" งวด")}${item("faq","chat","คำถามที่พบบ่อย",n("faq")+" ข้อ")}</div>
    <h3 style="margin:16px 0 8px">ข้อมูลเว็บ</h3><div class="list">${item("dev","gear","รหัสผู้พัฒนา","ใช้ตอนเปิดเว็บนอก Claude")}<button class="li" id="dvExport"><span class="jic">${ic("doc")}</span><span class="mid"><b>สำรองข้อมูล (คัดลอก)</b><p>คัดลอกข้อมูลทั้งหมดเป็นข้อความเก็บไว้</p></span></button><button class="li" id="dvImport"><span class="jic">${ic("doc")}</span><span class="mid"><b>กู้คืนจากข้อมูลสำรอง</b><p>วางข้อความที่สำรองไว้</p></span></button>${ART?"":`<button class="li" id="dvBuild"><span class="jic">${ic("send")}</span><span class="mid"><b>สร้างไฟล์เว็บ (index.html)</b><p>ไฟล์เดียวมีข้อมูลทั้งหมด อัปทับไฟล์เดิมบนโฮสต์</p></span></button>`}<button class="li" id="dvReset" style="color:var(--bad)"><span class="jic">${ic("x")}</span><span class="mid"><b>คืนค่าเริ่มต้นทั้งหมด</b><p>ลบทุกอย่างที่แก้ไว้</p></span></button></div>`);
   $("#dvInbox").onclick=openInbox;
   $("#dvExport").onclick=()=>{ const t=JSON.stringify(S); copy(t,"คัดลอกข้อมูลแล้ว เก็บไว้ในโน้ตหรือไลน์ตัวเอง") };
   $("#dvImport").onclick=()=>{ openM(2,head("กู้คืนข้อมูล")+`<textarea class="in" id="impT" placeholder="วางข้อมูลที่สำรองไว้"></textarea><p class="err" id="impE"></p><button class="btn w" id="impGo">กู้คืน</button>`);
-    $("#impGo").onclick=()=>{ try{ S=merge(DEF,JSON.parse($("#impT").value)); closeM(2); saveSite("กู้คืนแล้ว"); openDev() }catch(e){ $("#impE").textContent="ข้อมูลไม่ถูกต้อง" } } };
+    $("#impGo").onclick=()=>{ try{ S=merge(DEF,JSON.parse($("#impT").value)); fix(); closeM(2); saveSite("กู้คืนแล้ว"); openDev() }catch(e){ $("#impE").textContent="ข้อมูลไม่ถูกต้อง" } } };
   const b=$("#dvBuild"); if(b) b.onclick=buildFile;
   $("#dvReset").onclick=()=>confirmBox("คืนค่าเริ่มต้นทั้งหมด?","รูป วิดีโอ และข้อความที่แก้ไว้จะหายทั้งหมด",()=>{ S=clone(DEF); saveSite("คืนค่าแล้ว"); openDev() }) }
 function confirmBox(t,d,ok){ openM(3,head(t)+`<p class="mute">${esc(d)}</p><div class="row2" style="margin-top:16px"><button class="btn soft" data-close>ยกเลิก</button><button class="btn red" id="cfOk">ยืนยัน</button></div>`); $("#cfOk").onclick=()=>{closeM(3);ok()} }
@@ -653,8 +770,9 @@ function listEd(key){ const sc=F[key], arr=key==="kb"?S.ai.kb:S[key];
 function edit(key){ if(!devOn) return;
   if(key==="aitest") return aiTest();
   if(F[key]&&F[key].label) return listEd(key);
-  const tgt=key==="brand"?S.brand:key==="contact"?S.contact:key==="ai"?S.ai:S.dev;
-  form(1,{brand:"แบรนด์ ปก สี โลโก้",contact:"ช่องทางติดต่อ",ai:"ตั้งค่า AI",dev:"รหัสผู้พัฒนา"}[key],F[key],tgt,v=>{ Object.assign(tgt,v); saveSite() }) }
+  if(key==="tips") return form(1,"ความรู้ของตัวละคร",F.tips,{tips:S.tips},v=>{ S.tips=v.tips.length?v.tips:clone(DEF.tips); ls.set("deck",null); saveSite() });
+  const tgt={brand:S.brand,contact:S.contact,ai:S.ai,promo:S.promo,pal:S.pal}[key]||S.dev;
+  form(1,{brand:"แบรนด์ ปก สี โลโก้",contact:"ช่องทางติดต่อ",ai:"ตั้งค่า AI",promo:"โปรโมชันหน้าแรก",pal:"ตัวละครช่างน้อย"}[key]||"รหัสผู้พัฒนา",F[key],tgt,v=>{ if(key==="dev"&&!String(v.pin).trim()) v.pin=DEF.dev.pin; Object.assign(tgt,v); saveSite(); palApply() }) }
 function aiTest(){ openM(1,head("ทดสอบถาม AI")+`<p class="sm mute">ลองพิมพ์แบบลูกค้า ดูว่า AI ตอบยังไง (ไม่บันทึกเป็นแชท)</p><textarea class="in" id="atQ" style="margin-top:10px">สร้างบ้าน 2 ชั้น 150 ตารางเมตร ประมาณเท่าไรครับ</textarea><button class="btn w" id="atGo" style="margin-top:8px">ถาม</button><div class="card" id="atA" style="margin-top:12px;white-space:pre-wrap">-</div>`);
   $("#atGo").onclick=async()=>{ const q=$("#atQ").value.trim(); if(!q) return; $("#atA").textContent="กำลังคิด…"; const r=await aiAnswer([{r:"u",t:q}],t=>$("#atA").textContent=t); $("#atA").textContent=r.text+"\n\n— "+(r.how==="ai"?"ตอบโดย AI":"ตอบจากคำสำคัญในความรู้ (ไม่มี AI ในหน้านี้)") } }
 
@@ -675,7 +793,7 @@ function keywordAnswer(q){ q=q.toLowerCase(); let best=null,bs=0;
   for(const p of pool){ let s=0; for(let k of p.keys){ k=String(k||"").trim().toLowerCase(); if(k.length>=2&&q.includes(k)) s+=k.length>4?2:1 } if(s>bs){bs=s;best=p} }
   return best?best.a:"" }
 async function aiAnswer(hist,onText){ const last=hist.filter(m=>m.r==="u").pop()?.t||"";
-  if(SAMPLE&&S.ai.on){ const convo=hist.slice(-14).map(m=>(m.r==="u"?"ลูกค้า: ":m.r==="d"?"ทีมงาน: ":"ผู้ช่วย: ")+m.t).join("\n");
+  if(SAMPLE&&S.ai.on){ const convo=hist.slice(-14).map(m=>(m.r==="u"?"ลูกค้า: ":m.r==="d"?"ทีมงาน: ":"ผู้ช่วย: ")+m.t+(m.img?" [แนบรูปหน้างาน 1 รูป ผู้ช่วยมองไม่เห็นรูป ให้ขอบคุณและบอกว่าทีมช่างจะดูรูปแล้วติดต่อกลับ]":"")).join("\n");
     const prompt=`คุณคือ "${S.ai.name}" ผู้ช่วยตอบแชทลูกค้าของ ${S.brand.name} ซึ่งเป็นผู้รับเหมาก่อสร้าง
 บุคลิกและวิธีตอบที่เจ้าของกำหนด: ${S.ai.persona}
 กฎ:
@@ -704,7 +822,7 @@ function renderChatHead(){ const a=safeUrl(S.ai.avatar); $("#aiAv").innerHTML=a?
   $("#cchips").innerHTML=(S.ai.chips||[]).map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("") }
 function updateNote(){ $("#cnote").textContent=DB&&MYID?"ข้อความส่งถึงทีมงานด้วย ทีมงานอ่านและตอบต่อได้":`คุยกับผู้ช่วยได้เลย ถ้าต้องการให้ทีมงานติดต่อกลับ โทร ${S.contact.phone}` }
 function renderMsgs(typing){ const all=[{r:"a",t:S.ai.greet,id:"g"},...chat.msgs];
-  $("#msgs").innerHTML=all.map(m=>`<div class="m ${m.r}">${esc(m.t)}${m.r==="d"?"<small>ทีมงาน</small>":""}</div>`).join("")+(typing!==undefined?`<div class="m a ${typing?"":"typing"}">${esc(typing||"กำลังพิมพ์…")}</div>`:"");
+  $("#msgs").innerHTML=all.map(m=>`<div class="m ${m.r}">${esc(m.t)}${m.img&&/^data:image\//.test(m.img)?`<img src="${esc(m.img)}" alt="รูปหน้างาน">`:""}${m.r==="d"?"<small>ทีมงาน</small>":""}</div>`).join("")+(typing!==undefined?`<div class="m a ${typing?"":"typing"}">${esc(typing||"กำลังพิมพ์…")}</div>`:"");
   const box=$("#msgs"); box.scrollTop=box.scrollHeight }
 function openChat(){ renderMsgs(); seenCount=chat.msgs.length; ls.set("seen",seenCount); $("#navDot").hidden=true; setTimeout(()=>$("#cmsg").focus({preventScroll:true}),50) }
 async function pushChat(){ ls.set("chat",chat); if(!(DB&&MYID)) return;
@@ -712,15 +830,17 @@ async function pushChat(){ ls.set("chat",chat); if(!(DB&&MYID)) return;
     const ids=new Set(chat.msgs.map(m=>m.id)); const merged=[...chat.msgs,...((cur.msgs||[]).filter(m=>!ids.has(m.id)))].sort((a,b)=>a.at-b.at).slice(-200);
     chat.msgs=merged; await withTO(ref.set({msgs:merged,name:chat.name||cur.name||"",tel:chat.tel||cur.tel||"",aiOff:!!cur.aiOff,at:Date.now(),seenDev:cur.seenDev||0}),10000); ls.set("chat",chat) }catch(e){} }
 let aiOffHere=false;
-async function send(text){ text=String(text||"").trim(); if(!text||busy) return; $("#cmsg").value="";
+async function send(text,img){ text=String(text||"").trim(); if(!text||busy) return; if(!img) $("#cmsg").value="";
   const tel=text.match(/0\d[\d\s-]{7,11}\d/); if(tel&&!chat.tel) chat.tel=tel[0].replace(/\D/g,"");
-  chat.msgs.push({id:uid(),r:"u",t:text,at:Date.now()}); renderMsgs(); pushChat();
+  const mm={id:uid(),r:"u",t:text,at:Date.now()}; if(img) mm.img=img; chat.msgs.push(mm); renderMsgs(); pushChat();
   if(!S.ai.on||aiOffHere) return;
   busy=true; renderMsgs("");
   const r=await aiAnswer(chat.msgs,t=>renderMsgs(t)); busy=false;
   chat.msgs.push({id:uid(),r:"a",t:r.text,at:Date.now()}); renderMsgs(); pushChat() }
 function askChat(t){ go("chat"); setTimeout(()=>send(t),120) }
 $("#cform").onsubmit=e=>{e.preventDefault();send($("#cmsg").value)};
+$("#cPic").onclick=async()=>{ if(busy) return; if(chat.msgs.filter(m=>m.img).length>=6){ toast("ส่งรูปได้สูงสุด 6 รูปต่อแชท ส่งเพิ่มทางไลน์ได้เลย"); return }
+  const f=await pickFile("image/*"); if(!f) return; try{ const d=await shrink(f,640,.6); const t=$("#cmsg").value.trim(); $("#cmsg").value=""; send(t||"ส่งรูปหน้างาน",d) }catch(e){ toast("เปิดรูปนี้ไม่ได้") } };
 let seenCount=ls.get("seen")||0;
 function listenMine(){ const ref=DB.doc("chats/"+MYID);
   const apply=s=>{ if(!s||!s.exists) return; const d=s.data()||{}; aiOffHere=!!d.aiOff; const ids=new Set(chat.msgs.map(m=>m.id)); const add=(d.msgs||[]).filter(m=>!ids.has(m.id)); if(!add.length) return;
@@ -739,28 +859,34 @@ $("#qform").onsubmit=e=>{ e.preventDefault(); const n=$("#qName").value.trim(),t
 /* ---------- developer inbox ---------- */
 let INBOX=[],inboxOn=false;
 function listenInbox(){ if(inboxOn||!DB||!CAN_EDIT) return; inboxOn=true; const col=DB.collection("chats");
-  const apply=q=>{ INBOX=(q.docs||[]).map(d=>({id:d.id,...(d.data()||{})})).sort((a,b)=>(b.at||0)-(a.at||0)); const un=INBOX.filter(c=>unreadOf(c)).length; $("#dbDot").hidden=!un; $("#dbDot").textContent=un; if($("#m1").classList.contains("on")&&$("#ibx")) openInbox(); if(cur&&$("#thr")) openThread(cur,true) };
+  const apply=q=>{ INBOX=(q.docs||[]).map(d=>({id:d.id,...(d.data()||{})})).sort((a,b)=>(b.at||0)-(a.at||0)); const un=INBOX.filter(c=>unreadOf(c)).length; $("#dbDot").hidden=!un; $("#dbDot").textContent=un; if($("#m1").classList.contains("on")&&$("#ibx")) openInbox(); if(cur&&$("#thr")&&$("#m2").classList.contains("on")) openThread(cur,true) };
   try{ if(col.onSnapshot) col.onSnapshot(apply,()=>{}); else { const p=()=>col.get().then(apply).catch(()=>{}); p(); setInterval(p,15000) } }catch(e){} }
 const unreadOf=c=>(c.msgs||[]).filter(m=>m.r==="u"&&m.at>(c.seenDev||0)).length;
 function openInbox(){ if(!devOn) return;
+  if(DB&&!CAN_EDIT){ openM(1,head("กล่องแชทลูกค้า")+`<p class="mute">บัญชีนี้ไม่ใช่เจ้าของเว็บ จึงอ่านแชทลูกค้าไม่ได้ เปิดจากบัญชีเจ้าของเพื่อดูแชททั้งหมด</p>`); return }
   if(!DB){ openM(1,head("กล่องแชทลูกค้า")+`<p class="mute">${ART?"บัญชีนี้ยังเข้าฐานข้อมูลไม่ได้":"กล่องแชทใช้ได้เมื่อเปิดเว็บนี้บน Claude (เว็บที่ขึ้นโฮสต์เอง แชทจะเก็บในเครื่องลูกค้า และ AI ตอบจากคำสำคัญ)"}</p>`); return }
-  openM(1,head("กล่องแชทลูกค้า")+`<div class="list inbox" id="ibx">${INBOX.map(c=>{ const last=(c.msgs||[]).slice(-1)[0]||{}, un=unreadOf(c);
+  const nUn=INBOX.filter(c=>unreadOf(c)).length, nQ=INBOX.filter(c=>(c.msgs||[]).some(m=>m.r==="u"&&/^📋/.test(m.t))).length;
+  openM(1,head("กล่องแชทลูกค้า")+`<div class="stat3"><div><b>${INBOX.length}</b><span>แชททั้งหมด</span></div><div><b>${nUn}</b><span>ยังไม่อ่าน</span></div><div><b>${nQ}</b><span>ขอใบเสนอราคา</span></div></div><div class="list inbox" id="ibx">${INBOX.map(c=>{ const last=(c.msgs||[]).slice(-1)[0]||{}, un=unreadOf(c);
     return `<button class="li" data-thr="${esc(c.id)}"><span class="jic">${ic("user")}</span><span class="mid"><b>${esc(c.name||"ลูกค้า")} ${c.tel?`· ${esc(c.tel)}`:""} ${c.aiOff?'<span class="xs mute">(ทีมงานตอบเอง)</span>':""}</b><p>${esc(last.t||"")}</p><p class="xs">${c.at?new Date(c.at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}):""}</p></span>${un?`<span class="unread">${un}</span>`:""}</button>` }).join("")||`<div class="empty" style="border:0">ยังไม่มีแชทจากลูกค้า</div>`}</div>`) }
 let cur=null;
+const thrHTML=c=>(c.msgs||[]).map((m,i)=>`<div class="m ${m.r}">${esc(m.t)}${m.img&&/^data:image\//.test(m.img)?`<img src="${esc(m.img)}" alt="รูปหน้างาน">`:""}${m.r==="u"?`<small><button class="link" style="padding:0;font-size:12px" data-teach="${i}">สอน AI จากคำถามนี้</button></small>`:m.r==="d"?"<small>ทีมงาน</small>":"<small>AI</small>"}</div>`).join("");
 async function openThread(id,quiet){ const c=INBOX.find(x=>x.id===id); if(!c) return; cur=id;
+  if(quiet&&$("#thr")){ const t=$("#thr"); t.innerHTML=thrHTML(c); t.scrollTop=t.scrollHeight; $("#thAi").checked=!!c.aiOff; return }
   openM(2,head(c.name||"ลูกค้า",c.tel?`<a class="iconb" href="tel:${esc(c.tel)}" aria-label="โทร">${ic("phone")}</a>`:"")+`<label class="swt" style="margin-bottom:8px"><input type="checkbox" id="thAi" ${c.aiOff?"checked":""}>หยุด AI ในแชทนี้ (ทีมงานตอบเอง)</label>
-   <div class="msgs" id="thr" style="max-height:52dvh;background:var(--card2);border-radius:16px;padding:10px">${(c.msgs||[]).map((m,i)=>`<div class="m ${m.r}">${esc(m.t)}${m.r==="u"?`<small><button class="link" style="padding:0;font-size:12px" data-teach="${i}">สอน AI จากคำถามนี้</button></small>`:m.r==="d"?"<small>ทีมงาน</small>":"<small>AI</small>"}</div>`).join("")}</div>
+   <div class="msgs" id="thr" style="max-height:52dvh;background:var(--card2);border-radius:16px;padding:10px">${thrHTML(c)}</div>
    <form class="cin" id="thF"><input class="in" id="thM" placeholder="ตอบลูกค้าในนามทีมงาน…"><button class="btn" aria-label="ส่ง">${ic("send")}</button></form>`);
   const t=$("#thr"); t.scrollTop=t.scrollHeight;
   const write=async mut=>{ try{ const ref=DB.doc("chats/"+id), s=await withTO(ref.get(),10000), d=s.exists?s.data():{}; mut(d); await withTO(ref.set(d),10000) }catch(e){ toast("บันทึกไม่สำเร็จ") } };
   if(!quiet&&unreadOf(c)) write(d=>{d.seenDev=Date.now()});
   $("#thAi").onchange=e=>write(d=>{d.aiOff=e.target.checked});
   $("#thF").onsubmit=ev=>{ ev.preventDefault(); const v=$("#thM").value.trim(); if(!v) return; $("#thM").value=""; write(d=>{ d.msgs=[...(d.msgs||[]),{id:uid(),r:"d",t:v,at:Date.now()}]; d.at=Date.now(); d.seenDev=Date.now() }) };
-  $("#thr").onclick=e=>{ const b=e.target.closest("[data-teach]"); if(!b) return; const i=+b.dataset.teach, m=c.msgs[i], next=(c.msgs||[]).slice(i+1).find(x=>x.r!=="u");
+  $("#thr").onclick=e=>{ const b=e.target.closest("[data-teach]"); if(!b) return; const cc=INBOX.find(x=>x.id===id)||c, i=+b.dataset.teach, m=cc.msgs[i]; if(!m) return; const next=(cc.msgs||[]).slice(i+1).find(x=>x.r!=="u");
     form(3,"สอน AI เรื่องนี้",F.kb.f,{q:m.t.slice(0,120),k:"",a:next?next.t:""},v=>{ S.ai.kb.push(v); saveSite("AI จำเรื่องนี้แล้ว") }) } }
 
 /* ---------- events ---------- */
-document.addEventListener("click",e=>{ const t=e.target.closest("[data-go],[data-ed],[data-work],[data-svc],[data-askwork],[data-chip],[data-cat],[data-gal],[data-thr]"); if(!t) return;
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-go],[data-ed],[data-work],[data-svc],[data-askwork],[data-chip],[data-cat],[data-gal],[data-thr],[data-fav],[data-askpromo]"); if(!t) return;
+  if(t.dataset.fav){ const i=+t.dataset.fav, k=favKey(S.works[i]); FAV=FAV.includes(k)?FAV.filter(x=>x!==k):[...FAV,k]; ls.set("fav",FAV); const on=FAV.includes(k); t.classList.toggle("on",on); t.textContent=on?"♥ เก็บไว้แล้ว":"♡ เก็บแบบนี้ไว้"; renderWorks(); if(on){ palSay("เก็บแบบที่ชอบไว้แล้ว ดูได้ที่หน้า 'ผลงาน' ปุ่ม ♥ ที่ชอบ",true) } return }
+  if(t.dataset.askpromo){ askChat(`สนใจโปรโมชัน "${S.promo.t}" ครับ`); return }
   if(t.dataset.go){ closeM(1); go(t.dataset.go) }
   else if(t.dataset.ed){ edit(t.dataset.ed) }
   else if(t.dataset.work){ showWork(+t.dataset.work) }
@@ -773,13 +899,62 @@ document.addEventListener("click",e=>{ const t=e.target.closest("[data-go],[data
 $("#cType").onchange=()=>{renderCalc();renderPay()}; $("#cArea").oninput=()=>{renderCalc();renderPay()};
 $("#cTier").onclick=e=>{const b=e.target.closest("button");if(!b)return;tier=+b.dataset.t;renderCalc();renderPay()};
 $("#cAsk").onclick=()=>{ const r=S.rates[+$("#cType").value||0]; askChat(`ประเมินงบ: ${r?r.t:""} พื้นที่ ${$("#cArea").value} ตร.ม. วัสดุระดับ${["ประหยัด","มาตรฐาน","พรีเมียม"][tier]} ได้ประมาณ ${$("#cRes").textContent} อยากให้ช่วยประเมินจริงครับ`) };
+$("#topShare").onclick=()=>{ const u=linkUrl(S.brand.url)||location.href.split("#")[0]; copy(u,"คัดลอกลิงก์เว็บแล้ว ส่งให้เพื่อนได้เลย") };
 $("#theme").onclick=e=>{const b=e.target.closest("button");if(!b)return;ls.set("theme",b.dataset.t);applyTheme()};
+
+/* ---------- mascot: tap for a tip, drag to move ---------- */
+const pal=$("#pal"), say=$("#say"); let AC=null, sayT=null;
+function sndOn(){ const v=ls.get("snd"); return v===null?!!S.pal.sound:!!v }
+function tone(seq){ if(!sndOn()) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume();
+  let t=AC.currentTime; for(const [f1,f2,d,type="sine",v=.13] of seq){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d+.02); t+=d*.85 } }catch(e){} }
+const SND={tap:[[880,1250,.09],[1250,1700,.11]],pick:[[420,900,.16,"triangle"]],drop:[[300,160,.12,"triangle",.16],[520,700,.08]],yay:[[660,880,.09],[880,1100,.09],[1100,1500,.16]],hi:[[700,1000,.08],[1000,800,.1]]};
+function palShown(){ const v=ls.get("palOn"); return (v===null?S.pal.on:v)!==false&&S.pal.on }
+function palApply(){ document.body.classList.toggle("nopal",!palShown()); $("#optPal").checked=palShown(); $("#optSnd").checked=sndOn(); palPlace(); }
+function palBounds(){ return {x0:6,y0:(devOn?52:8),x1:innerWidth-pal.offsetWidth-6,y1:innerHeight-pal.offsetHeight-76} }
+let palX=null,palY=null;
+function palPlace(x,y){ const b=palBounds(), sp=ls.get("palpos");
+  if(x===undefined){ if(sp&&typeof sp.fx==="number"){ x=sp.fx*innerWidth; y=sp.fy*innerHeight } else { x=b.x1-6; y=b.y1-12 } }
+  palX=Math.max(b.x0,Math.min(b.x1,x)); palY=Math.max(b.y0,Math.min(b.y1,y)); pal.style.transform=`translate(${palX}px,${palY}px)` }
+function palHide(){ say.hidden=true; clearTimeout(sayT) }
+function palSay(html,plain){ say.innerHTML=plain?`<b>${esc(S.pal.name)}</b>${esc(html)}`:html; say.hidden=false;
+  const w=say.offsetWidth,h=say.offsetHeight, cx=palX+pal.offsetWidth/2;
+  let L=Math.max(8,Math.min(innerWidth-w-8,cx-w/2)), T=palY-h-10; if(T<(devOn?52:8)) T=palY+pal.offsetHeight+8;
+  say.style.left=L+"px"; say.style.top=Math.min(T,innerHeight-h-8)+"px"; clearTimeout(sayT); sayT=setTimeout(palHide,15000) }
+function nextTip(){ const N=S.tips.length; let d=ls.get("deck");
+  if(!d||d.n!==N||!Array.isArray(d.o)||d.o.length!==N){ d={n:N,o:[],i:0,round:1,last:-1} }
+  if(!d.o.length||d.i>=N){ const o=[...Array(N).keys()]; for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]} if(N>1&&o[0]===d.last) [o[0],o[N-1]]=[o[N-1],o[0]]; if(d.o.length) d.round++; d.o=o; d.i=0 }
+  const k=d.o[d.i++]; d.last=k; ls.set("deck",d); return {t:S.tips[k],n:d.i,N,round:d.round,done:d.i===N} }
+function palTap(){ const tp=nextTip(); pal.classList.remove("hop","cheer"); void pal.offsetWidth; pal.classList.add(tp.done?"cheer":"hop"); tone(tp.done?SND.yay:SND.tap);
+  palSay(`<b>${esc(S.pal.name)} · ความรู้ช่าง</b>${esc(tp.t)}${tp.done?`<p style="margin-top:6px;font-weight:600;color:var(--accink)">เย้! ฟังครบทั้ง ${tp.N} เรื่องแล้ว${tp.round>1?" รอบที่ "+tp.round:""} เก่งมาก แตะต่อเพื่อเริ่มรอบใหม่</p>`:""}
+   <div class="pg"><i style="width:${Math.round(tp.n/tp.N*100)}%"></i></div><div class="sa"><span>เรื่องที่ ${tp.n}/${tp.N}${tp.round>1?" · รอบ "+tp.round:""} · แตะน้องอีกทีฟังเรื่องใหม่</span><button type="button" data-asktip="1">ถามต่อ</button></div>`);
+  say.dataset.tip=tp.t }
+say.addEventListener("click",e=>{ if(e.target.closest("[data-asktip]")){ palHide(); askChat("อยากรู้เพิ่มเติมเรื่องนี้ครับ: "+say.dataset.tip) } else palHide() });
+let drag=null;
+pal.addEventListener("pointerdown",e=>{ if(e.button>0) return; drag={sx:e.clientX,sy:e.clientY,ox:palX,oy:palY,moved:false,id:e.pointerId}; try{pal.setPointerCapture(e.pointerId)}catch(_){} });
+pal.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.sx, dy=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(dx,dy)>7){ drag.moved=true; pal.classList.add("held"); palHide(); tone(SND.pick) }
+  if(drag.moved){ e.preventDefault(); palPlace(drag.ox+dx,drag.oy+dy) } });
+const palUp=e=>{ if(!drag) return; const d=drag; drag=null; try{pal.releasePointerCapture(d.id)}catch(_){}
+  if(d.moved){ pal.classList.remove("held"); pal.classList.remove("land"); void pal.offsetWidth; pal.classList.add("land"); tone(SND.drop); ls.set("palpos",{fx:palX/innerWidth,fy:palY/innerHeight}) }
+  else if(e.type==="pointerup") palTap() };
+pal.addEventListener("pointerup",palUp); pal.addEventListener("pointercancel",palUp);
+pal.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); palTap() }
+  const st={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key]; if(st){ e.preventDefault(); palPlace(palX+st[0],palY+st[1]); ls.set("palpos",{fx:palX/innerWidth,fy:palY/innerHeight}) } });
+pal.addEventListener("animationend",()=>pal.classList.remove("hop","land","cheer"));
+document.addEventListener("pointerdown",e=>{ if(!say.hidden&&!e.target.closest("#say,#pal")) palHide() });
+addEventListener("resize",()=>palPlace());
+$("#optPal").onchange=e=>{ ls.set("palOn",e.target.checked); if(e.target.checked&&!S.pal.on) toast("เจ้าของร้านปิดตัวละครไว้"); palApply() };
+$("#optSnd").onchange=e=>{ ls.set("snd",e.target.checked); if(e.target.checked) tone(SND.hi) };
+$("#palHome").onclick=()=>{ ls.set("palpos",null); ls.set("palOn",true); palApply(); toast("น้องกลับมาที่เดิมแล้ว") };
 
 /* ---------- start ---------- */
 applyTheme(); render(); updateNote();
-if(ls.get("dev")&&!ART) setDev(true);
+if(ls.get("dev")) setDev(true);
 const h=location.hash.slice(1); if(["works","chat","calc","me"].includes(h)) go(h);
 if(chat.msgs.length>seenCount&&chat.msgs.slice(seenCount).some(m=>m.r==="d")) $("#navDot").hidden=false;
+palApply();
+if(!ls.get("palHi")) setTimeout(()=>{ if(page!=="chat"&&palShown()&&$$(".modal.on").length===0){ palSay("สวัสดีครับ! แตะผมเพื่อฟังความรู้ช่าง ไม่ซ้ำกันเลย ลากผมไปวางตรงไหนก็ได้นะ",true); ls.set("palHi",1) } },2200);
 loadCloud();
 if(!ART&&"serviceWorker" in navigator&&location.protocol==="https:"){ try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){} }
 }
