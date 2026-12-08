@@ -2556,9 +2556,14 @@ function chName(t,drop){
 /* ----- what to say, and what to do ----- */
 /* which stock a message names: a ticker in capitals or a Thai name */
 const CH_SGEN=new Set(["ธนาคาร","โรงพยาบาล","ไฟฟ้า","อาหาร","ห้าง","รถไฟฟ้า","ประกันชีวิต","ทองคำ","ก่อสร้าง","พลังงาน","สนามบิน","บัตรเครดิต","โรงแรม","อิเล็กทรอนิกส์","ปั๊มน้ำมัน","วิตามิน","ยางพารา"]);
+const CH_SEN=new Set("STOCK STOCKS SET DR ETF US USA THE AND OR BUY SELL TO IN OF IS IT AI OK PE ROE THB USD BAHT DCA MY I A".split(" "));
 function chStk(t){
-  const U=t.toUpperCase().match(/[A-Z][A-Z0-9&\-]{0,9}/g)||[]; for(const w of U){ const s=stkSym(w); if(STK.s[s]) return s; }
+  const has=s=>!!(STK.s[s]||STKI.m[s]||STKQ[s]);
+  const U=t.toUpperCase().match(/[A-Z][A-Z0-9&\-]{0,9}/g)||[];
+  for(const w of U){ if(CH_SEN.has(w)) continue; const s=stkSym(w); if(has(s)) return s; if(has(s+".US")) return s+".US"; }
   for(const s of Object.keys(STH)){ if(!STK.s[s]) continue; if(STH[s].split(" ").some(w=>w.length>=3&&!CH_SGEN.has(w)&&t.includes(w))) return s; }
+  const lo=t.toLowerCase(), wd=lo.match(/[a-z][a-z0-9&.\-]{3,}/g)||[];   /* a company name: "apple", "nvidia" */
+  for(const w of wd){ const k=STKI.x.find(k=>STKI.m[k][1]!=="D"&&STKI.m[k][2].split(" ")[0].replace(/[^a-z0-9&]/g,"")===w); if(k) return k; }
   return "";
 }
 async function chLocal(raw){
@@ -2580,9 +2585,11 @@ async function chLocal(raw){
       return chSplitAsk(n,jarOf(k).s+" "+chPct(n[k])+"%"); } }
   /* a Thai stock: open it with its buy-the-dip ladder */
   if(/หุ้น|ไม้ช้อน|ช้อนซื้อ|stock/i.test(lo)&&!/(ลงทุน|กระปุก)\s*\d+\s*%/.test(lo)){ const sy=chStk(t);
-    if(sy){ const x=STK.s[sy], H=stkHealth(x);
-      return {mood:"wow",say:sy+" ("+stkName(sy)+") ราคา "+stkPx(x.p)+" บาท\nสุขภาพบริษัท: "+H.lab+" "+H.sc+"/100"+(H.risk.length?"\nเรื่องที่ต้องระวัง: "+H.risk[0]:"")+"\nแตะปุ่มด้านล่าง ดูไม้ช้อน งบการเงิน และข่าวได้เลย"+(big?" (ฉันจะใส่งบ "+fmt(big)+" บาทให้)":""),stk:sy+(big?"|"+Math.round(big):"")}; }
-    return {mood:"think",say:"หุ้นของฉันอยู่ในหน้าเรียนรู้ ค้นหาหุ้นแล้วกด ＋ ใส่ ฉันจะแบ่งไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้\nหรือพิมพ์ชื่อหุ้นมาเลย เช่น \"หุ้น PTT\"",stk:""}; }
+    if(sy){ const x=stkX(sy);
+      if(!x) return {mood:"think",say:stkD(sy)+" ("+stkName(sy)+") แตะปุ่มด้านล่าง ฉันจะโหลดราคา ไม้ช้อน งบการเงิน และข่าวให้"+(big?" (ฉันจะใส่งบ "+fmt(big)+" บาทให้)":""),stk:sy+(big?"|"+Math.round(big):"")};
+      const H=stkHealth(x);
+      return {mood:"wow",say:stkD(sy)+" ("+stkName(sy)+") ราคา "+stkPx(x.p)+" "+stkU(sy)+"\nสุขภาพบริษัท: "+H.lab+" "+H.sc+"/100"+(H.risk.length?"\nเรื่องที่ต้องระวัง: "+H.risk[0]:"")+"\nแตะปุ่มด้านล่าง ดูไม้ช้อน งบการเงิน และข่าวได้เลย"+(big?" (ฉันจะใส่งบ "+fmt(big)+" บาทให้)":""),stk:sy+(big?"|"+Math.round(big):"")}; }
+    return {mood:"think",say:"หุ้นของฉันอยู่ในหน้าเรียนรู้ ค้นหาหุ้นแล้วกด ＋ ใส่ ฉันจะแบ่งไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้\nหรือพิมพ์ชื่อหุ้นมาเลย เช่น \"หุ้น PTT\" หรือ \"หุ้น NVDA\"",stk:""}; }
   /* save or invest more / spend less, no amount */
   if(!big){
     const up=/(มากขึ้น|เพิ่มขึ้น|เพิ่ม|เยอะขึ้น|อีกนิด)/.test(lo), down=/(น้อยลง|ลดลง|ลด)/.test(lo);
@@ -2636,7 +2643,7 @@ async function chLocal(raw){
   if(/เงินเดือน|รายได้/.test(lo)&&!big) return {mood:"happy",say:hasInc?"ตอนนี้รายได้ "+fmt(S.income)+" บาท "+PER[S.period]+" ถ้าเปลี่ยน พิมพ์ เช่น \"เงินเดือน 18000\"":"ยังไม่ได้บอกรายได้เลย พิมพ์ เช่น \"เงินเดือน 15000\" หรือ \"ค่าขนมวันละ 100\" ฉันแบ่งกระปุกให้เอง",chips:hasInc?null:["เงินเดือน 15000","ค่าขนมวันละ 100"]};
   return null;
 }
-const CH_HELP=()=>"ฉันช่วยได้หลายอย่างเลย แค่พิมพ์บอก ไม่ต้องตั้งค่าเอง\n• จดรายจ่าย: \"กินข้าว 60\" \"ค่าไฟ 850\"\n• เงินเข้า: \"แม่ให้ 100\" \"โบนัส 5000\"\n• ตั้งรายได้: \"เงินเดือน 20000\" \"ค่าขนมวันละ 100\"\n• ตั้งเป้า: \"อยากได้จักรยาน 3000 ใน 5 เดือน\"\n• ปรับกระปุก: \"ออมให้มากขึ้น\" \"ลงทุน 15%\"\n• หุ้น: \"หุ้น PTT\" \"ไม้ช้อน CPALL 10000\"\n• ถาม: \"เดือนนี้เหลือเท่าไร\" \"สรุปเดือนนี้\" \"แนะนำหน่อย\"\nพิมพ์ \"ย้อนกลับ\" ถ้าฉันทำผิด";
+const CH_HELP=()=>"ฉันช่วยได้หลายอย่างเลย แค่พิมพ์บอก ไม่ต้องตั้งค่าเอง\n• จดรายจ่าย: \"กินข้าว 60\" \"ค่าไฟ 850\"\n• เงินเข้า: \"แม่ให้ 100\" \"โบนัส 5000\"\n• ตั้งรายได้: \"เงินเดือน 20000\" \"ค่าขนมวันละ 100\"\n• ตั้งเป้า: \"อยากได้จักรยาน 3000 ใน 5 เดือน\"\n• ปรับกระปุก: \"ออมให้มากขึ้น\" \"ลงทุน 15%\"\n• หุ้น (ไทยและอเมริกา): \"หุ้น PTT\" \"หุ้น NVDA\" \"ไม้ช้อน CPALL 10000\"\n• ถาม: \"เดือนนี้เหลือเท่าไร\" \"สรุปเดือนนี้\" \"แนะนำหน่อย\"\nพิมพ์ \"ย้อนกลับ\" ถ้าฉันทำผิด";
 /* ----- actions ----- */
 function chAct(o){ const id="a"+(++CHAT.seq); CHAT.acts[id]=Object.assign({st:o.now?"run":"ask"},o); return id; }
 async function chRecord(j,a,n,lo,d){
@@ -2848,7 +2855,7 @@ async function chSend(text){
 }
 function chStkGo(v){
   const [sy,bud]=String(v||"").split("|"), s=stkSym(sy);
-  if(s&&STK.s[s]){ if(+bud>0){ let m=stkMy(s); if(!m){ stkMine().push({s,b:0,n:0,g:[],a:today()}); m=stkMy(s); } m.b=Math.min(1e9,+bud); m.g=[]; m.L=null; saveState(); } stkOpen(s); return; }
+  if(s&&(stkX(s)||STKI.m[s]||stkUS(s))){ if(+bud>0){ let m=stkMy(s); if(!m){ stkMine().push({s,b:0,n:0,g:[],a:today()}); m=stkMy(s); } m.b=Math.min(1e9,+bud); m.g=[]; m.L=null; saveState(); } stkOpen(s); return; }
   closeSheet(); go("learn"); setTimeout(()=>{ const c=$("lStk"); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); const q=$("stkQ"); if(q&&matchMedia("(pointer:fine)").matches) q.focus(); } },80);
 }
 async function chatOpen(pre){
@@ -2897,7 +2904,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.22";
+const APPV="13.23";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -5883,18 +5890,35 @@ const SSEC={"Basic Materials":"วัสดุและเคมี","Communicat
   "Technology":"เทคโนโลยีและอิเล็กทรอนิกส์","Utilities":"ไฟฟ้าและสาธารณูปโภค"};
 const SBROK=[{k:"dime",n:"Dime!",e:"🟣",u:()=>"https://dime.co.th/"},{k:"webull",n:"Webull",e:"🔵",u:()=>"https://www.webull.co.th/"},
   {k:"set",n:"หน้าหุ้นบนเว็บ SET",e:"🏛️",u:s=>"https://www.set.or.th/th/market/product/stock/quote/"+encodeURIComponent(s)+"/price"}];
-const STK={at:"",s:{},src:"",live:0,lt:0};
+/* the buy buttons for one stock: Thai apps sell Thai stocks, DRs and US stocks; the last button is the stock's own page */
+function stkBrok(s){
+  const d=stkD(s), mk=stkMk(s), base=SBROK.slice(0,2);
+  if(mk==="U"||mk==="E") return base.concat([{k:"yf",n:"หน้าหุ้นบน Yahoo Finance",e:"🇺🇸",u:()=>"https://finance.yahoo.com/quote/"+encodeURIComponent(d)}]);
+  if(mk==="D") return base.concat([{k:"set",n:"หน้า DR บนเว็บ SET",e:"🏛️",u:()=>"https://www.set.or.th/th/market/product/dr/quote/"+encodeURIComponent(d)+"/price"}]);
+  return SBROK;
+}
+/* every Thai and US stock is published by a GitHub job; the website reads it from here, the Claude link from its database */
+const SXB="https://raw.githubusercontent.com/aom-t/aom-t.github.io/data/";
+const STK={at:"",s:{},src:"",live:0,lt:0,fx:0};
+const STKQ={};                                   /* prices of any stock: key -> [p,pc,t,h52,l52,ma50,ma200,pe,pbv,dy,mcap,vol] */
+const STKI={x:[],m:{},at:"",t:0,p:null};          /* the search list: keys in size order, key -> [name, market, lower name] */
 const stkN=(v,lo,hi)=>{ if(v===null||v===""||v===undefined||typeof v==="boolean") return null; const x=+v; return isFinite(x)&&x>=lo&&x<=hi?x:null; };
-const stkSym=s=>String(s==null?"":s).toUpperCase().replace(/\.BK$/,"").replace(/[^A-Z0-9&\-]/g,"").slice(0,10);
-const stkArr=(a,n)=>Array.isArray(a)?a.slice(-n).map(v=>stkN(v,.01,1e5)).filter(v=>v!==null):[];
+/* keys: Thai stocks as on SET ("PTT", "NVDA80"), US stocks with ".US" ("NVDA.US") */
+const stkSym=s=>{ const t=String(s==null?"":s).toUpperCase().trim().replace(/\.BK$/,""), us=/\.US$/.test(t), b=t.replace(/\.US$/,"").replace(/[^A-Z0-9&\-]/g,"").slice(0,10); return b?b+(us?".US":""):""; };
+const stkUS=s=>/\.US$/.test(String(s||""));
+const stkD=s=>String(s||"").replace(/\.US$/,"");
+const stkMk=s=>(STKI.m[s]&&STKI.m[s][1])||(stkUS(s)?"U":"T");
+const stkU=s=>stkUS(s)?"ดอลลาร์":"บาท";
+const stkH=k=>{ let h=5381; for(let i=0;i<k.length;i++) h=(Math.imul(h,33)+k.charCodeAt(i))>>>0; return h; };
+const stkArr=(a,n)=>Array.isArray(a)?a.slice(-n).map(v=>stkN(v,1e-4,1e7)).filter(v=>v!==null):[];
 /* one stock from outside: only clean, sane values survive */
 function stkClean(x){
   if(!x||typeof x!=="object") return null;
-  const p=stkN(x.p,.01,1e5); if(p===null) return null;
-  const o={n:mkClean(x.n,60),p,pc:stkN(x.pc,.01,1e5),t:stkN(x.t,1e9,4e9),d:stkArr(x.d,130),w:stkArr(x.w,60)};
+  const p=stkN(x.p,1e-4,1e7); if(p===null) return null;
+  const o={n:mkClean(x.n,60),p,pc:stkN(x.pc,1e-4,1e7),t:stkN(x.t,1e9,4e9),d:stkArr(x.d,130),w:stkArr(x.w,60),da:stkN(x.da,1e9,4e9)};
   if(o.d.length<5&&o.w.length<5) return null;
-  ["h52","l52","ma50","ma200","tgt"].forEach(k=>o[k]=stkN(x[k],.01,1e5));
-  const R={pe:[-1e4,1e5],fpe:[-1e4,1e5],pbv:[0,1e3],dy:[0,100],pay:[-1e4,1e4],beta:[-10,10],mcap:[0,1e5],roe:[-1e3,1e3],npm:[-1e4,1e4],de:[0,1e5],cr:[0,1e3],rg:[-1e3,1e5],eg:[-1e4,1e5],fcf:[-1e6,1e6],nan:[0,200],vol:[0,1e7]};
+  ["h52","l52","ma50","ma200","tgt"].forEach(k=>o[k]=stkN(x[k],1e-4,1e7));
+  const R={pe:[-1e4,1e5],fpe:[-1e4,1e5],pbv:[0,1e3],dy:[0,100],pay:[-1e4,1e4],beta:[-10,10],mcap:[0,1e5],roe:[-1e3,1e3],npm:[-1e4,1e4],de:[0,1e5],cr:[0,1e3],rg:[-1e3,1e5],eg:[-1e4,1e5],fcf:[-1e6,1e6],nan:[0,200],vol:[0,1e8]};
   for(const k in R) o[k]=stkN(x[k],R[k][0],R[k][1]);
   o.sec=SSEC[x.sec]?x.sec:""; o.ind=mkClean(x.ind,50);
   o.fy=Array.isArray(x.fy)?x.fy.slice(-5).map(r=>Array.isArray(r)&&/^\d{4}$/.test(String(r[0]))?[String(r[0]),stkN(r[1],-1e6,1e6),stkN(r[2],-1e6,1e6)]:null).filter(r=>r&&r[1]!==null):[];
@@ -5903,48 +5927,83 @@ function stkClean(x){
   o.th=th?{at:isFinite(new Date(th.at))?String(th.at).slice(0,30):"",s:mkClean(th.s,240),n:Array.isArray(th.n)?th.n.slice(0,6).map(n=>n&&typeof n==="object"?{t:mkClean(n.t,180),r:n.r?1:0}:null).filter(n=>n&&n.t.length>8):[]}:null;
   return o;
 }
+/* a stock with its chart and financials: keep the newer copy, and never let an older price replace a newer one */
+function stkPutDet(k,o){
+  const old=STK.s[k];
+  if(old&&!old.lite&&old.da&&o.da&&old.da>o.da) return false;
+  if(old&&old.t&&o.t&&old.t>o.t){ o.p=old.p; o.pc=old.pc; o.t=old.t; }
+  STK.s[k]=o; return true;
+}
 function stkApply(doc){
   if(!doc||typeof doc!=="object"||!doc.s||typeof doc.s!=="object"||Array.isArray(doc.s)) return false;
   const t=new Date(doc.at); if(!isFinite(t)||t.getTime()>Date.now()+864e5) return false;
-  if(STK.at&&new Date(STK.at)>t) return false;
-  let n=0; const U={};
-  for(const k of Object.keys(doc.s).slice(0,400)){ const s=stkSym(k), o=stkClean(doc.s[k]); if(!s||!o) continue;
-    const old=STK.s[s]; if(old&&old.t&&o.t&&old.t>o.t){ o.p=old.p; o.pc=old.pc; o.t=old.t; } U[s]=o; n++; }
+  if(STK.at&&new Date(STK.at)>t&&!doc.shard) return false;
+  let n=0;
+  for(const k of Object.keys(doc.s).slice(0,400)){ const s=stkSym(k), o=stkClean(doc.s[k]); if(!s||!o) continue; if(stkPutDet(s,o)) n++; }
   if(n<1) return false;
-  Object.assign(STK.s,U); STK.at=t.toISOString(); STK.src=mkClean(doc.src,80); return true;
+  if(!doc.shard){ if(!STK.at||t>new Date(STK.at)) STK.at=t.toISOString(); STK.src=mkClean(doc.src,80); }
+  return true;
 }
-/* just prices: {q:{SYM:[price, previous close, unix time]}} */
-function stkQuotes(doc,live){
-  if(!doc||typeof doc!=="object"||!doc.q||typeof doc.q!=="object") return false; let n=0;
-  for(const k of Object.keys(doc.q).slice(0,400)){ const s=stkSym(k), x=STK.s[s], q=doc.q[k]; if(!x||!Array.isArray(q)) continue;
-    const p=stkN(q[0],.01,1e5), pc=stkN(q[1],.01,1e5), t=stkN(q[2],1e9,4e9); if(p===null||t===null||(x.t&&t<x.t)) continue;
-    if(Math.abs(p/x.p-1)>.6) continue; /* a jump this big is a data mistake, not a market move */
-    x.p=p; if(pc!==null) x.pc=pc; x.t=t; n++; }
-  if(n&&live){ STK.live=Date.now(); }
-  return n>0;
+/* quick numbers for any stock, from the price files */
+function stkQrows(doc){
+  if(!doc||typeof doc!=="object"||!doc.q||typeof doc.q!=="object"||Array.isArray(doc.q)) return 0;
+  const t=new Date(doc.at); if(!isFinite(t)||t.getTime()>Date.now()+864e5) return 0;
+  const fx=stkN(doc.fx,20,60); if(fx) STK.fx=fx;
+  let n=0;
+  for(const k of Object.keys(doc.q).slice(0,6000)){ const s=stkSym(k), r=doc.q[k]; if(!s||!Array.isArray(r)) continue;
+    const old=STKQ[s], tt=stkN(r[2],1e9,4e9); if(old&&tt&&old[2]&&old[2]>tt) continue; STKQ[s]=r.slice(0,12); n++; }
+  if(n){ STK.lt=Math.max(STK.lt||0,t.getTime()); if(!STK.at||t>new Date(STK.at)) STK.at=t.toISOString(); }
+  return n;
+}
+function stkLite(r){
+  if(!Array.isArray(r)) return null; const N=(i,lo,hi)=>stkN(r[i],lo,hi);
+  const p=N(0,1e-4,1e7); if(p===null) return null;
+  return {p,pc:N(1,1e-4,1e7),t:N(2,1e9,4e9),h52:N(3,1e-4,1e7),l52:N(4,1e-4,1e7),ma50:N(5,1e-4,1e7),ma200:N(6,1e-4,1e7),pe:N(7,-1e4,1e5),pbv:N(8,0,1e3),dy:N(9,0,100),mcap:N(10,0,1e5),vol:N(11,0,1e8)};
+}
+/* everything known about one stock right now (null when nothing is) */
+function stkX(k){
+  let x=STK.s[k]; const L=stkLite(STKQ[k]);
+  if(L){
+    if(!x){ const ix=STKI.m[k]; x=STK.s[k]=Object.assign({n:ix?ix[0]:stkD(k),d:[],w:[],fy:[],news:[],sec:"",ind:"",th:null,lite:1},L); }
+    else if(L.t&&(!x.t||L.t>x.t)&&(x.lite||Math.abs(L.p/x.p-1)<=.6)){ x.p=L.p; if(L.pc) x.pc=L.pc; x.t=L.t; ["h52","l52","ma50","ma200"].forEach(f=>{ if(L[f]) x[f]=L[f]; }); if(x.lite) Object.assign(x,L); }
+  }
+  if(x){ x.us=stkUS(k); x.k=k; if(x.lite&&STKI.m[k]&&(!x.n||x.n===stkD(k))) x.n=STKI.m[k][0]; }
+  return x||null;
+}
+function stkIdxSet(rows,at){
+  if(!Array.isArray(rows)) return false; const x=[],m={};
+  for(const r of rows){ if(!Array.isArray(r)) continue; const k=stkSym(r[0]), mk=String(r[2]||"");
+    if(!k||m[k]||!/^[TDUE]$/.test(mk)||(mk==="U"||mk==="E")!==stkUS(k)) continue;
+    const n=mkClean(r[1],40)||stkD(k); m[k]=[n,mk,n.toLowerCase()]; x.push(k); if(x.length>=20000) break; }
+  if(x.length<100) return false;
+  STKI.x=x; STKI.m=m; STKI.at=String(at||""); STKI.t=Date.now(); return true;
 }
 stkApply(STK0);
-const stkName=s=>{ const x=STK.s[s]; return (STH[s]?STH[s].split(" ")[0]:"")||(x&&x.n)||s; };
+const stkName=s=>{ const x=STK.s[s], ix=STKI.m[s]; return (STH[s]?STH[s].split(" ")[0]:"")||(x&&x.n&&x.n!==stkD(s)?x.n:"")||(ix&&ix[0])||stkD(s); };
 /* my list */
 function stkMine(){
   if(!S.stk||typeof S.stk!=="object"||Array.isArray(S.stk)) S.stk={my:[],al:{}};
   if(!Array.isArray(S.stk.my)) S.stk.my=[]; if(!S.stk.al||typeof S.stk.al!=="object"||Array.isArray(S.stk.al)) S.stk.al={};
   const seen=new Set();
   S.stk.my=S.stk.my.filter(x=>x&&typeof x==="object").map(x=>({s:stkSym(x.s),b:Math.min(1e9,Math.max(0,+x.b||0)),n:[3,4,5].includes(+x.n)?+x.n:0,g:Array.isArray(x.g)?x.g.slice(0,5).map(Boolean):[],a:typeof x.a==="string"?x.a.slice(0,10):"",
-      L:Array.isArray(x.L)?x.L.slice(0,5).map(l=>({v:stkN(l&&l.v,.01,1e5),why:mkClean(l&&l.why,90)})):null,st:stkN(x.st,.01,.5),hot:!!x.hot,pa:typeof x.pa==="string"?x.pa.slice(0,10):""}))
+      L:Array.isArray(x.L)?x.L.slice(0,5).map(l=>({v:stkN(l&&l.v,1e-4,1e7),why:mkClean(l&&l.why,90)})):null,st:stkN(x.st,.01,.5),hot:!!x.hot,pa:typeof x.pa==="string"?x.pa.slice(0,10):""}))
     .filter(x=>x.s&&!seen.has(x.s)&&seen.add(x.s)).slice(0,30);
   return S.stk.my;
 }
 const stkMy=s=>stkMine().find(x=>x.s===s);
 /* ---------- the math ---------- */
-const stkTick=p=>p<2?.01:p<5?.02:p<10?.05:p<25?.1:p<100?.25:p<200?.5:p<400?1:2;
-const stkRnd=(p,dn)=>{ const t=stkTick(p); return +((dn?Math.floor:Math.round)(p/t+1e-7)*t).toFixed(2); };
-const stkPx=p=>p==null?"–":(+p).toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const stkTick=(p,us)=>us?(p<1?.0001:.01):p<2?.01:p<5?.02:p<10?.05:p<25?.1:p<100?.25:p<200?.5:p<400?1:2;
+const stkRnd=(p,dn,us)=>{ const t=stkTick(p,us); return +((dn?Math.floor:Math.round)(p/t+1e-7)*t).toFixed(4); };
+const stkPx=p=>p==null?"–":(+p).toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:+p<1?4:2});
+const stkSh=q=>(+q||0).toLocaleString("th-TH",{maximumFractionDigits:3});
 const stkPhi=z=>{ const t=1/(1+.3275911*Math.abs(z)/Math.SQRT2), e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2); return z>=0?(1+e)/2:(1-e)/2; };
 function stkVol(x){
   const r=(a,k)=>{ const v=[]; for(let i=1;i<a.length;i++) if(a[i]>0&&a[i-1]>0) v.push(Math.log(a[i]/a[i-1])); if(v.length<4) return null;
     const m=v.reduce((s,y)=>s+y,0)/v.length; return Math.sqrt(v.reduce((s,y)=>s+(y-m)*(y-m),0)/(v.length-1))/Math.sqrt(k); };
-  let sd=r(x.d||[],1); const sw=r(x.w||[],5); if(sd===null) sd=sw; if(sd===null) sd=.02;
+  let sd=r(x.d||[],1); const sw=r(x.w||[],5);
+  /* no chart yet: a year's high and low tell roughly how much it swings (a year's range is about 1.6 yearly swings) */
+  const rg=x.h52&&x.l52&&x.h52>x.l52?Math.log(x.h52/x.l52)/1.6/Math.sqrt(250):null;
+  if(sd===null) sd=sw; if(sd===null) sd=rg; if(sd===null) sd=.02;
   if(sw!==null) sd=Math.max(sd,sw*.8); /* calm weeks should not hide a stock that swings over months */
   sd=Math.min(Math.max(sd,.004),.12);
   return {sd,sw:sd*Math.sqrt(5),ann:sd*Math.sqrt(250)};
@@ -5957,57 +6016,61 @@ function stkSup(x,p){
   add(x.ma50,"เส้นราคาเฉลี่ย 50 วัน"); add(x.ma200,"เส้นราคาเฉลี่ย 200 วัน"); add(x.l52,"ราคาต่ำสุดรอบ 1 ปี");
   return L;
 }
-const STW={3:[25,35,40],4:[15,20,30,35],5:[10,15,20,25,30]};
+const STW={1:[100],2:[40,60],3:[25,35,40],4:[15,20,30,35],5:[10,15,20,25,30]};
 /* where to buy: n price steps under today's price, at old lows when one is near, else spaced by how much the stock swings */
 function stkLevels(x,n){
-  const p=x.p, V=stkVol(x), step=Math.min(.12,Math.max(.03,V.sw*1.3));
+  const p=x.p, us=!!x.us, V=stkVol(x), step=Math.min(.12,Math.max(.03,V.sw*1.3));
   n=[3,4,5].includes(+n)?+n:(V.sw<.03?3:V.sw<.05?4:5);
   const sup=stkSup(x,p), hot=!!(x.ma50&&p>x.ma50*1.08), L=[];
-  L.push(hot?{v:stkRnd(p*(1-step*.6),1),why:"ราคาวิ่งขึ้นเร็วกว่าปกติ รอย่อลงนิดก่อนค่อยเริ่ม"}:{v:p,why:"ราคาตอนวางแผน เริ่มไม้แรกได้"});
+  L.push(hot?{v:stkRnd(p*(1-step*.6),1,us),why:"ราคาวิ่งขึ้นเร็วกว่าปกติ รอย่อลงนิดก่อนค่อยเริ่ม"}:{v:p,why:"ราคาตอนวางแผน เริ่มไม้แรกได้"});
   for(let k=1;k<n;k++){
     const prev=L[k-1].v, tg=prev*(1-step);
     const near=sup.filter(s=>s.v<prev*(1-step*.55)&&Math.abs(s.v-tg)<=tg*step*.45).sort((a,c)=>Math.abs(a.v-tg)-Math.abs(c.v-tg))[0];
-    let v=stkRnd(Math.max(p*.5,near?near.v*1.005:tg),1);
-    if(v>=prev) v=stkRnd(prev*(1-step*.5),1);
-    L.push({v:Math.max(.01,v),why:near&&v>=near.v*.99?near.why:"ระยะห่างตามความผันผวนของหุ้นตัวนี้"});
+    let v=stkRnd(Math.max(p*.5,near?near.v*1.005:tg),1,us);
+    if(v>=prev) v=stkRnd(prev*(1-step*.5),1,us);
+    const tk=stkTick(prev,us); if(v>prev-tk*.5) v=+(prev-tk).toFixed(4);   /* a very cheap stock: at least one price step lower */
+    if(v<stkTick(v,us)*.5) break;                                          /* no lower price exists */
+    L.push({v,why:near&&v>=near.v*.99?near.why:"ระยะห่างตามความผันผวนของหุ้นตัวนี้"});
   }
   return {L,step,hot,n};
 }
-const stkLOK=L=>Array.isArray(L)&&L.length>=3&&L.length<=5&&L.every((l,i)=>l&&l.v>0&&isFinite(l.v)&&(!i||l.v<L[i-1].v));
+const stkLOK=L=>Array.isArray(L)&&L.length>=1&&L.length<=5&&L.every((l,i)=>l&&l.v>0&&isFinite(l.v)&&(!i||l.v<L[i-1].v));
+/* budget is always in baht; a US stock is bought in dollars, and part of a share is fine there */
 function stkPlan(x,b,n,lock){
-  const p=x.p, V=stkVol(x), lv=lock&&stkLOK(lock.L)?lock:stkLevels(x,n), L=lv.L, N=L.length, W=STW[N], T=63;
-  let sh=0, cost=0;
-  const rows=L.map((l,i)=>{ const m=b*W[i]/100, q=b>0?Math.floor(m/l.v):0, at=p<=l.v*1.0001;
+  const p=x.p, us=!!x.us, fx=us?(STK.fx||34):1, V=stkVol(x), lv=lock&&stkLOK(lock.L)?lock:stkLevels(x,n), L=lv.L, N=L.length, W=STW[N], T=63;
+  let sh=0, cost=0, val=0;
+  const rows=L.map((l,i)=>{ const m=b*W[i]/100, q=b>0?(us?Math.floor(m/(l.v*fx)*1000)/1000:Math.floor(m/l.v)):0, at=p<=l.v*1.0001;
     const ch=at?100:Math.round(100*Math.min(1,2*stkPhi(Math.log(l.v/p)/(V.sd*Math.sqrt(T)))));
-    sh+=q; cost+=q*l.v; return {v:l.v,why:l.why,w:W[i],m,q,ch,at,dist:(l.v/p-1)*100}; });
+    sh+=q; cost+=q*l.v*fx; val+=q*l.v; return {v:l.v,why:l.why,w:W[i],m,q,ch,at,dist:(l.v/p-1)*100}; });
   const step=lv.step||Math.min(.12,Math.max(.03,V.sw*1.3));
-  return {n:N,step,hot:!!lv.hot,rows,sh,cost,avg:sh?cost/sh:0,review:stkRnd(L[N-1].v*(1-step),1),V};
+  return {n:N,step,hot:!!lv.hot,rows,sh,cost,avg:sh?val/sh:0,review:stkRnd(L[N-1].v*(1-step),1,us),V,fx,us};
 }
 /* my stock's ladder stays put once planned, so I can follow it while the price moves */
 function stkPlanM(m){
-  const x=STK.s[m.s]; if(!x||!(m.b>0)) return null;
-  if(!stkLOK(m.L)||(m.n&&m.L.length!==m.n)){ const lv=stkLevels(x,m.n); m.L=lv.L.map(l=>({v:l.v,why:l.why})); m.st=lv.step; m.hot=lv.hot; m.pa=today(); saveState(); }
+  const x=stkX(m.s); if(!x||!(m.b>0)) return null;
+  if(!stkLOK(m.L)||(m.n&&m.L.length!==m.n)){ const lv=stkLevels(x,m.n), L=lv.L.map(l=>({v:l.v,why:l.why}));
+    if(JSON.stringify(L)!==JSON.stringify(m.L)){ m.L=L; m.st=lv.step; m.hot=lv.hot; m.pa=today(); saveState(); } }   /* a very cheap stock may fit fewer steps than asked: do not save again and again */
   return stkPlan(x,m.b,m.n,{L:m.L,step:m.st,hot:m.hot});
 }
 /* financial health in plain words: g good, o okay, b careful */
 function stkHealth(x){
-  const fin=x.sec==="Financial Services", I=[], add=(lvl,k,val,txt)=>I.push({lvl,k,val,txt}), pct=v=>(v>0?"+":"")+(+v).toFixed(1)+"%";
-  if(x.npm!=null) add(x.npm>10?"g":x.npm>0?"o":"b","อัตรากำไรสุทธิ",x.npm.toFixed(1)+"%",x.npm>0?"ขายของได้ 100 บาท เหลือเป็นกำไร "+x.npm.toFixed(1)+" บาท":"บริษัทกำลังขาดทุน");
-  if(x.roe!=null) add(x.roe>=15?"g":x.roe>=8?"o":"b","ROE ความเก่งในการทำกำไร",x.roe.toFixed(1)+"%","เงินของผู้ถือหุ้น 100 บาท ทำกำไรได้ "+x.roe.toFixed(1)+" บาทต่อปี"+(x.roe>=15?" เก่งมาก":x.roe<8?" ค่อนข้างน้อย":""));
-  if(x.de!=null&&!fin) add(x.de<80?"g":x.de<=200?"o":"b","หนี้สินต่อทุน (D/E)",(x.de/100).toFixed(2)+" เท่า","มีหนี้ "+fmt(x.de)+" บาท ต่อเงินทุน 100 บาท"+(x.de>200?" หนี้สูง ถ้าดอกเบี้ยขึ้นจะหนัก":""));
-  if(x.pe!=null) add(x.pe<=0?"b":x.pe<12?"g":x.pe<=25?"o":"b","P/E ราคาเทียบกำไร",x.pe.toFixed(1)+" เท่า",x.pe<=0?"ไม่มีกำไรให้เทียบ":"ถ้ากำไรเท่าเดิม ต้องใช้ราว "+Math.round(x.pe)+" ปีกว่ากำไรจะเท่าราคาที่จ่าย"+(x.pe<12?" ถือว่าไม่แพง":x.pe>25?" ถือว่าแพง":""));
-  if(x.pbv!=null) add(x.pbv<1?"g":x.pbv<=3?"o":"o","P/BV ราคาเทียบทรัพย์สินสุทธิ",x.pbv.toFixed(2)+" เท่า",x.pbv<1?"ราคาต่ำกว่าทรัพย์สินสุทธิของบริษัท (อาจถูก หรือตลาดกังวลบางอย่าง)":"จ่าย "+x.pbv.toFixed(2)+" บาท เพื่อซื้อทรัพย์สินสุทธิ 1 บาท");
-  if(x.dy!=null) add(x.dy>=4?"g":"o","ปันผลต่อปี",x.dy.toFixed(1)+"%","ซื้อ 10,000 บาท ได้ปันผลราว "+fmt(x.dy*100)+" บาทต่อปี (ก่อนหักภาษี 10%)");
+  const fin=x.sec==="Financial Services", I=[], add=(lvl,k,val,txt)=>I.push({lvl,k,val,txt}), pct=v=>(v>0?"+":"")+(+v).toFixed(1)+"%", u=x.us?"ดอลลาร์":"บาท";
+  if(x.npm!=null) add(x.npm>10?"g":x.npm>0?"o":"b","อัตรากำไรสุทธิ",x.npm.toFixed(1)+"%",x.npm>0?"ขายของได้ 100 "+u+" เหลือเป็นกำไร "+x.npm.toFixed(1)+" "+u:"บริษัทกำลังขาดทุน");
+  if(x.roe!=null) add(x.roe>=15?"g":x.roe>=8?"o":"b","ROE ความเก่งในการทำกำไร",x.roe.toFixed(1)+"%","เงินของผู้ถือหุ้น 100 "+u+" ทำกำไรได้ "+x.roe.toFixed(1)+" "+u+"ต่อปี"+(x.roe>=15?" เก่งมาก":x.roe<8?" ค่อนข้างน้อย":""));
+  if(x.de!=null&&!fin) add(x.de<80?"g":x.de<=200?"o":"b","หนี้สินต่อทุน (D/E)",(x.de/100).toFixed(2)+" เท่า","มีหนี้ "+fmt(x.de)+" "+u+" ต่อเงินทุน 100 "+u+(x.de>200?" หนี้สูง ถ้าดอกเบี้ยขึ้นจะหนัก":""));
+  if(x.pe!=null) add(x.pe<=0?"b":x.pe<12?"g":x.pe<=25?"o":"b","P/E ราคาเทียบกำไร",x.pe.toFixed(1)+" เท่า",x.pe<=0?"ไม่มีกำไรให้เทียบ":"ถ้ากำไรเท่าเดิม ต้องใช้ราว "+Math.round(x.pe)+" ปีกว่ากำไรจะเท่าราคาที่จ่าย"+(x.pe<12?" ถือว่าไม่แพง":x.pe>25?" ถือว่าแพง (หุ้นที่โตเร็วมักแพงกว่านี้ได้)":""));
+  if(x.pbv!=null&&x.pbv>0) add(x.pbv<1?"g":"o","P/BV ราคาเทียบทรัพย์สินสุทธิ",x.pbv.toFixed(2)+" เท่า",x.pbv<1?"ราคาต่ำกว่าทรัพย์สินสุทธิของบริษัท (อาจถูก หรือตลาดกังวลบางอย่าง)":"จ่าย "+x.pbv.toFixed(2)+" "+u+" เพื่อซื้อทรัพย์สินสุทธิ 1 "+u);
+  if(x.dy!=null&&x.dy>0) add(x.dy>=4?"g":"o","ปันผลต่อปี",x.dy.toFixed(1)+"%","ซื้อ 10,000 บาท ได้ปันผลราว "+fmt(x.dy*100)+" บาทต่อปี ("+(x.us?"ถูกหักภาษีสหรัฐ 15% ก่อนเข้าบัญชี":"ก่อนหักภาษี 10%")+")");
   if(x.pay!=null&&x.pay>100) add("b","จ่ายปันผลเกินกำไร",x.pay.toFixed(0)+"%","จ่ายปันผลมากกว่ากำไรที่หาได้ ปันผลอาจลดลงในอนาคต");
   if(x.rg!=null) add(x.rg>5?"g":x.rg>=-5?"o":"b","รายได้เทียบปีก่อน",pct(x.rg),x.rg>5?"ขายได้มากขึ้น":x.rg<-5?"ขายได้น้อยลง":"ทรงตัว");
   if(x.eg!=null) add(x.eg>5?"g":x.eg>=-5?"o":"b","กำไรเทียบปีก่อน",pct(x.eg),x.eg>5?"กำไรโตขึ้น":x.eg<-5?"กำไรหดลง":"ทรงตัว");
   if(x.cr!=null&&!fin) add(x.cr>=1.2?"g":x.cr>=.8?"o":"b","สภาพคล่อง",x.cr.toFixed(2)+" เท่า",x.cr<1?"หนี้ที่ต้องจ่ายใน 1 ปี มากกว่าเงินหมุนเวียนที่มี":"มีเงินหมุนเวียนพอจ่ายหนี้ระยะสั้น");
-  if(x.fcf!=null&&!fin) add(x.fcf>0?"g":"b","เงินสดอิสระ",fmt(x.fcf*1000)+" ล้านบาท",x.fcf>0?"หักค่าลงทุนแล้วยังเหลือเงินสด":"เงินสดไหลออกมากกว่าเข้า");
+  if(x.fcf!=null&&!fin) add(x.fcf>0?"g":"b","เงินสดอิสระ",fmt(x.fcf*1000)+" ล้าน"+u,x.fcf>0?"หักค่าลงทุนแล้วยังเหลือเงินสด":"เงินสดไหลออกมากกว่าเข้า");
   const V=stkVol(x), ann=V.ann*100;
-  add(ann<25?"g":ann<=45?"o":"b","ความผันผวนของราคา",Math.round(ann)+"% ต่อปี",ann>45?"ราคาขึ้นลงแรง ใจต้องนิ่ง":ann<25?"ราคาขึ้นลงไม่แรง":"ขึ้นลงปานกลาง");
+  add(ann<25?"g":ann<=45?"o":"b","ความผันผวนของราคา",Math.round(ann)+"% ต่อปี"+(x.lite&&!(x.w||[]).length?" (ประมาณ)":""),ann>45?"ราคาขึ้นลงแรง ใจต้องนิ่ง":ann<25?"ราคาขึ้นลงไม่แรง":"ขึ้นลงปานกลาง");
   if(x.ma200) add(x.p>=x.ma200?"g":"b","แนวโน้มราคา",x.p>=x.ma200?"ขาขึ้น":"ขาลง",x.p>=x.ma200?"ราคาอยู่เหนือเส้นเฉลี่ย 200 วัน":"ราคาต่ำกว่าเส้นเฉลี่ย 200 วัน ระวังช้อนเร็วเกินไป");
-  if(x.vol!=null&&x.vol<20) add("o","สภาพคล่องการซื้อขาย",fmt(x.vol)+" ล้านบาท/วัน","ซื้อขายกันน้อย ราคาอาจกระโดด ขายออกยากกว่าหุ้นใหญ่");
-  if(x.tgt&&x.nan) add(x.tgt>x.p*1.1?"g":x.tgt<x.p*.95?"b":"o","ราคาเป้าเฉลี่ยของนักวิเคราะห์",stkPx(x.tgt)+" บาท","จาก "+x.nan+" สำนัก ("+pct((x.tgt/x.p-1)*100)+" จากตอนนี้) เป็นแค่ความเห็น ไม่ใช่สัญญา");
+  if(x.vol!=null&&x.vol<(x.us?1:20)) add("o","สภาพคล่องการซื้อขาย",(x.vol<1?x.vol.toFixed(2):fmt(x.vol))+" ล้าน"+u+"/วัน","ซื้อขายกันน้อย ราคาอาจกระโดด ขายออกยากกว่าหุ้นใหญ่");
+  if(x.tgt&&x.nan) add(x.tgt>x.p*1.1?"g":x.tgt<x.p*.95?"b":"o","ราคาเป้าเฉลี่ยของนักวิเคราะห์",stkPx(x.tgt)+" "+u,"จาก "+x.nan+" สำนัก ("+pct((x.tgt/x.p-1)*100)+" จากตอนนี้) เป็นแค่ความเห็น ไม่ใช่สัญญา");
   const rn=(x.news||[]).filter(n=>n.r).length;
   const sc=I.length?Math.round(I.reduce((s,i)=>s+(i.lvl==="g"?2:i.lvl==="o"?1:0),0)/(I.length*2)*100):0;
   const risk=I.filter(i=>i.lvl==="b").map(i=>i.k+": "+i.txt);
@@ -6017,29 +6080,65 @@ function stkHealth(x){
   return {sc,I,risk,lab:sc>=70?"แข็งแรงดี":sc>=50?"พอใช้":sc>=35?"ต้องระวัง":"เสี่ยงสูง",e:sc>=70?"💪":sc>=50?"🙂":sc>=35?"⚠️":"🚨"};
 }
 /* ---------- loading ---------- */
-let STKL={at:0,p:null,full:0,rpc:1,ask:0};
-const stkWatch=()=>[...new Set(stkMine().map(x=>x.s).concat(STKO.s?[STKO.s]:[]))].slice(0,12);
+let STKL={at:0,p:null,full:0,sq:0,rpc:1,ask:0,ws:""};
+const STKF={q:{},d:{}};
+const stkWatch=()=>[...new Set(stkMine().map(x=>x.s).concat(STKO.s?[STKO.s]:[]))].slice(0,31);
+async function stkDb(){ if(!(window.claude&&typeof window.claude.use==="function")) return null; try{ return await withTimeout(window.claude.use("db"),8000); }catch(e){ return null; } }
+async function sxJ(path){ const r=await withTimeout(fetch(SXB+path,{cache:"no-cache"}),12000); if(!r.ok) throw new Error("sx "+r.status); return r.json(); }
+/* the list of every stock, for search: once, then twice a day */
+function stkIdxLoad(){
+  if(STKI.x.length&&Date.now()-STKI.t<12*3600e3) return Promise.resolve(true);
+  if(STKI.p) return STKI.p; if(!navigator.onLine||Date.now()-(STKI.ft||0)<60e3) return Promise.resolve(false);
+  STKI.p=(async()=>{ let ok=false; try{
+      if(WEB){ const d=await sxJ("i.json"); ok=stkIdxSet(d&&d.x,d&&d.at); }
+      else{ const db=await stkDb(); if(db){ const rows=[]; let at="";
+        const parts=await Promise.all([0,1,2,3].map(i=>withTimeout(db.doc("mkt/si"+i).get(),12000).catch(()=>null)));
+        parts.forEach(s=>{ if(s&&s.exists){ const d=s.data(); if(d&&Array.isArray(d.x)){ rows.push(...d.x.slice(0,8000)); at=at||d.at; } } }); ok=stkIdxSet(rows,at); } }
+    }catch(e){} if(!ok) STKI.ft=Date.now(); return ok; })();
+  return STKI.p.finally(()=>{ STKI.p=null; });
+}
+/* website: fetch just the price file and the chart file each stock lives in */
+async function stkNeed(keys,deep){
+  if(!WEB||!navigator.onLine||!keys.length) return false; let ok=false;
+  const qb=[...new Set(keys.map(k=>stkH(k)%32))].filter(b=>Date.now()-(STKF.q[b]||0)>4*60e3);
+  const db=deep?[...new Set(keys.map(k=>stkH(k)%256))].filter(b=>Date.now()-(STKF.d[b]||0)>30*60e3):[];
+  await Promise.all(qb.map(async b=>{ try{ const d=await sxJ("q/"+String(b).padStart(2,"0")+".json"); if(stkQrows(d)) ok=true; STKF.q[b]=Date.now(); }catch(e){} })
+    .concat(db.map(async b=>{ try{ const d=await sxJ("d/"+b.toString(16).padStart(2,"0")+".json"); if(d&&d.s&&stkApply({at:d.at,s:d.s,shard:1})) ok=true; STKF.d[b]=Date.now(); }catch(e){} })));
+  return ok;
+}
 async function stkLive(syms,hist){
+  syms=syms.filter(s=>!stkUS(s));
   if(!WEB||!webSt()||!STKL.rpc||!syms.length||!navigator.onLine) return false;
   try{ const a=await webRpc("aomt_quote",{p_syms:syms.slice(0,12),p_hist:!!hist}); if(!Array.isArray(a)) return false; let n=0;
-    a.forEach(r=>{ const s=stkSym(r&&r.s); if(!s) return;
-      if(hist&&Array.isArray(r.c)&&!STK.s[s]){ const c=stkArr(r.c,260); const o=stkClean({n:r.n,p:r.p,pc:r.pc,t:r.t,h52:r.h52,l52:r.l52,d:c.slice(-60),w:c.filter((_,i)=>(c.length-1-i)%5===0).slice(-53),
-          ma50:c.length>=20?c.slice(-50).reduce((x,y)=>x+y,0)/Math.min(50,c.length):null,ma200:c.length>=120?c.slice(-200).reduce((x,y)=>x+y,0)/Math.min(200,c.length):null}); if(o){ STK.s[s]=o; n++; } return; }
-      if(stkQuotes({q:{[s]:[r.p,r.pc,r.t]}},true)) n++;
-      const x=STK.s[s]; if(x){ const h=stkN(r.h52,.01,1e5), l=stkN(r.l52,.01,1e5); if(h) x.h52=h; if(l) x.l52=l; } });
-    return n>0;
+    a.forEach(r=>{ const s=stkSym(r&&r.s); if(!s) return; const x=stkX(s), p=stkN(r.p,1e-4,1e7), t=stkN(r.t,1e9,4e9); if(!x||p===null||t===null||(x.t&&t<x.t)||Math.abs(p/x.p-1)>.6) return;
+      x.p=p; const pc=stkN(r.pc,1e-4,1e7); if(pc!==null) x.pc=pc; x.t=t; const h=stkN(r.h52,1e-4,1e7), l=stkN(r.l52,1e-4,1e7); if(h) x.h52=h; if(l) x.l52=l; n++; });
+    if(n) STK.live=Date.now(); return n>0;
   }catch(e){ if(/rpc (404|400)/.test(String(e&&e.message))) STKL.rpc=0; return false; }
+}
+/* Claude link: tell the data job which stocks I follow, so their charts and news are packed in the next update */
+function stkWant(){
+  if(MODE!=="cloud"||!LBID||!DB||typeof DB.doc!=="function") return;
+  const k=stkMine().map(m=>m.s).filter(s=>!(STK.s[s]&&!STK.s[s].lite)), sig=k.join(",");
+  if(sig===STKL.ws) return; STKL.ws=sig;
+  try{ const p=DB.doc("want/"+LBID).set({s:k.slice(0,30),at:new Date().toISOString()}); if(p&&p.catch) p.catch(()=>{ STKL.ws=""; }); }catch(e){ STKL.ws=""; }
 }
 async function stkLoad(force){
   if(STKL.p) return STKL.p; if(!force&&Date.now()-STKL.at<25e3) return false;
   STKL.p=(async()=>{ let ok=false; try{
       if(WEB){
-        if(force==="full"||Date.now()-STKL.full>20*60e3){ STKL.full=Date.now(); try{ const r=await withTimeout(fetch("stocks.json",{cache:"no-store"}),10000); if(r.ok) ok=stkApply(await r.json())||ok; }catch(e){} }
+        ok=(await stkNeed(stkWatch(),true))||ok;
         ok=(await stkLive(stkWatch()))||ok;
-      } else if(window.claude&&typeof window.claude.use==="function"){
-        const db=await withTimeout(window.claude.use("db"),8000);
-        if(db){ if(force==="full"||Date.now()-STKL.full>20*60e3){ STKL.full=Date.now(); const s=await withTimeout(db.doc("mkt/stk").get(),10000); if(s&&s.exists) ok=stkApply(s.data())||ok; }
-          const q=await withTimeout(db.doc("mkt/stq").get(),10000); if(q&&q.exists){ const d=q.data(); if(stkQuotes(d)){ ok=true; STK.lt=new Date(d.at).getTime()||0; } } }
+      } else {
+        const db=await stkDb();
+        if(db){
+          if(force==="full"||Date.now()-STKL.full>20*60e3){ STKL.full=Date.now();
+            const a=await Promise.all(["stk","stk1","stk2","stk3"].map(n=>withTimeout(db.doc("mkt/"+n).get(),12000).catch(()=>null)));
+            a.forEach(s=>{ if(s&&s.exists&&stkApply(s.data())) ok=true; }); }
+          if(Date.now()-STKL.sq>(force?60e3:10*60e3)){ STKL.sq=Date.now();
+            const a=await Promise.all([0,1,2,3].map(i=>withTimeout(db.doc("mkt/sq"+i).get(),12000).catch(()=>null)));
+            a.forEach(s=>{ if(s&&s.exists&&stkQrows(s.data())) ok=true; }); }
+          stkWant();
+        }
       }
     }catch(e){} STKL.at=Date.now(); return ok; })();
   const ok=await STKL.p; STKL.p=null;
@@ -6050,48 +6149,56 @@ function stkRefresh(){ if($("lStk")&&tab==="learn") renderStkCard(); if(STKO.s&&
 /* tell once when a price reaches one of my ladder steps */
 function stkAlerts(){
   if(!store) return; let said=false;
-  stkMine().forEach(m=>{ const x=STK.s[m.s]; if(!x||!(m.b>0)) return; const P=stkPlanM(m);
+  stkMine().forEach(m=>{ const x=stkX(m.s); if(!x||!(m.b>0)) return; const P=stkPlanM(m); if(!P) return;
     let k=-1; P.rows.forEach((r,i)=>{ if(i>0&&!m.g[i]&&x.p<=r.v*1.002) k=i; });
     const key=k+"@"+P.rows.map(r=>r.v).join(",");
-    if(k>0&&S.stk.al[m.s]!==key){ S.stk.al[m.s]=key; if(!said){ said=true; toast("🐣 "+m.s+" ลงมาถึงไม้ที่ "+(k+1)+" ("+stkPx(P.rows[k].v)+" บาท) แล้ว อ่านข่าวกับงบก่อนตัดสินใจนะ"); } } });
+    if(k>0&&S.stk.al[m.s]!==key){ S.stk.al[m.s]=key; if(!said){ said=true; toast("🐣 "+stkD(m.s)+" ลงมาถึงไม้ที่ "+(k+1)+" ("+stkPx(P.rows[k].v)+" "+stkU(m.s)+") แล้ว อ่านข่าวกับงบก่อนตัดสินใจนะ"); } } });
   if(said) saveState();
 }
 /* ---------- learn page card ---------- */
 const stkChg=x=>{ if(!x||!x.pc) return ""; const c=(x.p/x.pc-1)*100; return `<span class="lpdl ${c>0?"up":c<0?"dn":""}">${c>0?"▲":c<0?"▼":"="} ${Math.abs(c).toFixed(2)}%</span>`; };
 const stkWhen=x=>x&&x.t?mkThDate(x.t*1000):"";
+const stkFlag=s=>{ const mk=stkMk(s); return mk==="U"||mk==="E"?"🇺🇸":mk==="D"?"DR":"🇹🇭"; };
+/* search: exact ticker, then the start of a ticker, Thai nicknames, company names; bigger companies first */
 function stkFind(q){
   q=String(q||"").trim(); if(!q) return [];
-  const up=q.toUpperCase(), lo=q.toLowerCase(), out=[];
-  Object.keys(STK.s).forEach(s=>{ const x=STK.s[s], th=STH[s]||"", sec=SSEC[x.sec]||"";
-    const sc=s===up?0:s.startsWith(up)?1:th.split(" ").includes(q)?2:th.includes(q)?2.5:(x.n||"").toLowerCase().includes(lo)?3:sec.includes(q)?4:9; if(sc<9) out.push([sc,s]); });
-  return out.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,8).map(z=>z[1]);
+  const up=q.toUpperCase().replace(/\s+/g,""), lo=q.toLowerCase(), out=[];
+  const keys=STKI.x.length?STKI.x.concat(Object.keys(STK.s).filter(k=>!STKI.m[k])):Object.keys(STK.s);
+  keys.forEach((s,i)=>{ const d=stkD(s), th=STH[s]||"", ix=STKI.m[s], x=STK.s[s], n=ix?ix[2]:String((x&&x.n)||"").toLowerCase(), sec=x?SSEC[x.sec]||"":"";
+    const sc=d===up?0:d.startsWith(up)?1:th&&th.split(" ").includes(q)?2:th&&th.includes(q)?2.5:n.startsWith(lo)?3:lo.length>=2&&n.includes(lo)?3.5:sec&&sec.includes(q)?4:9;
+    if(sc<9) out.push([sc+i/1e6,s]); });
+  return out.sort((a,b)=>a[0]-b[0]).slice(0,8).map(z=>z[1]);
 }
 function stkRow(s,mine){
-  const x=STK.s[s]; if(!x) return "";
+  const x=stkX(s);
   let nx="";
-  if(mine&&mine.b>0&&STK.s[s]){ const P=stkPlanM(mine), i=P.rows.findIndex((r,j)=>!mine.g[j]);
+  if(mine&&mine.b>0&&x){ const P=stkPlanM(mine), i=P.rows.findIndex((r,j)=>!mine.g[j]);
     nx=i<0?`<p class="xs">✓ ซื้อครบ ${P.n} ไม้แล้ว</p>`:`<p class="xs">ไม้ที่ ${i+1}: <b>${stkPx(P.rows[i].v)}</b> ${P.rows[i].at?"<b class=\"acc\">ถึงแล้ว</b>":"("+P.rows[i].dist.toFixed(1)+"%)"} · ซื้อแล้ว ${mine.g.filter(Boolean).length}/${P.n} ไม้</p>`; }
   else if(mine) nx=`<p class="xs mute">แตะเพื่อใส่งบ แล้ววาวาจะแบ่งไม้ช้อนให้</p>`;
-  return `<button class="li" data-stk="${esc(s)}"><span class="jic stkic">${esc(s.slice(0,4))}</span><span class="mid"><b>${esc(s)}</b> <span class="xs mute">${esc(stkName(s))}</span>${nx}</span><span class="stkp"><b>${stkPx(x.p)}</b>${stkChg(x)}</span></button>`;
+  return `<button class="li" data-stk="${esc(s)}"><span class="jic stkic">${esc(stkD(s).slice(0,4))}</span><span class="mid"><b>${esc(stkD(s))}</b> <span class="xs mute">${stkFlag(s)} ${esc(stkName(s))}</span>${nx}</span><span class="stkp">${x?`<b>${stkPx(x.p)}</b>${stkChg(x)}`:`<span class="xs mute">แตะดู</span>`}</span></button>`;
 }
 function renderStkCard(){
   const el=$("lStk"); if(!el) return; const my=stkMine();
-  const ex=["PTT","CPALL","AOT","KBANK","ADVANC","GULF","BDMS","SCC"].filter(s=>STK.s[s]&&!my.some(m=>m.s===s)).slice(0,6);
+  const oq=$("stkQ"), qv=oq?oq.value:"", qf=oq&&document.activeElement===oq;   /* a refresh must not wipe what I am typing */
+  const ex=["PTT","CPALL","KBANK","NVDA.US","AAPL.US","VOO.US"].filter(s=>!my.some(m=>m.s===s));
+  if(!STKI.x.length&&!STKI.p&&navigator.onLine) stkIdxLoad().then(ok=>{ if(ok&&$("lStk")&&tab==="learn") renderStkCard(); });
+  const all=STKI.x.length, wait=!all&&!!STKI.p;
   el.innerHTML=`<p class="xs mute" style="margin-bottom:8px">${stkStamp()}</p>
-    <div class="stkq"><input class="in" id="stkQ" placeholder="ค้นหาหุ้น เช่น PTT, เซเว่น, ธนาคาร" autocomplete="off" maxlength="30" aria-label="ค้นหาหุ้นไทย"><div id="stkR" class="list"></div></div>
+    <div class="stkq"><input class="in" id="stkQ" placeholder="ค้นหาหุ้นไทยหรืออเมริกา เช่น PTT, NVDA, เซเว่น, Apple" autocomplete="off" maxlength="30" aria-label="ค้นหาหุ้นไทยหรือหุ้นอเมริกา"><div id="stkR" class="list"></div></div>
+    <p class="xs mute" style="margin-top:4px">${all?"ค้นหาได้ทุกตัว: หุ้นไทย DR และหุ้นอเมริกา "+fmt(all)+" ตัว":wait?"กำลังโหลดรายชื่อหุ้นทั้งหมด…":navigator.onLine?"ตอนนี้ค้นหาได้เฉพาะหุ้นยอดนิยม รายชื่อทั้งหมดยังโหลดไม่ได้":"ออฟไลน์อยู่ ค้นหาได้เฉพาะหุ้นยอดนิยม"}</p>
     ${my.length?`<div class="list" id="stkMy" style="margin-top:10px">${my.map(m=>stkRow(m.s,m)).join("")}</div>`:`<p class="sm" style="margin:10px 0 4px">ยังไม่มีหุ้นในรายการ ค้นหาแล้วกด <b>＋ ใส่หุ้นของฉัน</b> วาวาจะคำนวณไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้</p>
-      <p class="xs mute">ลองดูหุ้นใหญ่เป็นตัวอย่าง (ไม่ใช่คำแนะนำให้ซื้อ):</p><div class="chips" style="margin-top:6px">${ex.map(s=>`<button class="chip" data-stk="${s}">${s}</button>`).join("")}</div>`}
+      <p class="xs mute">ลองดูหุ้นใหญ่เป็นตัวอย่าง (ไม่ใช่คำแนะนำให้ซื้อ):</p><div class="chips" style="margin-top:6px">${ex.map(s=>`<button class="chip" data-stk="${esc(s)}">${stkFlag(s)} ${esc(stkD(s))}</button>`).join("")}</div>`}
     <p class="xs mute" style="margin-top:10px">ใช้เงินจากกระปุกลงทุนที่ไม่ต้องใช้ 5 ปีขึ้นไป · ทยอยซื้อดีกว่าทุ่มก้อนเดียว · เป็นเครื่องมือช่วยคิด ไม่ใช่คำแนะนำซื้อขาย</p>`;
   const Q=$("stkQ"), R=$("stkR");
-  const show=()=>{ const q=Q.value, f=stkFind(q), s=stkSym(q);
+  const show=()=>{ const q=Q.value, f=stkFind(q);
     let h=f.map(s=>stkRow(s,stkMy(s))).join("");
-    if(q.trim()&&!f.length) h=WEB&&webSt()&&STKL.rpc&&/^[A-Z][A-Z0-9&\-]{0,9}$/.test(s)?`<button class="li" data-find="${esc(s)}"><span class="mid"><b>ค้นหา ${esc(s)} จากตลาด</b><p class="xs mute">ยังไม่อยู่ในรายการหุ้นยอดนิยม 80 ตัว</p></span></button>`:`<p class="xs mute" style="padding:6px 2px">ไม่พบ ลองพิมพ์ชื่อย่อหุ้น เช่น PTT หรือชื่อบริษัท</p>`;
-    R.innerHTML=h; };
+    if(q.trim()&&!f.length) h=`<p class="xs mute" style="padding:6px 2px">${!STKI.x.length&&STKI.p?"กำลังโหลดรายชื่อหุ้นทั้งหมด…":"ไม่พบ \""+esc(q.trim())+"\" ลองพิมพ์ชื่อย่อหุ้น เช่น PTT, NVDA หรือชื่อบริษัท เช่น Apple"+(STKI.x.length?"":navigator.onLine?" (ตอนนี้ค้นหาได้เฉพาะหุ้นยอดนิยม)":" (ออฟไลน์อยู่ ค้นหาได้เฉพาะหุ้นยอดนิยม)")}</p>`;
+    R.innerHTML=h;
+    if(q.trim()&&!STKI.x.length) stkIdxLoad().then(ok=>{ if(ok&&Q.isConnected) show(); }); };
   Q.oninput=show;
-  el.onclick=async e=>{ const b=e.target.closest("[data-stk],[data-find]"); if(!b) return;
-    if(b.dataset.stk) return stkOpen(b.dataset.stk);
-    b.disabled=true; b.querySelector("b").textContent="กำลังค้นหา "+b.dataset.find+"…";
-    const ok=await stkLive([b.dataset.find],true); if(ok&&STK.s[b.dataset.find]) stkOpen(b.dataset.find); else { toast("ไม่พบหุ้น "+b.dataset.find+" ในตลาดหลักทรัพย์ไทย"); show(); } };
+  Q.onfocus=()=>{ if(!STKI.x.length) stkIdxLoad().then(ok=>{ if(ok&&Q.isConnected){ if(Q.value.trim()) show(); else if($("lStk")) renderStkCard(); } }); };
+  if(qv){ Q.value=qv; show(); } if(qf){ Q.focus(); try{ Q.setSelectionRange(qv.length,qv.length); }catch(e){} }
+  el.onclick=e=>{ const b=e.target.closest("[data-stk]"); if(b) stkOpen(b.dataset.stk); };
 }
 function stkStamp(){
   const live=STK.live&&Date.now()-STK.live<5*60e3;
@@ -6101,13 +6208,15 @@ function stkStamp(){
 /* ---------- one stock ---------- */
 let STKO={s:"",tm:0};
 function stkOpen(s){
-  s=stkSym(s); const x=STK.s[s]; if(!x){ toast("ยังไม่มีข้อมูลหุ้น "+s); return; }
-  STKO.s=s; act&&act("ดูหุ้น "+s);
-  sheet(`<h2>📈 ${esc(s)} <span class="sm mute">${esc(stkName(s))}</span></h2>`,`<div id="stkBody"></div>`,sh=>{
-    sh.onclick=e=>{ const b=e.target.closest("[data-sn],[data-sg],[data-sadd],[data-sdel],[data-sbuy],[data-sbud],[data-sre]"); if(!b) return;
+  s=stkSym(s); if(!s) return; const x=stkX(s);
+  if(!x&&!STKI.m[s]&&!stkUS(s)){ toast("ยังไม่มีข้อมูลหุ้น "+stkD(s)); return; }
+  STKO.s=s; act&&act("ดูหุ้น "+stkD(s));
+  sheet(`<h2>📈 ${esc(stkD(s))} <span class="sm mute">${stkFlag(s)} ${esc(stkName(s))}</span></h2>`,`<div id="stkBody"></div>`,sh=>{
+    sh.onclick=e=>{ const b=e.target.closest("[data-sn],[data-sg],[data-sadd],[data-sdel],[data-sbuy],[data-sbud],[data-sre],[data-sgo]"); if(!b) return;
+      if(b.dataset.sgo) return stkOpen(b.dataset.sgo);
       const m=stkMy(STKO.s);
-      if(b.dataset.sadd!=null){ stkMine().push({s:STKO.s,b:0,n:0,g:[],a:today()}); saveState(); chirp("up"); toast("ใส่ "+STKO.s+" ในหุ้นของฉันแล้ว"); stkBody(); if(tab==="learn") renderStkCard(); return; }
-      if(b.dataset.sdel!=null){ S.stk.my=stkMine().filter(z=>z.s!==STKO.s); delete S.stk.al[STKO.s]; saveState(); toast("เอา "+STKO.s+" ออกแล้ว"); stkBody(); if(tab==="learn") renderStkCard(); return; }
+      if(b.dataset.sadd!=null){ stkMine().push({s:STKO.s,b:0,n:0,g:[],a:today()}); saveState(); chirp("up"); toast("ใส่ "+stkD(STKO.s)+" ในหุ้นของฉันแล้ว"); stkWant(); stkBody(); if(tab==="learn") renderStkCard(); return; }
+      if(b.dataset.sdel!=null){ S.stk.my=stkMine().filter(z=>z.s!==STKO.s); delete S.stk.al[STKO.s]; saveState(); toast("เอา "+stkD(STKO.s)+" ออกแล้ว"); stkWant(); stkBody(); if(tab==="learn") renderStkCard(); return; }
       if(!m) return;
       if(b.dataset.sn){ m.n=+b.dataset.sn; m.g=[]; m.L=null; saveState(); stkBody(); return; }
       if(b.dataset.sbud){ m.b=+b.dataset.sbud; m.g=[]; m.L=null; saveState(); stkBody(); return; }
@@ -6115,7 +6224,7 @@ function stkOpen(s){
       if(b.dataset.sg){ const i=+b.dataset.sg; m.g[i]=!m.g[i]; saveState(); if(m.g[i]){ chirp("tap"); buzz&&buzz(8); } stkBody(); if(tab==="learn") renderStkCard(); return; }
     };
     sh.onchange=e=>{ if(e.target.id!=="stkBud") return; const m=stkMy(STKO.s); if(!m) return; m.b=Math.min(1e9,num(e.target.value)); m.g=[]; m.L=null; saveState(); stkBody(); if(tab==="learn") renderStkCard(); };
-    stkBody(); stkLoad(true);
+    stkBody(); stkLoad(true).then(()=>{ if(STKO.s===s&&$("stkBody")) stkBody(); });
   });
 }
 function stkChart(x,P){
@@ -6133,17 +6242,31 @@ function stkFy(x){
   const f=x.fy||[]; if(f.length<2) return "";
   const mx=Math.max(...f.map(r=>Math.abs(r[1])||0))||1, mn=Math.max(...f.map(r=>Math.abs(r[2]||0)))||1;
   return `<div class="card" style="margin-top:12px"><h3>📒 งบการเงินย้อนหลัง (ปีบัญชี)</h3><div class="stkfy">${f.map(r=>`<div><i style="height:${Math.max(4,Math.abs(r[1])/mx*60)}px" title="รายได้"></i><i class="${(r[2]||0)<0?"neg":"np"}" style="height:${Math.max(3,Math.abs(r[2]||0)/mn*40)}px" title="กำไร"></i><span class="xs">${esc(r[0])}</span><span class="xs mute">${fmt(r[1])}</span><span class="xs ${(r[2]||0)<0?"bad":""}">${r[2]==null?"–":(+r[2]).toFixed(1)}</span></div>`).join("")}</div>
-    <p class="xs mute">แท่งสูง = รายได้ (พันล้านบาท) · แท่งเตี้ย = กำไรสุทธิ (พันล้านบาท) สีแดง = ขาดทุน${f.length>=2&&f[f.length-1][2]!=null&&f[0][2]!=null?" · "+(f[f.length-1][2]>f[0][2]?"กำไรโตขึ้นจาก "+esc(f[0][0]):"กำไรลดลงจาก "+esc(f[0][0])):""}</p></div>`;
+    <p class="xs mute">แท่งสูง = รายได้ · แท่งเตี้ย = กำไรสุทธิ (หน่วย: พันล้าน${x.us?"ดอลลาร์ บริษัทต่างชาติบางแห่งรายงานเป็นเงินประเทศตัวเอง":"บาท"}) สีแดง = ขาดทุน${f.length>=2&&f[f.length-1][2]!=null&&f[0][2]!=null?" · "+(f[f.length-1][2]>f[0][2]?"กำไรโตขึ้นจาก "+esc(f[0][0]):"กำไรลดลงจาก "+esc(f[0][0])):""}</p></div>`;
+}
+/* a US stock can also be bought in baht through its Thai DRs, and a DR has a US parent */
+function stkKin(s){
+  const ix=STKI.m[s]; if(!ix) return "";
+  const mk=ix[1], same=k=>STKI.m[k][0]===ix[0];
+  if(mk==="U"){ const dr=STKI.x.filter(k=>STKI.m[k][1]==="D"&&same(k)).slice(0,5); if(!dr.length) return "";
+    return `<p class="xs" style="margin-top:8px">🇹🇭 อยากซื้อเป็นเงินบาทในตลาดไทย มี DR ของหุ้นตัวนี้: ${dr.map(k=>`<button class="chip" data-sgo="${esc(k)}">${esc(k)}</button>`).join(" ")}</p>`; }
+  if(mk==="D"){ const us=STKI.x.find(k=>(STKI.m[k][1]==="U"||STKI.m[k][1]==="E")&&same(k));
+    return `<p class="xs" style="margin-top:8px">DR คือใบแทนหุ้นต่างประเทศ ซื้อขายเป็นเงินบาทในตลาดไทยเวลาไทย ราคา DR 1 หน่วยไม่เท่ากับหุ้นจริง 1 หุ้น${us?` · ดูหุ้นแม่ในอเมริกา <button class="chip" data-sgo="${esc(us)}">🇺🇸 ${esc(stkD(us))}</button>`:""}</p>`; }
+  return "";
 }
 function stkBody(){
-  const box=$("stkBody"), s=STKO.s, x=STK.s[s]; if(!box||!x) return;
-  const m=stkMy(s), H=stkHealth(x), sug=Math.round((alloc()||{}).invest||0);
+  const box=$("stkBody"), s=STKO.s; if(!box) return; const x=stkX(s), m=stkMy(s);
+  if(!x){ box.innerHTML=`<p class="sm" style="padding:8px 2px">${navigator.onLine?"⏳ กำลังโหลดราคาและข้อมูล "+esc(stkD(s))+"…":"📴 ต้องต่อเน็ตก่อน ถึงจะโหลดข้อมูลหุ้น "+esc(stkD(s))+" ได้"}</p>
+      ${m?`<button class="btn sm soft" data-sdel="1">เอาออกจากหุ้นของฉัน</button>`:`<button class="btn sm acc" data-sadd="1">＋ ใส่หุ้นของฉัน</button>`}`; return; }
+  const H=stkHealth(x), sug=Math.round((alloc()||{}).invest||0), u=stkU(s);
   const P=m&&m.b>0?stkPlanM(m):null;
   const news=(x.th&&x.th.n||[]), en=x.news||[];
-  box.innerHTML=`<div class="stkhd"><div><b class="stkbig">${stkPx(x.p)}</b> <span class="sm">บาท</span> ${stkChg(x)}<p class="xs mute">${x.t?"ราคา ณ "+esc(stkWhen(x))+" · ":""}${esc(SSEC[x.sec]||x.ind||"")}${x.mcap?" · มูลค่าบริษัท "+fmt(x.mcap)+" พันล้านบาท":""}</p></div>
+  const lite=x.lite?`<div class="card" style="margin-top:12px"><p class="sm">📦 กราฟย้อนหลัง งบการเงิน และข่าวของ ${esc(stkD(s))} ${WEB?"กำลังทยอยเก็บ ระบบเก็บครบทุกตัววนรอบภายในราว 1 วัน":m?"จะตามมาในรอบอัปเดตถัดไป (ไม่กี่ชั่วโมง) เพราะใส่ในหุ้นของฉันแล้ว":"จะตามมาหลังกด ＋ ใส่หุ้นของฉัน ในรอบอัปเดตถัดไป"}</p><p class="xs mute">ตอนนี้วิเคราะห์ไม้ช้อนจากราคา จุดสูง-ต่ำรอบปี และเส้นค่าเฉลี่ยไปก่อน</p></div>`:"";
+  box.innerHTML=`<div class="stkhd"><div><b class="stkbig">${stkPx(x.p)}</b> <span class="sm">${u}</span> ${stkChg(x)}${x.us&&STK.fx?`<p class="xs mute">≈ ${stkPx(x.p*STK.fx)} บาท (1 ดอลลาร์ ≈ ${STK.fx.toFixed(2)} บาท)</p>`:""}<p class="xs mute">${x.t?"ราคา ณ "+esc(stkWhen(x))+" · ":""}${esc(SSEC[x.sec]||x.ind||"")}${x.mcap?" · มูลค่าบริษัท "+(x.mcap<10?x.mcap.toFixed(1):fmt(x.mcap))+" พันล้าน"+u:""}</p></div>
       ${m?`<button class="btn sm soft" data-sdel="1">เอาออก</button>`:`<button class="btn sm acc" data-sadd="1">＋ ใส่หุ้นของฉัน</button>`}</div>
-    <p class="xs mute">${stkStamp()}</p>
-    ${stkChart(x,P)}
+    <p class="xs mute">${stkStamp()}${x.us?" · ตลาดอเมริกาเปิด 21:30–04:00 น. เวลาไทย (ฤดูร้อน 20:30–03:00)":""}</p>
+    ${stkKin(s)}
+    ${stkChart(x,P)}${lite}
     <div class="card" style="margin-top:12px"><h3>🥄 ไม้ช้อน (ทยอยซื้อเป็นขั้น)</h3>
     ${!m?`<p class="sm">กด <b>＋ ใส่หุ้นของฉัน</b> แล้วใส่งบ วาวาจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของหุ้นตัวนี้</p>`:`
       <label class="f" for="stkBud">งบสำหรับหุ้นตัวนี้</label><div class="unit"><input class="in" id="stkBud" inputmode="decimal" value="${m.b||""}" placeholder="เช่น 10000"><span>บาท</span></div>
@@ -6151,28 +6274,30 @@ function stkBody(){
       <div class="chips" style="margin-top:8px"><span class="xs mute" style="align-self:center">จำนวนไม้</span>${[0,3,4,5].map(n=>`<button class="chip${(m.n||0)===n?" on":""}" data-sn="${n}">${n?n+" ไม้":"อัตโนมัติ"}</button>`).join("")}</div>
       ${P?`<div class="stkld">${P.rows.map((r,i)=>`<div class="stkr${m.g[i]?" got":""}"><button class="stkck" data-sg="${i}" aria-label="ทำเครื่องหมายว่าซื้อไม้ที่ ${i+1} แล้ว">${m.g[i]?"✓":i+1}</button>
           <div class="mid"><b>${stkPx(r.v)}</b> <span class="xs ${r.at?"acc":r.dist<-.05?"dn":""}">${r.at?"ถึงแล้ว":r.dist.toFixed(1)+"%"}</span><p class="xs mute">${esc(r.why)}</p><p class="xs">${r.at?"✅ ซื้อได้ตามแผน":"โอกาสราคาลงมาถึงใน 3 เดือน ~"+r.ch+"%"}</p></div>
-          <div class="stkm"><b>${fmt(r.m)}</b><span class="xs">บาท</span><span class="xs">${r.q?fmt(r.q)+" หุ้น":"ไม่พอ 1 หุ้น"}</span></div></div>`).join("")}</div>
-        <p class="sm" style="margin-top:8px">ถ้าซื้อครบทุกไม้: <b>${fmt(P.sh)}</b> หุ้น ใช้เงิน <b>${fmt(P.cost)}</b> บาท ต้นทุนเฉลี่ย <b>${stkPx(P.avg)}</b> บาท${P.avg?" (ต่ำกว่าตอนนี้ "+Math.max(0,(1-P.avg/x.p)*100).toFixed(1)+"%)":""}</p>
-        <p class="xs" style="margin-top:4px">🚩 จุดทบทวน <b>${stkPx(P.review)}</b> บาท: ถ้าหลุดต่ำกว่านี้ หยุดช้อน แล้วกลับมาเช็กข่าวกับงบก่อน ไม่ต้องรีบเติมเงิน</p>
+          <div class="stkm"><b>${fmt(r.m)}</b><span class="xs">บาท</span><span class="xs">${r.q?stkSh(r.q)+" หุ้น":"ไม่พอ 1 หุ้น"}</span></div></div>`).join("")}</div>
+        <p class="sm" style="margin-top:8px">ถ้าซื้อครบทุกไม้: <b>${stkSh(P.sh)}</b> หุ้น ใช้เงิน <b>${fmt(P.cost)}</b> บาท ต้นทุนเฉลี่ย <b>${stkPx(P.avg)}</b> ${u}${P.avg?" (ต่ำกว่าตอนนี้ "+Math.max(0,(1-P.avg/x.p)*100).toFixed(1)+"%)":""}</p>
+        ${P.us?`<p class="xs mute" style="margin-top:4px">ราคาไม้เป็นดอลลาร์ งบเป็นบาท คิดที่ 1 ดอลลาร์ ≈ ${P.fx.toFixed(2)} บาท · หุ้นอเมริกาซื้อเป็นเศษหุ้นได้ (เช่น 0.25 หุ้น) ในแอปที่รองรับ · ค่าเงินบาทขึ้นลงก็ทำให้กำไรขาดทุนเปลี่ยนได้</p>`:""}
+        <p class="xs" style="margin-top:4px">🚩 จุดทบทวน <b>${stkPx(P.review)}</b> ${u}: ถ้าหลุดต่ำกว่านี้ หยุดช้อน แล้วกลับมาเช็กข่าวกับงบก่อน ไม่ต้องรีบเติมเงิน</p>
         <p class="xs mute" style="margin-top:4px">วางแผนไว้เมื่อ ${esc(m.pa?mkThDate(m.pa+"T12:00:00+07:00").replace(/ \d\d:\d\d น\./,""):"วันนี้")} ไม้จะอยู่ที่เดิมแม้ราคาขยับ <button class="link" data-sre="1">↻ คำนวณใหม่ตามราคาตอนนี้</button></p>
+        ${P.n<3||m.n&&P.n<m.n?`<p class="xs bad" style="margin-top:4px">ราคาหุ้นนี้ต่ำมาก ช่วงราคาขยับทีละ ${stkPx(stkTick(x.p,x.us))} ${u} จึงแบ่งได้แค่ ${P.n} ไม้ หุ้นราคาต่ำมากมักขึ้นลงแรง ระวังเป็นพิเศษ</p>`:""}
         <p class="xs mute" style="margin-top:4px">ไม้ล่างเงินมากกว่าไม้บน (${STW[P.n].join("/")}%) ต้นทุนจึงเฉลี่ยลงได้ดี · ห่างกันไม้ละราว ${(P.step*100).toFixed(1)}% ตามความผันผวน · กด ✓ เมื่อซื้อแล้ว · ถึงไม้ไหนวาวาจะเตือน</p>`
       :`<p class="xs mute" style="margin-top:8px">ใส่งบก่อน แล้วไม้ช้อนจะขึ้นตรงนี้ทันที</p>`}`}
     </div>
     <div class="card" style="margin-top:12px"><h3>${H.e} สุขภาพบริษัท: ${H.lab} <span class="tag ${H.sc>=70?"acc":H.sc>=50?"":"bad"}">${H.sc}/100</span></h3>
       <div class="stkhl">${H.I.map(i=>`<div class="stkh ${i.lvl}"><span class="dot"></span><div class="mid"><span class="xs mute">${esc(i.k)}</span><p><b>${esc(i.val)}</b></p><p class="xs">${esc(i.txt)}</p></div></div>`).join("")}</div>
-      <p class="xs mute" style="margin-top:6px">🟢 ดี · 🟡 พอใช้ · 🔴 ต้องระวัง · ตัวเลขล่าสุด 12 เดือน คะแนนนี้ช่วยดูภาพรวม ไม่ได้บอกว่าราคาจะขึ้นหรือลง</p></div>
+      <p class="xs mute" style="margin-top:6px">🟢 ดี · 🟡 พอใช้ · 🔴 ต้องระวัง · ตัวเลขล่าสุด 12 เดือน คะแนนนี้ช่วยดูภาพรวม ไม่ได้บอกว่าราคาจะขึ้นหรือลง${x.lite?" · ตอนนี้มีตัวเลขไม่กี่ตัว คะแนนจะแม่นขึ้นเมื่องบการเงินมาครบ":""}</p></div>
     ${stkFy(x)}
     <div class="card" style="margin-top:12px"><h3>⚠️ ความเสี่ยงและข่าวที่ควรรู้</h3>
       ${x.th&&x.th.s?`<p class="sm" style="margin-bottom:6px">${esc(x.th.s)}</p>`:""}
       ${news.length?news.map(n=>`<p class="xs">${n.r?"🔴":"•"} ${esc(n.t)}</p>`).join(""):""}
       ${H.risk.length?H.risk.map(t=>`<p class="xs">🔴 ${esc(t)}</p>`).join(""):`<p class="xs">ตัวเลขการเงินยังไม่มีจุดแดงที่น่ากังวล</p>`}
-      ${en.length?`<p class="sm" style="margin-top:10px"><b>📰 ข่าวล่าสุดที่พูดถึง ${esc(s)}</b></p><p class="xs mute" style="margin-bottom:4px">แตะเพื่ออ่าน · 🔴 = ข่าวที่มีคำเตือนความเสี่ยง · ข่าวที่ "ชู" หรือ "แนะนำ" คือความเห็นของโบรกเกอร์ ไม่ใช่ของแอป</p>`+en.map(n=>`<p class="xs stkn">${n.r?"🔴":"•"} ${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${esc(n.t)}</a>`:esc(n.t)} <span class="mute">${esc(n.s)}${n.at?" · "+esc(mkAgo(n.at*1000)):""}</span></p>`).join(""):`<p class="xs mute" style="margin-top:6px">ยังไม่มีข่าวใหม่ใน 30 วันที่ผ่านมา</p>`}
-      ${x.th&&x.th.at?`<p class="xs mute" style="margin-top:6px">สรุปข่าวเมื่อ ${esc(mkAgo(x.th.at))}</p>`:`<p class="xs mute" style="margin-top:6px">ก่อนซื้อจริง อ่านข่าวล่าสุดและงบไตรมาสบนเว็บ SET ด้วยนะ</p>`}</div>
+      ${en.length?`<p class="sm" style="margin-top:10px"><b>📰 ข่าวล่าสุดที่พูดถึง ${esc(stkD(s))}</b></p><p class="xs mute" style="margin-bottom:4px">แตะเพื่ออ่าน · 🔴 = ข่าวที่มีคำเตือนความเสี่ยง · ข่าวที่ "ชู" หรือ "แนะนำ" คือความเห็นของโบรกเกอร์ ไม่ใช่ของแอป</p>`+en.map(n=>`<p class="xs stkn">${n.r?"🔴":"•"} ${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${esc(n.t)}</a>`:esc(n.t)} <span class="mute">${esc(n.s)}${n.at?" · "+esc(mkAgo(n.at*1000)):""}</span></p>`).join(""):x.lite?"":`<p class="xs mute" style="margin-top:6px">ยังไม่มีข่าวใหม่ใน 30 วันที่ผ่านมา</p>`}
+      ${x.th&&x.th.at?`<p class="xs mute" style="margin-top:6px">สรุปข่าวเมื่อ ${esc(mkAgo(x.th.at))}</p>`:`<p class="xs mute" style="margin-top:6px">ก่อนซื้อจริง อ่านข่าวล่าสุดและงบไตรมาส${x.us?"บน Yahoo Finance":"บนเว็บ SET"}ด้วยนะ</p>`}</div>
     <div class="card" style="margin-top:12px"><h3>🛒 ซื้อจริงในแอปหุ้น</h3>
-      <p class="xs mute" style="margin-bottom:8px">แตะแล้วแอปจะคัดลอก "${esc(s)}" ให้ เปิดแอปแล้ววางในช่องค้นหาได้เลย (ต้องมีบัญชีกับแอปนั้นก่อน)</p>
-      <div class="stkbuy">${SBROK.map(b=>`<a class="btn ${b.k==="set"?"soft":"acc"}" href="${esc(b.u(s))}" target="_blank" rel="noopener noreferrer" data-sbuy="${b.k}">${b.e} ${esc(b.n)}</a>`).join("")}</div></div>
+      <p class="xs mute" style="margin-bottom:8px">แตะแล้วแอปจะคัดลอก "${esc(stkD(s))}" ให้ เปิดแอปแล้ววางในช่องค้นหาได้เลย (ต้องมีบัญชีกับแอปนั้นก่อน${x.us?" และเปิดบัญชีหุ้นต่างประเทศ":""})</p>
+      <div class="stkbuy">${stkBrok(s).map(b=>`<a class="btn ${b.k==="set"||b.k==="yf"?"soft":"acc"}" href="${esc(b.u(stkD(s)))}" target="_blank" rel="noopener noreferrer" data-sbuy="${b.k}">${b.e} ${esc(b.n)}</a>`).join("")}</div></div>
     <p class="xs mute" style="margin:12px 2px 0">ข้อมูลจาก Yahoo Finance อาจคลาดเคลื่อนหรือล่าช้า · ไม้ช้อนคำนวณจากสถิติราคาในอดีต ไม่ได้รับประกันว่าราคาจะลงมาถึงหรือจะเด้งกลับ · ทุกการลงทุนมีความเสี่ยง ศึกษาข้อมูลก่อนตัดสินใจ</p>`;
-  box.querySelectorAll("[data-sbuy]").forEach(a=>a.addEventListener("click",()=>{ stkCopy(s); if(a.dataset.sbuy!=="set") act&&act("เปิดแอปหุ้นเพื่อซื้อ "+s); }));
+  box.querySelectorAll("[data-sbuy]").forEach(a=>a.addEventListener("click",()=>{ stkCopy(stkD(s)); if(a.dataset.sbuy!=="set"&&a.dataset.sbuy!=="yf") act&&act("เปิดแอปหุ้นเพื่อซื้อ "+stkD(s)); }));
 }
 function stkCopy(s){
   const ok=()=>toast("คัดลอก "+s+" แล้ว วางในช่องค้นหาของแอปได้เลย");
@@ -6185,7 +6310,7 @@ setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; if(!(ST
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
