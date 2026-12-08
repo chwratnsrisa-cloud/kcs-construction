@@ -185,13 +185,14 @@ label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:15px;padding:4px;gap:4px}
 .seg button{border:0;background:none;border-radius:11px;min-height:42px;font-size:14.5px;color:var(--mute)}
 .seg button.on{background:var(--pri);color:var(--onpri);font-weight:600}
-.stkgo{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}.stkgo .mid{flex:1}
+
 .shero .shst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.shero .shst div{background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}.shero .shst b{display:block;font-size:17px}
 .mkst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mkst span{border-radius:999px;padding:5px 10px;font-size:12.5px;background:var(--bg)}.mkst .op{background:color-mix(in srgb,var(--acc) 18%,var(--card));font-weight:600}
 .stkseg{margin:12px 0 8px}.tvbox{height:360px;border-radius:14px;overflow:hidden;background:var(--bg)}.tvbox iframe{width:100%;height:100%;border:0;display:block}
-.masc .tie{transform-origin:60px 71px;animation:tie 2.6s ease-in-out infinite}.masc .blink{transform-origin:60px 40px;animation:blink 5s infinite}.masc .spoon{transform-origin:90px 80px;animation:spn 3s ease-in-out infinite}
+.masc .tie{transform-origin:60px 71px;animation:tie 2.6s ease-in-out infinite}.masc .blink{transform-origin:60px 40px;animation:blink 5s infinite}.masc .spoon{transform-origin:90px 80px;animation:spn 3s ease-in-out infinite}.buff .earL{transform-origin:38px 40px;animation:earL 4.2s ease-in-out infinite}.buff .earR{transform-origin:82px 40px;animation:earR 4.2s ease-in-out infinite .35s}.buff .tail{transform-origin:84px 98px;animation:tail 2.4s ease-in-out infinite}
+@keyframes earL{0%,78%,100%{rotate:0deg}84%{rotate:-16deg}90%{rotate:4deg}}@keyframes earR{0%,78%,100%{rotate:0deg}84%{rotate:16deg}90%{rotate:-4deg}}@keyframes tail{0%,100%{rotate:0deg}50%{rotate:18deg}}
 @keyframes tie{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}@keyframes spn{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
-@media (prefers-reduced-motion:reduce){.masc .tie,.masc .blink,.masc .spoon{animation:none}}
+@media (prefers-reduced-motion:reduce){.masc .tie,.masc .blink,.masc .spoon,.buff .earL,.buff .earR,.buff .tail{animation:none}}
 
 /* amount input */
 .amtbox{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:16px 0 4px}
@@ -368,7 +369,10 @@ canvas.chart{display:block;width:100%}
 @keyframes drop{0%,40%{transform:translateY(-6px);opacity:0}55%{opacity:1}85%{transform:translateY(16px);opacity:1}100%{transform:translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.masc,.masc .coin-drop{animation:none}}
 /* characters you can pick up and put anywhere */
-.pal{display:inline-block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:50%}
+.pal{display:inline-block;position:relative;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border-radius:50%}
+@property --hp{syntax:"<number>";inherits:false;initial-value:0}
+.pal.hold::after{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--acc) calc(var(--hp)*1turn),rgba(127,127,127,.18) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:holdp .35s linear forwards}
+@keyframes holdp{to{--hp:1}}
 .pal.free{position:fixed;z-index:39;margin:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
 .pal.held{cursor:grabbing;z-index:60}
 .pal.held .masc{animation:wig .35s ease-in-out infinite;transform-origin:50% 90%;scale:1.15}
@@ -749,7 +753,6 @@ canvas.chart{display:block;width:100%}
     <div class="card rkcard" id="lRank"></div>
     <div class="sec"><h2 id="lbTitle">อันดับ</h2><span><button class="link" id="lbInvite">ชวนเพื่อน</button><button class="link" id="lbRefresh">รีเฟรช</button></span></div>
     <div class="card" id="lbBox"></div>
-    <button class="card stkgo press" type="button" id="lStkGo"><span class="jic gemo">📈</span><span class="mid"><b>หุ้นของฉัน · ตลาดวันนี้</b><p class="xs mute">ย้ายไปอยู่หน้า "หุ้น" แล้ว มีพี่บูลโค้ชลงทุน ไม้ช้อนเลื่อนตามราคา และกราฟสด</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     <div class="sec"><h2>เส้นทางชีวิต <span class="tag acc">ไม่สิ้นสุด</span></h2></div>
     <div class="card" id="lLife"></div>
     <div class="sec"><h2>เกม 1 ปี (เล่นสั้น)</h2></div>
@@ -767,7 +770,7 @@ canvas.chart{display:block;width:100%}
 
   <!-- STOCKS -->
   <section class="page" id="p-stk">
-    <div class="top"><div class="grow"><h1>หุ้นของฉัน</h1><p class="sm mute">ไม้ช้อน กราฟสด งบการเงิน ข่าวความเสี่ยง</p><button type="button" class="chtag" id="stkChat"><span class="wv" aria-hidden="true">💬</span><span><b>ถามพี่บูลได้ กดค้างที่ตัวเลย 👉</b><small>แตะเบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่มีวันหมด</small></span></button></div><span id="stkPal" class="pal" data-pal="stk" title="ลากไปวางตรงไหนก็ได้"></span></div>
+    <div class="top"><div class="grow"><h1>หุ้นของฉัน</h1><p class="sm mute">ไม้ช้อน กราฟสด งบการเงิน ข่าวความเสี่ยง</p><button type="button" class="chtag" id="stkChat"><span class="wv" aria-hidden="true">💬</span><span><b>ถามพี่ทุนได้ กดค้างที่ตัวเลย 👉</b><small>แตะเบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่มีวันหมด</small></span></button></div><span id="stkPal" class="pal" data-pal="stk" title="ลากไปวางตรงไหนก็ได้"></span></div>
     <div id="sHero"></div>
     <div class="sec"><h2>📈 ค้นหาและหุ้นของฉัน <span class="tag acc">ไม้ช้อน</span></h2></div>
     <div class="card" id="lStk"></div>
@@ -1046,8 +1049,8 @@ const GUIDE=[
  {id:"quiz",pics:[[0,"quiz","คำถามประจำวันและสอบ 10 ข้อ"]],e:"🧠",t:"ทายคำถาม",who:"aom",intro:"ในหน้า \"เรียนรู้\" มีคำถามเรื่องเงินให้ฝึกสมอง ทั้งง่าย กลาง และยาก",
   steps:["คำถามประจำวัน: วันละ 1 ข้อ ใช้เวลาไม่ถึงนาที","สอบความรู้ 10 ข้อ: เลือกระดับ ตอบถูก 8 ข้อขึ้นไปถือว่าผ่าน","โหมดไม่สิ้นสุด: มีหัวใจ 3 ดวง ตอบผิดเสียหัวใจ ตอบถูกติดกันได้คอมโบ","ตอบแล้วจะมีคำอธิบายว่าทำไมถูก ทำไมผิด"],
   tip:"ตอบผิดไม่เป็นไร อ่านคำอธิบายแล้วครั้งหน้าจะจำได้",go:{l:"ไปทายคำถาม",f:()=>go("learn")}},
- {id:"stk",nu:1,e:"📈",t:"หน้าหุ้นของฉัน และพี่บูล",who:"wawa",intro:"หน้าหุ้นแยกออกมาแล้ว กดแท็บ \"หุ้น\" ด้านล่าง ดูไม้ช้อน กราฟสด และให้พี่บูลช่วยสอน",
-   steps:["กดแท็บ \"หุ้น\" ด้านล่าง พิมพ์ชื่อหุ้นในช่องค้นหา เช่น PTT, CPALL, NVDA, VOO แล้วกดใส่","ใส่งบที่อยากลงทุน พี่บูลแบ่งไม้ช้อน 3–5 ไม้ให้ ราคาขยับ ไม้ที่ยังไม่ซื้อจะเลื่อนตามราคาเอง ไม้ที่ซื้อแล้วกด \"ซื้อแล้ว\" ราคาจะล็อกไว้","กราฟสดในแอปเว็บ ดูราคาได้ทันที หุ้นอเมริกาเกือบเรียลไทม์ หุ้นไทยช้าประมาณ 15 นาที","ราคาในการ์ดอัปเดตเองทุกประมาณ 10 นาทีช่วงตลาดเปิด ตลาดปิดจะบอกให้รู้","แตะพี่บูลเบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่ซ้ำ กดค้างที่ตัวพี่บูลเพื่อคุยถามเรื่องหุ้น","ถึงราคาไม้ไหน แอปเตือนให้ แต่การซื้อขายจริงทำในแอปโบรกเกอร์ของเราเอง"],
+ {id:"stk",nu:1,e:"📈",t:"หน้าหุ้นของฉัน และพี่ทุน",who:"wawa",intro:"หน้าหุ้นแยกออกมาแล้ว กดแท็บ \"หุ้น\" ด้านล่าง ดูไม้ช้อน กราฟสด และให้พี่ทุนช่วยสอน",
+   steps:["กดแท็บ \"หุ้น\" ด้านล่าง พิมพ์ชื่อหุ้นในช่องค้นหา เช่น PTT, CPALL, NVDA, VOO แล้วกดใส่","ใส่งบที่อยากลงทุน พี่ทุนแบ่งไม้ช้อน 3–5 ไม้ให้ ราคาขยับ ไม้ที่ยังไม่ซื้อจะเลื่อนตามราคาเอง ไม้ที่ซื้อแล้วกด \"ซื้อแล้ว\" ราคาจะล็อกไว้","กราฟสดในแอปเว็บ ดูราคาได้ทันที หุ้นอเมริกาเกือบเรียลไทม์ หุ้นไทยช้าประมาณ 15 นาที","ราคาในการ์ดอัปเดตเองทุกประมาณ 10 นาทีช่วงตลาดเปิด ตลาดปิดจะบอกให้รู้","พี่ทุน ควายใส่สูท ผู้ช่วยลงทุน (ทุน = เงินทุน และพ้องกับ \"ทุย\" ชื่อควายไทย) แตะเบา ๆ ได้ความรู้ลงทุนเรื่องใหม่ทุกครั้ง ไม่ซ้ำ ไม่มีวันหมด พร้อมเสียงร้องมอ~","กดค้างที่ตัวพี่ทุนจนวงรอบตัวเต็ม (ครึ่งวินาที) แชตจะเปิดพร้อมปุ่มถามหุ้น เช่น \"หุ้น PTT\" \"หุ้น NVDA 5000\"","ถึงราคาไม้ไหน แอปเตือนให้ แต่การซื้อขายจริงทำในแอปโบรกเกอร์ของเราเอง"],
    tip:"ไม้ช้อนช่วยไม่ให้ซื้อหมดตัวทีเดียว แต่ไม่ใช่คำแนะนำการลงทุน หุ้นขึ้นลงได้เสมอ ใช้เงินเย็นเท่านั้น",go:{l:"ไปหน้าหุ้น",f:()=>{ closeSheet(); go("stk"); }}},
  {id:"life",pics:[[0,"life","ปุ่มเริ่มชีวิตใหม่"]],e:"🧬",t:"เกมเส้นทางชีวิต",who:"wawa",intro:"ลองใช้ชีวิตตั้งแต่เด็กจนอายุ 100 ปี ทุกการตัดสินใจมีผลจริง",
   steps:["หน้า \"เรียนรู้\" กด \"เริ่มชีวิตใหม่\" ในการ์ดเส้นทางชีวิต","ใส่อายุเริ่มต้น เลือกความฝัน แล้วกดสร้างชีวิต","ไม่ชอบจุดเริ่มต้น? แตะแก้ได้ทุกช่อง ทั้งบ้านเกิด ครอบครัว นิสัย อาชีพ เงิน ความฝัน และพลังชีวิต หรือกด \"🎲 สุ่มใหม่\"","แต่ละเหตุการณ์ให้เลือกทางที่คิดว่าดีที่สุด ป้ายสีใต้ตัวเลือกบอกว่าจ่ายหรือได้เงินเท่าไร","ตัวละครจะโตขึ้นทุกปี ครบวันเกิดมีรายงานว่าเราเก่งขึ้นด้านไหน","ทุกเหตุการณ์เล่นเป็นฉากการ์ตูน เลือกแล้วจะเห็นผลเป็นภาพ เหรียญร่วง หัวใจลอย หรือเมฆฝน ตัวละครใส่ชุดตามอาชีพ และเปลี่ยนชุดเมื่อเปลี่ยนงาน","ปุ่ม \"📊 ตลาด\" แยกหมวด หุ้นไทย หุ้นโลก ทองคำ คริปโต ค่าเงิน ดอกเบี้ย ราคาจริงอัปเดตอัตโนมัติวันละหลายรอบ ตลาดในเกมเริ่มจากราคาจริง เลือกแผนลงทุนได้ 4 แบบ และจะมี \"ควิซตลาด\" จากข่าวจริงให้ตอบ","ของแพงขึ้นทุกปีตามเงินเฟ้อจริงของไทย ดูราคาข้าวกะเพราในรายงานวันเกิด เงินที่เก็บเฉย ๆ จะซื้อของได้น้อยลง","สุขภาพต่ำกว่าครึ่งจะป่วยบ่อย โรคขึ้นกับนิสัยที่เลือกมา ถ้าหลอดสุขภาพหมด ชีวิตอาจจบลง ส่วนช่วงใจไม่ไหวหรือไม่มีใครคบ จะมีทางให้ขอความช่วยเหลือและกลับมาได้เสมอ","อายุ 17 จะได้เลือกทางชีวิต: เรียนมหาลัย สายอาชีพ ทำงานเลย หรือค้าขาย ทุกทางไปถึงความฝันได้","เลือกพลาดก็ไม่เป็นไร ชีวิตยังไปต่อได้ แต่จะมีราคาที่ต้องจ่าย มีหนี้แล้วกดปุ่ม \"โปะหนี้\" ได้","กด \"พักก่อน\" แล้วกลับมาเล่นต่อได้ทุกเมื่อ"],
@@ -1070,8 +1073,8 @@ const GUIDE=[
  {id:"pay",pics:[[0,"bank","เลือกแอปธนาคาร"],[1,"pay","ปุ่มโอนเงิน สแกนจ่าย โยกเงิน"],[2,"pay2","ใส่ยอดและเลือกกระปุก"]],e:"📲",t:"โอน สแกน โยกเงิน",who:"wawa",intro:"จ่ายผ่านแอปธนาคารก็ยังรู้ว่าเงินแต่ละกระปุกเหลือเท่าไร",
   steps:["ไปที่หน้า ฉัน แล้วกด \"แอปธนาคารที่เชื่อมไว้\" เลือกแอปที่ใช้ เช่น K PLUS","หน้าหลัก กด \"โอนเงิน\" หรือ \"สแกนจ่าย\" ใส่ยอดเงินและเลือกกระปุก","กดบันทึก แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารให้","ในแอปธนาคาร โอนหรือสแกนตามปกติ ยอดเงินถูกคัดลอกไว้แล้ว กดวางได้เลย","อยากย้ายงบ เช่น จากความสุขไปจำเป็น กด \"โยกเงิน\""],
   tip:"กดผิดหรือสุดท้ายไม่ได้โอน กด \"ยกเลิกรายการนี้\" ได้ทันที",go:{l:"ลองโอนเงิน",f:()=>paySheet("tr")}},
- {id:"pals",pics:[[0,"pals","แตะเบา ๆ ฟังความรู้ กดค้างเพื่อคุย"]],e:"💬",t:"คุยกับน้องวาวา น้องออม พี่บูล",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะเบา ๆ ได้ความรู้ใหม่ไม่มีวันหมด กดค้างเพื่อคุย ลากไปวางตรงไหนก็ได้",
-  steps:["แตะน้องวาวา (หรือน้องออมในหน้าเป้าหมาย) เบา ๆ น้องจะเล่าความรู้เรื่องเงินใหม่ทุกครั้ง มีทั้งเคล็ดลับ "+TIPS.length+" เรื่อง และเรื่องจากเงินของคุณเอง ไม่มีวันหมด","กดค้างที่ตัวน้องครึ่งวินาที (หรือปุ่มหน้าวาวาบนหัวจอ) เพื่อพิมพ์คุย เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"เดือนนี้เหลือเท่าไร\" วาวาจดและปรับกระปุกให้เอง","ในหน้าหุ้นมีพี่บูล วัวกระทิงใส่สูท ผู้ช่วยลงทุน แตะเบา ๆ ได้ความรู้ลงทุน กดค้างเพื่อถามเรื่องหุ้น","แตะที่ตัวน้องแล้วลากทันที ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
+ {id:"pals",pics:[[0,"pals","แตะเบา ๆ ฟังความรู้ กดค้างเพื่อคุย"]],e:"💬",t:"คุยกับน้องวาวา น้องออม พี่ทุน",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะเบา ๆ ได้ความรู้ใหม่ไม่มีวันหมด กดค้างเพื่อคุย ลากไปวางตรงไหนก็ได้",
+  steps:["แตะน้องวาวา (หรือน้องออมในหน้าเป้าหมาย) เบา ๆ น้องจะเล่าความรู้เรื่องเงินใหม่ทุกครั้ง มีทั้งเคล็ดลับ "+TIPS.length+" เรื่อง และเรื่องจากเงินของคุณเอง ไม่มีวันหมด","กดค้างที่ตัวน้องครึ่งวินาที จะมีวงสีวิ่งรอบตัว เต็มวงแล้วแชตเปิด (หรือกดปุ่มหน้าวาวาบนหัวจอ) เพื่อพิมพ์คุย เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"เดือนนี้เหลือเท่าไร\" วาวาจดและปรับกระปุกให้เอง","ในหน้าหุ้นมีพี่ทุน ควายใส่สูท ผู้ช่วยลงทุน แตะเบา ๆ ได้ความรู้ลงทุนพร้อมเสียงร้องมอ~ กดค้างเพื่อถามเรื่องหุ้น","แตะที่ตัวน้องแล้วลากทันที ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
   tip:"วาวาทำอะไรผิด พิมพ์ \"ย้อนกลับ\" ได้ทุกครั้ง เรื่องใหญ่วาวาจะถามก่อนเสมอ",go:{l:"ไปคุยกับน้องวาวา",f:()=>{ closeSheet(); setTimeout(()=>chatOpen(),250); }}}
 ];
 const gDone=()=>GUIDE.filter(x=>S.guide[x.id]).length;
@@ -1219,6 +1222,13 @@ function chirp(kind){
     if(kind==="up"){ note(420,900,0,.13,"sine"); note(900,1300,.1,.09,"triangle",.1); }            /* "wheee" */
     else if(kind==="down"){ note(700,260,0,.12,"triangle"); note(330,520,.11,.09,"sine",.12); note(520,390,.19,.08,"sine",.08); } /* "boing" */
     else if(kind==="home"){ [660,880,1100].forEach((f,k)=>note(f,f*1.02,k*.07,.1,"sine",.11)); }   /* back in place */
+    else if(kind==="moo"||kind==="mooL"){ /* the buffalo: two low buzzy voices through a soft filter, sliding down, with a wobble */
+      const L=kind==="mooL"?.85+Math.random()*.3:.42+Math.random()*.2, f0=118+Math.random()*34, fl=AC.createBiquadFilter(), g=AC.createGain(), lfo=AC.createOscillator(), lg=AC.createGain();
+      fl.type="lowpass"; fl.frequency.setValueAtTime(520,t); fl.frequency.linearRampToValueAtTime(1100,t+L*.35); fl.frequency.linearRampToValueAtTime(420,t+L); fl.Q.value=4;
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+.07); g.gain.setValueAtTime(.2,t+L*.7); g.gain.exponentialRampToValueAtTime(.0001,t+L);
+      lfo.frequency.value=5.5; lg.gain.value=3.5; lfo.connect(lg); fl.connect(g); g.connect(AC.destination);
+      [[1,"sawtooth"],[2.01,"triangle"]].forEach(([m,ty])=>{ const o=AC.createOscillator(); o.type=ty; o.frequency.setValueAtTime(f0*m*.92,t); o.frequency.linearRampToValueAtTime(f0*m,t+L*.25); o.frequency.exponentialRampToValueAtTime(f0*m*.72,t+L); lg.connect(o.frequency); o.connect(fl); o.start(t); o.stop(t+L+.05); });
+      lfo.start(t); lfo.stop(t+L+.05); }
     else { [880,1180,980].forEach((f,k)=>note(f,f*1.15,k*.08,.07,"square",.05)); }               /* giggle on tap */
   }catch(e){}
 }
@@ -1238,20 +1248,22 @@ function palBind(el){
     if(sndOn()) try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(_){} /* unlock sound inside the touch */
     const r=el.getBoundingClientRect();
     st={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,mv:false,lp:false};
-    /* hold still for half a second: talk with Wawa */
-    const me=st; st.lt=setTimeout(()=>{ if(st!==me||me.mv) return; me.lp=true; el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); buzz(); chirp("up"); palHold(el); },480);
+    /* hold still for half a second: talk. A ring fills from the first moment, so holding feels clear */
+    const me=st; st.rt=setTimeout(()=>{ if(st===me&&!me.mv) el.classList.add("hold"); },130);
+    st.lt=setTimeout(()=>{ if(st!==me||me.mv) return; me.lp=true; el.classList.remove("hop","hold"); void el.offsetWidth; el.classList.add("hop"); buzz(); chirp(el.dataset.pal==="stk"?"mooL":"up"); palHold(el); },480);
     try{ el.setPointerCapture(e.pointerId); }catch(_){} });
   el.addEventListener("pointermove",e=>{ if(!st||e.pointerId!==st.id) return;
     if(!st.mv){ if(Math.hypot(e.clientX-st.sx,e.clientY-st.sy)<6) return;
-      st.mv=true; clearTimeout(st.lt); if(st.lp) return; sayHide(); const r=el.getBoundingClientRect(); el.classList.add("free","held"); el.classList.remove("land","hop");
+      st.mv=true; clearTimeout(st.lt); clearTimeout(st.rt); el.classList.remove("hold"); if(st.lp) return; sayHide(); const r=el.getBoundingClientRect(); el.classList.add("free","held"); el.classList.remove("land","hop");
       el.style.left=r.left+"px"; el.style.top=r.top+"px"; chirp("up"); buzz(); }
     el.style.left=(e.clientX-st.dx)+"px"; el.style.top=(e.clientY-st.dy)+"px"; e.preventDefault(); });
-  const end=e=>{ if(!st||e.pointerId!==st.id) return; const moved=st.mv, held=st.lp; clearTimeout(st.lt); st=null; el.classList.remove("held");
+  const end=e=>{ if(!st||e.pointerId!==st.id) return; const moved=st.mv, held=st.lp; clearTimeout(st.lt); clearTimeout(st.rt); st=null; el.classList.remove("held","hold");
     if(held) return;
-    if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palTap(el); return; }
+    if(e.type==="pointercancel"&&!moved) return;
+    if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp(el.dataset.pal==="stk"?"moo":"tap"); palTap(el); return; }
     const r=el.getBoundingClientRect(), P=palPos();
     /* dropped back near its first spot: it goes home */
-    el.classList.remove("free"); const h=el.getBoundingClientRect(); el.classList.add("free");
+    const sl=el.style.left, sp=el.style.top; el.style.left=el.style.top=""; el.classList.remove("free"); const h=el.getBoundingClientRect(); el.classList.add("free"); el.style.left=sl; el.style.top=sp;
     if(Math.hypot(r.left-h.left,r.top-h.top)<40){ delete P[el.dataset.pal]; lsSet("wawa:pals",P); el.classList.remove("free"); el.style.left=el.style.top=""; chirp("home"); }
     else { P[el.dataset.pal]={x:r.left/innerWidth,y:r.top/innerHeight}; lsSet("wawa:pals",P); palPlace(el); chirp("down"); }
     buzz(); void el.offsetWidth; el.classList.add("land"); palsPlace(); };
@@ -1262,7 +1274,7 @@ function palBind(el){
 
 /* ---- characters talk: tap one and a tip pops out of it ---- */
 let sayEl=null, sayT=0;
-function palName(el){ const k=el&&el.dataset.pal; return k==="goals"?"น้องออม":k==="stk"?"พี่บูล":"วาวา"; }
+function palName(el){ const k=el&&el.dataset.pal; return k==="goals"?"น้องออม":k==="stk"?"พี่ทุน":"วาวา"; }
 function sayHide(){ const b=$("palSay"); if(b){ b.hidden=true; b.classList.remove("hint"); } sayEl=null; clearTimeout(sayT); }
 function sayPlace(el){
   const b=$("palSay"), r=el.getBoundingClientRect(), W=innerWidth, H=innerHeight, w=b.offsetWidth, h=b.offsetHeight;
@@ -1273,7 +1285,7 @@ function sayPlace(el){
   b.style.setProperty("--tx",Math.min(Math.max(22,cx-left),w-22)+"px");
 }
 function palTap(el){ palSay(el); }
-function palHold(el){ if(store){ sayHide(); chatOpen(); } else palSay(el); }
+function palHold(el){ if(store){ sayHide(); chatOpen(null,el.dataset.pal==="stk"?"stk":""); } else palSay(el); }
 /* tips never run out: the shared list, notes from your own money, and (with the Claude link) fresh ones from AI */
 let TIPAI=[], tipAIBusy=false, tipAICool=0, tipMineI=0;
 function tipMine(){
@@ -1326,7 +1338,7 @@ function wGen(){
 function palSay(el,hint){
   const b=$("palSay"); if(!b||!el||!el.offsetWidth) return;
   let html; const bl=el.dataset.pal==="stk";
-  if(hint) html=bl?`<b>พี่บูล · ผู้ช่วยลงทุน</b>สวัสดีครับ! แตะพี่เบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`:`<b>${palName(el)}</b>แตะเบา ๆ ได้ความรู้เรื่องเงินใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`;
+  if(hint) html=bl?`<b>พี่ทุน · ผู้ช่วยลงทุน</b>สวัสดีครับ! แตะพี่เบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`:`<b>${palName(el)}</b>แตะเบา ๆ ได้ความรู้เรื่องเงินใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`;
   else { const [c,t,n]=bl?stkTipNext():tipNext();
     html=`<b>${palName(el)} · ${esc(c)}</b>${esc(t)}<span class="more">ความรู้เรื่องที่ ${fmt(n)} · แตะอีกทีฟังต่อ · กดค้างเพื่อคุย 💬</span>`; }
   b.innerHTML=html; b.classList.toggle("hint",!!hint); b.hidden=false;
@@ -2625,7 +2637,7 @@ async function chLocal(raw){
       if(!x) return {mood:"think",say:stkD(sy)+" ("+stkName(sy)+") แตะปุ่มด้านล่าง ฉันจะโหลดราคา ไม้ช้อน งบการเงิน และข่าวให้"+(big?" (ฉันจะใส่งบ "+fmt(big)+" บาทให้)":""),stk:sy+(big?"|"+Math.round(big):"")};
       const H=stkHealth(x);
       return {mood:"wow",say:stkD(sy)+" ("+stkName(sy)+") ราคา "+stkPx(x.p)+" "+stkU(sy)+"\nสุขภาพบริษัท: "+H.lab+" "+H.sc+"/100"+(H.risk.length?"\nเรื่องที่ต้องระวัง: "+H.risk[0]:"")+"\nแตะปุ่มด้านล่าง ดูไม้ช้อน งบการเงิน และข่าวได้เลย"+(big?" (ฉันจะใส่งบ "+fmt(big)+" บาทให้)":""),stk:sy+(big?"|"+Math.round(big):"")}; }
-    return {mood:"think",say:"หุ้นของฉันอยู่ในหน้าเรียนรู้ ค้นหาหุ้นแล้วกด ＋ ใส่ ฉันจะแบ่งไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้\nหรือพิมพ์ชื่อหุ้นมาเลย เช่น \"หุ้น PTT\" หรือ \"หุ้น NVDA\"",stk:""}; }
+    return {mood:"think",say:"หุ้นของฉันอยู่ในแท็บ \"หุ้น\" ด้านล่าง ค้นหาหุ้นแล้วกด ＋ ใส่ ฉันจะแบ่งไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้\nหรือพิมพ์ชื่อหุ้นมาเลย เช่น \"หุ้น PTT\" หรือ \"หุ้น NVDA\"",stk:""}; }
   /* save or invest more / spend less, no amount */
   if(!big){
     const up=/(มากขึ้น|เพิ่มขึ้น|เพิ่ม|เยอะขึ้น|อีกนิด)/.test(lo), down=/(น้อยลง|ลดลง|ลด)/.test(lo);
@@ -2866,6 +2878,7 @@ function chActHtml(id){
 function chChipsFor(){
   if(CHAT.chips&&CHAT.chips.length) return CHAT.chips;
   if(CHAT.wait&&CHAT.wait.k==="goal") return ["1000","3000 ใน 3 เดือน","10000 ใน 1 ปี"];
+  if(CHAT.from==="stk") return ["หุ้น PTT","หุ้น NVDA 5000","หุ้น CPALL","หุ้น VOO","หุ้นของฉัน"];
   if(!(mIncome()>0)) return ["เงินเดือน 15000","ค่าขนมวันละ 100","ทำอะไรได้บ้าง"];
   return ["เดือนนี้เหลือเท่าไร","กินข้าว 60","ออมให้มากขึ้น","แนะนำหน่อย","สรุปเดือนนี้","ทำอะไรได้บ้าง"];
 }
@@ -2894,9 +2907,11 @@ function chStkGo(v){
   if(s&&(stkX(s)||STKI.m[s]||stkUS(s))){ if(+bud>0){ let m=stkMy(s); if(!m){ stkMine().push({s,b:0,n:0,g:[],a:today()}); m=stkMy(s); } m.b=Math.min(1e9,+bud); m.g=[]; m.L=null; m.px=[]; saveState(); } stkOpen(s); return; }
   closeSheet(); go("stk"); setTimeout(()=>{ const c=$("lStk"); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); const q=$("stkQ"); if(q&&matchMedia("(pointer:fine)").matches) q.focus(); } },80);
 }
-async function chatOpen(pre){
+async function chatOpen(pre,from){
   if(!store) return;
   if(CHAT.who!==chWho()) chReset();
+  CHAT.from=from||"";
+  if(from==="stk"&&!CHAT.m.some(x=>x.stk!=null||/พี่ทุน/.test(x.t))) chPush("bot","🐃 พี่ทุนส่งมาถามเรื่องหุ้นใช่ไหม พิมพ์ชื่อหุ้นได้เลย เช่น \"หุ้น PTT\" \"หุ้น NVDA 5000\" ฉันจะบอกราคา สุขภาพบริษัท และแบ่งไม้ช้อนให้",{stk:""});
   lsSet("aomt:chatSeen",1); document.querySelectorAll(".chatb").forEach(b=>b.classList.add("seen"));
   if(!CHAT.m.length){ chPush("bot","สวัสดี"+(S.name?" "+S.name:"")+"! ฉันวาวา ผู้ช่วยเรื่องเงินของคุณ 💚\nพิมพ์บอกฉันเหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" หรือ \""+(mIncome()>0?"เดือนนี้เหลือเท่าไร":"เงินเดือน 15000")+"\" ฉันจดและปรับกระปุกให้เอง ไม่ต้องตั้งค่าเลย"); CHAT.mood="cheer"; }
   sheet(`<div class="chHead"><span class="chAv" id="chAv" data-mood=""></span><div><h2>คุยกับวาวา</h2><p class="sm mute" id="chSub">คุยกับวาวาได้เสมอนะ</p></div></div>`,
@@ -2916,8 +2931,7 @@ async function chatOpen(pre){
   });
 }
 $("hiChat").onclick=()=>{ buzz(); chatOpen(); };
-$("stkChat").onclick=()=>{ buzz(); chatOpen(); };
-$("lStkGo").onclick=()=>go("stk");
+$("stkChat").onclick=()=>{ buzz(); chatOpen(null,"stk"); };
 document.querySelectorAll(".page>div.top").forEach(tp=>{ const b=document.createElement("button"); b.type="button"; b.className="chatb"+(lsGet("aomt:chatSeen")?" seen":""); b.setAttribute("aria-label","คุยกับวาวา ผู้ช่วยการเงิน"); b.innerHTML=wawa("happy",34);
   b.onclick=()=>{ buzz(); chatOpen(); }; const s=tp.querySelector("#sync"); if(s) tp.insertBefore(b,s); else tp.appendChild(b); });
 
@@ -2942,7 +2956,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.24";
+const APPV="13.25";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -3228,20 +3242,22 @@ function aom(mood,size){
   <ellipse cx="33" cy="72" rx="6" ry="3.5" fill="#fb7185" opacity=".7"/><ellipse cx="87" cy="72" rx="6" ry="3.5" fill="#fb7185" opacity=".7"/>
   ${mouth}</svg>`;
 }
-/* พี่บูล: a bull in a navy suit and red tie, holding the silver spoon he buys in steps with */
-function bull(mood,size){
-  mood=mood||"happy"; size=size||72; const up=mood==="cheer";
-  const arms=up?`<path d="M38 78q-12-8-14-24" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="24" cy="52" r="5.5" fill="#c2773a" stroke="#451a03" stroke-width="2"/>`
-    :`<path d="M38 78q-8 8-8 18" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="30" cy="98" r="5.5" fill="#c2773a" stroke="#451a03" stroke-width="2"/>`;
-  const mouth=mood==="sad"?`<path d="M55 64q5-4 10 0" stroke="#451a03" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
-    :mood==="wow"?`<ellipse cx="60" cy="63" rx="3.5" ry="4" fill="#7f1d1d" stroke="#451a03" stroke-width="1.6"/>`
-    :mood==="think"?`<path d="M56 63h8" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>`
-    :`<path d="M54 61q6 6 12 0" stroke="#451a03" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  const extra=mood==="sad"?`<path d="M80 36q4 7 0 9q-4-2 0-9z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.4"/>`
-    :mood==="think"?`<circle cx="101" cy="18" r="11" fill="#fff" stroke="#1e3a8a" stroke-width="2.4"/><path d="M95 23l4-5 3 3 5-7" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-    :up?`<path d="M12 30l3 5M60 2v6M108 30l-3 5" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>`:"";
-  return `<svg class="masc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">
+/* พี่ทุน: a Thai water buffalo in a navy suit and red tie, holding the silver spoon he buys in steps with.
+   ทุน means capital, and it sounds like ทุย, the classic name for a buffalo. He flicks his ears and swishes his tail. */
+function buff(mood,size){
+  mood=mood||"happy"; size=size||72; const up=mood==="cheer", sk="#6b7280", ln="#1f2937";
+  const arms=up?`<path d="M38 78q-12-8-14-24" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="24" cy="52" r="5.5" fill="${sk}" stroke="${ln}" stroke-width="2"/>`
+    :`<path d="M38 78q-8 8-8 18" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="30" cy="98" r="5.5" fill="${sk}" stroke="${ln}" stroke-width="2"/>`;
+  const mouth=mood==="sad"?`<path d="M55 67q5-4 10 0" stroke="${ln}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    :mood==="wow"?`<ellipse cx="60" cy="66" rx="3.5" ry="4" fill="#7f1d1d" stroke="${ln}" stroke-width="1.6"/>`
+    :mood==="think"?`<path d="M56 66h8" stroke="${ln}" stroke-width="2.4" stroke-linecap="round"/>`
+    :`<path d="M53 64q7 7 14 0" stroke="${ln}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const extra=mood==="sad"?`<path d="M82 38q4 7 0 9q-4-2 0-9z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.4"/>`
+    :mood==="think"?`<circle cx="104" cy="40" r="10" fill="#fff" stroke="#1e3a8a" stroke-width="2.4"/><path d="M98 45l4-5 3 3 5-7" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    :up?`<path d="M8 44l5 3M60 0v5M112 44l-5 3" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>`:"";
+  return `<svg class="masc buff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">
   <ellipse cx="60" cy="114" rx="30" ry="4.5" fill="#000" opacity=".1"/>
+  <g class="tail"><path d="M84 98q14 2 14-12" stroke="${sk}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M98 87q-5-4-2-9q4 3 2 9z" fill="${ln}"/></g>
   <rect x="45" y="97" width="12" height="13" rx="3" fill="#1e293b"/><rect x="63" y="97" width="12" height="13" rx="3" fill="#1e293b"/>
   <ellipse cx="49" cy="110" rx="9" ry="4" fill="#0f172a"/><ellipse cx="71" cy="110" rx="9" ry="4" fill="#0f172a"/>
   ${arms}
@@ -3253,19 +3269,24 @@ function bull(mood,size){
   <circle cx="60" cy="97" r="1.8" fill="#facc15"/><circle cx="60" cy="102" r="1.8" fill="#facc15"/>
   <path d="M82 78q10 2 10 8" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/>
   <g class="spoon"><path d="M92 86l9-22" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><ellipse cx="103" cy="59" rx="4.5" ry="6.5" transform="rotate(22 103 59)" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/></g>
-  <circle cx="92" cy="86" r="5.5" fill="#c2773a" stroke="#451a03" stroke-width="2"/>
-  <path d="M36 28q-17-3-18-19 7 9 20 10z" fill="#fef3c7" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/><path d="M84 28q17-3 18-19-7 9-20 10z" fill="#fef3c7" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
-  <ellipse cx="31" cy="40" rx="9" ry="5" transform="rotate(-25 31 40)" fill="#a35f2c" stroke="#451a03" stroke-width="2.2"/><ellipse cx="89" cy="40" rx="9" ry="5" transform="rotate(25 89 40)" fill="#a35f2c" stroke="#451a03" stroke-width="2.2"/>
-  <ellipse cx="60" cy="43" rx="26" ry="25" fill="#c2773a" stroke="#451a03" stroke-width="3"/>
-  <path d="M52 20q4 6 8 1q4 5 8-1" fill="#7c3a12" stroke="#451a03" stroke-width="1.6" stroke-linejoin="round"/>
-  <ellipse cx="48" cy="28" rx="7" ry="4" fill="#fff" opacity=".3" transform="rotate(-25 48 28)"/>
-  <g class="blink">${eyesSvg(mood,38,49,71)}</g>
-  <ellipse cx="60" cy="56" rx="15" ry="10" fill="#fde7c7" stroke="#451a03" stroke-width="2"/>
-  <ellipse cx="54" cy="54" rx="2.2" ry="3" fill="#451a03"/><ellipse cx="66" cy="54" rx="2.2" ry="3" fill="#451a03"/>
-  <ellipse cx="40" cy="50" rx="5" ry="3" fill="#fb7185" opacity=".55"/><ellipse cx="80" cy="50" rx="5" ry="3" fill="#fb7185" opacity=".55"/>
+  <circle cx="92" cy="86" r="5.5" fill="${sk}" stroke="${ln}" stroke-width="2"/>
+  <path d="M40 31Q20 35 10 22Q7 13 14 6Q14 17 23 22Q31 26 41 22z" fill="#e7e5e4" stroke="#57534e" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M80 31Q100 35 110 22Q113 13 106 6Q106 17 97 22Q89 26 79 22z" fill="#e7e5e4" stroke="#57534e" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M17 21l4-3M24 25l3-4M103 21l-4-3M96 25l-3-4" stroke="#a8a29e" stroke-width="1.6" stroke-linecap="round"/>
+  <g class="earL"><ellipse cx="30" cy="42" rx="10" ry="5" transform="rotate(-12 30 42)" fill="${sk}" stroke="${ln}" stroke-width="2.2"/><ellipse cx="29" cy="42" rx="5.5" ry="2.4" transform="rotate(-12 29 42)" fill="#fda4af" opacity=".7"/></g>
+  <g class="earR"><ellipse cx="90" cy="42" rx="10" ry="5" transform="rotate(12 90 42)" fill="${sk}" stroke="${ln}" stroke-width="2.2"/><ellipse cx="91" cy="42" rx="5.5" ry="2.4" transform="rotate(12 91 42)" fill="#fda4af" opacity=".7"/></g>
+  <ellipse cx="60" cy="45" rx="27" ry="25" fill="${sk}" stroke="${ln}" stroke-width="3"/>
+  <path d="M51 22q4 7 9 1q5 6 9-1q-2 9-9 8q-7 1-9-8z" fill="#374151"/>
+  <ellipse cx="48" cy="31" rx="7" ry="4" fill="#fff" opacity=".18" transform="rotate(-25 48 31)"/>
+  <ellipse cx="48" cy="42" rx="7.5" ry="8.5" fill="#f8fafc"/><ellipse cx="72" cy="42" rx="7.5" ry="8.5" fill="#f8fafc"/>
+  <g class="blink">${eyesSvg(mood,42,49,71)}</g>
+  <ellipse cx="60" cy="60" rx="17" ry="11.5" fill="#d6d3d1" stroke="${ln}" stroke-width="2"/>
+  <ellipse cx="53" cy="57" rx="2.4" ry="3.2" fill="${ln}"/><ellipse cx="67" cy="57" rx="2.4" ry="3.2" fill="${ln}"/>
+  <ellipse cx="38" cy="53" rx="5" ry="3" fill="#fb7185" opacity=".5"/><ellipse cx="82" cy="53" rx="5" ry="3" fill="#fb7185" opacity=".5"/>
   ${mouth}${extra}</svg>`;
 }
-const say = (who,mood,size,title,text) => `<div class="say">${(who==="aom"?aom:who==="bull"?bull:wawa)(mood,size)}<div class="bub">${title?`<b>${title}</b>`:""}${text}</div></div>`;
+const bull=buff; /* the old name, kept so nothing else breaks */
+const say = (who,mood,size,title,text) => `<div class="say">${(who==="aom"?aom:who==="bull"||who==="buff"?buff:wawa)(mood,size)}<div class="bub">${title?`<b>${title}</b>`:""}${text}</div></div>`;
 
 /* ================== QUESTION BANK ==================
    [category, question, options, index of the right option, why]. Append only: ids are level-index. */
@@ -6473,7 +6494,7 @@ function stkHero(){
     :o.low.length?"🚩 "+o.low.map(stkD).join(", ")+" หลุดจุดทบทวนแล้ว หยุดช้อนก่อน อ่านข่าวกับงบให้ดีครับ"
     :o.ready.length?"🥄 มี "+o.ready.length+" ไม้ที่ราคาลงมาถึงแล้ว ("+[...new Set(o.ready.map(z=>stkD(z[0])))].join(", ")+") แตะหุ้นดูได้เลย"
     :o.live?"🔄 ไม้ช้อนของหุ้นที่ยังไม่ได้ซื้อเลื่อนตามราคาให้ทุกครั้งที่ราคาขยับ":"ใจเย็น ๆ รอราคาลงมาถึงไม้ถัดไป ไม่ต้องเฝ้าจอทั้งวันครับ";
-  el.innerHTML=`<div class="card shero">${say("bull",stkMood(o),64,"พี่บูลสรุปให้",esc(msg))}
+  el.innerHTML=`<div class="card shero">${say("bull",stkMood(o),64,"พี่ทุนสรุปให้",esc(msg))}
     <div class="shst"><div><span class="xs mute">หุ้นในรายการ</span><b>${o.n}</b></div><div><span class="xs mute">งบที่วางไว้</span><b>${fmt(o.bud)}</b></div><div><span class="xs mute">ซื้อตามไม้แล้ว</span><b>${fmt(o.got)}</b></div></div>
     <div class="mkst"><span class="${th?"op":""}">🇹🇭 ตลาดไทย ${th?"เปิดอยู่":"ปิด"}</span><span class="${us?"op":""}">🇺🇸 ตลาดอเมริกา ${us?"เปิดอยู่":"ปิด"}</span><span>${STK.live&&Date.now()-STK.live<5*60e3?"🟢 ราคาสด":"ราคาล่าช้าราว 15–30 นาที"}</span></div>
     <p class="xs mute" style="margin-top:6px">ไทย จ–ศ 10:00–12:30 และ 14:30–16:30 · อเมริกา 21:30–04:00 น. (ฤดูร้อน 20:30–03:00) · ไม่นับวันหยุด</p></div>`;
@@ -6483,7 +6504,7 @@ function renderStk(){
   renderStkCard(); stkHero(); renderMkCard(); mkLoad(); stkLoad();
   if(lsGet("bull:sayHi")!==today()) setTimeout(()=>{ const el=$("stkPal"); if(tab!=="stk"||!el||!el.offsetWidth||$("modal").classList.contains("on")||!$("palSay").hidden) return; lsSet("bull:sayHi",today()); palSay(el,true); },1200);
 }
-/* พี่บูล's investing knowledge: a shuffled list, sums with fresh numbers, and notes from my own stocks */
+/* พี่ทุน's investing knowledge: a shuffled list, sums with fresh numbers, and notes from my own stocks */
 const BTIPS=[
  ["ชื่อพี่","บูล (Bull) คือตลาดขาขึ้น เพราะกระทิงขวิดเขาขึ้น ส่วนหมี (Bear) คือขาลง เพราะหมีตะปบลง ตลาดสลับกันขึ้นลงเป็นเรื่องปกติ"],
  ["ไม้ช้อน","ช้อนซื้อเป็นไม้ ๆ ดีกว่าทุ่มก้อนเดียว ถ้าราคาลงต่อ ไม้ล่างจะช่วยดึงต้นทุนเฉลี่ยลง"],
@@ -6606,7 +6627,8 @@ function stkRow(s,mine){
   let nx="";
   if(mine&&mine.b>0&&x){ const P=stkPlanM(mine), i=P.rows.findIndex((r,j)=>!mine.g[j]);
     nx=i<0?`<p class="xs">✓ ซื้อครบ ${P.n} ไม้แล้ว</p>`:!mine.g.some(Boolean)?`<p class="xs">🔄 ไม้แรก <b>${stkPx(P.rows[0].v)}</b> ${P.rows[0].at?"<b class=\"acc\">เริ่มได้เลย</b>":"(รอย่อ "+P.rows[0].dist.toFixed(1)+"%)"} · ไม้เลื่อนตามราคาจนกว่าจะซื้อ</p>`:`<p class="xs">ไม้ที่ ${i+1}: <b>${stkPx(P.rows[i].v)}</b> ${P.rows[i].at?"<b class=\"acc\">ถึงแล้ว</b>":"("+P.rows[i].dist.toFixed(1)+"%)"} · ซื้อแล้ว ${mine.g.filter(Boolean).length}/${P.n} ไม้</p>`; }
-  else if(mine) nx=`<p class="xs mute">แตะเพื่อใส่งบ แล้วพี่บูลจะแบ่งไม้ช้อนให้</p>`;
+  else if(mine&&mine.b>0) nx=`<p class="xs mute">⏳ กำลังโหลดราคา แล้วพี่ทุนจะบอกไม้ถัดไป</p>`;
+  else if(mine) nx=`<p class="xs mute">แตะเพื่อใส่งบ แล้วพี่ทุนจะแบ่งไม้ช้อนให้</p>`;
   return `<button class="li" data-stk="${esc(s)}"><span class="jic stkic">${esc(stkD(s).slice(0,4))}</span><span class="mid"><b>${esc(stkD(s))}</b> <span class="xs mute">${stkFlag(s)} ${esc(stkName(s))}</span>${nx}</span><span class="stkp">${x?`<b>${stkPx(x.p)}</b>${stkChg(x)}`:`<span class="xs mute">แตะดู</span>`}</span></button>`;
 }
 function renderStkCard(){
@@ -6618,7 +6640,7 @@ function renderStkCard(){
   el.innerHTML=`<p class="xs mute" style="margin-bottom:8px">${stkStamp()}</p>
     <div class="stkq"><input class="in" id="stkQ" placeholder="ค้นหาหุ้นไทยหรืออเมริกา เช่น PTT, NVDA, เซเว่น, Apple" autocomplete="off" maxlength="30" aria-label="ค้นหาหุ้นไทยหรือหุ้นอเมริกา"><div id="stkR" class="list"></div></div>
     <p class="xs mute" style="margin-top:4px">${all?"ค้นหาได้ทุกตัว: หุ้นไทย DR และหุ้นอเมริกา "+fmt(all)+" ตัว":wait?"กำลังโหลดรายชื่อหุ้นทั้งหมด…":navigator.onLine?"ตอนนี้ค้นหาได้เฉพาะหุ้นยอดนิยม รายชื่อทั้งหมดยังโหลดไม่ได้":"ออฟไลน์อยู่ ค้นหาได้เฉพาะหุ้นยอดนิยม"}</p>
-    ${my.length?`<div class="list" id="stkMy" style="margin-top:10px">${my.map(m=>stkRow(m.s,m)).join("")}</div>`:`<p class="sm" style="margin:10px 0 4px">ยังไม่มีหุ้นในรายการ ค้นหาแล้วกด <b>＋ ใส่หุ้นของฉัน</b> พี่บูลจะคำนวณไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้</p>
+    ${my.length?`<div class="list" id="stkMy" style="margin-top:10px">${my.map(m=>stkRow(m.s,m)).join("")}</div>`:`<p class="sm" style="margin:10px 0 4px">ยังไม่มีหุ้นในรายการ ค้นหาแล้วกด <b>＋ ใส่หุ้นของฉัน</b> พี่ทุนจะคำนวณไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้</p>
       <p class="xs mute">ลองดูหุ้นใหญ่เป็นตัวอย่าง (ไม่ใช่คำแนะนำให้ซื้อ):</p><div class="chips" style="margin-top:6px">${ex.map(s=>`<button class="chip" data-stk="${esc(s)}">${stkFlag(s)} ${esc(stkD(s))}</button>`).join("")}</div>`}
     <p class="xs mute" style="margin-top:10px">ใช้เงินจากกระปุกลงทุนที่ไม่ต้องใช้ 5 ปีขึ้นไป · ทยอยซื้อดีกว่าทุ่มก้อนเดียว · เป็นเครื่องมือช่วยคิด ไม่ใช่คำแนะนำซื้อขาย</p>`;
   const Q=$("stkQ"), R=$("stkR");
@@ -6705,7 +6727,7 @@ function stkBody(soft){
       :WEB?`<div class="tvbox"><iframe src="${esc(stkTvUrl(s))}" title="กราฟสด ${esc(stkD(s))} จาก TradingView" loading="lazy" allow="fullscreen" referrerpolicy="origin-when-cross-origin"></iframe></div><p class="xs mute" style="margin-top:4px">กราฟสดจาก TradingView ลากซูม เลือกช่วงเวลาได้ · หุ้นอเมริกาเกือบเรียลไทม์ หุ้นไทยล่าช้าราว 15 นาที · เส้นไม้ช้อนดูได้ที่ 📉 กราฟไม้ช้อน</p>`
       :`<div class="stkbuy"><a class="btn soft" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stkTv(s))}" target="_blank" rel="noopener noreferrer">📡 เปิดกราฟสด ${esc(stkD(s))} ใน TradingView</a></div><p class="xs mute" style="margin-top:4px">ในลิงก์ Claude เปิดกราฟสดเป็นหน้าใหม่ · บนเว็บ aom-t.github.io กราฟสดอยู่ในแอปเลย</p>`);
   const rest=`${lite}<div class="card" style="margin-top:12px"><h3>🥄 ไม้ช้อน (ทยอยซื้อเป็นขั้น)</h3>
-    ${!m?`<p class="sm">กด <b>＋ ใส่หุ้นของฉัน</b> แล้วใส่งบ พี่บูลจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของหุ้นตัวนี้</p>`:`
+    ${!m?`<p class="sm">กด <b>＋ ใส่หุ้นของฉัน</b> แล้วใส่งบ พี่ทุนจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของหุ้นตัวนี้</p>`:`
       <label class="f" for="stkBud">งบสำหรับหุ้นตัวนี้</label><div class="unit"><input class="in" id="stkBud" inputmode="decimal" value="${m.b||""}" placeholder="เช่น 10000"><span>บาท</span></div>
       ${sug>0&&m.b!==sug?`<div class="chips" style="margin-top:6px"><button class="chip" data-sbud="${sug}">ใช้เงินกระปุกลงทุนเดือนนี้ ${fmt(sug)} บาท</button></div>`:""}
       <div class="chips" style="margin-top:8px"><span class="xs mute" style="align-self:center">จำนวนไม้</span>${[0,3,4,5].map(n=>`<button class="chip${(m.n||0)===n?" on":""}" data-sn="${n}">${n?n+" ไม้":"อัตโนมัติ"}</button>`).join("")}</div>
@@ -6718,7 +6740,7 @@ function stkBody(soft){
         ${m.g.some(Boolean)?`<p class="xs" style="margin-top:4px">🔒 ล็อกไม้ไว้ตั้งแต่ซื้อไม้แรก ${esc(m.pa?mkThDate(m.pa+"T12:00:00+07:00").replace(/ \d\d:\d\d น\./,""):"")} ไม้ที่เหลือรอราคาลงมาถึง ราคาขึ้นลงแค่ไหนก็ช้อนตามแผนได้ <button class="link" data-sre="1">↻ เริ่มแผนใหม่ตามราคาตอนนี้</button></p>`
           :`<p class="xs" style="margin-top:4px">🔄 ไม้เลื่อนตามราคาล่าสุดอัตโนมัติ ทั้งขาขึ้นและขาลง จนกว่าจะกด ✓ ซื้อไม้แรก แล้วไม้ที่เหลือจะล็อกไว้ให้ช้อนได้จริง</p>`}
         ${P.n<3||m.n&&P.n<m.n?`<p class="xs bad" style="margin-top:4px">ราคาหุ้นนี้ต่ำมาก ช่วงราคาขยับทีละ ${stkPx(stkTick(x.p,x.us))} ${u} จึงแบ่งได้แค่ ${P.n} ไม้ หุ้นราคาต่ำมากมักขึ้นลงแรง ระวังเป็นพิเศษ</p>`:""}
-        <p class="xs mute" style="margin-top:4px">ไม้ล่างเงินมากกว่าไม้บน (${STW[P.n].join("/")}%) ต้นทุนจึงเฉลี่ยลงได้ดี · ห่างกันไม้ละราว ${(P.step*100).toFixed(1)}% ตามความผันผวน · กด ✓ เมื่อซื้อแล้ว · ถึงไม้ไหนพี่บูลจะเตือน</p>`
+        <p class="xs mute" style="margin-top:4px">ไม้ล่างเงินมากกว่าไม้บน (${STW[P.n].join("/")}%) ต้นทุนจึงเฉลี่ยลงได้ดี · ห่างกันไม้ละราว ${(P.step*100).toFixed(1)}% ตามความผันผวน · กด ✓ เมื่อซื้อแล้ว · ถึงไม้ไหนพี่ทุนจะเตือน</p>`
       :`<p class="xs mute" style="margin-top:8px">ใส่งบก่อน แล้วไม้ช้อนจะขึ้นตรงนี้ทันที</p>`}`}
     </div>
     <div class="card" style="margin-top:12px"><h3>${H.e} สุขภาพบริษัท: ${H.lab} <span class="tag ${H.sc>=70?"acc":H.sc>=50?"":"bad"}">${H.sc}/100</span></h3>
@@ -6751,7 +6773,7 @@ setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; if(!(ST
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่บูลใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
