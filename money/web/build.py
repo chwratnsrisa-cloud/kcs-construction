@@ -10,12 +10,19 @@ import json
 cf=os.path.join("web","stats.json")
 if os.path.exists(cf):
     c=json.load(open(cf)); assert c["statsUrl"].startswith("https://") and c["statsKey"]
-    s=s.replace('<script>','<script>window.JAR6_CONFIG='+json.dumps({"statsUrl":c["statsUrl"],"statsKey":c["statsKey"]})+';</script>\n<script>',1)
-    print("stats on")
+    jc={"statsUrl":c["statsUrl"],"statsKey":c["statsKey"]}
+    if c.get("pushKey"): jc["pushKey"]=c["pushKey"]   # public push key: phones can get ladder alerts with the app closed
+    s=s.replace('<script>','<script>window.JAR6_CONFIG='+json.dumps(jc)+';</script>\n<script>',1)
+    print("stats on"+(" + push" if c.get("pushKey") else ""))
 open(os.path.join(out,"index.html"),"w").write(s)
 for f in ["sw.js","manifest.webmanifest","icon-192.png","icon-512.png"]: shutil.copy(os.path.join("web",f),out)
 if os.path.exists(os.path.join("web","stocks.json")): shutil.copy(os.path.join("web","stocks.json"),out)   # first copy; the site's scheduled job keeps it fresh
 os.makedirs(os.path.join(out,"tools"),exist_ok=True)
 for f in ["stocks.py","stx.py","claude_pack.py"]: shutil.copy(os.path.join("tools",f),os.path.join(out,"tools",f))   # the site's data job runs these
+shutil.copy(os.path.join("tools","push.py"),os.path.join(out,"tools","push.py"))
+pj=os.path.join(out,"tools","push.json")
+if os.path.exists(cf) and json.load(open(cf)).get("pushKey"):
+    c=json.load(open(cf)); json.dump({"url":c["statsUrl"],"key":c["statsKey"],"pub":c["pushKey"],"site":"https://aom-t.github.io"},open(pj,"w"))
+elif os.path.exists(pj): os.remove(pj)
 os.makedirs(os.path.join(out,".github","workflows"),exist_ok=True); shutil.copy(os.path.join("web","github","data.yml"),os.path.join(out,".github","workflows","data.yml"))
 print("built",len(s))

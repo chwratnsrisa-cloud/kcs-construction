@@ -36,3 +36,12 @@ jobs:
           git add -A
           git commit -q -m "stock data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f origin next:data
+      - name: ladder alerts (push to phones with the app closed; skipped until the push secrets are set)
+        continue-on-error: true
+        env:
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          AOMT_DEV: ${{ secrets.AOMT_DEV }}
+        run: |
+          if [ -z "$VAPID_PRIVATE" ] || [ -z "$AOMT_DEV" ] || [ ! -f tools/push.json ]; then echo "push not set up"; exit 0; fi
+          python3 -m venv /tmp/pv && /tmp/pv/bin/pip install -q -U pip setuptools wheel && /tmp/pv/bin/pip install -q "pywebpush>=2,<3"
+          /tmp/pv/bin/python tools/push.py data
