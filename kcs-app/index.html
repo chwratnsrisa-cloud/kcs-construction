@@ -239,6 +239,18 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
 .m img{display:block;max-width:220px;width:100%;border-radius:12px;margin-top:4px}
 .fav{border:0;background:var(--card2);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:600}.fav.on{background:var(--accbg);color:var(--accink)}
 .cin .att{background:var(--card2);color:var(--ink)}
+.iconb.me{border-radius:50%;overflow:hidden;padding:0;font-size:21px;background:var(--card2)}.iconb.me img{width:100%;height:100%;object-fit:cover}
+.av{border-radius:50%;background:var(--card2);display:grid;place-items:center;overflow:hidden;flex:none;font-weight:700;color:var(--ink)}.av img{width:100%;height:100%;object-fit:cover}
+.acct{padding:16px;margin-bottom:6px}.acct .hd{display:flex;gap:14px;align-items:center}.acct .hd .av{width:64px;height:64px;font-size:34px}.acct h3{margin:0;font:600 19px var(--h)}
+.lvl{margin-top:14px;padding:12px;border-radius:14px;background:var(--accbg);color:var(--accink)}.lvl b{display:block}.lvl .bar{margin-top:8px;background:color-mix(in srgb,currentColor 18%,transparent)}
+@media(max-width:359px){#topShare{display:none}}
+.ben{display:grid;gap:8px;margin:12px 0}.ben div{display:flex;gap:10px;align-items:flex-start;font-size:14px}.ben .ic{color:var(--acc);flex:none;margin-top:2px}
+.avpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.avpick button{aspect-ratio:1;border-radius:50%;border:2px solid transparent;background:var(--card2);font-size:24px;display:grid;place-items:center;overflow:hidden;padding:0;color:var(--ink)}.avpick button.on{border-color:var(--acc)}.avpick img{width:100%;height:100%;object-fit:cover}
+.tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}.tl li{display:flex;gap:10px;align-items:flex-start;position:relative;padding-bottom:12px;font-size:14px}.tl li:last-child{padding-bottom:0}
+.tl li:before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--card);flex:none;margin-top:3px;z-index:1}.tl li:after{content:"";position:absolute;left:7px;top:16px;bottom:0;width:2px;background:var(--line)}.tl li:last-child:after{display:none}
+.tl li.d:before{background:var(--ok,#2e9d5b);border-color:var(--ok,#2e9d5b)}.tl li.c:before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px var(--accbg)}.tl li.c b{color:var(--accink)}.tl li.u{color:var(--mute)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--ink);vertical-align:middle}.tag.t0{background:var(--accbg);color:var(--accink)}
+.pcard{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--card2);margin-bottom:10px}.pcard .av{width:52px;height:52px;font-size:28px}.pcard p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stat3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}.stat3 b{display:block;font:600 20px var(--h)}.stat3 span{font-size:12px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -292,7 +304,7 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
 <main class="app">
   <!-- HOME -->
   <section class="page on" id="p-home">
-    <div class="top"><button class="logo" id="logo" aria-label="โลโก้"></button><div class="brand"><b id="bName"></b><small id="bTag"></small></div><button class="iconb" id="topShare" aria-label="แชร์เว็บ" hidden><svg class="ic"><use href="#i-share"/></svg></button><a class="iconb" id="topCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
+    <div class="top"><button class="logo" id="logo" aria-label="โลโก้"></button><div class="brand"><b id="bName"></b><small id="bTag"></small></div><button class="iconb me" id="topMe" aria-label="บัญชีของฉัน"></button><button class="iconb" id="topShare" aria-label="แชร์เว็บ" hidden><svg class="ic"><use href="#i-share"/></svg></button><a class="iconb" id="topCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
     <div class="hero" id="hero">
       <div class="art" id="heroArt"></div>
       <div class="hin"><span class="badge" id="hBadge"></span><h1 id="hTitle"></h1><p id="hSub"></p>
@@ -359,6 +371,7 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
   <!-- CONTACT -->
   <section class="page" id="p-me">
     <div class="top"><div class="brand"><b style="font-size:22px">ติดต่อเรา</b><small id="cArea2"></small></div><button class="ed" data-ed="contact"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div id="acct"></div>
     <div class="card"><h3 id="abName"></h3><p class="sm" id="about" style="margin-top:6px;white-space:pre-line"></p>
       <div style="margin-top:10px" id="facts"></div></div>
     <div class="sec"><h2>ช่องทางติดต่อ</h2><button class="ed" data-ed="links"><svg class="ic"><use href="#i-edit"/></svg>เพิ่มลิงก์</button></div>
@@ -409,6 +422,7 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
 <div class="say" id="say" hidden></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="file" hidden>
+<datalist id="provs"><option value="กรุงเทพมหานคร"><option value="กระบี่"><option value="กาญจนบุรี"><option value="กาฬสินธุ์"><option value="กำแพงเพชร"><option value="ขอนแก่น"><option value="จันทบุรี"><option value="ฉะเชิงเทรา"><option value="ชลบุรี"><option value="ชัยนาท"><option value="ชัยภูมิ"><option value="ชุมพร"><option value="เชียงราย"><option value="เชียงใหม่"><option value="ตรัง"><option value="ตราด"><option value="ตาก"><option value="นครนายก"><option value="นครปฐม"><option value="นครพนม"><option value="นครราชสีมา"><option value="นครศรีธรรมราช"><option value="นครสวรรค์"><option value="นนทบุรี"><option value="นราธิวาส"><option value="น่าน"><option value="บึงกาฬ"><option value="บุรีรัมย์"><option value="ปทุมธานี"><option value="ประจวบคีรีขันธ์"><option value="ปราจีนบุรี"><option value="ปัตตานี"><option value="พระนครศรีอยุธยา"><option value="พะเยา"><option value="พังงา"><option value="พัทลุง"><option value="พิจิตร"><option value="พิษณุโลก"><option value="เพชรบุรี"><option value="เพชรบูรณ์"><option value="แพร่"><option value="ภูเก็ต"><option value="มหาสารคาม"><option value="มุกดาหาร"><option value="แม่ฮ่องสอน"><option value="ยโสธร"><option value="ยะลา"><option value="ร้อยเอ็ด"><option value="ระนอง"><option value="ระยอง"><option value="ราชบุรี"><option value="ลพบุรี"><option value="ลำปาง"><option value="ลำพูน"><option value="เลย"><option value="ศรีสะเกษ"><option value="สกลนคร"><option value="สงขลา"><option value="สตูล"><option value="สมุทรปราการ"><option value="สมุทรสงคราม"><option value="สมุทรสาคร"><option value="สระแก้ว"><option value="สระบุรี"><option value="สิงห์บุรี"><option value="สุโขทัย"><option value="สุพรรณบุรี"><option value="สุราษฎร์ธานี"><option value="สุรินทร์"><option value="หนองคาย"><option value="หนองบัวลำภู"><option value="อ่างทอง"><option value="อำนาจเจริญ"><option value="อุดรธานี"><option value="อุตรดิตถ์"><option value="อุทัยธานี"><option value="อุบลราชธานี"></datalist>
 
 <script type="application/json" id="seed">null</script>
 <script>
@@ -511,7 +525,9 @@ const fmt=n=>Math.round(n).toLocaleString("th-TH");
 const money=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,"")+" ล้าน":fmt(n);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clone=o=>JSON.parse(JSON.stringify(o));
+let PROF=null; const AVS=["👷","👷‍♀️","🧑‍🔧","🏠","🏡","🌻","🐱","🐶","🐼","🦊","😊","😎"];
 const ls={get(k){try{return JSON.parse(localStorage.getItem("kcs:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("kcs:"+k,JSON.stringify(v))}catch(e){}}};
+PROF=(()=>{const p=ls.get("prof");return p&&p.name?p:null})();
 const toastEl=$("#toast");let tt;function toast(t){toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2600)}
 const safeUrl=u=>{u=String(u||"").trim();return /^(https:\/\/|\/_blob\/|data:image\/|data:video\/|blob:)/i.test(u)?u:""};
 const linkUrl=u=>{u=String(u||"").trim();return /^https:\/\//i.test(u)?u:""};
@@ -583,7 +599,7 @@ function render(){
   $("#steps").innerHTML=S.steps.map(s=>`<div class="step"><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div></div>`).join("");
   $("#reviews").innerHTML=S.reviews.map(r=>`<div class="card rev"><div class="av">${safeUrl(r.img)?mediaHTML(r.img):esc((r.n||"?").slice(0,1))}</div><div class="mid"><b>${esc(r.n)}</b><div class="stars">${"★".repeat(Math.max(0,Math.min(5,+r.s||5)))}</div><p>${esc(r.t)}</p>${safeUrl(r.photo)?`<div style="margin-top:8px;border-radius:12px;overflow:hidden">${mediaHTML(r.photo)}</div>`:""}</div></div>`).join("")||`<div class="empty">ยังไม่มีรีวิว${devOn?" — ใส่เฉพาะรีวิวจริงจากลูกค้า":""}</div>`;
   const ft=`© ${esc(B.name)} · ${esc(B.area)}`; $("#foot").innerHTML=ft; $("#foot2").innerHTML=ft;
-  renderCalc(); renderPay(); renderContact(); renderChatHead();
+  renderCalc(); renderPay(); renderContact(); renderChatHead(); renderAcct();
 }
 function workCard(w,i){ const m=(w.imgs||[]).map(safeUrl).find(Boolean)||"", v=w.video;
   return `<button class="work" data-work="${i}"><div class="pic">${m?mediaHTML(m,{alt:w.t}):houseSVG(i)}${w.cat?`<span class="tagc">${esc(w.cat)}${w.sample?" · ตัวอย่าง":""}</span>`:""}${v?`<span class="vplay">${ic("play")}</span>`:""}</div>
@@ -807,7 +823,8 @@ function keywordAnswer(q){ q=q.toLowerCase(); let best=null,bs=0;
 async function aiAnswer(hist,onText){ const last=hist.filter(m=>m.r==="u").pop()?.t||"";
   if(SAMPLE&&S.ai.on){ const convo=hist.slice(-14).map(m=>(m.r==="u"?"ลูกค้า: ":m.r==="d"?"ทีมงาน: ":"ผู้ช่วย: ")+m.t+(m.img?" [แนบรูปหน้างาน 1 รูป ผู้ช่วยมองไม่เห็นรูป ให้ขอบคุณและบอกว่าทีมช่างจะดูรูปแล้วติดต่อกลับ]":"")).join("\n");
     const prompt=`คุณคือ "${S.ai.name}" ผู้ช่วยตอบแชทลูกค้าของ ${S.brand.name} ซึ่งเป็นผู้รับเหมาก่อสร้าง
-บุคลิกและวิธีตอบที่เจ้าของกำหนด: ${S.ai.persona}
+บุคลิกและวิธีตอบที่เจ้าของกำหนด: ${S.ai.persona}${PROF&&!devOn?`
+ลูกค้าที่คุยอยู่ชื่อ: คุณ${PROF.name}${PROF.prov?" อยู่จังหวัด"+PROF.prov:""} (เรียกชื่อได้อย่างเป็นธรรมชาติ ไม่ต้องถามชื่อหรือเบอร์ซ้ำ ทีมงานมีเบอร์ติดต่อแล้ว)`:""}
 กฎ:
 - ตอบเป็นภาษาไทย สั้น กระชับ ไม่เกิน 6 บรรทัด ไม่ใช้ markdown
 - ใช้เฉพาะข้อมูลด้านล่าง ห้ามแต่งราคา ระยะเวลา โปรโมชัน หรือสัญญาที่ไม่มีในข้อมูล
@@ -840,9 +857,10 @@ function openChat(){ renderMsgs(); seenCount=chat.msgs.length; ls.set("seen",see
 async function pushChat(){ ls.set("chat",chat); if(!(DB&&MYID)) return;
   try{ const ref=DB.doc("chats/"+MYID); const s=await withTO(ref.get(),10000); const cur=s.exists?s.data():{};
     const ids=new Set(chat.msgs.map(m=>m.id)); const merged=[...chat.msgs,...((cur.msgs||[]).filter(m=>!ids.has(m.id)))].sort((a,b)=>a.at-b.at).slice(-200);
-    chat.msgs=merged; await withTO(ref.set({msgs:merged,name:chat.name||cur.name||"",tel:chat.tel||cur.tel||"",aiOff:!!cur.aiOff,at:Date.now(),seenDev:cur.seenDev||0}),10000); ls.set("chat",chat) }catch(e){} }
+    chat.msgs=merged; await withTO(ref.set({...cur,msgs:merged,name:(PROF&&PROF.name)||chat.name||cur.name||"",tel:(PROF&&PROF.tel)||chat.tel||cur.tel||"",prof:PROF||null,aiOff:!!cur.aiOff,at:Date.now(),seenDev:cur.seenDev||0}),10000); ls.set("chat",chat) }catch(e){} }
 let aiOffHere=false;
-async function send(text,img){ text=String(text||"").trim(); if(!text||busy) return; if(!img) $("#cmsg").value="";
+async function send(text,img){ text=String(text||"").trim(); if(!text||busy) return;
+  if(!PROF){ signIn(()=>send(text,img),"แนะนำตัวก่อนคุยนะครับ ทีมงานจะได้รู้ว่าคุยกับใคร และติดต่อกลับได้ถูกคน"); return } if(!img) $("#cmsg").value="";
   const tel=text.match(/0\d[\d\s-]{7,11}\d/); if(tel&&!chat.tel) chat.tel=tel[0].replace(/\D/g,"");
   const mm={id:uid(),r:"u",t:text,at:Date.now()}; if(img) mm.img=img; chat.msgs.push(mm); renderMsgs(); pushChat();
   if(!S.ai.on||aiOffHere) return;
@@ -855,7 +873,9 @@ $("#cPic").onclick=async()=>{ if(busy) return; if(chat.msgs.filter(m=>m.img).len
   const f=await pickFile("image/*"); if(!f) return; try{ const d=await shrink(f,640,.6); const t=$("#cmsg").value.trim(); $("#cmsg").value=""; send(t||"ส่งรูปหน้างาน",d) }catch(e){ toast("เปิดรูปนี้ไม่ได้") } };
 let seenCount=ls.get("seen")||0;
 function listenMine(){ const ref=DB.doc("chats/"+MYID);
-  const apply=s=>{ if(!s||!s.exists) return; const d=s.data()||{}; aiOffHere=!!d.aiOff; const ids=new Set(chat.msgs.map(m=>m.id)); const add=(d.msgs||[]).filter(m=>!ids.has(m.id)); if(!add.length) return;
+  const apply=s=>{ if(!s||!s.exists) return; const d=s.data()||{}; aiOffHere=!!d.aiOff;
+    if(!PROF&&d.prof&&d.prof.name&&!ls.get("signedOut")){ PROF=cleanProf(d.prof); ls.set("prof",PROF); renderAcct() }
+    const pj=d.proj&&d.proj.on?d.proj:null; if(JSON.stringify(pj)!==JSON.stringify(MYPROJ)){ MYPROJ=pj; ls.set("proj",pj); renderAcct() } const ids=new Set(chat.msgs.map(m=>m.id)); const add=(d.msgs||[]).filter(m=>!ids.has(m.id)); if(!add.length) return;
     chat.msgs=[...chat.msgs,...add].sort((a,b)=>a.at-b.at); ls.set("chat",chat);
     if(page==="chat") openChat(); else if(add.some(m=>m.r==="d")){ $("#navDot").hidden=false; $("#navDot").textContent=add.length; toast("ทีมงานตอบแชทแล้ว") } };
   try{ if(ref.onSnapshot) ref.onSnapshot(apply,()=>{}); else setInterval(()=>ref.get().then(apply).catch(()=>{}),15000) }catch(e){} }
@@ -864,8 +884,9 @@ function listenMine(){ const ref=DB.doc("chats/"+MYID);
 $("#qform").onsubmit=e=>{ e.preventDefault(); const n=$("#qName").value.trim(),t=$("#qTel").value.trim();
   if(!n||!/\d{9,}/.test(t.replace(/\D/g,""))){ $("#qErr").textContent="ใส่ชื่อและเบอร์โทรให้ครบ"; return } $("#qErr").textContent="";
   chat.name=n; chat.tel=t.replace(/\D/g,"");
+  if(!PROF){ PROF=cleanProf({name:n,tel:t,prov:$("#qLoc").value,av:"e:👷",since:Date.now()}); ls.set("prof",PROF); ls.set("signedOut",false); renderAcct() }
   const msg=`📋 ขอใบเสนอราคา\nชื่อ: ${n}\nโทร: ${t}\nงาน: ${$("#qJob").value}\nงบ: ${$("#qBud").value||"-"}\nที่ตั้ง: ${$("#qLoc").value||"-"}\nรายละเอียด: ${$("#qMore").value||"-"}`;
-  e.target.reset(); askChat(msg);
+  e.target.reset(); fillQuote(); askChat(msg);
   if(!(DB&&MYID)){ const lh=lineHref(); openM(2,head("ส่งให้ทีมงาน")+`<p class="mute">ส่งรายละเอียดนี้ทางไลน์ หรือโทรหาเราได้เลย</p><pre class="card" style="white-space:pre-wrap;font:inherit;margin-top:10px">${esc(msg)}</pre><div class="row2" style="margin-top:10px"><button class="btn soft" id="qCopy">คัดลอก</button>${lh?`<a class="btn" href="${esc(lh)}" target="_blank" rel="noopener">${ic("line")}เปิด LINE</a>`:`<a class="btn" href="${esc(telHref())}">โทร</a>`}</div>`); $("#qCopy").onclick=()=>copy(msg,"คัดลอกแล้ว วางในไลน์ได้เลย") } };
 
 /* ---------- developer inbox ---------- */
@@ -878,19 +899,37 @@ function openInbox(){ if(!devOn) return;
   if(DB&&!CAN_EDIT){ openM(1,head("กล่องแชทลูกค้า")+`<p class="mute">บัญชีนี้ไม่ใช่เจ้าของเว็บ จึงอ่านแชทลูกค้าไม่ได้ เปิดจากบัญชีเจ้าของเพื่อดูแชททั้งหมด</p>`); return }
   if(!DB){ openM(1,head("กล่องแชทลูกค้า")+`<p class="mute">${ART?"บัญชีนี้ยังเข้าฐานข้อมูลไม่ได้":"กล่องแชทใช้ได้เมื่อเปิดเว็บนี้บน Claude (เว็บที่ขึ้นโฮสต์เอง แชทจะเก็บในเครื่องลูกค้า และ AI ตอบจากคำสำคัญ)"}</p>`); return }
   const nUn=INBOX.filter(c=>unreadOf(c)).length, nQ=INBOX.filter(c=>(c.msgs||[]).some(m=>m.r==="u"&&/^📋/.test(m.t))).length;
-  openM(1,head("กล่องแชทลูกค้า")+`<div class="stat3"><div><b>${INBOX.length}</b><span>แชททั้งหมด</span></div><div><b>${nUn}</b><span>ยังไม่อ่าน</span></div><div><b>${nQ}</b><span>ขอใบเสนอราคา</span></div></div><div class="list inbox" id="ibx">${INBOX.map(c=>{ const last=(c.msgs||[]).slice(-1)[0]||{}, un=unreadOf(c);
-    return `<button class="li" data-thr="${esc(c.id)}"><span class="jic">${ic("user")}</span><span class="mid"><b>${esc(c.name||"ลูกค้า")} ${c.tel?`· ${esc(c.tel)}`:""} ${c.aiOff?'<span class="xs mute">(ทีมงานตอบเอง)</span>':""}</b><p>${esc(last.t||"")}</p><p class="xs">${c.at?new Date(c.at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}):""}</p></span>${un?`<span class="unread">${un}</span>`:""}</button>` }).join("")||`<div class="empty" style="border:0">ยังไม่มีแชทจากลูกค้า</div>`}</div>`) }
+  const keepQ=$("#ibQ")?$("#ibQ").value:ibQ, hadFocus=document.activeElement&&document.activeElement.id==="ibQ";
+  openM(1,head("กล่องแชทลูกค้า")+`<div class="stat3"><div><b>${INBOX.length}</b><span>ลูกค้าทั้งหมด</span></div><div><b>${nUn}</b><span>ยังไม่อ่าน</span></div><div><b>${nQ}</b><span>ขอใบเสนอราคา</span></div></div>
+   <input class="in" id="ibQ" type="search" placeholder="ค้นหา ชื่อ เบอร์ จังหวัด" value="${esc(keepQ)}" style="margin-bottom:8px">
+   <div class="chips" id="ibT">${["",...TAGS].map(t=>{ const n=t?INBOX.filter(c=>tagOf(c)===t).length:INBOX.length; return `<button class="chip ${t===ibTag?"on":""}" data-ibt="${esc(t)}">${esc(t||"ทั้งหมด")} ${n}</button>` }).join("")}</div>
+   <div class="list inbox" id="ibx"></div><button class="btn soft w" id="ibCsv" style="margin-top:10px">${ic("doc")}คัดลอกรายชื่อลูกค้า (วางใน Excel/Sheets ได้)</button>`);
+  const draw=()=>{ ibQ=$("#ibQ").value.trim().toLowerCase(); const list=INBOX.filter(c=>(!ibTag||tagOf(c)===ibTag)&&(!ibQ||[c.name,c.tel,c.prof&&c.prof.prov,c.prof&&c.prof.line].join(" ").toLowerCase().includes(ibQ)));
+    $("#ibx").innerHTML=list.map(c=>{ const last=(c.msgs||[]).slice(-1)[0]||{}, un=unreadOf(c), p=c.prof||{};
+    return `<button class="li" data-thr="${esc(c.id)}">${avHTML(p.av,c.name,42)}<span class="mid"><b>${esc(c.name||"ลูกค้า")} <span class="tag ${tagOf(c)===TAGS[0]?"t0":""}">${esc(tagOf(c))}</span></b><p>${esc([c.tel,p.prov].filter(Boolean).join(" · "))}${c.aiOff?" · ทีมงานตอบเอง":""}</p><p>${esc(last.t||(c.prof?"สมาชิกใหม่ ยังไม่ได้ทักแชท":""))}</p><p class="xs">${c.at?new Date(c.at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}):""}</p></span>${un?`<span class="unread">${un}</span>`:""}</button>` }).join("")||`<div class="empty" style="border:0">${INBOX.length?"ไม่พบลูกค้าที่ค้นหา":"ยังไม่มีลูกค้า"}</div>` };
+  draw(); $("#ibQ").oninput=draw; if(hadFocus){ const q=$("#ibQ"); q.focus(); q.setSelectionRange(q.value.length,q.value.length) }
+  $("#ibT").onclick=e=>{ const b=e.target.closest("[data-ibt]"); if(!b) return; ibTag=b.dataset.ibt; $$("#ibT .chip").forEach(x=>x.classList.toggle("on",x===b)); draw() };
+  $("#ibCsv").onclick=()=>{ const q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`; const rows=[["ชื่อ","เบอร์โทร","LINE","จังหวัด","สถานะ","ขั้นงาน","ข้อความ","ติดต่อล่าสุด"],...INBOX.map(c=>{ const p=c.prof||{}; return [c.name,c.tel,p.line,p.prov,tagOf(c),c.proj&&c.proj.on?stagesAll()[c.proj.stage]||"":"",(c.msgs||[]).filter(m=>m.r==="u").length,c.at?new Date(c.at).toLocaleString("th-TH"):""] })];
+    copy(rows.map(r=>r.map(q).join("\t")).join("\n"),"คัดลอกรายชื่อ "+INBOX.length+" คนแล้ว วางใน Excel หรือ Google Sheets ได้เลย") } }
 let cur=null;
 const thrHTML=c=>(c.msgs||[]).map((m,i)=>`<div class="m ${m.r}">${esc(m.t)}${m.img&&/^data:image\//.test(m.img)?`<img src="${esc(m.img)}" alt="รูปหน้างาน">`:""}${m.r==="u"?`<small><button class="link" style="padding:0;font-size:12px" data-teach="${i}">สอน AI จากคำถามนี้</button></small>`:m.r==="d"?"<small>ทีมงาน</small>":"<small>AI</small>"}</div>`).join("");
 async function openThread(id,quiet){ const c=INBOX.find(x=>x.id===id); if(!c) return; cur=id;
   if(quiet&&$("#thr")){ const t=$("#thr"); t.innerHTML=thrHTML(c); t.scrollTop=t.scrollHeight; $("#thAi").checked=!!c.aiOff; return }
-  openM(2,head(c.name||"ลูกค้า",c.tel?`<a class="iconb" href="tel:${esc(c.tel)}" aria-label="โทร">${ic("phone")}</a>`:"")+`<label class="swt" style="margin-bottom:8px"><input type="checkbox" id="thAi" ${c.aiOff?"checked":""}>หยุด AI ในแชทนี้ (ทีมงานตอบเอง)</label>
+  const p=c.prof||{}, pj=c.proj||{}, stg=stagesAll(), lineId=String(p.line||"").replace(/^@/,"");
+  openM(2,head(c.name||"ลูกค้า",c.tel?`<a class="iconb" href="tel:${esc(c.tel)}" aria-label="โทร">${ic("phone")}</a>`:"")+`<div class="pcard">${avHTML(p.av,c.name,52)}<div class="mid"><b>${esc(c.name||"ลูกค้า")}</b><p>${esc([c.tel&&"โทร "+c.tel,p.prov,p.line&&"LINE "+p.line].filter(Boolean).join(" · ")||"ยังไม่ได้กรอกโปรไฟล์")}</p>${p.since?`<p class="xs">สมาชิกตั้งแต่ ${esc(new Date(p.since).toLocaleDateString("th-TH",{dateStyle:"medium"}))}</p>`:""}</div>${lineId?`<a class="iconb" href="https://line.me/ti/p/~${esc(encodeURIComponent(lineId))}" target="_blank" rel="noopener" aria-label="เปิด LINE">${ic("line")}</a>`:""}</div>
+   <div class="row2" style="margin-bottom:8px"><div><label class="xs mute" for="thTag">สถานะลูกค้า</label><select class="in" id="thTag">${TAGS.map(t=>`<option ${t===tagOf(c)?"selected":""}>${esc(t)}</option>`).join("")}</select></div><div><label class="xs mute" for="thSt">ความคืบหน้าบ้าน (ลูกค้าเห็น)</label><select class="in" id="thSt"><option value="-1">ยังไม่เริ่ม / ไม่แสดง</option>${stg.map((t,i)=>`<option value="${i}" ${pj.on&&pj.stage===i?"selected":""}>${i+1}. ${esc(t)}</option>`).join("")}</select></div></div>
+   <div id="thPj" ${pj.on?"":"hidden"} style="margin-bottom:8px"><textarea class="in" id="thNote" maxlength="400" placeholder="ข้อความอัปเดตถึงลูกค้า เช่น เทฟุตติ้งเสร็จแล้ว สัปดาห์หน้าตั้งเสา" style="min-height:70px">${esc(pj.note||"")}</textarea><button class="btn sm w" id="thPjGo" style="margin-top:6px">${ic("send")}บันทึกความคืบหน้าและแจ้งลูกค้า</button></div>
+   <label class="swt" style="margin-bottom:8px"><input type="checkbox" id="thAi" ${c.aiOff?"checked":""}>หยุด AI ในแชทนี้ (ทีมงานตอบเอง)</label>
    <div class="msgs" id="thr" style="max-height:52dvh;background:var(--card2);border-radius:16px;padding:10px">${thrHTML(c)}</div>
    <form class="cin" id="thF"><input class="in" id="thM" placeholder="ตอบลูกค้าในนามทีมงาน…"><button class="btn" aria-label="ส่ง">${ic("send")}</button></form>`);
   const t=$("#thr"); t.scrollTop=t.scrollHeight;
   const write=async mut=>{ try{ const ref=DB.doc("chats/"+id), s=await withTO(ref.get(),10000), d=s.exists?s.data():{}; mut(d); await withTO(ref.set(d),10000) }catch(e){ toast("บันทึกไม่สำเร็จ") } };
   if(!quiet&&unreadOf(c)) write(d=>{d.seenDev=Date.now()});
   $("#thAi").onchange=e=>write(d=>{d.aiOff=e.target.checked});
+  $("#thTag").onchange=e=>{ const v=e.target.value; write(d=>{d.tag=v}); toast("เปลี่ยนสถานะเป็น "+v) };
+  $("#thSt").onchange=e=>{ const v=+e.target.value; $("#thPj").hidden=v<0; if(v<0) write(d=>{ d.proj={...(d.proj||{}),on:false} }); else { const t=$("#thTag"); if(["ใหม่","คุยแล้ว","นัดดูงาน"].includes(t.value)){ t.value=v>=stg.length-1?"ส่งมอบแล้ว":"กำลังสร้าง"; write(d=>{d.tag=t.value}) } } };
+  $("#thPjGo").onclick=()=>{ const v=+$("#thSt").value; if(v<0) return; const note=$("#thNote").value.trim(), now=Date.now();
+    write(d=>{ d.proj={on:true,stage:v,note,at:now}; d.msgs=[...(d.msgs||[]),{id:uid(),r:"d",t:`🏗️ อัปเดตบ้านของคุณ: ${stg[v]}${note?"\n"+note:""}`,at:now}]; d.at=now; d.seenDev=now; if(v>=stg.length-1) d.tag="ส่งมอบแล้ว" }); toast("บันทึกแล้ว ลูกค้าเห็นในหน้า 'บ้านของฉัน'") };
   $("#thF").onsubmit=ev=>{ ev.preventDefault(); const v=$("#thM").value.trim(); if(!v) return; $("#thM").value=""; write(d=>{ d.msgs=[...(d.msgs||[]),{id:uid(),r:"d",t:v,at:Date.now()}]; d.at=Date.now(); d.seenDev=Date.now() }) };
   $("#thr").onclick=e=>{ const b=e.target.closest("[data-teach]"); if(!b) return; const cc=INBOX.find(x=>x.id===id)||c, i=+b.dataset.teach, m=cc.msgs[i]; if(!m) return; const next=(cc.msgs||[]).slice(i+1).find(x=>x.r!=="u");
     form(3,"สอน AI เรื่องนี้",F.kb.f,{q:m.t.slice(0,120),k:"",a:next?next.t:""},v=>{ S.ai.kb.push(v); saveSite("AI จำเรื่องนี้แล้ว") }) } }
@@ -940,7 +979,7 @@ function nextTip(){ const N=S.tips.length; let d=ls.get("deck");
 function palTap(){ const tp=nextTip(); pal.classList.remove("hop","cheer"); void pal.offsetWidth; pal.classList.add(tp.done?"cheer":"hop"); tone(tp.done?SND.yay:SND.tap);
   palSay(`<b>${esc(S.pal.name)} · ความรู้ช่าง</b>${esc(tp.t)}${tp.done?`<p style="margin-top:6px;font-weight:600;color:var(--accink)">เย้! ฟังครบทั้ง ${tp.N} เรื่องแล้ว${tp.round>1?" รอบที่ "+tp.round:""} เก่งมาก แตะต่อเพื่อเริ่มรอบใหม่</p>`:""}
    <div class="pg"><i style="width:${Math.round(tp.n/tp.N*100)}%"></i></div><div class="sa"><span>เรื่องที่ ${tp.n}/${tp.N}${tp.round>1?" · รอบ "+tp.round:""} · แตะน้องอีกทีฟังเรื่องใหม่</span><button type="button" data-asktip="1">ถามต่อ</button></div>`);
-  say.dataset.tip=tp.t }
+  say.dataset.tip=tp.t; const lv=levelOf(learnedN()); if(lv.i>(ls.get("lvl")||0)){ ls.set("lvl",lv.i); setTimeout(()=>{ tone(SND.yay); toast(`🎉 เลื่อนระดับเป็น "${lv.n}" แล้ว!`) },400) } renderAcct() }
 say.addEventListener("click",e=>{ if(e.target.closest("[data-asktip]")){ palHide(); askChat("อยากรู้เพิ่มเติมเรื่องนี้ครับ: "+say.dataset.tip) } else palHide() });
 let drag=null;
 pal.addEventListener("pointerdown",e=>{ if(e.button>0) return; drag={sx:e.clientX,sy:e.clientY,ox:palX,oy:palY,moved:false,id:e.pointerId}; try{pal.setPointerCapture(e.pointerId)}catch(_){} });
@@ -959,6 +998,73 @@ addEventListener("resize",()=>palPlace());
 $("#optPal").onchange=e=>{ ls.set("palOn",e.target.checked); if(e.target.checked&&!S.pal.on) toast("เจ้าของร้านปิดตัวละครไว้"); palApply() };
 $("#optSnd").onchange=e=>{ ls.set("snd",e.target.checked); if(e.target.checked) tone(SND.hi) };
 $("#palHome").onclick=()=>{ ls.set("palpos",null); ls.set("palOn",true); palApply(); toast("น้องกลับมาที่เดิมแล้ว") };
+
+/* ---------- customer account / profile ---------- */
+const TAGS=["ใหม่","คุยแล้ว","นัดดูงาน","ทำสัญญา","กำลังสร้าง","ส่งมอบแล้ว","ไม่สนใจ"];
+let ibTag="",ibQ="",MYPROJ=ls.get("proj")||null;
+const tagOf=c=>TAGS.includes(c.tag)?c.tag:TAGS[0];
+const stagesAll=()=>[...S.pay.map(p=>p.t),"ส่งมอบงาน · เริ่มรับประกัน"];
+const LEVELS=[[0,"มือใหม่หัดสร้างบ้าน"],[5,"ลูกมือช่าง"],[15,"ช่างฝึกหัด"],[30,"ช่างฝีมือ"],[45,"หัวหน้าช่าง"],[Infinity,"ปรมาจารย์งานบ้าน"]];
+function learnedN(){ const d=ls.get("deck"); if(!d) return 0; return Math.min(S.tips.length,d.round>1?d.n:d.i) }
+function levelOf(n){ const N=S.tips.length; let i=0; for(let k=0;k<LEVELS.length-1;k++) if(n>=Math.min(LEVELS[k][0],N)) i=k; if(N&&n>=N) i=LEVELS.length-1;
+  const next=i<LEVELS.length-1?Math.min(LEVELS[i+1][0],N):N; return {i,n:LEVELS[i][1],next,nextN:i<LEVELS.length-1?LEVELS[i+1][1]:""} }
+function cleanProf(p){ p=p||{}; const t=(v,n)=>String(v||"").trim().slice(0,n); let av=String(p.av||"");
+  if(!(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(av)&&av.length<60000)&&!(av.startsWith("e:")&&AVS.includes(av.slice(2)))) av="e:👷";
+  return {name:t(p.name,40),tel:t(p.tel,20).replace(/[^\d+]/g,""),line:t(p.line,40),prov:t(p.prov,40),av,since:+p.since||Date.now()} }
+function avHTML(av,name,px){ av=String(av||""); const st=`style="width:${px}px;height:${px}px;font-size:${Math.round(px*.55)}px"`;
+  if(/^data:image\//.test(av)) return `<span class="av" ${st}><img src="${esc(av)}" alt=""></span>`;
+  if(av.startsWith("e:")&&AVS.includes(av.slice(2))) return `<span class="av" ${st}>${esc(av.slice(2))}</span>`;
+  return `<span class="av" ${st}><span style="font-size:${Math.round(px*.4)}px">${esc(String(name||"?").trim().slice(0,1)||"?")}</span></span>` }
+function fillQuote(){ if(!PROF) return; const f=(id,v)=>{ const el=$(id); if(el&&!el.value&&v) el.value=v }; f("#qName",PROF.name); f("#qTel",PROF.tel); f("#qLoc",PROF.prov) }
+function renderAcct(){ const box=$("#acct"); if(!box) return; const me=$("#topMe");
+  me.innerHTML=PROF?(/^data:image\//.test(PROF.av)?`<img src="${esc(PROF.av)}" alt="">`:esc(PROF.av.startsWith("e:")?PROF.av.slice(2):"👷")):ic("user");
+  me.setAttribute("aria-label",PROF?"บัญชีของ "+PROF.name:"เข้าสู่ระบบ");
+  if(!PROF){ box.innerHTML=`<div class="card acct"><div class="hd">${avHTML("","?",64)}<div class="mid"><h3>ยังไม่ได้เข้าสู่ระบบ</h3><p class="sm mute">ใช้แค่ชื่อกับเบอร์โทร ไม่ต้องตั้งรหัสผ่าน</p></div></div>
+     <div class="ben"><div>${ic("chat")}<span>ทีมงานรู้ว่าคุยกับใคร ตอบตรงจุด ติดต่อกลับได้ถูกคน</span></div><div>${ic("home")}<span>ติดตามความคืบหน้าบ้านของคุณได้ทุกงวด</span></div><div>${ic("star")}<span>สะสมความรู้ช่างจากน้องช่างน้อย เลื่อนระดับได้</span></div></div>
+     <button class="btn w" data-signin="1">${ic("user")}เข้าสู่ระบบ / สมัครสมาชิก</button></div>`; return }
+  const N=S.tips.length, ln=learnedN(), lv=levelOf(ln), nFav=(ls.get("fav")||[]).length, ch=ls.get("chat"), nMsg=ch&&ch.msgs?ch.msgs.filter(m=>m.r==="u").length:0;
+  const stg=stagesAll(), pj=MYPROJ&&MYPROJ.on?MYPROJ:null, cs=pj?Math.max(0,Math.min(stg.length-1,+pj.stage||0)):-1;
+  box.innerHTML=`<div class="card acct"><div class="hd">${avHTML(PROF.av,PROF.name,64)}<div class="mid"><p class="xs mute">สวัสดีครับ</p><h3>คุณ${esc(PROF.name)}</h3><p class="sm mute">${esc([PROF.tel,PROF.prov].filter(Boolean).join(" · "))}</p></div><button class="iconb" data-signin="1" aria-label="แก้โปรไฟล์">${ic("edit")}</button></div>
+   <div class="lvl"><b>ระดับ: ${esc(lv.n)}</b><span class="xs">ความรู้ช่างที่ฟังแล้ว ${ln}/${N} เรื่อง${lv.nextN?` · อีก ${Math.max(0,lv.next-ln)} เรื่องเป็น "${esc(lv.nextN)}"`:" · ฟังครบทุกเรื่องแล้ว เก่งมาก!"}</span><div class="bar"><i style="width:${N?Math.round(ln/N*100):0}%"></i></div></div>
+   <div class="stat3" style="margin:12px 0 0"><div><b>${nFav}</b><span>แบบที่ชอบ</span></div><div><b>${ln}</b><span>ความรู้ช่าง</span></div><div><b>${nMsg}</b><span>ข้อความที่ส่ง</span></div></div>
+   ${pj?`<div style="margin-top:14px"><b>🏗️ บ้านของฉัน</b><p class="xs mute">อัปเดตล่าสุด ${esc(new Date(pj.at||Date.now()).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</p>${pj.note?`<p class="sm" style="margin-top:6px;white-space:pre-line">${esc(pj.note)}</p>`:""}<ol class="tl">${stg.map((t,i)=>`<li class="${i<cs?"d":i===cs?"c":"u"}"><span><b>${esc(t)}</b>${i===cs?" · กำลังดำเนินการ":i<cs?" · เสร็จแล้ว":""}</span></li>`).join("")}</ol></div>`:""}
+   <div class="row2" style="margin-top:14px"><button class="btn soft" id="acShare">${ic("share")}บอกต่อเพื่อน</button><button class="btn soft" data-go="works">${ic("heart")}แบบที่ชอบ</button></div>
+   <button class="link" id="acOut" style="margin-top:10px;width:100%">ออกจากระบบ</button></div>`;
+  $("#acShare").onclick=async()=>{ const u=linkUrl(S.brand.url)||location.href.split("#")[0], t=`${S.brand.name} · ${S.brand.tagline}`; try{ if(navigator.share){ await navigator.share({title:S.brand.name,text:t,url:u}); return } }catch(e){ if(e&&e.name==="AbortError") return } copy(t+"\n"+u,"คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย") };
+  $("#acOut").onclick=signOut;
+  fillQuote() }
+let avPick="e:👷";
+function signIn(after,why){ const p=PROF||{}; avPick=p.av||"e:👷"; const isNew=!PROF;
+  const tiles=()=>[...AVS.map(e=>`<button type="button" data-av="e:${esc(e)}" class="${avPick==="e:"+e?"on":""}" aria-label="เลือก ${esc(e)}">${esc(e)}</button>`),`<button type="button" data-av="up" class="${/^data:/.test(avPick)?"on":""}" aria-label="ใช้รูปของฉัน">${/^data:/.test(avPick)?`<img src="${esc(avPick)}" alt="">`:ic("cam")}</button>`].join("");
+  openM(3,head(isNew?"เข้าสู่ระบบ":"แก้โปรไฟล์")+(why?`<p class="sm mute">${esc(why)}</p>`:"")+`
+   <div class="fld"><label>รูปโปรไฟล์ (แตะเลือก หรือใช้รูปตัวเอง)</label><div class="avpick" id="avp">${tiles()}</div></div>
+   <div class="fld"><label for="pfN">ชื่อที่ให้ทีมงานเรียก *</label><input class="in" id="pfN" maxlength="40" autocomplete="name" value="${esc(p.name||"")}" placeholder="เช่น สมชาย"></div>
+   <div class="fld"><label for="pfT">เบอร์โทร *</label><input class="in" id="pfT" maxlength="20" inputmode="tel" autocomplete="tel" value="${esc(p.tel||"")}" placeholder="08x xxx xxxx"></div>
+   <div class="row2"><div class="fld"><label for="pfP">จังหวัด</label><input class="in" id="pfP" list="provs" maxlength="40" value="${esc(p.prov||"")}" placeholder="เลือก"></div><div class="fld"><label for="pfL">LINE ID</label><input class="in" id="pfL" maxlength="40" value="${esc(p.line||"")}" placeholder="ถ้ามี"></div></div>
+   <p class="err" id="pfE"></p><button class="btn w" id="pfGo">${isNew?"เข้าสู่ระบบ":"บันทึก"}</button>
+   <p class="xs mute" style="margin-top:10px">ข้อมูลนี้ใช้ให้ทีม ${esc(S.brand.name)} รู้จักและติดต่อกลับเท่านั้น แก้ไขหรือออกจากระบบได้ทุกเมื่อ</p>`);
+  $("#avp").onclick=async e=>{ const b=e.target.closest("[data-av]"); if(!b) return;
+    if(b.dataset.av==="up"){ const f=await pickFile("image/*"); if(!f) return; try{ avPick=await shrink(f,160,.72) }catch(_){ toast("เปิดรูปนี้ไม่ได้"); return } } else avPick=b.dataset.av;
+    $("#avp").innerHTML=tiles(); tone(SND.tap) };
+  const go2=()=>{ const n=$("#pfN").value.trim(), t=$("#pfT").value.replace(/[^\d+]/g,"");
+    if(!n){ $("#pfE").textContent="ใส่ชื่อก่อนนะครับ"; $("#pfN").focus(); return }
+    if(!/^(\+66|0)\d{8,9}$/.test(t)){ $("#pfE").textContent="ใส่เบอร์โทรให้ถูกต้อง เช่น 0812345678"; $("#pfT").focus(); return }
+    PROF=cleanProf({name:n,tel:t,prov:$("#pfP").value,line:$("#pfL").value,av:avPick,since:p.since}); ls.set("prof",PROF); ls.set("signedOut",false);
+    chat.name=PROF.name; chat.tel=PROF.tel; closeM(3); renderAcct(); pushChat(); tone(SND.yay);
+    toast(isNew?`ยินดีต้อนรับ คุณ${PROF.name} 🎉`:"บันทึกโปรไฟล์แล้ว");
+    if(isNew&&palShown()&&page!=="chat") setTimeout(()=>palSay(`ยินดีที่ได้รู้จักครับ คุณ${PROF.name}! แตะผมฟังความรู้ช่าง สะสมจนเลื่อนระดับได้นะ`,true),500);
+    if(after) after() };
+  $("#pfGo").onclick=go2; $$("#s3 input").forEach(i=>i.onkeydown=e=>{ if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); go2() } });
+  setTimeout(()=>$(p.name?"#pfT":"#pfN").focus({preventScroll:true}),80) }
+function signOut(){ openM(3,head("ออกจากระบบ")+`<p class="sm">คุณ${esc(PROF?PROF.name:"")} ต้องการออกจากระบบในเครื่องนี้</p>
+   <label class="swt" style="margin-top:12px"><input type="checkbox" id="soWipe">ลบประวัติแชทของฉันด้วย</label>
+   <div class="row2" style="margin-top:14px"><button class="btn soft" data-close>ยกเลิก</button><button class="btn" id="soGo">ออกจากระบบ</button></div>`);
+  $("#soGo").onclick=async()=>{ const wipe=$("#soWipe").checked; PROF=null; MYPROJ=null; ls.set("prof",null); ls.set("proj",null); ls.set("signedOut",true);
+    if(wipe){ chat={id:uid(),msgs:[],name:"",tel:""}; seenCount=0; ls.set("seen",0) } else { chat.name=""; chat.tel="" } ls.set("chat",chat);
+    if(DB&&MYID){ try{ const ref=DB.doc("chats/"+MYID), s=await withTO(ref.get(),10000), d=s.exists?s.data():{}; await withTO(ref.set(wipe?{msgs:[],prof:null,name:"",tel:"",at:Date.now(),seenDev:Date.now()}:{...d,prof:null,name:"",tel:""}),10000) }catch(e){} }
+    closeM(3); renderAcct(); if(page==="chat") openChat(); toast(wipe?"ออกจากระบบและลบแชทแล้ว":"ออกจากระบบแล้ว") } }
+$("#topMe").onclick=()=>{ if(PROF){ go("me"); setTimeout(()=>$("#acct").scrollIntoView({behavior:"smooth",block:"start"}),60) } else signIn() };
+document.addEventListener("click",e=>{ if(e.target.closest("[data-signin]")) signIn() });
 
 /* ---------- start ---------- */
 applyTheme(); render(); updateNote();
