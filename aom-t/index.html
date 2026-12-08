@@ -487,6 +487,11 @@ canvas.chart{display:block;width:100%}
 .lpbars .bar{flex:1;height:6px;margin:0}.lpbars .bar.low i{background:var(--bad)}
 .lpbars b{min-width:22px;text-align:right}
 .lpsc{font-size:13px;margin-top:2px}.lpsc b{font-size:20px;color:var(--accink)}
+.lpx{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:8px}.lpxd{margin-top:6px}.lpxd summary{font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
+.lpxnav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.lpxnav .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:18px;line-height:1.15;min-width:0}.lpxnav .btn span{font-size:11px;font-weight:700;white-space:nowrap}
+.lpavw{display:inline-flex;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.lpavw.hold{animation:lphold .48s linear forwards}
+@keyframes lphold{from{box-shadow:0 0 0 0 var(--acc)}to{box-shadow:0 0 0 6px var(--acc)}}
+.lpkn{background:var(--accbg);border-radius:14px;padding:10px 12px;margin:6px 0}.lpku{margin-top:6px;padding:6px 10px;border-radius:12px;background:var(--line)}
 .lpnotes{background:var(--accbg);border-radius:16px;padding:10px 14px;margin-bottom:6px}
 .lpnotes p{font-size:13.5px;padding:3px 0}
 .dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -1066,7 +1071,7 @@ const GUIDE=[
   steps:["หน้า \"เรียนรู้\" เลื่อนลงไปที่ตารางอันดับ","มี 2 แบบ: \"ตอบคำถาม\" กับ \"เส้นทางชีวิต\" กดสลับได้","กด \"ชวนเพื่อน\" เพื่อส่งลิงก์ให้เพื่อนมาแข่งกัน","ไม่อยากให้ใครเห็นชื่อ ปิดได้ที่หน้า \"ฉัน\" > \"แสดงชื่อในตารางอันดับ\""],
   tip:"ตารางเก็บแค่ชื่อ อีโมจิ และคะแนน ไม่มีข้อมูลเงินเลย",go:{l:"ดูตารางอันดับ",f:()=>go("learn")}},
  {id:"lrank",nu:1,e:"⚔️",t:"เส้นทางชีวิตโหมดแรงค์",who:"wawa",intro:"โหมดโหดของจริง เหตุการณ์ไม่ซ้ำเลยสักครั้ง ทุกการตัดสินใจมีผลแบบชีวิตจริง",
-   steps:["เริ่มอายุ 20 ไม่มีเงินสักบาท ทักษะ 15 เหตุการณ์สร้างใหม่ทุกครั้ง ไม่ซ้ำกับชีวิตก่อน ๆ","สุขภาพ ความสุข หรือครอบครัว/เพื่อน ตัวไหนเหลือ 0 คือจบชีวิต และจบแบบไหนขึ้นกับว่าเราใช้ชีวิตอย่างไร","ปุ่ม \"🏦 จัดการเงิน · ดูแลตัวเอง\" ถอนเงินออม ขายเงินลงทุน โปะหนี้ หรือขอเลื่อนจ่ายได้ตลอด และใช้เงินพักผ่อน พาครอบครัวไปกินข้าว หรือออกกำลังกายได้อย่างละครั้งระหว่างเหตุการณ์","หนี้มีดอกเบี้ยจริง จ่ายไม่ถึงครึ่งงวดนับว่าค้าง ค้าง 3 งวดติดเครดิตบูโร หนี้ก้อนใหญ่หรือเกิน 500,000 บาทจะโดนหมายศาล","ที่ศาลเลือกได้: ไกล่เกลี่ย ขายทรัพย์สินโปะ ขอครอบครัวช่วย หรือไม่ไป ซึ่งจะโดนยึดเงินออม เงินลงทุน และอายัดเงินเดือน","หนี้เกิน 1 ล้านหลังคำพิพากษา 1 ปี อาจถูกฟ้องล้มละลาย 3 ปี ติดเครดิตบูโรแล้วกู้ในระบบไม่ได้ ต้องพึ่งเงินกู้ดอกโหด"],
+   steps:["เริ่มอายุ 20 ไม่มีเงินสักบาท ทักษะ 15 เหตุการณ์สร้างใหม่ทุกครั้ง ไม่ซ้ำกับชีวิตก่อน ๆ 1 เหตุการณ์ = 1 เดือน","มี 4 หลอด: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ตัวไหนเหลือ 0 คือจบชีวิต และจบแบบไหนขึ้นกับว่าเราใช้ชีวิตอย่างไร กด \"ทำไมหลอดเปลี่ยนเดือนนี้\" ดูเหตุผลได้ทุกเดือน","ปุ่มแถวล่าง: 🏪 เปิดธุรกิจ จ้างคน จ้างผู้จัดการ ตรวจบัญชี · 🏢 ซื้อที่ดิน คอนโด ปล่อยเช่า · 👥 ดูแลคนรอบตัว (เขาจำสิ่งที่เราทำ) · 🎯 ภารกิจ · 📒 บัญชีชีวิตบอกที่มาของทุกบาท","แตะตัวละครเบา ๆ ได้ความรู้ใหม่ไม่ซ้ำ ยิ่งแตะยิ่งยากขึ้น กดค้างเพื่อคุยถามเรื่องชีวิตนี้ (คุยแล้วไม่เปลี่ยนอะไรในเกม)","ปุ่ม \"🏦 จัดการเงิน · ดูแลตัวเอง\" ถอนเงินออม ขายเงินลงทุน โปะหนี้ หรือขอเลื่อนจ่ายได้ตลอด และใช้เงินพักผ่อน พาครอบครัวไปกินข้าว หรือออกกำลังกายได้อย่างละครั้งระหว่างเหตุการณ์","หนี้มีดอกเบี้ยจริง จ่ายไม่ถึงครึ่งงวดนับว่าค้าง ค้าง 2 งวดได้หนังสือทวงถาม ยังเจรจาปรับโครงสร้างหนี้ได้ ค้าง 3 งวดติดเครดิตบูโร และเสี่ยงโดนฟ้อง ยิ่งหนี้ก้อนใหญ่หรือเกิน 500,000 บาท ยิ่งโอกาสโดนหมายศาลสูง","ที่ศาลเลือกได้: ไกล่เกลี่ย ขายทรัพย์สินโปะ ขอครอบครัวช่วย หรือไม่ไป ซึ่งจะโดนยึดเงินออม เงินลงทุน และอายัดเงินเดือน","หนี้เกิน 1 ล้านหลังคำพิพากษา 1 ปี อาจถูกฟ้องล้มละลาย 3 ปี ติดเครดิตบูโรแล้วกู้ในระบบไม่ได้ ต้องพึ่งเงินกู้ดอกโหด"],
    tip:"ใช้จ่ายน้อยกว่ารายได้ มีเงินสำรอง ไม่กู้เกินตัว และดูแลใจกับคนที่รักด้วย จึงจะรอดไปถึงแก่",go:{l:"เล่นโหมดแรงค์",f:()=>{ closeSheet(); go("learn"); }}},
  {id:"me",pics:[[0,"me","ชื่อด้านบนในหน้า ฉัน"]],e:"😊",t:"โปรไฟล์ของฉัน",who:"aom",intro:"แต่งโปรไฟล์ให้เป็นตัวเรา ใส่รูป อีโมจิ หรือคติประจำใจ",
   steps:["หน้า \"ฉัน\" แตะชื่อด้านบน แล้วกด \"แก้ไขโปรไฟล์\"","กด \"📷 เลือกรูปจากคลังภาพ\" เพื่อใช้รูปของเรา หรือเลือกอีโมจิที่ชอบ","เลือกสีพื้นหลัง ใส่คติประจำใจ และปีเกิด","กดบันทึก รูปจะเปลี่ยนทั้งแอป"],
@@ -2807,7 +2812,7 @@ async function chAI(text){
   const sm=await getSample(); if(!sm) return null;
   const hist=CHAT.m.slice(-7,-1).map(x=>(x.who==="me"?"User: ":"Wawa: ")+String(x.t).slice(0,200)).join("\n");
   const prompt=`You are วาวา (Wawa), a cute, warm green mascot inside the Thai money app "Aom-T". The user may be a child or an adult. Help them with their own money.
-${chCtx()}
+${chCtx()}${CHAT.from==="life"&&S.life&&S.life.run?"\nThe user is asking about their character in the app's life-simulation game (not their real money). Game state now: "+lpState(S.life.run)+"\nAnswer about that game life from this state. Never record anything: action must be null.":""}
 Recent chat:
 ${hist||"(none)"}
 User now: ${JSON.stringify(String(text).slice(0,200))}
@@ -2830,7 +2835,7 @@ action can be one of:
     if(!o||typeof o!=="object") return null;
     const say=lpS(o.reply,400); if(!say) return null;
     const mood=["happy","cheer","think","wow","sad"].includes(o.mood)?o.mood:"happy";
-    return chFromAI(o.action,say,mood);
+    return chFromAI(CHAT.from==="life"?null:o.action,say,mood);
   }catch(e){ chCool=Date.now()+(e&&e.code==="rate_limited"?90000:e&&e.code==="not_granted"?36e5:15000); return null; }
 }
 /* AI actions are checked like typed numbers, and always asked before they change anything */
@@ -2883,6 +2888,7 @@ function chChipsFor(){
   if(CHAT.chips&&CHAT.chips.length) return CHAT.chips;
   if(CHAT.wait&&CHAT.wait.k==="goal") return ["1000","3000 ใน 3 เดือน","10000 ใน 1 ปี"];
   if(CHAT.from==="stk") return ["หุ้น PTT","หุ้น NVDA 5000","หุ้น CPALL","หุ้น VOO","หุ้นของฉัน"];
+  if(CHAT.from==="life") return ["สถานะชีวิตฉัน","ควรทำอะไรต่อ","ความเสี่ยงตอนนี้","หนี้ของฉัน","ธุรกิจและอสังหา","คนรอบตัว","▶️ กลับไปเล่นต่อ"];
   if(!(mIncome()>0)) return ["เงินเดือน 15000","ค่าขนมวันละ 100","ทำอะไรได้บ้าง"];
   return ["เดือนนี้เหลือเท่าไร","กินข้าว 60","ออมให้มากขึ้น","แนะนำหน่อย","สรุปเดือนนี้","ทำอะไรได้บ้าง"];
 }
@@ -2895,9 +2901,10 @@ function chPaint(typing){
 }
 async function chSend(text){
   text=chNorm(text); if(!text||CHAT.busy) return;
+  if(CHAT.from==="life"&&/กลับไปเล่นต่อ/.test(text)){ if(S.life&&S.life.run&&!S.life.run.over){ closeSheet(); lpTurn(); } else { closeSheet(); renderLearn(); } return; }
   CHAT.busy=true; CHAT.chips=null; chPush("me",text); CHAT.mood="think"; chPaint(true);
   const t0=Date.now(); let r=null;
-  try{ r=await chLocal(text); }catch(e){ r=null; }
+  try{ r=CHAT.from==="life"?lpChatLocal(text):null; if(!r) r=await chLocal(text); }catch(e){ r=null; }
   if(!r){ r=await chAI(text);
     if(!r){ const lo=text.toLowerCase();
       r=/แนะนำ|ทิป|เคล็ด|สอน|ควร|ยังไงดี|ช่วยคิด|ทำไง|ทำยังไง|ไหม|มั้ย|อะไร|เท่าไร|\?/.test(lo)?await chAdvice():{mood:"think",say:"ฉันยังไม่เข้าใจ ลองพิมพ์สั้น ๆ แบบนี้นะ\n\"กินข้าว 60\" · \"เงินเดือน 20000\" · \"อยากได้ของ 3000 ใน 3 เดือน\" · \"เดือนนี้เหลือเท่าไร\""}; } }
@@ -2915,6 +2922,7 @@ async function chatOpen(pre,from){
   if(!store) return;
   if(CHAT.who!==chWho()) chReset();
   CHAT.from=from||"";
+  if(from==="life"&&!CHAT.m.some(x=>/ชีวิตในเกม/.test(x.t))) chPush("bot","🌱 ถามเรื่องชีวิตในเกมได้เลย ฉันตอบจากสถานะจริงของตัวละครตอนนี้ เช่น \"ควรทำอะไรต่อ\" \"ความเสี่ยงตอนนี้\" การคุยไม่เปลี่ยนอะไรในเกม กด ▶️ เพื่อกลับไปเล่นต่อ");
   if(from==="stk"&&!CHAT.m.some(x=>x.stk!=null||/พี่ทุน/.test(x.t))) chPush("bot","🐃 พี่ทุนส่งมาถามเรื่องหุ้นใช่ไหม พิมพ์ชื่อหุ้นได้เลย เช่น \"หุ้น PTT\" \"หุ้น NVDA 5000\" ฉันจะบอกราคา สุขภาพบริษัท และแบ่งไม้ช้อนให้",{stk:""});
   lsSet("aomt:chatSeen",1); document.querySelectorAll(".chatb").forEach(b=>b.classList.add("seen"));
   if(!CHAT.m.length){ chPush("bot","สวัสดี"+(S.name?" "+S.name:"")+"! ฉันวาวา ผู้ช่วยเรื่องเงินของคุณ 💚\nพิมพ์บอกฉันเหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" หรือ \""+(mIncome()>0?"เดือนนี้เหลือเท่าไร":"เงินเดือน 15000")+"\" ฉันจดและปรับกระปุกให้เอง ไม่ต้องตั้งค่าเลย"); CHAT.mood="cheer"; }
@@ -2960,7 +2968,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.26";
+const APPV="13.27";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -4166,7 +4174,7 @@ const lpP=a=>a[Math.random()*a.length|0];
 const lpV=a=>{ const i=Math.random()*a.length|0; return [a[i],i]; };
 const lpN=x=>{ x=Math.abs(+x||0); const p=x<1000?50:x<10000?100:x<100000?500:x<1e6?5000:50000; return Math.max(p,Math.round(x/p)*p); };
 const lpC=(x,a,b)=>Math.max(a,Math.min(b,+x||0));
-const lpNW=r=>r.cash+r.save+r.inv-r.debt-(r.mort||0)-(r.sl||0);
+const lpNW=r=>r.cash+r.save+r.inv-r.debt-(r.mort||0)-(r.sl||0)+lpXA(r);
 const lpAge=a=>{ const t=Math.round((+a||0)*12), y=Math.floor(t/12), m=t%12; return y+" ปี"+(m?" "+m+" เดือน":""); };
 const lpLiq=r=>r.cash+r.save+r.inv;
 /* months of each step in the coming year: 5-8 steps that add up to 12 */
@@ -4264,10 +4272,10 @@ function lpNew(age,dreamI,jar,ai,heir,real){
 function lpRankify(r){ r.ranked=1; r.jar=false; r.ai=false; r.exp=Math.round(r.exp*1.12/50)*50; r.prevBest=(S.life&&S.life.rbest)||0; return r; }
 /* ranked starts the same hard way for everyone: age 20, skill 15, no money, nothing invested. It cannot be edited. */
 const LP_RK_AGE=20;
-function lpRankStart(r){ r.sk=15; r.exp=Math.min(r.exp,Math.round(r.inc*.9)); r.cash=0; r.save=0; r.inv=0; r.inh=0; r.debt=0; r.dr=.16; r.flags.debt0=0; r.mix={fund:1}; r.hist=[lpSnap(r)]; r.title=lpTitle(r); return r; }
-function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 สุขภาพ ความสุข หรือครอบครัว/เพื่อน ตัวไหนหมดเป็น 0 = แพ้ทันที ดูแลให้ครบทั้ง 3 อย่าง"); S.life.run=r; saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
+function lpRankStart(r){ r.sk=15; r.exp=Math.min(r.exp,Math.round(r.inc*.9)); r.cash=0; r.save=0; r.inv=0; r.inh=0; r.debt=0; r.dr=.16; r.flags.debt0=0; r.mix={fund:1}; r.stb=50; r.rep=50; lpXInit(r); r.hist=[lpSnap(r)]; r.title=lpTitle(r); return r; }
+function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 มี 4 หลอดชีวิต: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ตัวไหนหมดเป็น 0 = แพ้ทันที จบชีวิต ไม่มีชุบชีวิต ต่ำกว่า 20 คือวิกฤต","📅 1 เหตุการณ์ = 1 เดือน · เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน"); S.life.run=r; saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
 function lpClamp(r){
-  ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100));
+  ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100)); if(r.stb!=null) r.stb=lpC(r.stb,0,100); if(r.rep!=null) r.rep=lpC(r.rep,0,100);
   ["cash","save","inv","debt","mort","sl"].forEach(k=>{ r[k]=Math.round(+r[k]||0); if(k!=="cash"&&r[k]<0) r[k]=0; });
   r.inc=Math.max(0,Math.round(r.inc)); r.exp=Math.max(300,Math.round(r.exp));
 }
@@ -4407,7 +4415,7 @@ function lpIll(r,N){
   const w=L.map(x=>x.w+(x.hab?3*(H[x.hab]|0):0)), s=w.reduce((p,q)=>p+q,0); let t=Math.random()*s, I=L[0];
   for(let i=0;i<L.length;i++){ t-=w[i]; if(t<=0){ I=L[i]; break; } }
   const free=a<18||!r.ins&&r.inc<20000, bill=lpN(Math.max(30,r.exp*I.b*(r.ins?.25:free?.2:1)));
-  r.cash-=bill; r.hp-=I.h; r.joy-=3; lpCover(r); lpClamp(r);
+  r.cash-=bill; r.hp-=I.h; r.joy-=3; lpCover(r); lpClamp(r); if(r.ranked){ lpXWhy(r,"hp","ป่วยเป็น"+I.n,-I.h); lpXWhy(r,"joy","ไม่สบาย ทำอะไรไม่ได้",-3); }
   r.sick={n:I.n,m:r.m}; r.flags.ill=(r.flags.ill|0)+1;
   N.push("🤒 ป่วยเป็น"+I.n+" เพราะ"+I.why+" ค่ารักษา "+fmt(bill)+" บาท"+(r.ins?" (ประกันช่วยจ่าย)":free?" (ใช้สิทธิบัตรทอง 30 บาทช่วยได้มาก)":"")+" · วิธีป้องกัน: "+I.cure);
 }
@@ -4448,8 +4456,9 @@ function lpLaw(r,k,N){
   if(k==="sell"){ const v=Math.round(r.inv*.99)+r.save+Math.max(0,r.cash), p=Math.min(r.debt,v); r.inv=0; r.mix={fund:1}; r.save=0; r.cash=v-p; r.debt-=p; r.miss=0; r.court=0; r.joy-=3; }
   if(k==="family"){ const p=Math.min(r.debt,lpN(r.debt*.4)); r.debt-=p; r.rel-=15; r.joy-=3; r.miss=0; r.court=0; }
   if(k==="ignore"){ const fee=lpN(r.debt*.03), seize=r.save+Math.round(r.inv*.85); r.debt+=fee; const p=Math.min(r.debt,seize); r.debt-=p; r.cash+=seize-p; r.save=0; r.inv=0; r.mix={fund:1};
-    r.judg=1; r.judgM=r.m; r.ncb=1; r.court=0; r.miss=0; r.med=0; r.joy-=15; r.rel-=6; r.hp-=5;
-    N.push("⚖️ ศาลพิพากษาให้ชำระหนี้ เจ้าหนี้ยึดเงินออมและเงินลงทุน "+fmt(seize)+" บาท"+(r.inc>20000?" และอายัดเงินเดือนส่วนที่เกิน 20,000 บาททุกเดือน":"")+" ติดเครดิตบูโรแล้ว"); }
+    const jj=r.ranked?10:15; r.judg=1; r.judgM=r.m; r.ncb=1; r.court=0; r.miss=0; r.med=0; r.joy-=jj; r.rel-=6; r.hp-=5;
+    lpXWhy(r,"joy","ศาลพิพากษาให้ชำระหนี้ ถูกบังคับคดี",-jj); lpXWhy(r,"rel","อับอาย ครอบครัวรู้เรื่องคดี",-6); lpXWhy(r,"hp","เครียดจากคดีความ",-5);
+    N.push("⚖️ ศาลพิพากษาให้ชำระหนี้ "+(seize>0?"เจ้าหนี้ยึดเงินออมและเงินลงทุน "+fmt(seize)+" บาท":"ยังไม่มีเงินออมให้ยึด แต่หนี้ยังอยู่ครบ")+(r.inc>20000?" และอายัดเงินเดือนส่วนที่เกิน 20,000 บาททุกเดือน":"")+" ติดเครดิตบูโรแล้ว"); if(r.ranked&&r.debt>0) lpXSeize(r,N); }
   if(r.debt<1){ r.debt=0; r.dr=.16; r.judg=0; r.med=0; }
   lpClamp(r); return N;
 }
@@ -4457,11 +4466,12 @@ function lpDebtLaw(r,N,p,mo){
   const can=Math.max(0,r.cash)+r.save;
   /* paying at least half the instalment counts as paying; the rest stays on the balance */
   if(!r.skip&&can<p&&can>=p*.5){ const a=Math.min(can,Math.max(0,r.cash)); r.cash-=a; r.save-=can-a; r.debt-=can; if(r.miss) N.push("✅ จ่ายหนี้ได้บางส่วน ยังไม่นับว่าค้าง"); r.miss=0; r.skip=0; return; }
-  if(r.skip||can<p){ r.miss=(r.miss|0)+1; const fee=100*Math.ceil(mo); r.debt+=fee; r.joy-=1+Math.min(3,r.miss); r.rel-=1;
+  if(r.skip||can<p){ r.miss=(r.miss|0)+1; const fee=100*Math.ceil(mo); r.debt+=fee; const dj=r.ranked?1+Math.min(2,r.miss)*.5:1+Math.min(3,r.miss); r.joy-=dj; r.rel-=1; lpXWhy(r,"joy","ผิดนัดชำระหนี้ โดนทวงถาม",-dj); lpXWhy(r,"rel","เรื่องหนี้ทำให้ทะเลาะกับคนในบ้าน",-1);
     N.push("📵 ไม่ได้จ่ายหนี้งวดนี้ (ค้าง "+r.miss+" งวด) โดนค่าทวงถาม "+fmt(fee)+" บาท ดอกเบี้ยยังเดินและทบเข้าเงินต้น"+(r.miss===2?" ⚠️ ค้างอีกงวดเดียว เจ้าหนี้ฟ้องศาลได้":""));
+    if(r.miss===2) N.push("📨 ได้รับหนังสือทวงถามจากเจ้าหนี้ (ตาม พ.ร.บ.ทวงถามหนี้ ห้ามข่มขู่ ห้ามประจาน) ยังเจรจาปรับโครงสร้างหนี้ได้ที่ปุ่ม 🏦"+(r.debt>=5e5?" · หนี้เกิน 5 แสน เจ้าหนี้เฝ้าระวังสูง":""));
     if(r.miss>=3&&!r.ncb){ r.ncb=1; N.push("🚫 ค้างเกิน 90 วัน ติดเครดิตบูโรแล้ว ธนาคารไม่ให้กู้ ถ้าเงินขาดต้องพึ่งเงินกู้นอกระบบดอกโหด"); }
     if(r.med&&r.miss>=2){ N.push("⚖️ ผิดสัญญาไกล่เกลี่ยที่ศาล เจ้าหนี้บังคับคดีได้ทันที"); lpLaw(r,"ignore",N); }
-    else if(r.miss>=3&&!r.judg&&!r.court&&(r.debt>=5e5||r.debt>Math.max(r.inc,5000)*6)){ r.court=1; r.fev="court"; } }
+    else if(r.miss>=3&&!r.judg&&!r.court&&(r.debt>=5e5||r.debt>Math.max(r.inc,5000)*6||r.ranked&&r.age>=20&&Math.random()<.12)&&(!r.ranked||r.debt>=5e5||Math.random()<.5)){ r.court=1; r.fev="court"; } }
   else { r.cash-=p; r.debt-=p; if(r.miss) N.push("✅ กลับมาจ่ายหนี้ตรงงวดแล้ว ค่าทวงถามหยุด"); r.miss=0; }
   r.skip=0;
 }
@@ -4777,48 +4787,57 @@ function lpQuizEv(r){
 function lpWarn(r,N,k,t){ if(r.m-(r.wm[k]??-99)<6) return; r.wm[k]=r.m; N.push(t); }
 function lpTick(r){
   if(!Array.isArray(r.yq)||!r.yq.length) r.yq=lpYear();
-  const mo=lpC(r.yq.shift(),1,3), f=mo/6, y0=Math.floor(r.age);
+  if(r.ranked) lpXStart(r);
+  const mo=r.ranked?1:lpC(r.yq.shift(),1,3), f=mo/6, y0=Math.floor(r.age);
   const st0=lpSt(r); r.m=Math.round(r.m)+mo; r.age=r.m/12; r.turn++; r.lmo=mo;
   /* prices go up a little every month; the dream costs more too */
   const pi=(isFinite(r.infl)?r.infl:.02)*mo/12; r.cpi=(r.cpi||1)*(1+pi); r.yinf=(r.yinf||0)+pi;
   if(r.dream&&r.dream.n!=="มีเงินล้านแรก") r.dream.c=Math.round(r.dream.c*(1+pi));
   const st=lpSt(r), N=[];
   if(st.k!==st0.k) N.push(...lpStageUp(r,st));
-  const incM=r.inc*mo, expM=r.exp*mo; r.cash+=incM-expM;
+  const incM=r.inc*mo, expM=r.exp*mo; r.cash+=incM-expM; lpXAdd(r,"💼 รายได้จากงาน",incM); lpXAdd(r,"🧾 ค่าครองชีพ",-expM);
   if(r.jar&&incM>0){ const s=incM*.15, v=incM*.10; r.cash-=s+v; r.save+=s; r.inv+=v; }
-  if(r.pvd&&st.k!=="old"){ r.inv+=incM*.06; r.cash-=incM*.03; }
+  if(r.pvd&&st.k!=="old"){ r.inv+=incM*.06; r.cash-=incM*.03; } lpXM(r,"🏦 กองทุนสำรองฯ (นายจ้างสมทบ)");
   r.save*=1+.005*f; /* Thai savings accounts pay about 0.5-1.5% a year */
-  lpMkt(r,mo,N); /* SET, world stocks, gold and Bitcoin move from today's real prices */
+  lpMkt(r,mo,N); /* SET, world stocks, gold and Bitcoin move from today's real prices */ lpXM(r,"📈 ดอกเบี้ยเงินออมและราคาสินทรัพย์ลงทุน");
   if(r.debt>0){ if(r.age<20) r.dr=0; /* children and teens borrow from family, no interest, pay back faster */
     const it=r.debt*r.dr*mo/12; r.debt+=it; /* the minimum payment always covers the interest, so debt only grows by new borrowing */
-    const p=Math.min(r.debt,Math.max(incM*(r.age<20?.2:.08),it+r.debt*(r.age<20?.3:.2)*f));
+    const p=Math.min(r.debt,Math.max(incM*(r.age<20?.2:.08),it+r.debt*(r.age<20?.3:r.rst?.1:.2)*f));
     if(r.ranked&&r.age>=20&&!r.bkr) lpDebtLaw(r,N,p,mo); else { r.cash-=p; r.debt-=p; } if(r.debt<100) r.debt=0;
-    if(r.debt>r.inc*12) r.joy-=2*f; }
+    if(r.debt>r.inc*12){ r.joy-=2*f; lpXWhy(r,"joy","หนี้เกินรายได้ทั้งปี กดดันทุกวัน",-2*f); } }
   if(r.debt===0) r.dr=.16;
+  lpXM(r,"💳 ดอกเบี้ย ค่าทวงถาม ค่าธรรมเนียมหนี้");
   if(r.ranked){ /* a judgment takes part of the pay above 20,000 a month; bankruptcy after a year when 1 million or more is still owed */
     if(r.judg&&r.debt>0&&r.inc>20000){ const g=Math.min(r.debt,Math.min(r.inc*.3,r.inc-20000)*mo,Math.max(0,r.cash)); r.cash-=g; r.debt-=g; if(g>0) lpWarn(r,N,"garn","💼 ถูกอายัดเงินเดือนส่วนที่เกิน 20,000 บาท ส่งให้เจ้าหนี้ "+fmt(g)+" บาทในช่วงนี้ จนกว่าจะชำระครบ"); }
     if(r.judg&&!r.bkr&&r.debt>=1e6&&r.m-(r.judgM||r.m)>=12){ r.bkr=r.m; r.flags.bk=1; r.save=0; r.inv=0; r.mix={fund:1}; r.cash=Math.min(r.cash,r.exp); r.dr=0; r.inc*=.9; r.exp*=.85; r.joy-=20; r.rel-=8; r.score=Math.max(0,r.score-50);
-      N.push("⚖️ ถูกฟ้องล้มละลาย (หนี้เกิน 1 ล้านบาท) ทรัพย์สินถูกยึดหมด เงินเดือนถูกอายัด ห้ามเดินทางต่างประเทศและทำบางอาชีพ ต้องรอ 3 ปีกว่าจะพ้นสภาพ"); }
+      N.push("⚖️ ถูกฟ้องล้มละลาย (หนี้เกิน 1 ล้านบาท) ทรัพย์สินถูกยึดหมด เงินเดือนถูกอายัด ห้ามเดินทางต่างประเทศและทำบางอาชีพ ต้องรอ 3 ปีกว่าจะพ้นสภาพ"); lpXSeize(r,N,1); }
     if(r.bkr&&r.m-r.bkr>=36){ r.bkr=0; r.debt=0; r.judg=0; r.dr=.16; N.push("🕊️ พ้นสภาพบุคคลล้มละลายแล้ว หนี้ที่เหลือถูกปลด เริ่มชีวิตใหม่ด้วยบทเรียนราคาแพง"); }
     if(r.debt===0&&r.judg){ r.judg=0; N.push("✅ ชำระหนี้ตามคำพิพากษาครบแล้ว ไม่โดนอายัดเงินเดือนอีก"); }
     if(r.ncb&&r.debt===0){ r.ncbM=r.ncbM||r.m; if(r.m-r.ncbM>=36){ r.ncb=0; r.ncbM=0; N.push("✅ ประวัติค้างชำระหายจากเครดิตบูโรแล้ว (เก็บไว้ 3 ปี) กู้ในระบบได้อีกครั้ง"); } }
-    if(r.debt>0&&r.miss===0&&!r.judg) r.ncbM=0; }
+    if(r.debt>0&&r.miss===0&&!r.judg) r.ncbM=0; lpXM(r,"⚖️ บังคับคดี ยึดทรัพย์ ล้มละลาย"); }
   if(r.sl>0){ const due=(r.slAge||(r.path==="uni"?24:20)); /* กยศ.: repay from 2 years after school, 1% a year, over 15 years */
     if(r.age>=due){ if(!r.slp){ r.slp=Math.max(300,Math.round(r.sl/180)); N.push("เริ่มผ่อนคืน กยศ. เดือนละ "+fmt(r.slp)+" บาท ดอกเบี้ยแค่ 1% ต่อปี จ่ายตรงเวลาเพื่อน้องรุ่นต่อไปนะ"); }
       r.sl*=1+.01*mo/12; const p=Math.min(r.sl,r.slp*mo); r.cash-=p; r.sl-=p; if(r.sl<50){ r.sl=0; r.slp=0; N.push("คืน กยศ. ครบแล้ว! เก่งมาก"); } } }
-  if(r.mort>0){ r.mort*=1+.05*mo/12; const p=Math.min(r.mort,r.mpay*f); r.cash-=p; r.mort-=p; if(r.mort<100){ r.mort=0; r.mpay=0; N.push("ผ่อนบ้าน/รถหมดแล้ว! เงินเหลือแต่ละเดือนเพิ่มขึ้นทันที"); }
-    if(r.mpay*f>incM*.5) r.joy-=3*f; }
+  if(r.mort>0){ r.mort*=1+(r.ranked&&r.eco?lpXRate(r):.05)*mo/12; const p=Math.min(r.mort,r.mpay*f); r.cash-=p; r.mort-=p; if(r.mort<100){ r.mort=0; r.mpay=0; N.push("ผ่อนบ้าน/รถหมดแล้ว! เงินเหลือแต่ละเดือนเพิ่มขึ้นทันที"); }
+    if(r.mpay*f>incM*.5){ r.joy-=3*f; lpXWhy(r,"joy","ค่าผ่อนบ้าน/รถเกินครึ่งของรายได้",-3*f); } }
+  lpXM(r,"🏠 ดอกเบี้ยบ้าน/รถ/กยศ.");
   const brw=r.debt; lpCover(r);
   if(r.debt>brw+1){ /* savings are gone and money ran short: people cut back */
-    r.exp=Math.max(st.k==="old"?r.inc*.8:Math.max(r.inc*st.er*.55,r.inc*st.er-(r.mpay||0)/6*.8)*.75,r.exp*(1-.06*f)); r.joy-=f;
+    r.exp=Math.max(st.k==="old"?r.inc*.8:Math.max(r.inc*st.er*.55,r.inc*st.er-(r.mpay||0)/6*.8)*.75,r.exp*(1-.06*f)); r.joy-=f; lpXWhy(r,"joy","เงินไม่พอใช้ ต้องรัดเข็มขัด",-f);
     lpWarn(r,N,"short","เงินไม่พอใช้จนต้องยืม เลยต้องรัดเข็มขัด ลดค่าใช้จ่ายลง"); }
+  lpXM(r,"🔁 ขายลงทุนฉุกเฉิน (เสียค่าธรรมเนียม)");
   /* health, skill and relationships drift back toward what is normal for the age: staying at 100 takes steady good choices */
+  const d0={hp:r.hp,joy:r.joy,rel:r.rel};
   const hb=r.age<40?86:Math.max(35,86-(r.age-40)*.6), sb=r.age<65?Math.min(68,20+Math.min(r.age,40)*1.2):Math.max(35,68-(r.age-65)*.8);
-  r.hp+=(hb-r.hp)*.05*f+lpR(-1.5,1)*Math.sqrt(f);
-  const F=r.flags, alone=F.alone&&r.rel<30; r.joy+=((alone?40:55)-r.joy)*.08*f+lpR(-2,2)*Math.sqrt(f);
+  r.hp+=(hb-r.hp)*.05*f+(r.ranked?0:lpR(-1.5,1)*Math.sqrt(f));
+  const F=r.flags, alone=F.alone&&r.rel<30; r.joy+=((alone?40:55)-r.joy)*.08*f+(r.ranked?0:lpR(-2,2)*Math.sqrt(f));
   r.sk+=(sb-r.sk)*.03*f; r.rel+=(60-r.rel)*.04*f;
   /* ranked: life wears you down. Money trouble makes it worse; only good choices keep the three bars up */
-  if(r.ranked){ const tough=(r.debt>r.inc*6||r.cash<0||r.miss)?1.5:1; r.hp-=.6*f*tough+lpR(0,.7)*Math.sqrt(f); r.joy-=.6*f*tough+lpR(0,.8)*Math.sqrt(f); r.rel-=.6*f+lpR(0,.7)*Math.sqrt(f); r.sk-=.4*f; }
+  if(r.ranked){ const tough=(r.debt>r.inc*6||r.cash<0||r.miss)?1.5:1; r.hp-=.75*f*tough; r.joy-=.75*f*tough; r.rel-=.7*f; r.sk-=.4*f; /* ranked: no dice, only reasons */
+    const tw=tough>1?" (เรื่องเงินทำให้หนักขึ้น)":"";
+    lpXWhy(r,"hp",r.hp>=d0.hp?"ร่างกายฟื้นตัวตามธรรมชาติ":"ร่างกายเหนื่อยล้าตามวัยและงาน"+tw,r.hp-d0.hp);
+    lpXWhy(r,"joy",r.joy>=d0.joy?"ใจค่อย ๆ ฟื้นตัว":"ความเหนื่อยจากชีวิตประจำวัน"+tw,r.joy-d0.joy);
+    lpXWhy(r,"rel",r.rel>=d0.rel?"ความสัมพันธ์ฟื้นตัวช้า ๆ":"ต่างคนต่างยุ่ง ความสัมพันธ์จางลงเองถ้าไม่ดูแล",r.rel-d0.rel); }
   /* income follows the career curve: raises come with age and skill; events move it, inside a believable band */
   const w=lpWage(r);
   if(w>0){ r.inc+=(w-r.inc)*.05*f; const lo=w*.5, hi=w*(st.k==="kid"||st.k==="teen"?2:2.2);
@@ -4831,9 +4850,10 @@ function lpTick(r){
     /* about a third of Thai elders live mainly on money from their children: warm family ties help */
     const fam=r.rel>=45?Math.round((r.rel-40)*70*(r.cpi||1)):0; if(fam>0){ r.cash+=fam*mo; if(!r.flags.famsup){ r.flags.famsup=1; N.push("ลูกหลานส่งเงินมาช่วยเดือนละ "+fmt(fam)+" บาท ความสัมพันธ์ดี ๆ คือทรัพย์สินยามแก่"); } } }
   if(r.cash>r.exp*3){ const x=r.cash-r.exp*2; r.cash-=x; r.save+=x; } /* spare cash goes to the bank */
+  if(r.ranked){ lpXM(r,"👨‍👩‍👧 เงินช่วยจากลูกหลาน"); lpXMonth(r,N); }
   lpClamp(r);
   const liq=lpLiq(r);
-  if(r.ranked) [["hp","❤️ สุขภาพ","พักผ่อน กินดี ออกกำลังกาย"],["joy","😊 ความสุข","ให้รางวัลตัวเองบ้าง พักใจ ทำสิ่งที่ชอบ"],["rel","👨‍👩‍👧 ครอบครัว/เพื่อน","ให้เวลากับคนที่รัก"]].forEach(([k,n,h])=>{ if(r[k]<20) lpWarn(r,N,"rk"+k,"⚠️ "+n+" เหลือ "+Math.round(r[k])+" ถ้าถึง 0 แพ้ทันที! "+h); });
+  if(r.ranked) [["hp","❤️ สุขภาพ","พักผ่อน กินดี ออกกำลังกาย"],["joy","😊 ความสุข","ให้รางวัลตัวเองบ้าง พักใจ ทำสิ่งที่ชอบ"],["rel","👨‍👩‍👧 ครอบครัว/เพื่อน","ให้เวลากับคนที่รัก"],["stb","🛡️ ความมั่นคง","เพิ่มเงินสำรอง ลดหนี้ เจรจาหนี้"]].forEach(([k,n,h])=>{ if(r[k]!=null&&r[k]<20) lpWarn(r,N,"rk"+k,"⚠️ "+n+" เหลือ "+Math.round(r[k])+" ถ้าถึง 0 แพ้ทันที! "+h); });
   if(r.debt>Math.max(r.inc*20,150000)&&liq<r.debt*.3) lpWarn(r,N,"debt","⚠️ หนี้เริ่มท่วมแล้ว ถ้าปล่อยไว้อาจล้มละลาย รีบลดรายจ่ายหรือหารายได้เพิ่ม");
   else if(st.k==="old"&&r.inc<r.exp&&liq<(r.exp-r.inc)*24) lpWarn(r,N,"old","⚠️ เงินเก็บเหลือใช้ได้อีกไม่ถึง 2 ปี ลองลดค่าใช้จ่ายหรือหารายได้เล็ก ๆ น้อย ๆ");
   /* below half health, illness comes more often, and what it is follows the habits of this life */
@@ -4850,6 +4870,7 @@ function lpTick(r){
     const yi=r.yinf||0; r.yinf=0; const ni=lpInfl(r);
     r.bday={a:Math.floor(r.age),prev,cur,t0,ys,picks:r.picks-(r.ypk||0),good:r.good-(r.ygd||0),yi,ni,shock:r.ishock,kap:lpKap(r),cpi:r.cpi}; r.ypk=r.picks; r.ygd=r.good;
     if(r.ishock) N.push("⛽ ปีหน้าน้ำมันและอาหารแพงขึ้น เงินเฟ้ออาจสูงถึง "+(ni*100).toFixed(1)+"% วางแผนค่าใช้จ่ายเผื่อไว้นะ"); }
+  if(r.ranked) lpXEnd(r);
   return N;
 }
 function lpStageUp(r,st){
@@ -4913,8 +4934,768 @@ function lpOver(r){
   if(r.hp<=0){ const c=lpCause(r); return {k:"hp",c:c.c,t:c.t,d:c.d}; }
   if(r.ranked&&r.joy<=0){ const c=lpCauseJoy(r); return {k:"joy",c:c.c,t:c.t,d:c.d}; }
   if(r.ranked&&r.rel<=0){ const c=lpCauseRel(r); return {k:"rel",c:c.c,t:c.t,d:c.d}; }
+  if(r.ranked&&r.stb!=null&&r.stb<=0){ const c=lpCauseStb(r); return {k:"stb",c:c.c,t:c.t,d:c.d}; }
   if(r.age>=100) return {k:"100",t:"ครบ 100 ปีอย่างสง่างาม",d:"ใช้ชีวิตยาวนานและมั่นคง สุดยอดมาก!"};
   return null;
+}
+/* ================== EXTREME RANKED LIFE ==================
+   Ranked lives get a fuller world. One turn is one month. A 4th life bar, stability (พลังชีวิตและความมั่นคง),
+   follows real money facts; at 0 the life ends like the other bars. Every bar moves only for a reason, and the
+   reasons are shown. An economy with phases and a policy rate, small businesses, property, people with their own
+   lives and secrets, missions, reputation, and a ledger that explains every baht of change in net worth.
+   Everything starts lazily (lpXInit), so lives saved before this keep working. */
+const LXEC={b:{n:"เศรษฐกิจบูม",e:"🚀",pr:2,inv:.004,pv:.005,dem:1.12},n:{n:"เศรษฐกิจปกติ",e:"🌤️",pr:1.25,inv:0,pv:.002,dem:1},
+  s:{n:"เศรษฐกิจชะลอตัว",e:"🌥️",pr:.75,inv:-.006,pv:-.002,dem:.9},c:{n:"วิกฤตเศรษฐกิจ",e:"⛈️",pr:.5,inv:-.02,pv:-.008,dem:.75}};
+/* chance a month that the economy moves to another phase (a crisis lasts about 10 months on average) */
+const LXTR={n:{b:.02,s:.03},b:{n:.05,s:.02},s:{n:.05,c:.03,b:.01},c:{s:.1}};
+const LXECN={b:["ส่งออกโต ท่องเที่ยวคึกคัก บริษัทแห่จ้างงาน","คนกล้าใช้เงิน ร้านค้าขายดีทั่วประเทศ"],n:["เศรษฐกิจโตปกติ ราว 2-3% ต่อปี","ตลาดงานทรงตัว ราคาของขยับช้า ๆ"],
+  s:["ยอดขายหลายธุรกิจลดลง คนเริ่มรัดเข็มขัด","บริษัทชะลอรับคนใหม่ หนี้เสียเริ่มเพิ่ม"],c:["ตลาดหุ้นร่วงแรง ธุรกิจปิดตัวหลายแห่ง คนตกงานเพิ่ม","ธนาคารเข้มงวดปล่อยกู้ คนขาดสภาพคล่องทั่วประเทศ"]};
+/* small businesses: capital, monthly sales at level 1 (today's baht), cost of goods, rent, staff needed, sales one staff can handle */
+const LXBZ={
+ online:{n:"ร้านออนไลน์",e:"📦",cap:40000,rev:45000,cg:.52,rent:0,need:1,pc:50000,on:1},
+ repair:{n:"ร้านซ่อมมือถือและแอร์",e:"🔧",cap:80000,rev:55000,cg:.25,rent:6000,need:1,pc:55000},
+ food:{n:"ร้านอาหารตามสั่ง",e:"🍜",cap:150000,rev:80000,cg:.42,rent:9000,need:2,pc:40000},
+ cafe:{n:"ร้านกาแฟ",e:"☕",cap:250000,rev:90000,cg:.35,rent:15000,need:2,pc:45000,tour:1},
+ shop:{n:"มินิมาร์ท",e:"🏪",cap:450000,rev:200000,cg:.75,rent:20000,need:3,pc:70000},
+ build:{n:"บริษัทรับเหมาเล็ก",e:"🏗️",cap:600000,rev:280000,cg:.58,rent:15000,need:5,pc:60000}};
+const LXWAGE=12000, LXMGR=28000;
+/* property: price today, rent a month when let, upkeep a month as a share of value */
+const LXPR={
+ land:{n:"ที่ดินเปล่าต่างจังหวัด",e:"🌳",p:900000,rent:0,mt:0,land:1},
+ condo:{n:"คอนโดใกล้รถไฟฟ้า",e:"🏢",p:1800000,rent:9000,mt:.0008},
+ town:{n:"ทาวน์โฮมชานเมือง",e:"🏘️",p:2600000,rent:12000,mt:.0008},
+ shop:{n:"อาคารพาณิชย์ (ตึกแถว)",e:"🏬",p:5500000,rent:28000,mt:.001},
+ resort:{n:"รีสอร์ตเล็กริมทะเล",e:"🏝️",p:15000000,rent:140000,mt:.0025,tour:1}};
+const LXNM=["น้ำฝน","ก้อง","มะปราง","ธาม","ใบบัว","เอก","ปาล์ม","ขวัญ","ตูน","แนน","ภพ","ออม","กิ๊ฟ","ต่อ","หนึ่ง","โบว์","ปั้น","เพชร","ส้ม","ไนซ์","ต้นข้าว","จูน"];
+const LXTRT=["ใจดี","ขี้อิจฉา","ทะเยอทะยาน","ขี้กังวล","ซื่อตรง","เจ้าเล่ห์","ใจร้อน","รอบคอบ","ขี้เกรงใจ","มองโลกในแง่ดี"];
+const LXROLE=[
+ {k:"mom",n:"แม่",ag:[45,52],goal:["อยากเห็นลูกมั่นคง","อยากมีบ้านหลังเล็กไว้อยู่ตอนแก่","อยากปลดหนี้ให้หมดก่อนเกษียณ"],
+  sec:[["debt","แอบมีหนี้นอกระบบที่ไม่เคยบอกใคร"],["sick","ป่วยเรื้อรังแต่ปิดไว้ไม่ให้ลูกห่วง"],["nest","แอบเก็บเงินก้อนไว้ให้ลูกโดยไม่บอก"]]},
+ {k:"sib",n:"พี่/น้อง",ag:[16,26],goal:["อยากเปิดร้านเป็นของตัวเอง","อยากเรียนต่อ","อยากแต่งงานมีครอบครัว"],
+  sec:[["jobless","ตกงานมาหลายเดือนแต่ทำเป็นออกไปทำงานทุกวัน"],["gamble","ติดพนันออนไลน์"],["wed","กำลังจะแต่งงานและหวังให้เราช่วยค่าสินสอด"]]},
+ {k:"bf",n:"เพื่อนสนิท",ag:[19,22],goal:["อยากรวยก่อนอายุ 35","อยากเป็นเจ้าของกิจการ","อยากย้ายไปทำงานต่างประเทศ"],
+  sec:[["rivalbiz","กำลังวางแผนเปิดธุรกิจแข่งกับเรา"],["gamble","ติดพนันจนหนี้ท่วม"],["angel","แอบแนะนำลูกค้าและงานดี ๆ ให้เราเงียบ ๆ"]]},
+ {k:"love",n:"คนที่กำลังคบ",ag:[19,23],goal:["อยากมีบ้านของตัวเอง","อยากเที่ยวรอบโลก","อยากมีลูกสองคน"],
+  sec:[["debt","มีหนี้บัตรเครดิตก้อนใหญ่ที่ยังไม่กล้าบอก"],["loyal","แอบเก็บเงินไว้เป็นทุนสร้างอนาคตด้วยกัน"],["cheat","แอบคุยกับคนอื่น"]]},
+ {k:"rival",n:"คู่แข่ง",ag:[24,35],goal:["อยากเป็นเบอร์หนึ่งของย่านนี้","อยากขยายสาขาทั่วจังหวัด"],
+  sec:[["fake","จ้างคนเขียนรีวิวปลอมโจมตีคู่แข่ง"],["sinking","ธุรกิจกำลังจะเจ๊ง หนี้ท่วม"],["poach","แอบดึงพนักงานเก่ง ๆ ของคนอื่น"]]},
+ {k:"mentor",n:"ที่ปรึกษา",ag:[48,60],goal:["อยากส่งต่อความรู้ให้คนรุ่นใหม่","อยากหาคนเก่ง ๆ มาร่วมลงทุน"],
+  sec:[["broke","เคยล้มละลายมาก่อนแล้วลุกขึ้นใหม่"],["vc","รู้จักนักลงทุนตัวจริงหลายคน"],["scam","เคยพัวพันแชร์ลูกโซ่"]]}];
+const LXPL=["ตลาดนัดหน้าหมู่บ้าน","ย่านออฟฟิศกลางเมือง","หน้ามหาวิทยาลัย","ปากซอยใกล้รถไฟฟ้า","ถนนคนเดินวันเสาร์","นิคมอุตสาหกรรม","ตัวเมืองเชียงใหม่","ริมทะเลหัวหิน","ชุมชนเก่าริมแม่น้ำ","ห้างใหม่ชานเมือง"];
+const lpXOld=r=>lpSt(r).k==="old";
+/* events already seen, kept as short fingerprints so storage stays small */
+const lpTxH=ev=>{ const s=ev.t+"|"+ev.d; let x=5381; for(let i=0;i<s.length;i++) x=((x<<5)+x+s.charCodeAt(i))|0; return (x>>>0).toString(36); };
+function lpSeenTx(){ let s=lsGet("aomt:lptxt"); if(!Array.isArray(s)) return []; return s.map(x=>typeof x==="string"&&x.length>12&&x.includes("|")?lpTxH({t:x.split("|")[0],d:x.slice(x.indexOf("|")+1)}):x); }
+function lpXInit(r){
+  if(!r||!r.ranked) return r;
+  if(r.stb==null) r.stb=50;
+  if(r.rep==null) r.rep=50;
+  if(!r.eco) r.eco={ph:"n",pr:1.25,mo:0,pidx:1,wage:1,tech:1,n:LXECN.n[0],cr:0};
+  if(!Array.isArray(r.biz)) r.biz=[];
+  if(!Array.isArray(r.prop)) r.prop=[];
+  if(!Array.isArray(r.npc)) r.npc=lpXPeople(r);
+  if(!Array.isArray(r.qs)) r.qs=[];
+  if(r.qm==null) r.qm=0;
+  if(!r.lc) r.lc={fam:r.m,fun:r.m,fit:r.m};
+  if(!Array.isArray(r.led)){ r.led=[]; r.ledV=lpNW(r); r.nw0=r.ledV; }
+  if(!Array.isArray(r.tx)) r.tx=[];
+  if(!r.why) r.why={hp:[],joy:[],rel:[],stb:[]};
+  return r;
+}
+function lpXPeople(r){
+  const used=new Set(), nm=()=>{ let n; for(let i=0;i<30;i++){ n=lpP(LXNM); if(!used.has(n)) break; } used.add(n); return n; };
+  return LXROLE.map(o=>{ const s=lpP(o.sec); return {k:o.k,n:nm(),r:o.n,tr:lpP(LXTRT),goal:lpP(o.goal),sec:s[0],sect:s[1],rv:0,att:o.k==="rival"?lpI(25,40):lpI(55,75),mem:[],st:"ok",age:lpI(o.ag[0],o.ag[1])}; });
+}
+const lpXP=(r,k)=>(r.npc||[]).find(p=>p.k===k&&p.st!=="dead"&&p.st!=="gone");
+const lpXPn=p=>p.r+" "+p.n;
+function lpXMem(p,t){ if(!p) return; p.mem=(p.mem||[]).concat(String(t).slice(0,60)).slice(-5); }
+/* assets outside cash: property minus its loans, plus the owner's share of each business minus business loans */
+function lpXA(r){
+  let v=0; (r.prop||[]).forEach(p=>{ v+=(+p.v||0)-(+p.loan||0); }); (r.biz||[]).forEach(b=>{ v+=(+b.val||0)*(b.own??1)-(+b.loan||0); }); return v;
+}
+/* the ledger: every change in net worth gets a named line. lpXM books what changed since the last line */
+function lpXM(r,c){
+  if(!r.ranked||!Array.isArray(r.led)) return;
+  const v=lpNW(r); if(!isFinite(r.ledV)) r.ledV=v; const d=Math.round(v-r.ledV);
+  if(Math.abs(d)>=1){ r.ledV+=d; const e=r.led.find(x=>x[0]===c); if(e) e[1]+=d; else r.led.push([c,d]); r.tx.push([r.m,c,d]); if(r.tx.length>60) r.tx=r.tx.slice(-60); }
+}
+function lpXAdd(r,c,d){ if(!r.ranked||!Array.isArray(r.led)||!d) return; d=Math.round(d); r.ledV=(isFinite(r.ledV)?r.ledV:lpNW(r))+d;
+  const e=r.led.find(x=>x[0]===c); if(e) e[1]+=d; else r.led.push([c,d]); r.tx.push([r.m,c,d]); if(r.tx.length>60) r.tx=r.tx.slice(-60); }
+/* a new month: close last month's ledger and keep where every bar started, to explain changes */
+function lpXStart(r){
+  lpXInit(r); lpXM(r,"🔁 ซื้อขาย/ค่าธรรมเนียมระหว่างเดือน");
+  r.ledP=r.led; r.led=[]; r.ledV=lpNW(r); r.nw0=r.ledV;
+  r.why={hp:[],joy:[],rel:[],stb:[]}; r.s0={hp:r.hp,joy:r.joy,rel:r.rel,stb:r.stb};
+}
+function lpXWhy(r,k,t,d){ if(!r.why||!r.why[k]||!d) return; d=Math.round(d*10)/10; if(Math.abs(d)<.1) return; const e=r.why[k].find(x=>x[0]===t); if(e) e[1]=Math.round((e[1]+d)*10)/10; else r.why[k].push([t,d]); }
+/* money that comes in without working: interest, rent, profit from businesses that a manager runs */
+function lpXPassive(r){
+  let v=r.inv*.04/12+r.save*.005/12;
+  (r.prop||[]).forEach(p=>{ v+=Math.max(0,p.net||0); });
+  (r.biz||[]).forEach(b=>{ if(b.mgr) v+=Math.max(0,(b.pf||0)*(b.own??1)); });
+  return Math.max(0,v);
+}
+/* everything owed each month */
+function lpXDebtPay(r){
+  let v=0; if(r.debt>0) v+=Math.max(r.inc*.08,r.debt*r.dr/12+r.debt*(r.rst?.1:.2)/6);
+  v+=(r.mpay||0)/6+(r.sl>0&&r.slp?r.slp:0);
+  (r.prop||[]).forEach(p=>{ if(p.loan>0) v+=p.pay||0; }); (r.biz||[]).forEach(b=>{ if(b.loan>0) v+=b.lp||0; });
+  return v;
+}
+const lpXRate=r=>(3.5+((r.eco&&r.eco.pr)||1.25))/100;
+const lpXAmort=(a,rate,n)=>{ const i=rate/12; return i>0?a*i/(1-Math.pow(1+i,-n)):a/n; };
+
+/* ---------- the economy: phases, the policy rate, government moves ---------- */
+const LXPOL=[
+ {k:"aid",w:2,ok:r=>r.inc<25000*(r.cpi||1),t:"🏛️ รัฐแจกเงินช่วยค่าครองชีพคนรายได้น้อย",f:r=>{ const a=lpN(3000*(r.cpi||1)); r.cash+=a; return "ได้เงินช่วยเหลือ "+fmt(a)+" บาท (ลงทะเบียนตามสิทธิ์)"; }},
+ {k:"vat",w:1,once:1,t:"🏛️ รัฐขึ้นภาษีมูลค่าเพิ่มจาก 7% เป็น 8%",f:r=>{ r.exp*=1.01; (r.biz||[]).forEach(b=>b.cg=(b.cg||LXBZ[b.t].cg)+.005); return "ค่าใช้จ่ายทุกเดือนแพงขึ้นราว 1% และต้นทุนร้านค้าเพิ่ม"; }},
+ {k:"wage",w:2,t:"🏛️ ขึ้นค่าแรงขั้นต่ำทั่วประเทศ",f:r=>{ r.eco.wage=(r.eco.wage||1)*1.04; let s="ค่าจ้างพนักงานในธุรกิจแพงขึ้น 4%"; if(r.inc<14000*(r.cpi||1)&&r.inc>0){ r.inc*=1.04; s="รายได้ขึ้น 4% · "+s; } return s; }},
+ {k:"cap",w:1,ok:r=>r.debt>0&&r.dr>.25&&!r.ncb,t:"🏛️ แบงก์ชาติคุมเพดานดอกเบี้ยสินเชื่อส่วนบุคคล 25%",f:r=>{ r.dr=Math.min(r.dr,.25); return "ดอกเบี้ยหนี้ในระบบของคุณลดเหลือไม่เกิน 25% ต่อปี (หนี้นอกระบบไม่ได้รับผล)"; }},
+ {k:"ai",w:2,t:"🤖 เทคโนโลยี AI เปลี่ยนวิธีทำงานหลายอาชีพ",f:r=>{ r.eco.tech=(r.eco.tech||1)*1.05; if(r.sk<40&&r.inc>0&&!lpXOld(r)){ r.inc*=.97; return "งานบางส่วนของคุณถูกแทนที่ รายได้ลด 3% · ร้านออนไลน์ขายดีขึ้น · อัปสกิลช่วยได้"; } return "คนที่ทักษะสูงใช้ AI ช่วยทำงานได้เร็วขึ้น · ร้านออนไลน์ขายดีขึ้น"; }},
+ {k:"oil",w:2,t:"⛽ สงครามการค้าและราคาน้ำมันพุ่ง",f:r=>{ r.infl=lpC((r.infl||.02)+.01,-.01,.08); r.exp*=1.01; return "ค่าเดินทางและของกินแพงขึ้นทันที เงินเฟ้อปีนี้สูงขึ้น"; }},
+ {k:"tour",w:2,t:"✈️ นักท่องเที่ยวต่างชาติกลับมาคึกคัก",f:r=>{ r.eco.tour=3; return "ร้านกาแฟ ร้านอาหาร และรีสอร์ตขายดีขึ้นช่วง 3 เดือนนี้"; }},
+ {k:"flood",w:1,t:"🌧️ น้ำท่วมใหญ่หลายจังหวัด",f:r=>{ let s="ถนนหลายสายถูกตัดขาด ราคาผักแพงขึ้น"; const p=(r.prop||[]).find(x=>!LXPR[x.t].land); if(p){ const d=lpN(p.v*(r.ins?.005:.03)); p.v-=d; s+=" · "+LXPR[p.t].n+"ของคุณเสียหาย "+fmt(d)+" บาท"+(r.ins?" (ประกันช่วยจ่าย)":""); } (r.biz||[]).forEach(b=>b.dm=.6); if((r.biz||[]).length) s+=" · ร้านต้องปิดซ่อมหลายวัน ยอดขายเดือนนี้หาย"; return s; }},
+ {k:"pand",w:1,ok:r=>r.eco.ph!=="c",t:"😷 โรคระบาดรอบใหม่ ทางการขอให้งดรวมตัว",f:r=>{ r.eco.ph="s"; r.eco.mo=0; (r.biz||[]).forEach(b=>{ if(!LXBZ[b.t].on) b.dm=.55; }); r.hp-=2; lpXWhy(r,"hp","โรคระบาดรอบใหม่",-2); return "ร้านหน้าร้านขายแทบไม่ได้ ร้านออนไลน์ยังพอไปได้ เศรษฐกิจชะลอตัว"; }},
+ {k:"rail",w:1,t:"🚆 รัฐอนุมัติรถไฟฟ้าสายใหม่",f:r=>{ (r.prop||[]).forEach(p=>{ if(p.t==="condo"||p.t==="town"||p.t==="land") p.v*=1.05; }); return "ทรัพย์ใกล้แนวรถไฟฟ้าราคาขึ้น ถ้าคุณมีคอนโด ทาวน์โฮม หรือที่ดิน ราคาขยับขึ้น 5%"; }}];
+function lpXEco(r,N){
+  const E=r.eco; E.mo=(E.mo|0)+1;
+  let x=Math.random(), nx=null; for(const [k,p] of Object.entries(LXTR[E.ph]||LXTR.n)){ if(x<p){ nx=k; break; } x-=p; }
+  if(nx){ E.ph=nx; E.mo=0; E.n=lpP(LXECN[nx]);
+    if(nx==="c"){ E.cr=(E.cr|0)+1; const lost=Math.round(r.inv*.15); r.inv-=lost; (r.prop||[]).forEach(p=>p.v*=.93); E.pidx*=.93;
+      N.push("⛈️ วิกฤตเศรษฐกิจมาแล้ว! "+E.n+(lost>0?" พอร์ตลงทุนของคุณร่วง "+fmt(lost)+" บาท":"")+" ช่วงนี้รักษาเงินสดให้ดี แต่ก็เป็นโอกาสของคนที่เตรียมพร้อม");
+      lpXQAdd(r,{k:"opp"+E.cr,t:"opp",n:"ช้อนทรัพย์สินช่วงวิกฤต: ซื้ออสังหาหรือกิจการภายใน 6 เดือน",dl:r.m+6,pts:60,ok:"buy"}); }
+    else N.push(LXEC[nx].e+" "+LXEC[nx].n+": "+E.n); }
+  const tg=LXEC[E.ph].pr; if(E.mo%2===0&&Math.abs(E.pr-tg)>.01){ const s=E.pr<tg?.25:-.25; E.pr=Math.round((E.pr+s)*100)/100;
+    N.push("🏦 กนง. "+(s>0?"ขึ้น":"ลด")+"ดอกเบี้ยนโยบายเป็น "+E.pr.toFixed(2)+"% ดอกเบี้ยบ้านและสินเชื่อธุรกิจ"+(s>0?"แพงขึ้น":"ถูกลง")+" (ตอนนี้ราว "+(lpXRate(r)*100).toFixed(2)+"% ต่อปี)"); }
+  r.inv=Math.round(r.inv*(1+LXEC[E.ph].inv)); E.pidx=(E.pidx||1)*(1+LXEC[E.ph].pv);
+  if(E.tour>0) E.tour--;
+  if(Math.random()<.1){ const L=LXPOL.filter(p=>(!p.ok||p.ok(r))&&!(p.once&&(E.done||[]).includes(p.k))), w=L.reduce((s,p)=>s+p.w,0); let t=Math.random()*w;
+    for(const p of L){ t-=p.w; if(t<=0){ const s=p.f(r); if(p.once) E.done=(E.done||[]).concat(p.k); N.push(p.t+": "+s); break; } } }
+}
+
+/* ---------- businesses: demand, capacity, costs, a hidden fraud flag, crisis chains ---------- */
+function lpXBizNew(r,t,o){
+  const B=LXBZ[t]; if(!B) return null; o=o||{};
+  const b={id:Math.random().toString(36).slice(2,7),t,n:(o.n||B.n)+(o.at?" "+o.at:""),lv:1,st:o.st??B.need,mgr:0,mk:0,rep:o.rep??35,cp:o.cp??.1,fr:0,own:o.own??1,loan:0,lr:0,lp:0,
+    val:Math.round(B.cap*.5*(r.cpi||1)),pf:0,cf:0,ph:[],ls:0,late:0,s:r.m};
+  return b;
+}
+function lpXBizM(r,N,add){
+  const E=r.eco, cpi=r.cpi||1, out=[];
+  (r.biz||[]).forEach(b=>{
+    const B=LXBZ[b.t]; if(!B) return;
+    let dm=LXEC[E.ph].dem*(.55+b.rep/100*.7)*(1+b.mk*.12)*(1-b.cp*.35)*(.85+r.sk/100*.3)*(b.dm||1);
+    if(B.on) dm*=E.tech||1; if(B.tour&&E.tour>0) dm*=1.15; b.dm=1;
+    const D=B.rev*b.lv*dm, C=B.pc*(b.st+(b.mgr?0:.5));
+    const R=Math.round(Math.min(D,C)*cpi), wage=LXWAGE*cpi*(E.wage||1);
+    const cost=R*(b.cg||B.cg)+B.rent*b.lv*cpi+wage*b.st+(b.mgr?LXMGR*cpi*(E.wage||1):0)+b.mk*3000*cpi*b.lv;
+    const it=b.loan>0?b.loan*b.lr/12:0, steal=b.fr?Math.round(R*.08):0;
+    let pf=R-cost-it-steal; const tax=pf>0?pf*.1:0; pf=Math.round(pf-tax);
+    let prin=0; if(b.loan>0){ prin=Math.max(0,Math.min(b.loan,b.lp-it)); b.loan-=prin; if(b.loan<1){ b.loan=0; b.lp=0; } }
+    const mine=pf>0?pf*(b.own??1):pf; /* investors share profit; the owner funds losses */
+    r.cash+=mine-prin; b.pf=pf; b.cf=Math.round(mine-prin); b.R=R; b.cap=Math.round(C*cpi); b.dem=Math.round(D*cpi);
+    b.ph=(b.ph||[]).concat(pf).slice(-6);
+    /* reputation follows how the shop is run */
+    const q=50+(b.st>=B.need*b.lv?10:-15)+(b.mgr?5:0)+(b.mgr?0:8)+b.mk*3-(b.late?12:0)-(b.fr?4:0);
+    b.rep=lpC(b.rep+(q-b.rep)*.1,0,100);
+    b.cp=lpC(b.cp+(pf>R*.15?.015:-.008),0,.8);
+    const avg=b.ph.reduce((s,x)=>s+x,0)/b.ph.length; b.val=Math.round(Math.max(B.cap*.3*b.lv*cpi,avg*12*3));
+    /* running it yourself takes your time and energy */
+    if(!b.mgr){ add("hp","ดูแล"+b.n+"เองทุกวัน",-.5); add("rel","เวลาครอบครัวหายไปกับ"+b.n,-.4); }
+    if(b.fr&&Math.random()<.02) lpXQAdd(r,{k:"fr"+b.id,t:"emg",n:"ยอดขาย "+b.n+" ดูแปลก ๆ ลองตรวจบัญชีภายใน 3 เดือน",dl:r.m+3,pts:25,ok:"audit",bid:b.id});
+    if(!b.fr&&Math.random()<(b.mgr?.012:.004)) b.fr=1;
+    /* the crisis chain: losses → late pay → staff leave → slower work → complaints */
+    if(pf<0){ b.ls=(b.ls|0)+1; if(Math.max(0,r.cash)+r.save<wage*b.st){ b.late=(b.late|0)+1; out.push("💸 "+b.n+" ขาดทุนจนจ่ายเงินเดือนพนักงานช้า (ครั้งที่ "+b.late+")"); } }
+    else { b.ls=0; b.late=Math.max(0,(b.late|0)-1); }
+    if(b.late>=2&&b.st>0){ b.st--; b.late=1; b.rep=lpC(b.rep-8,0,100); out.push("🚪 พนักงาน"+b.n+"ลาออกเพราะได้เงินช้า งานล่าช้า ลูกค้าเริ่มบ่น"); }
+    if(b.rep<20&&!b.cmp){ b.cmp=1; const d=lpN(R*.1+5000); r.cash-=d; out.push("📣 ลูกค้าร้องเรียน"+b.n+" ต้องจ่ายค่าเสียหาย "+fmt(d)+" บาท ชื่อเสียงร้านแย่ลง"); r.rep=lpC(r.rep-4,0,100); }
+    if(b.rep>=35) b.cmp=0;
+    if(b.ls>=3) add("stb",b.n+" ขาดทุนติดกัน "+b.ls+" เดือน",-1);
+  });
+  out.slice(0,3).forEach(x=>N.push(x));
+}
+/* ---------- property: rent, vacancy, upkeep, land tax, loans, prices ---------- */
+function lpXPropM(r,N){
+  const E=r.eco;
+  (r.prop||[]).forEach(p=>{
+    const P=LXPR[p.t]; if(!P) return;
+    let rent=0;
+    if(P.tour){ rent=P.rent*(r.cpi||1)*(LXEC[E.ph].dem-.1)*(E.tour>0?1.2:1); p.occ=1; }
+    else if(P.rent){ const out=E.ph==="c"?.06:.03, find=E.ph==="c"?.2:E.ph==="b"?.5:.35;
+      if(p.occ&&Math.random()<out){ p.occ=0; N.push("🔑 ผู้เช่า"+P.n+"ย้ายออก ต้องหาผู้เช่าใหม่"); }
+      else if(!p.occ&&Math.random()<find){ p.occ=1; N.push("🤝 ได้ผู้เช่าใหม่สำหรับ"+P.n+" ค่าเช่าเดือนละ "+fmt(P.rent*(r.cpi||1))+" บาท"); }
+      if(p.occ) rent=P.rent*(r.cpi||1)*(p.ry||1); }
+    const up=p.v*P.mt, tax=p.v*(P.land&&!p.use?.0003:.0001), it=p.loan>0?p.loan*lpXRate(r)/12:0;
+    let prin=0; if(p.loan>0){ prin=Math.max(0,Math.min(p.loan,p.pay-it)); p.loan-=prin; if(p.loan<1){ p.loan=0; p.pay=0; N.push("🏁 ผ่อน"+P.n+"หมดแล้ว! ค่าเช่าที่ได้กลายเป็นของเราเต็ม ๆ"); } }
+    p.net=Math.round(rent-up-tax-it); r.cash+=p.net-prin; p.cf=Math.round(p.net-prin);
+  });
+  lpXM(r,"🏢 ค่าเช่า ค่าดูแล ภาษีที่ดิน ดอกเบี้ยอสังหา");
+  (r.prop||[]).forEach(p=>{ const P=LXPR[p.t]; if(P) p.v=Math.round(p.v*(1+LXEC[E.ph].pv+(P.land?.001:0))); });
+  lpXM(r,"🏢 ราคาอสังหาเปลี่ยน");
+}
+/* ---------- people around you live their own lives ---------- */
+function lpXNpcM(r,N,add){
+  let said=0;
+  (r.npc||[]).forEach(p=>{
+    if(p.st==="dead"||p.st==="gone") return;
+    p.age=(p.age||30)+1/12;
+    const tgt=p.k==="rival"?35:55; p.att=lpC(p.att+(tgt-p.att)*.01,0,100);
+    if(said) return;
+    if(p.k==="mom"){ const die=p.age>78?.004*(p.age-78):0;
+      if(Math.random()<die){ p.st="dead"; said=1; let s="🕯️ "+lpXPn(p)+" จากไปอย่างสงบในวัย "+Math.floor(p.age)+" ปี";
+        add("rel","สูญเสีย"+p.r,-10); add("joy","เสียใจที่"+p.r+"จากไป",-8);
+        if(p.sec==="nest"){ const a=lpN(Math.max(50000,r.inc*12)*(r.cpi||1)/(r.cpi||1)); r.cash+=a; p.rv=1; s+=" ทิ้งเงินเก็บก้อนหนึ่งไว้ให้ "+fmt(a)+" บาท (มรดก ทายาทลำดับแรกคือลูก)"; }
+        else if(p.sec==="debt"&&!p.rv){ p.rv=1; s+=" เพิ่งรู้ว่าแม่มีหนี้นอกระบบ แต่ตามกฎหมาย ทายาทรับผิดชอบหนี้ไม่เกินมรดกที่ได้ จึงไม่ต้องจ่ายจากเงินตัวเอง"; }
+        N.push(s); return; }
+      if(p.age>65&&p.st==="ok"&&Math.random()<.008){ p.st="sick"; said=1; N.push("🏥 "+lpXPn(p)+" เริ่มป่วยบ่อย ต้องไปหาหมอเป็นประจำ"); }
+      return; }
+    if(Math.random()>.012) return;
+    const ev=lpP(p.k==="rival"?["rich","broke","exp"]:p.k==="mentor"?["rich","sick","teach"]:["wed","rich","broke","move","sick"]);
+    said=1;
+    if(ev==="wed"&&!p.wed){ p.wed=1; N.push("💒 "+lpXPn(p)+" แต่งงานแล้ว"+(p.k==="love"?"กับคนอื่น ความสัมพันธ์ของคุณกับเขาจบลง":"")); if(p.k==="love"){ p.st="gone"; add("joy","คนที่เคยคบแต่งงานกับคนอื่น",-6); } }
+    else if(ev==="rich"&&p.st!=="rich"){ p.st="rich"; N.push("💰 "+lpXPn(p)+" ประสบความสำเร็จ รายได้ดีขึ้นมาก"+(p.k==="rival"?" กลายเป็นคู่แข่งที่น่ากลัวขึ้น":"")); if(p.k==="rival") (r.biz||[]).forEach(b=>b.cp=lpC(b.cp+.08,0,.8)); }
+    else if(ev==="broke"&&p.st!=="broke"){ p.st="broke"; N.push("📉 "+lpXPn(p)+" ธุรกิจล้ม เป็นหนี้ก้อนใหญ่"+(p.k==="rival"?" ลูกค้าบางส่วนหันมาหาร้านคุณ":" อาจมาขอความช่วยเหลือ")); if(p.k==="rival") (r.biz||[]).forEach(b=>b.cp=lpC(b.cp-.1,0,.8)); }
+    else if(ev==="move"){ p.st="gone"; N.push("🧳 "+lpXPn(p)+" ย้ายไปทำงานไกล เจอกันได้น้อยลง"); add("rel",p.r+"ย้ายไปไกล",-2); }
+    else if(ev==="sick"&&p.st!=="sick"){ p.st="sick"; N.push("🤒 "+lpXPn(p)+" ป่วยหนัก ต้องพักรักษาตัวนาน"); }
+    else if(ev==="teach"){ N.push("📚 "+lpXPn(p)+" เปิดสอนคอร์สฟรีให้คนรุ่นใหม่ คุณแวะไปฟังได้"); r.sk+=1; }
+    else if(ev==="exp"){ N.push("🏁 "+lpXPn(p)+" ขยายสาขาใหม่ใกล้ร้านคุณ"); (r.biz||[]).forEach(b=>b.cp=lpC(b.cp+.05,0,.8)); }
+    else said=0;
+  });
+  /* how close people feel pulls the family/friends bar a little */
+  const near=(r.npc||[]).filter(p=>["mom","sib","bf","love"].includes(p.k)&&p.st!=="dead"&&p.st!=="gone");
+  if(near.length){ const a=near.reduce((s,p)=>s+p.att,0)/near.length, d=(a-r.rel)*.02; if(Math.abs(d)>=.1) add("rel",d>0?"คนใกล้ตัวยังรักและห่วงใยคุณ":"คนใกล้ตัวเริ่มห่างเหิน",d); }
+}
+/* ---------- stability: a target from real money facts; the bar moves toward it ---------- */
+function lpXStbT(r){
+  const R=[], liq=Math.max(0,lpLiq(r)), ex=Math.max(300,r.exp), em=liq/ex, inc=Math.max(1,r.inc+lpXPassive(r)), P=(t,v)=>{ if(Math.abs(v)>=.5) R.push([t,Math.round(v)]); return v; };
+  let t=45;
+  t+=P("มีเงินสำรอง "+em.toFixed(1)+" เดือน",Math.min(22,em*3.6));
+  const dsr=lpXDebtPay(r)/inc; if(dsr>.05) t+=P("ผ่อนหนี้ "+Math.round(dsr*100)+"% ของรายได้",-Math.min(20,dsr*40));
+  if(r.miss) t+=P("ค้างชำระหนี้ "+r.miss+" งวด",-5*Math.min(3,r.miss));
+  if(r.inc>0&&!lpXOld(r)) t+=P("มีงานและรายได้ประจำ",5);
+  if(r.court) t+=P("มีหมายศาล",-8); if(r.judg) t+=P("ถูกบังคับคดี",-15); if(r.bkr) t+=P("เป็นบุคคลล้มละลาย",-20); if(r.ncb) t+=P("ติดเครดิตบูโร",-6);
+  if(r.flags&&r.flags.shark&&r.dr>.3) t+=P("มีหนี้นอกระบบดอกโหด",-8);
+  if(r.inc<=0&&!lpXOld(r)) t+=P("ไม่มีรายได้",-15);
+  if(r.cash<0) t+=P("เงินสดติดลบ",-6);
+  const pv=lpXPassive(r)/ex; if(pv>.02) t+=P("รายได้ไม่ต้องทำงาน "+Math.round(pv*100)+"% ของรายจ่าย",Math.min(18,pv*18));
+  if(r.ins) t+=P("มีประกัน",4); if(r.pvd) t+=P("มีกองทุนสำรองเลี้ยงชีพ",3);
+  const lose=(r.biz||[]).filter(b=>b.ls>=2).length; if(lose) t+=P("ธุรกิจขาดทุนต่อเนื่อง "+lose+" กิจการ",-4*lose);
+  if(r.rel>=60) t+=P("มีคนพร้อมช่วยยามลำบาก",3);
+  R.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  return {t:lpC(t,-30,100),R};
+}
+function lpXStb(r,add){
+  const T=lpXStbT(r); r.stbT=Math.round(T.t); r.stbR=T.R.slice(0,4);
+  const d=(T.t-r.stb)*.12; if(Math.abs(d)<.05) return;
+  const top=T.R.filter(x=>d<0?x[1]<0:x[1]>0)[0];
+  add("stb",top?(d<0?"เพราะ":"เพราะ")+top[0]:d<0?"ภาระมากกว่าเกราะป้องกัน":"การเงินแน่นขึ้น",d);
+}
+/* ---------- a bar at 20 or below hurts other parts of life, every month, until it is fixed ---------- */
+function lpXCrisis(r,N,add){
+  if(r.hp<=20&&r.inc>0){ const L=lpN(r.inc*.15); r.cash-=L; add("joy","ป่วยหนักจนทำอะไรแทบไม่ได้",-.5); lpWarn(r,N,"xhp","🩺 สุขภาพวิกฤต ทำงานได้น้อยลง รายได้หายไปราว "+fmt(L)+" บาทต่อเดือน และป่วยง่ายขึ้นมาก"); }
+  if(r.joy<=20){ r.sk-=1; const L=r.inc>0?lpN(r.inc*.08):0; r.cash-=L; add("rel","หมดไฟ หงุดหงิดใส่คนรอบตัว",-.6); lpWarn(r,N,"xjoy","🔥 หมดไฟ ทำงานพลาดบ่อย ทักษะถดถอย"+(L?" เสียรายได้ราว "+fmt(L)+" บาทต่อเดือน":"")); }
+  if(r.rel<=20){ add("joy","ไม่มีใครให้พึ่งพา",-.8); add("stb","ไม่มีใครช่วยยามลำบาก",-1); lpWarn(r,N,"xrel","🥀 ไม่มีใครให้พึ่ง เวลามีปัญหาต้องสู้คนเดียว และครอบครัวไม่ส่งเงินช่วย"); }
+  if(r.stb<=20){ if(r.debt>0){ const fee=lpN(Math.max(150,r.debt*.002)); r.debt+=fee; } add("hp","กังวลเรื่องเงินจนนอนไม่หลับ",-.6); add("joy","ชีวิตไม่มั่นคง",-.5);
+    lpWarn(r,N,"xstb","🛡️ ความมั่นคงวิกฤต ค่าปรับล่าช้าพอกพูน นอนไม่หลับ ถ้าถึง 0 ชีวิตล่มสลาย · ลดรายจ่าย หารายได้ เจรจาหนี้ที่ปุ่มธนาคาร"); }
+  lpCover(r);
+}
+/* ---------- missions ---------- */
+const LXMAIN=[
+ {k:"em",n:"สร้างเงินฉุกเฉิน 6 เดือน",ok:r=>lpLiq(r)>=r.exp*6,pts:40},
+ {k:"own",n:"มีทรัพย์สินที่สร้างรายได้ (ธุรกิจหรืออสังหาให้เช่า)",ok:r=>(r.biz||[]).length+(r.prop||[]).filter(p=>!LXPR[p.t].land).length>0,pts:40},
+ {k:"m1",n:"ความมั่งคั่งสุทธิแตะ 1 ล้านบาท",ok:r=>lpNW(r)>=1e6,pts:60},
+ {k:"pass",n:"รายได้ไม่ต้องทำงาน ≥ ค่าใช้จ่ายทุกเดือน (อิสรภาพทางการเงิน)",ok:r=>lpXPassive(r)>=r.exp,pts:150},
+ {k:"leg",n:"สร้างมรดก: มั่งคั่ง 10 ล้าน และครอบครัวอบอุ่น (60+)",ok:r=>lpNW(r)>=1e7&&r.rel>=60,pts:200}];
+const LXSEC=[
+ {k:"s_nomiss",n:"ไม่ค้างหนี้เลย 24 เดือนติด ทั้งที่มีหนี้",ok:r=>(r.nmc|0)>=24,pts:50},
+ {k:"s_3biz",n:"เป็นเจ้าของ 3 กิจการพร้อมกัน",ok:r=>(r.biz||[]).length>=3,pts:80},
+ {k:"s_rent",n:"ค่าเช่าสุทธิรวมเกิน 20,000 บาทต่อเดือน",ok:r=>(r.prop||[]).reduce((s,p)=>s+Math.max(0,p.net||0),0)>=20000,pts:60},
+ {k:"s_bal",n:"อายุ 60 โดยทุกหลอดยังเกิน 50",ok:r=>r.age>=60&&r.hp>50&&r.joy>50&&r.rel>50&&r.stb>50,pts:120},
+ {k:"s_trust",n:"มีคนที่ไว้ใจคุณสุด ๆ (ความผูกพัน 90+)",ok:r=>(r.npc||[]).some(p=>p.att>=90&&p.st!=="dead"),pts:40},
+ {k:"s_crisis",n:"ผ่านวิกฤตเศรษฐกิจโดยไม่ค้างหนี้สักงวด",ok:r=>r.eco&&r.eco.ph!=="c"&&(r.eco.cr|0)>0&&r.cleanCr,pts:70}];
+const LXSIDE=[
+ r=>({k:"sv",n:"เพิ่มเงินออม+ลงทุนอีก "+fmt(lpN(Math.max(r.inc,8000)*1.5))+" บาท ภายใน 6 เดือน",dl:r.m+6,pts:25,goal:lpLiq(r)+lpN(Math.max(r.inc,8000)*1.5),ok:"liq"}),
+ r=>({k:"fit",n:"ดันสุขภาพให้ถึง "+Math.min(95,Math.round(r.hp)+10)+" ภายใน 4 เดือน",dl:r.m+4,pts:20,goal:Math.min(95,Math.round(r.hp)+10),ok:"hp"}),
+ r=>({k:"fam",n:"ดันครอบครัว/เพื่อนให้ถึง "+Math.min(95,Math.round(r.rel)+10)+" ภายใน 4 เดือน",dl:r.m+4,pts:20,goal:Math.min(95,Math.round(r.rel)+10),ok:"rel"}),
+ r=>({k:"cut",n:"ลดค่าใช้จ่ายต่อเดือนให้ต่ำกว่า "+fmt(lpN(r.exp*.93))+" บาท ภายใน 3 เดือน",dl:r.m+3,pts:20,goal:lpN(r.exp*.93),ok:"exp"}),
+ r=>({k:"skl",n:"ฝึกทักษะให้ถึง "+Math.min(98,Math.round(r.sk)+6)+" ภายใน 6 เดือน",dl:r.m+6,pts:20,goal:Math.min(98,Math.round(r.sk)+6),ok:"sk"}),
+ r=>r.debt>0?({k:"dbt",n:"ลดหนี้ส่วนบุคคลให้ต่ำกว่า "+fmt(lpN(r.debt*.8))+" บาท ภายใน 6 เดือน",dl:r.m+6,pts:30,goal:lpN(r.debt*.8),ok:"debt"}):null];
+function lpXQAdd(r,q){ if(!q||(r.qs||[]).some(x=>x.k===q.k&&x.st==="on")) return; q.st="on"; q.s=r.m; r.qs.push(q); if(r.qs.length>40) r.qs=r.qs.filter(x=>x.st==="on").concat(r.qs.filter(x=>x.st!=="on").slice(-20)); }
+function lpXQDone(r,q){
+  const ok=q.ok;
+  if(ok==="liq") return lpLiq(r)>=q.goal; if(ok==="hp"||ok==="rel"||ok==="sk") return r[ok]>=q.goal; if(ok==="exp") return r.exp<=q.goal; if(ok==="debt") return r.debt<=q.goal;
+  if(ok==="buy") return (r.biz||[]).some(b=>b.s>=q.s)||(r.prop||[]).some(p=>p.s>=q.s);
+  if(ok==="audit") return !(r.biz||[]).some(b=>b.id===q.bid&&b.fr);
+  if(ok&&ok.slice&&ok.slice(0,2)==="up"){ const k=ok.slice(2); return r[k]>35; }
+  return false;
+}
+function lpXQuest(r,N){
+  const win=(n,p,x)=>{ r.score+=p; r.rep=lpC(r.rep+2,0,100); N.push("🎯 ภารกิจสำเร็จ: "+n+" +"+p+" คะแนน"+(x||"")); };
+  /* main line */
+  const m=LXMAIN[r.qm]; if(m&&m.ok(r)){ r.qm++; win(m.n,m.pts); const nx=LXMAIN[r.qm]; if(nx) N.push("🧭 ภารกิจหลักต่อไป: "+nx.n); }
+  /* secret ones show only when done */
+  r.qsec=r.qsec||[]; LXSEC.forEach(s=>{ if(!r.qsec.includes(s.k)&&s.ok(r)){ r.qsec.push(s.k); win("ภารกิจลับ · "+s.n,s.pts); } });
+  /* emergency missions when a bar falls to 20 or below */
+  [["hp","สุขภาพ"],["joy","ความสุข"],["rel","ครอบครัว/เพื่อน"],["stb","ความมั่นคง"]].forEach(([k,n])=>{ if(r[k]<=20) lpXQAdd(r,{k:"e_"+k,t:"emg",n:"ฉุกเฉิน! ดึง"+n+"กลับเกิน 35 ภายใน 3 เดือน",dl:r.m+3,pts:20,ok:"up"+k}); });
+  /* a side mission every so often */
+  if(!r.qs.some(q=>q.t==="side"&&q.st==="on")&&r.m-(r.qsT|0)>=5&&Math.random()<.35){ for(let i=0;i<6;i++){ const q=lpP(LXSIDE)(r); if(q){ q.t="side"; q.k+=r.m; lpXQAdd(r,q); r.qsT=r.m; N.push("📋 ภารกิจเสริมใหม่: "+q.n); break; } } }
+  r.qs.forEach(q=>{ if(q.st!=="on") return;
+    if(lpXQDone(r,q)){ q.st="ok"; q.e=r.m; win(q.n,q.pts); }
+    else if(q.dl&&r.m>=q.dl){ q.st="fail"; q.e=r.m; if(q.t==="emg"){ r.rep=lpC(r.rep-3,0,100); } N.push("⌛ ภารกิจหมดเวลา: "+q.n+(q.t==="opp"?" (โอกาสผ่านไปแล้ว)":"")); } });
+  /* streaks */
+  if(r.debt>0) r.nmc=r.miss?0:(r.nmc|0)+1;
+  if(r.eco.ph==="c"){ if(r.cleanCr==null) r.cleanCr=1; if(r.miss) r.cleanCr=0; }
+}
+/* ---------- the monthly bug check: numbers must be real, accounts must add up ---------- */
+function lpXCheck(r){
+  let n=0; const fix=(o,k,v)=>{ if(!isFinite(o[k])){ o[k]=v; n++; } };
+  ["cash","save","inv","debt","mort","sl","inc","exp"].forEach(k=>fix(r,k,0)); ["hp","joy","sk","rel","stb","rep"].forEach(k=>fix(r,k,50));
+  ["debt","mort","sl","save","inv"].forEach(k=>{ if(r[k]<0){ r[k]=0; n++; } });
+  (r.biz||[]).forEach(b=>{ ["val","loan","rep","cp","st","pf"].forEach(k=>fix(b,k,0)); if(b.loan<0){ b.loan=0; n++; } if(b.st<0){ b.st=0; n++; } });
+  (r.prop||[]).forEach(p=>{ ["v","loan","pay"].forEach(k=>fix(p,k,0)); if(p.loan<0){ p.loan=0; n++; } });
+  if(!isFinite(r.dr)||r.dr<0){ r.dr=.16; n++; }
+  const sum=(r.led||[]).reduce((s,x)=>s+x[1],0), gap=Math.round(lpNW(r)-(r.nw0||0)-sum-(lpNW(r)-(r.ledV||0)));
+  r.chk={m:r.m,n,gap,ok:n===0&&Math.abs(gap)<2};
+  return r.chk;
+}
+/* the whole month for a ranked life; called from lpTick after wages, bills, debts and markets */
+function lpXMonth(r,N){
+  lpXInit(r);
+  const add=(k,t,d)=>{ if(!d||!isFinite(d)) return; r[k]+=d; lpXWhy(r,k,t,d); };
+  lpXEco(r,N); lpXM(r,"🏛️ เศรษฐกิจ นโยบายรัฐ และตลาด");
+  lpXBizM(r,N,add); lpXM(r,"🏪 กำไร/ขาดทุนธุรกิจ (ส่วนของคุณ)");
+  lpXPropM(r,N);
+  lpXNpcM(r,N,add); lpXM(r,"👪 มรดกและเรื่องของคนรอบตัว");
+  /* neglect adds up: the longer without rest, family time or exercise, the harder it bites */
+  const gap=k=>Math.max(0,r.m-(r.lc[k]??r.m));
+  const gf=gap("fam"); if(gf>4) add("rel","ไม่ได้ให้เวลาครอบครัว/เพื่อนมา "+gf+" เดือน",-Math.min(1.5,.12*(gf-4)));
+  const gj=gap("fun"); if(gj>5) add("joy","ไม่ได้พักผ่อนหรือทำสิ่งที่ชอบมา "+gj+" เดือน",-Math.min(1.2,.1*(gj-5)));
+  const gh=gap("fit"); if(gh>6) add("hp","ไม่ได้ออกกำลังหรือตรวจสุขภาพมา "+gh+" เดือน",-Math.min(1,.08*(gh-6)));
+  if(r.miss) add("hp","นอนไม่หลับเพราะเรื่องหนี้ค้าง "+r.miss+" งวด",-.3*Math.min(3,r.miss));
+  if(r.inc<=0&&!lpXOld(r)) add("joy","ไม่มีรายได้ กังวลทุกวัน",-1.5);
+  lpXStb(r,add);
+  lpXCrisis(r,N,add); lpXM(r,"⚠️ ผลจากภาวะวิกฤต (รายได้หาย/ค่าปรับ)");
+  lpXQuest(r,N);
+}
+/* after the month: anything not yet explained gets one honest line, then the bug check */
+function lpXEnd(r){
+  if(!r.s0) return;
+  [["hp","สุขภาพ"],["joy","ความสุข"],["rel","ครอบครัว/เพื่อน"],["stb","ความมั่นคง"]].forEach(([k])=>{
+    const tot=r[k]-r.s0[k], said=(r.why[k]||[]).reduce((s,x)=>s+x[1],0), rest=Math.round((tot-said)*10)/10;
+    if(Math.abs(rest)>=.3) lpXWhy(r,k,rest>0?"ร่างกายและใจฟื้นตัวตามธรรมชาติ":"ความเหนื่อยล้าตามวัยและภาระประจำเดือน",rest); });
+  lpXM(r,"🤒 ค่ารักษาและเรื่องอื่น ๆ ประจำเดือน");
+  lpXCheck(r);
+}
+/* a judgment or bankruptcy reaches property and businesses too: sold at auction below market */
+function lpXSeize(r,N,all){
+  let got=0;
+  (r.prop||[]).slice().forEach(p=>{ if(!all&&r.debt<=0) return; const v=Math.round(p.v*.7)-p.loan; r.prop.splice(r.prop.indexOf(p),1); const a=Math.max(0,v); const pay=Math.min(r.debt,a); r.debt-=pay; r.cash+=a-pay; got+=Math.round(p.v*.7); });
+  (r.biz||[]).slice().forEach(b=>{ if(!all&&r.debt<=0) return; const v=Math.round(b.val*(b.own??1)*.5)-b.loan; r.biz.splice(r.biz.indexOf(b),1); const a=Math.max(0,v); const pay=Math.min(r.debt,a); r.debt-=pay; r.cash+=a-pay; got+=Math.round(b.val*(b.own??1)*.5); });
+  if(got>0) N.push("🔨 กรมบังคับคดีขายทอดตลาดทรัพย์สินและกิจการได้ "+fmt(got)+" บาท (ราคาต่ำกว่าตลาด) นำไปชำระหนี้");
+}
+/* a choice can touch a business, a property or a person */
+function lpXFx(r,fx){
+  lpXInit(r);
+  if(fx.rep) r.rep=lpC(r.rep+fx.rep,0,100);
+  if(fx.bx){ const o=fx.bx;
+    if(o.new){ if(r.biz.length<3){ const b=lpXBizNew(r,o.new,o); if(b){ r.biz.push(b); r.flags.biz=1; } } }
+    else { const b=r.biz[o.i|0]; if(b){ if(o.rep) b.rep=lpC(b.rep+o.rep,0,100); if(o.cp) b.cp=lpC(b.cp+o.cp,0,.8); if(o.st) b.st=Math.max(0,b.st+o.st); if(o.fr===0) b.fr=0; if(o.dm) b.dm=o.dm; if(o.cg) b.cg=lpC((b.cg||LXBZ[b.t].cg)+o.cg,.1,.95); if(o.own) b.own=lpC((b.own??1)+o.own,.1,1); if(o.mk!=null) b.mk=o.mk; if(o.lv) b.lv=Math.min(3,b.lv+o.lv); } } }
+  if(fx.px){ const p=r.prop[fx.px.i|0]; if(p){ if(fx.px.dmg) p.v=Math.round(p.v*(1-fx.px.dmg)); if(fx.px.occ!=null) p.occ=fx.px.occ; if(fx.px.ry) p.ry=fx.px.ry; } }
+  if(fx.npc){ const p=lpXP(r,fx.npc.k); if(p){ if(fx.npc.att) p.att=lpC(p.att+fx.npc.att,0,100); if(fx.npc.mem) lpXMem(p,fx.npc.mem); if(fx.npc.rv) p.rv=1; if(fx.npc.st) p.st=fx.npc.st; } }
+}
+/* ---------- ranked events from this life's own world: people, rumours, businesses, property, calm months.
+   Each says what is known and what is not. Names stay the same all life; places, amounts and twists change. ---------- */
+function lpXProc(r){
+  lpXInit(r);
+  const inc=Math.max(r.inc,6000), liq=Math.max(0,r.cash+r.save), N=x=>lpN(x), at=lpP(LXPL), cpi=r.cpi||1;
+  const mk=(t,d,ch,sc,kn,unk)=>({t,d,ch,sc,kn,unk});
+  const mom=lpXP(r,"mom"), sib=lpXP(r,"sib"), bf=lpXP(r,"bf"), love=lpXP(r,"love"), rival=lpXP(r,"rival"), mentor=lpXP(r,"mentor");
+  const B=r.biz||[], bi=B.length?(Math.random()*B.length|0):-1, b=B[bi], P=r.prop||[], pi=P.length?(Math.random()*P.length|0):-1, pr=P[pi];
+  const F=[];
+  if(mom) F.push(()=>{ const A=N(inc*lpR(.6,2.5)), why=lpP(["ซ่อมหลังคาบ้าน","ค่ายาของยาย","จ่ายค่าเทอมหลาน","หมุนเงินร้านค้า"]), sec=mom.sec==="debt"&&!mom.rv;
+    return mk(lpXPn(mom)+" โทรมาขอเงิน "+fmt(A)+" บาท","แม่บอกว่าจะเอาไป"+why+" น้ำเสียงดูกังวลกว่าปกติ",[
+     lpCh("โอนให้เลยทั้งก้อน","แม่ขอบใจมาก"+(sec?" แต่ไม่กี่เดือนต่อมาแม่ก็ขอมาอีก เงินหายไปกับดอกเบี้ยนอกระบบ":" ได้ใช้ตามที่บอกจริง"),sec?-1:1,{m:-A,rel:4,npc:{k:"mom",att:6,mem:"โอนเงินช่วยแม่ "+fmt(A)+" บาท"}}),
+     lpCh("ถามแม่ตรง ๆ ว่ามีเรื่องอะไรไม่สบายใจไหม","ใช้เวลาคุยกันนาน"+(sec?" แม่ร้องไห้ยอมรับว่ามีหนี้นอกระบบ ตอนนี้รู้ปัญหาจริงแล้ว พาไปเจรจาหนี้ได้":" แม่บอกว่าไม่มีอะไร แค่เหนื่อย ได้กอดกันนาน ๆ"),2,{rel:5,joy:1,npc:{k:"mom",att:4,rv:sec?1:0,mem:"นั่งคุยกันเรื่องที่แม่ไม่สบายใจ"}}),
+     lpCh("จ่ายให้ร้าน/คนที่ต้องจ่ายโดยตรงแทนการโอน","เงินถึงมือคนที่ต้องได้จริง"+(sec?" แม่อึดอัดเพราะเงินนั้นไม่ได้เอาไป"+why+" สุดท้ายเรื่องหนี้ก็แดงออกมา":" แม่บอกว่าลูกรอบคอบดี"),1,{m:-N(A*.8),rel:sec?-2:3,npc:{k:"mom",att:sec?-3:3,rv:sec?1:0}}),
+     lpCh("บอกว่าช่วงนี้เงินตึง ช่วยไม่ได้","เก็บเงินไว้ได้ แต่แม่เงียบไปหลายวัน",liq<A*2?1:-1,{rel:-6,npc:{k:"mom",att:-10,mem:"ลูกปฏิเสธตอนแม่ขอเงิน"}})],{bg:"phone",pr:["📞","👵"]},["แม่ขอ "+fmt(A)+" บาท","บอกว่าจะเอาไป"+why],["เหตุผลจริงหรือไม่","แม่มีเรื่องที่ไม่ได้เล่าหรือเปล่า"]); });
+  if(bf&&r.age>=20&&B.length<3) F.push(()=>{ const t=lpP(["food","cafe","online","repair"]), Z=LXBZ[t], C=N(Z.cap*cpi/2), bad=bf.sec==="gamble"||bf.sec==="rivalbiz";
+    return mk(lpXPn(bf)+" ชวนเปิด"+Z.n+"ด้วยกันที่"+at,"ลงทุนคนละครึ่ง คนละ "+fmt(C)+" บาท แบ่งกำไรครึ่งต่อครึ่ง เพื่อนบอกว่าทำเลนี้คนเดินเยอะมาก",[
+     lpCh("ตกลง ลงคนละครึ่ง","ได้เป็นเจ้าของกิจการครึ่งหนึ่ง",0,{m:-C,bx:{new:t,own:.5,at},npc:{k:"bf",att:6,mem:"เปิดร้านด้วยกัน"}},bad?{p:.55,r:"สามเดือนต่อมาเพื่อนหายไปพร้อมเงินหมุนของร้าน"+(bf.sec==="gamble"?" เพิ่งรู้ว่าเพื่อนติดพนันหนัก":" แล้วไปเปิดร้านแข่งข้าง ๆ"),fx:{m:-C,bx:{new:t,own:.5,at,rep:20},rel:-6,joy:-8,npc:{k:"bf",att:-35,rv:1,mem:"หักหลังเรื่องร้าน"}}}:null),
+     lpCh("ขอดูแผนธุรกิจและเช็กประวัติการเงินเพื่อนก่อน","ใช้เวลาหลายสัปดาห์"+(bad?" เจอว่าเพื่อนมีหนี้และเรื่องที่ไม่ได้บอก เลยถอยออกมาทัน":" แผนดูดีจริง แต่จังหวะผ่านไปแล้ว เพื่อนไปชวนคนอื่นแทน"),2,{sk:3,npc:{k:"bf",att:bad?-4:-2,rv:bad?1:0}}),
+     lpCh("ลงเงินแบบเป็นผู้ให้กู้ มีสัญญา ไม่ร่วมหุ้น","ทำสัญญาชัดเจน ได้ดอกเบี้ยถ้าร้านไปได้",1,{m:-N(C/2),npc:{k:"bf",att:2,mem:"ให้กู้เงินเปิดร้าน มีสัญญา"}},{p:bad?.6:.25,r:"ร้านไปไม่รอด เพื่อนผ่อนคืนได้แค่บางส่วน แต่มีสัญญาจึงฟ้องเรียกได้บ้าง",fx:{m:-N(C/4),joy:-3}}),
+     lpCh("ปฏิเสธ ยังไม่พร้อมทำธุรกิจ","ไม่เสี่ยงเงิน เพื่อนเสียดายแต่เข้าใจ",1,{npc:{k:"bf",att:-3}})],{bg:"market",pr:["🤝",Z.e]},["เพื่อนขอลงคนละ "+fmt(C)+" บาท","ทำเล: "+at],["เพื่อนมีหนี้หรือเรื่องที่ไม่ได้บอกไหม","ทำเลนี้มีลูกค้าจริงแค่ไหน"]); });
+  if(love&&!r.flags.wed&&r.age>=24) F.push(()=>{ const W=N(Math.max(150000,inc*6)*lpR(.8,1.4)), sec=love.sec;
+    return mk(lpXPn(love)+" ถามว่า \"เราจะแต่งงานกันไหม\"","งานแต่งแบบที่ทั้งสองครอบครัวคาดหวังราว "+fmt(W)+" บาท (รวมสินสอดและงานเลี้ยง)",[
+     lpCh("แต่งเลย จัดงานเต็มที่","วันที่มีความสุขที่สุดวันหนึ่งในชีวิต"+(sec==="debt"?" หลังแต่งเพิ่งรู้ว่าคู่ชีวิตมีหนี้บัตรก้อนใหญ่ ต้องช่วยกันผ่อน":""),0,{m:-W,joy:12,rel:10,fl:"wed",expAdd:sec==="debt"?N(inc*.08):0,npc:{k:"love",att:12,rv:sec==="debt"?1:0,mem:"แต่งงานกัน"}},sec==="cheat"?{p:.5,r:"แต่งได้ไม่ถึงปีก็จับได้ว่าคู่ชีวิตนอกใจ ต้องแยกทางกัน เสียทั้งใจและเงิน",fx:{m:-W,joy:-15,rel:-8,npc:{k:"love",att:-50,st:"gone",rv:1}}}:null),
+     lpCh("จดทะเบียนก่อน จัดงานเล็ก ๆ เก็บเงินไว้สร้างอนาคต","ประหยัดได้มาก"+(sec==="loyal"?" คู่ชีวิตเปิดบัญชีที่แอบเก็บไว้ให้ดู เงินก้อนนี้กลายเป็นทุนร่วมกัน":" ผู้ใหญ่บางคนบ่นนิดหน่อย"),2,{m:sec==="loyal"?N(W*.4)-N(W*.2):-N(W*.2),joy:8,rel:sec==="loyal"?8:3,fl:"wed",npc:{k:"love",att:8,rv:sec==="loyal"?1:0,mem:"จดทะเบียนสมรส งานเล็กแต่อบอุ่น"}}),
+     lpCh("คุยเรื่องเงินให้หมดเปลือกก่อนตัดสินใจ","เปิดใจคุยกันเรื่องหนี้ เงินออม และเป้าหมาย"+(sec==="debt"?" ได้รู้เรื่องหนี้บัตรตั้งแต่ก่อนแต่ง วางแผนปิดด้วยกัน":sec==="cheat"?" คำตอบหลายอย่างไม่ตรงกัน เริ่มรู้สึกว่ามีอะไรไม่ชอบมาพากล":" ยิ่งคุยยิ่งมั่นใจว่าไปด้วยกันได้"),3,{sk:2,rel:sec==="cheat"?-3:3,npc:{k:"love",att:sec==="cheat"?-5:5,rv:sec!=="loyal"?1:0}}),
+     lpCh("ขอรออีก 2-3 ปี ให้การเงินมั่นคงก่อน","เหตุผลดี แต่อีกฝ่ายเสียใจ",0,{rel:-5,joy:-3,npc:{k:"love",att:-12,mem:"ขอเลื่อนแต่งงาน"}},{p:.3,r:"อีกฝ่ายรอไม่ไหวและตัดสินใจเลิกรา",fx:{rel:-10,joy:-10,npc:{k:"love",att:-30,st:"gone"}}})],{bg:"party",pr:["💍","💐"]},["ค่างานแต่งราว "+fmt(W)+" บาท"],["การเงินที่แท้จริงของอีกฝ่าย","ความคาดหวังของครอบครัวทั้งสองฝั่ง"]); });
+  if(sib) F.push(()=>{ const A=N(inc*lpR(1,4)), sec=sib.sec;
+    return mk(lpXPn(sib)+" ขอยืมเงิน "+fmt(A)+" บาท",sec==="wed"?"บอกว่าจะเอาไปเป็นค่าสินสอด":"บอกว่าจะเอาไปลงคอร์สเรียนเพื่อหางานใหม่",[
+     lpCh("ให้ยืม ทำสัญญาง่าย ๆ ผ่อนคืนเดือนละนิด","ช่วยกันแบบมีระบบ",1,{m:-A,rel:3,npc:{k:"sib",att:5,mem:"ให้ยืมเงินมีสัญญา"}},sec==="gamble"?{p:.7,r:"เงินหมดไปกับเว็บพนัน และไม่ได้คืนสักบาท เพิ่งรู้ว่าติดพนันหนัก",fx:{m:-A,rel:-5,joy:-6,npc:{k:"sib",att:-10,rv:1}}}:{p:.2,r:"คืนได้แค่ครึ่งเดียวแล้วเงียบไป",fx:{m:-N(A/2)}}),
+     lpCh("ช่วยจ่ายค่าเรียนให้ตรงกับสถาบันเลย","เงินไปถึงที่หมายจริง"+(sec==="gamble"?" น้องอึดอัดและยอมรับว่าติดพนัน พาไปปรึกษาสายด่วน 1323":""),2,{m:-N(A*.7),sk:1,rel:2,npc:{k:"sib",att:sec==="gamble"?-2:6,rv:sec==="gamble"?1:0}}),
+     lpCh("ไม่ให้เงิน แต่ช่วยหางานพาร์ตไทม์ให้","ใช้เวลาช่วยหลายวัน "+(sec==="jobless"?"น้องยอมรับว่าตกงานมาหลายเดือน ได้งานใหม่เพราะเรา":"น้องได้งานเสริม"),2,{hp:-1,rel:4,npc:{k:"sib",att:4,rv:sec==="jobless"?1:0,mem:"ช่วยหางาน"}}),
+     lpCh("ปฏิเสธ บอกให้ไปขอพ่อแม่","ไม่เสียเงิน แต่บ้านคุยเรื่องนี้กันหลายวัน",0,{rel:-4,npc:{k:"sib",att:-8}})],{bg:"home",pr:["👫","💸"]},["ขอยืม "+fmt(A)+" บาท"],["เอาไปใช้อะไรจริง ๆ","จะคืนได้หรือไม่"]); });
+  if(mentor&&r.age>=21) F.push(()=>{ const C=N(Math.max(8000,inc*.6)), sec=mentor.sec;
+    return mk(lpXPn(mentor)+" ชวนเข้าคอร์สและกลุ่มนักลงทุน","ค่าคอร์ส "+fmt(C)+" บาท บอกว่ามีคนในกลุ่มพร้อมลงทุนในธุรกิจของคนรุ่นใหม่",[
+     lpCh("ลงคอร์สเลย","ได้ความรู้"+(sec==="vc"?" และได้เจอนักลงทุนตัวจริง มีคนสนใจให้ทุนถ้าทำธุรกิจ":sec==="scam"?" แต่กลุ่มนี้เริ่มชวนลงเงินแบบการันตีผลตอบแทน ฟังดูเหมือนแชร์ลูกโซ่":" ได้เครือข่ายใหม่"),sec==="scam"?-1:2,{m:-C,sk:sec==="scam"?2:6,rep:sec==="vc"?4:0,npc:{k:"mentor",att:6,rv:sec!=="broke"?1:0,mem:"เข้าคอร์ส"}}),
+     lpCh("ขอฟังเรื่องที่พี่เคยพลาดมาก่อน","คุยกันทั้งคืน"+(sec==="broke"?" พี่เล่าว่าเคยล้มละลายเพราะกู้มาขยายเร็วเกินไป บทเรียนนี้ล้ำค่ามาก":" ได้ข้อคิดดี ๆ หลายอย่าง"),2,{sk:4,joy:2,npc:{k:"mentor",att:8,rv:sec==="broke"?1:0,mem:"นั่งฟังประสบการณ์"}}),
+     lpCh("เช็กชื่อกลุ่มและใบอนุญาตก่อน","ตรวจกับ ก.ล.ต. และถามคนที่เคยเข้า"+(sec==="scam"?" เจอข่าวเก่าว่าเคยพัวพันแชร์ลูกโซ่ เลยไม่เข้า":" ข้อมูลโอเค แต่รอบนี้เต็มแล้ว"),2,{sk:2,npc:{k:"mentor",att:-2,rv:sec==="scam"?1:0}}),
+     lpCh("ไม่เข้า เก็บเงินไว้","ไม่เสียเงิน แต่พลาดโอกาสสร้างเครือข่าย",0,{npc:{k:"mentor",att:-4}})],{bg:"office",pr:["🎓","💼"]},["ค่าคอร์ส "+fmt(C)+" บาท"],["กลุ่มนักลงทุนมีจริงไหม","ผู้สอนมีประวัติอย่างไร"]); });
+  F.push(()=>{ const kind=lpP(["bank","stock","land"]), fake=Math.random()<.6, A=N(Math.max(5000,liq*.4)), bank=lpP(["ธนาคารแห่งหนึ่ง","สหกรณ์ออมทรัพย์ใกล้บ้าน","แอปกู้เงินดัง"]), land=lpP(["อำเภอข้างเคียง","ชานเมืองฝั่งตะวันออก","ใกล้สนามบินใหม่"]);
+    const T=kind==="bank"?"ข่าวลือในกลุ่มไลน์: "+bank+"กำลังจะล้ม":kind==="stock"?"ข่าวลือ: หุ้นเล็กตัวหนึ่งจะได้งานใหญ่ ราคาจะพุ่ง 3 เท่า":"ข่าวลือ: รัฐจะตัดถนนใหญ่ผ่าน"+land;
+    const D=kind==="bank"?"มีคนแชร์ภาพคนไปต่อแถวถอนเงิน บอกให้รีบถอนก่อนสาย":kind==="stock"?"เพื่อนในกลุ่มบอกว่ามีคนวงในยืนยัน ต้องรีบซื้อก่อนข่าวออก":"นายหน้าโทรมาเสนอที่ดินราคาพิเศษ ต้องวางมัดจำภายในสัปดาห์นี้";
+    const act=kind==="bank"?lpCh("รีบถอนเงินออมทั้งหมดมาถือเป็นเงินสด",fake?"ข่าวปลอม เสียดอกเบี้ยและเสียเวลา เงินสดที่ถือไว้เสี่ยงหายมากกว่า":"เป็นเรื่องจริงบางส่วน ถอนทันก่อนระบบปิดชั่วคราว",fake?-2:1,{save:-r.save,joy:-1},null)
+      :kind==="stock"?lpCh("ซื้อหุ้นตัวนั้น "+fmt(A)+" บาท",fake?"เป็นการปั่นหุ้น ราคาพุ่งแล้วดิ่ง ขายไม่ทัน":"ข่าวออกจริง ราคาขึ้น แต่การซื้อตามข่าววงในอาจผิดกฎหมาย",fake?-3:-1,{m:-A,buy:{k:"set",a:A}},{p:fake?.85:.3,r:fake?"ราคาหุ้นดิ่งลง 70% ภายในสัปดาห์ เงินหายไปเกือบหมด":"ราคาขึ้นจริงแต่ ก.ล.ต. สอบเรื่องการใช้ข้อมูลภายใน ใจไม่สงบเลย",fx:fake?{m:-A,joy:-8}:{joy:-4,rep:-5}})
+      :lpCh("วางมัดจำ "+fmt(N(A/2))+" บาท จองที่ดินไว้ก่อน",fake?"ไม่มีโครงการถนนจริง นายหน้าหายไปพร้อมเงินมัดจำ":"ถนนมาจริง ที่ดินแถวนั้นราคาขึ้น แต่ต้องหาเงินอีกก้อนมาโอน",fake?-3:1,{m:-N(A/2)},{p:fake?.8:.3,r:fake?"โดนหลอก ไม่มีโครงการจริง เงินมัดจำสูญ":"ผู้ขายเบี้ยวสัญญา ต้องฟ้องเรียกมัดจำคืน เสียเวลาหลายเดือน",fx:{joy:-6}});
+    return mk(T,D,[act,
+     lpCh("ตรวจจากแหล่งทางการก่อน ("+(kind==="bank"?"แบงก์ชาติ":kind==="stock"?"ก.ล.ต. และตลาดหลักทรัพย์":"ราชกิจจาฯ และกรมทางหลวง")+")",fake?"ไม่พบข้อมูลจริง เป็นข่าวปลอม รอดตัวเพราะเช็กก่อน":"มีข้อมูลบางส่วนจริง แต่ยังไม่ชัด ตัดสินใจอย่างมีข้อมูลได้",3,{sk:3}),
+     lpCh("แชร์ต่อในกลุ่มให้ทุกคนรู้",fake?"ข่าวปลอมกระจายไปไกล มีคนเสียหายเพราะเชื่อ บางคนตำหนิเรา":"หลายคนขอบคุณ แต่บางคนตื่นตระหนกเกินเหตุ",fake?-2:0,{rel:fake?-4:2,rep:fake?-4:1}),
+     lpCh("ไม่สนใจ ใช้ชีวิตตามแผนเดิม","ไม่เสียอะไร "+(fake?"และข่าวนั้นก็เป็นข่าวปลอมจริง ๆ":"แต่พลาดข้อมูลสำคัญไปเรื่องหนึ่ง"),fake?2:0,{})],{bg:"phone",pr:["📱","❓"]},["ข่าวมาจากกลุ่มไลน์และคนรู้จัก"],["ข่าวจริงหรือปลอม","ใครได้ประโยชน์ถ้าคนเชื่อ"]); });
+  if(b) F.push(()=>{ const Z=LXBZ[b.t], who=rival?lpXPn(rival):"คู่แข่ง", sec=rival&&rival.sec, k=lpP(sec==="fake"?["fake","price"]:sec==="poach"?["poach","price"]:["price","fake","poach"]);
+    const T=k==="fake"?"รีวิวหนึ่งดาวถล่ม"+b.n+"ข้ามคืน":k==="poach"?who+"ดึงพนักงานเก่งของ"+b.n+"ไป":who+"ลดราคาสู้กับ"+b.n+" 20%";
+    const D=k==="fake"?"มีรีวิวด่าแรงกว่า 40 รีวิวในคืนเดียว หลายบัญชีเพิ่งสมัครใหม่":k==="poach"?"เสนอเงินเดือนเพิ่ม 30% พนักงานยื่นใบลาออกแล้ว":"ลูกค้าประจำบางคนเริ่มหันไปร้านนั้น";
+    return mk(T,D,[
+     k==="price"?lpCh("ลดราคาสู้","ลูกค้ากลับมา แต่กำไรต่อชิ้นบางลงมาก",0,{bx:{i:bi,cp:-.08,cg:.04}}):k==="poach"?lpCh("เพิ่มเงินเดือนรั้งไว้","รั้งไว้ได้ ต้นทุนเพิ่ม ทีมรู้สึกมีค่า",1,{bx:{i:bi,cg:.02,rep:3}}):lpCh("ตอบทุกรีวิวอย่างสุภาพ พร้อมหลักฐาน","ลูกค้าจริงหลายคนออกมาช่วยยืนยัน ชื่อเสียงค่อย ๆ ฟื้น",2,{bx:{i:bi,rep:4},sk:2}),
+     k==="fake"?lpCh("รวบรวมหลักฐานแจ้งความ/ฟ้องหมิ่นประมาท","เสียค่าทนายและเวลา"+(sec==="fake"?" สืบได้ว่า"+who+"จ้างคนเขียน ศาลสั่งลบและขอโทษ":" แต่หาตัวคนทำไม่ได้"),1,{m:-N(15000*cpi),bx:{i:bi,rep:sec==="fake"?10:0},npc:rival?{k:"rival",rv:sec==="fake"?1:0,att:-5}:null,hp:-2})
+      :lpCh("ยกระดับคุณภาพ ไม่ลงไปเล่นสงครามราคา","ใช้เงินปรับปรุง ลูกค้าที่ชอบของดีอยู่ต่อ",2,{m:-N(Z.cap*cpi*.1),bx:{i:bi,rep:6,mk:Math.min(3,b.mk+1)}}),
+     lpCh("ไปคุยกับ"+who+"ตรง ๆ","คุยกันแบบผู้ใหญ่"+(sec==="sinking"?" ได้รู้ว่าเขากำลังจะเจ๊ง เลยยอมหยุดตัดราคา":" ได้ข้อตกลงบางส่วน"),1,{bx:{i:bi,cp:-.05},npc:rival?{k:"rival",att:8,rv:sec==="sinking"?1:0,mem:"มาคุยกันตรง ๆ"}:null},{p:.4,r:"คุยไม่รู้เรื่อง ถูกถ่ายคลิปไปโพสต์ว่ามาข่มขู่",fx:{bx:{i:bi,rep:-6},rep:-3}}),
+     lpCh("ไม่ทำอะไร รอให้ผ่านไป","ไม่เสียเงิน แต่"+(k==="poach"?"ทีมขาดคน งานช้า":"ลูกค้าบางส่วนหายไป"),-1,{bx:{i:bi,rep:-5,st:k==="poach"?-1:0,cp:.05}})],{bg:"market",pr:[Z.e,"⚔️"]},["เกิดกับ"+b.n,"ชื่อเสียงร้านตอนนี้ "+Math.round(b.rep)+"/100"],["ใครอยู่เบื้องหลัง","ลูกค้าจะกลับมาไหม"]); });
+  if(b) F.push(()=>{ const Z=LXBZ[b.t], A=N(Z.cap*cpi*.04+3000);
+    return mk("พนักงาน"+b.n+"กระซิบว่ายอดขายกับเงินในลิ้นชักไม่ตรงกัน","บอกว่าเห็นแบบนี้มาหลายครั้ง แต่ไม่รู้ว่าเป็นความผิดพลาดหรือมีคนยักยอก",[
+     lpCh("จ้างผู้ตรวจบัญชีมาดูละเอียด ("+fmt(A)+" บาท)",b.fr?"เจอการยักยอกจริง แก้ระบบและให้คนทำออก":"ไม่พบการโกง เป็นแค่การทอนเงินผิด ได้ระบบที่ดีขึ้น",2,{m:-A,bx:{i:bi,fr:0,rep:b.fr?2:0},sk:2}),
+     lpCh("ติดตั้งระบบขาย POS และกล้อง",b.fr?"ระบบใหม่ทำให้ตัวเลขชัด การโกงหยุดลงเอง":"เงินตรงขึ้น ทำงานสะดวกขึ้น",2,{m:-N(A*1.5),bx:{i:bi,fr:0,cg:-.01}}),
+     lpCh("เรียกทุกคนมาประชุม ประกาศว่าจะจับให้ได้",b.fr?"คนโกงกลัวและหยุด แต่บรรยากาศในร้านแย่":"ทุกคนรู้สึกถูกกล่าวหา มีคนลาออก",b.fr?0:-2,{bx:{i:bi,fr:0,st:b.fr?0:-1,rep:-3}}),
+     lpCh("ไม่ทำอะไร คงเป็นความผิดพลาดเล็ก ๆ",b.fr?"เงินรั่วต่อไปทุกเดือนโดยไม่รู้ตัว":"ไม่มีอะไรเกิดขึ้น",b.fr?-2:0,{})],{bg:"office",pr:["🧾","🔍"]},["ยอดขายกับเงินสดไม่ตรงกันหลายครั้ง"],["มีคนโกงจริงหรือแค่ผิดพลาด","ใครเกี่ยวข้อง"]); });
+  if(b) F.push(()=>{ const off=N(b.val*.3*lpR(.9,1.4)), who=mentor&&mentor.sec==="vc"&&mentor.rv?"นักลงทุนที่"+lpXPn(mentor)+"แนะนำ":"นักลงทุนจากกรุงเทพฯ";
+    return (b.own??1)<.5?null:mk(who+"ขอซื้อหุ้น 30% ของ"+b.n,"เสนอเงิน "+fmt(off)+" บาท และอยากมีเสียงในการตัดสินใจเรื่องขยายสาขา",[
+     lpCh("ขายหุ้น 30% รับเงินก้อน","ได้เงินสดมาขยายหรือเก็บไว้ แต่กำไรในอนาคตต้องแบ่ง 30%",1,{m:off,bx:{i:bi,own:-.3}}),
+     lpCh("ต่อรองขอราคาเพิ่ม 20%","ต่อรองอย่างมีข้อมูล",1,{m:N(off*1.2),bx:{i:bi,own:-.3},sk:2},{p:.45,r:"นักลงทุนถอนตัว ดีลล่ม",fx:{m:0,bx:{i:bi},sk:2}}),
+     lpCh("ขอเป็นเงินกู้แทนการขายหุ้น","ไม่เสียความเป็นเจ้าของ แต่มีหนี้ต้องคืน",0,{m:N(off*.8),debt:N(off*.8),dr:.09}),
+     lpCh("ปฏิเสธ เก็บความเป็นเจ้าของไว้ 100%","กำไรเป็นของเราทั้งหมด แต่โตช้ากว่า",1,{})],{bg:"office",pr:["💼","📈"]},["ข้อเสนอ "+fmt(off)+" บาท ต่อหุ้น 30%","มูลค่ากิจการตอนนี้ราว "+fmt(b.val)+" บาท"],["นักลงทุนจะช่วยหรือจะคุมเรา","ราคานี้ยุติธรรมไหม"]); });
+  if(B.length<3&&r.age>=22) F.push(()=>{ const t=lpP(Object.keys(LXBZ)), Z=LXBZ[t], price=N(Z.cap*cpi*lpR(.9,1.3)), debt=Math.random()<.3;
+    return mk("มีคนประกาศเซ้ง"+Z.n+"ที่"+at,"ราคา "+fmt(price)+" บาท พร้อมลูกค้าประจำและพนักงานเดิม เจ้าของบอกว่าจะย้ายไปต่างประเทศ",[
+     lpCh("ซื้อเลย ได้ลูกค้าพร้อม","ได้กิจการที่มีลูกค้าอยู่แล้ว"+(debt?" แต่เพิ่งรู้ว่ามีหนี้ค่าวัตถุดิบค้างที่ต้องรับไป":""),0,{m:-price-(debt?N(price*.2):0),bx:{new:t,rep:55,cp:.2,at}}),
+     lpCh("ขอดูบัญชี 12 เดือนและเอกสารหนี้ก่อน","ตรวจละเอียด"+(debt?" เจอหนี้ซ่อน ต่อรองลดราคาได้":" ทุกอย่างเรียบร้อย"),2,{m:-N(price*(debt?.8:1)),bx:{new:t,rep:55,cp:.2,at},sk:2},{p:.35,r:"ระหว่างตรวจ มีคนอื่นซื้อตัดหน้าไป",fx:{m:0,bx:null,sk:2}}),
+     lpCh("ต่อราคาลง 30%","ต่อรองแรง",0,{m:-N(price*.7),bx:{new:t,rep:50,cp:.2,at}},{p:.55,r:"เจ้าของไม่ยอม ขายให้คนอื่น",fx:{m:0,bx:null}}),
+     lpCh("ไม่ซื้อ","ไม่เสี่ยง เงินอยู่ครบ",1,{})],{bg:"market",pr:[Z.e,"🏷️"]},["ราคา "+fmt(price)+" บาท","มีลูกค้าประจำและพนักงานเดิม"],["ยอดขายจริงเท่าไร","มีหนี้ค้างหรือปัญหาที่ไม่บอกไหม"]); });
+  if(pr&&LXPR[pr.t].rent&&pr.occ) F.push(()=>{ const Z=LXPR[pr.t], A=N(Z.rent*cpi*3);
+    return mk("ผู้เช่า"+Z.n+"ค้างค่าเช่า 3 เดือน ("+fmt(A)+" บาท)","บอกว่าเพิ่งตกงาน ขอผ่อนผัน แต่ข้างห้องเล่าว่ายังเห็นซื้อของใหม่บ่อย ๆ",[
+     lpCh("ผ่อนผันให้ 2 เดือน","ใจดี ผู้เช่าซึ้งใจ",0,{},{p:.5,r:"ผ่านไป 2 เดือนก็ยังไม่จ่าย ต้องเชิญออกอยู่ดี เสียค่าเช่าไปเกือบครึ่งปี",fx:{px:{i:pi,occ:0},m:-N(A/2),joy:-4}}),
+     lpCh("ทำบันทึกผ่อนชำระเป็นลายลักษณ์อักษร","ได้เงินคืนเป็นงวด มีหลักฐานชัด",2,{m:N(A/3),sk:1}),
+     lpCh("บอกเลิกสัญญาตามกฎหมาย หาผู้เช่าใหม่","ห้องว่างช่วงหนึ่ง แต่ตัดปัญหาได้",1,{px:{i:pi,occ:0},m:-N(Z.rent*cpi*.5)}),
+     lpCh("เปลี่ยนกุญแจ ยกของออกเอง","ผิดกฎหมาย ผู้เช่าแจ้งความ ต้องจ่ายค่าเสียหาย",-3,{m:-N(A*1.5),rep:-5,joy:-5})],{bg:"home",pr:[Z.e,"🔑"]},["ค้างค่าเช่า "+fmt(A)+" บาท"],["ตกงานจริงไหม","ถ้าฟ้องจะได้เงินคืนเท่าไร"]); });
+  F.push(()=>{ const what=lpP(["วันหยุดยาวสามวัน","เดือนที่งานเบาที่สุดของปี","ช่วงสงกรานต์ที่ทุกคนกลับบ้าน","ปลายปีที่ได้โบนัสเล็ก ๆ"]), C=N(Math.max(1500,r.exp*.35));
+    return mk("ช่วงสงบ: "+what,"ไม่มีเรื่องร้อนใจ เป็นจังหวะดีที่จะเลือกว่าจะเติมพลังด้านไหน",[
+     lpCh("พาครอบครัวไปเที่ยวใกล้ ๆ ("+fmt(C)+" บาท)","เสียงหัวเราะเต็มรถ ได้ภาพความทรงจำดี ๆ",2,{m:-C,rel:8,joy:6,lc:"fam"}),
+     lpCh("ลงคอร์สออนไลน์ อัปสกิลอาชีพ","เหนื่อยหน่อยแต่ได้ทักษะใหม่ที่ใช้หาเงินได้",2,{m:-N(C/2),sk:6,joy:1}),
+     lpCh("พักผ่อนจริงจัง นอนให้พอ ออกกำลังเบา ๆ","ร่างกายและใจได้ชาร์จเต็ม",2,{hp:6,joy:5,lc:"fit"}),
+     lpCh("นั่งวางแผนการเงินทั้งปีอย่างจริงจัง","เห็นภาพรวม รู้ว่าเงินรั่วตรงไหน",2,{sk:3,exp:-3,stb:2})],{bg:"nature",pr:["🌿","☀️"]},["ช่วงนี้ไม่มีเรื่องเร่งด่วน"],[]); });
+  if(r.age>=22&&Math.random()<.5) F.push(()=>{ const kind=lpP(["storm","fire","sick"]), D=N(Math.max(r.exp*2,inc*1.5)*lpR(.8,1.5));
+    const T=kind==="storm"?"พายุเข้า ไฟดับทั้งเมือง 3 วัน":kind==="fire"?"ไฟไหม้ตึกข้างที่ทำงาน ต้องปิดพื้นที่ 2 สัปดาห์":"ไข้หวัดใหญ่ระบาดในที่ทำงาน";
+    const ch=[lpCh("ใช้เงินแก้ปัญหาทันที ("+fmt(D)+" บาท)","ชีวิตกลับมาเดินต่อเร็ว"+(B.length?" ร้านเปิดได้ไม่สะดุด":""),1,{m:-D}),
+     lpCh("ประหยัด ทนไปก่อน","ประหยัดเงิน แต่ลำบากหลายวัน"+(B.length?" ร้านต้องปิดชั่วคราว ยอดขายหาย":""),0,{m:-N(D*.2),hp:-3,joy:-3,bx:B.length?{i:0,dm:.6}:null}),
+     lpCh("ช่วยเพื่อนบ้านและคนรอบตัวด้วย","เหนื่อยกว่าเดิมแต่ได้มิตรภาพและความเคารพ",2,{m:-N(D*.5),rel:6,rep:3,hp:-2})];
+    if(r.ins) ch.push(lpCh("เคลมประกันตามสิทธิ์","ประกันจ่ายส่วนใหญ่ จ่ายเองแค่ส่วนเล็ก ๆ",2,{m:-N(D*.25)}));
+    return mk(T,"เหตุไม่คาดฝันที่มาพร้อมค่าใช้จ่าย และเรื่องอื่นตามมาอีกเป็นทอด ๆ",ch,{bg:"city",pr:["⛈️","🔦"]},["ความเสียหายราว "+fmt(D)+" บาท"],["จะลากยาวกี่วัน","จะมีเรื่องอื่นตามมาอีกไหม"]); });
+  if(!F.length) return null;
+  let ev=null, seen=lpSeenTx();
+  for(let i=0;i<20;i++){ ev=lpP(F)(); if(ev&&!seen.includes(lpTxH(ev))) break; }
+  if(!ev) return null;
+  seen.push(lpTxH(ev)); if(seen.length>3000) seen=seen.slice(-3000); lsSet("aomt:lptxt",seen);
+  ev.ch=ev.ch.filter(Boolean); const ch=ev.ch; for(let i=ch.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [ch[i],ch[j]]=[ch[j],ch[i]]; }
+  ev.v=Math.random().toString(36).slice(2,9); ev.k="px:"+ev.v; ev.src="gen"; return ev;
+}
+/* ---------- what the player sees each month: A bars, B money, C businesses and property, D risks ---------- */
+const LXSN={hp:"❤️ สุขภาพ",joy:"😊 ความสุข",rel:"👨‍👩‍👧 ครอบครัว/เพื่อน",stb:"🛡️ ความมั่นคง"};
+function lpXRisks(r){
+  const o=[]; [["hp","สุขภาพ"],["joy","ความสุข"],["rel","ครอบครัว/เพื่อน"],["stb","ความมั่นคง"]].forEach(([k,n])=>{ if(r[k]<=20) o.push("🚨 "+n+"วิกฤต "+Math.round(r[k])); });
+  if(r.miss) o.push("📵 ค้างหนี้ "+r.miss+" งวด"+(r.miss>=2?" ใกล้ถูกฟ้อง":""));
+  if(r.court) o.push("📜 มีหมายศาล"); if(r.judg) o.push("⚖️ ถูกบังคับคดี"); if(r.ncb) o.push("🚫 ติดเครดิตบูโร");
+  if(r.debt>=5e5) o.push("🔎 หนี้เฝ้าระวังสูง (เกิน 5 แสน)");
+  if(r.eco&&r.eco.ph==="c") o.push("⛈️ วิกฤตเศรษฐกิจ");
+  (r.biz||[]).forEach(b=>{ if(b.ls>=2) o.push("📉 "+b.n+" ขาดทุน "+b.ls+" เดือน"); if(b.late) o.push("💸 "+b.n+" จ่ายเงินเดือนช้า"); });
+  (r.prop||[]).forEach(p=>{ if(LXPR[p.t].rent&&!LXPR[p.t].tour&&!p.occ) o.push("🔑 "+LXPR[p.t].n+" ไม่มีผู้เช่า"); });
+  (r.qs||[]).forEach(q=>{ if(q.st==="on"&&q.dl&&q.dl-r.m<=1) o.push("⏳ "+q.n.slice(0,34)+"… เหลือ "+Math.max(0,q.dl-r.m)+" เดือน"); });
+  if(r.stbT!=null&&r.stbT<r.stb-10) o.push("🛡️ ความมั่นคงกำลังลด (มุ่งไปที่ "+Math.max(0,r.stbT)+")");
+  return o;
+}
+function lpXPanel(r){
+  lpXInit(r);
+  const E=r.eco, ec=LXEC[E.ph], risks=lpXRisks(r);
+  const why=["hp","joy","rel","stb"].map(k=>{ const L=((r.why||{})[k]||[]).slice().sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
+    return L.length?`<p class="xs" style="padding:3px 0"><b>${LXSN[k]}</b> ${L.map(x=>`<span class="lpdl ${x[1]>0?"up":"dn"}">${x[1]>0?"+":"−"}${Math.abs(x[1])}</span> ${esc(x[0])}`).join(" · ")}</p>`:""; }).join("");
+  const B=(r.biz||[]).map(b=>`<div class="kv"><span>${LXBZ[b.t].e} ${esc(b.n)}</span><b class="${b.pf<0?"dn":""}">${b.pf<0?"ขาดทุน ":"กำไร "}${fmt(Math.abs(b.pf||0))}/เดือน</b></div>`).join("");
+  const P=(r.prop||[]).map(p=>`<div class="kv"><span>${LXPR[p.t].e} ${esc(LXPR[p.t].n)}</span><b class="${(p.cf||0)<0?"dn":""}">${fmt(p.cf||0)}/เดือน</b></div>`).join("");
+  return `<div class="lpx"><p class="xs b">📅 เดือนที่ ${r.turn+1} ของชีวิตนี้ · ${ec.e} ${ec.n} · ดอกเบี้ยนโยบาย ${E.pr.toFixed(2)}%</p>
+   ${risks.length?`<p class="lpstat">${risks.map(x=>`<i>${esc(x)}</i>`).join("")}</p>`:""}
+   ${why?`<details class="lpxd"><summary>ทำไมหลอดเปลี่ยนเดือนนี้</summary>${why}</details>`:""}
+   <details class="lpxd"><summary>💰 เงิน · ธุรกิจ · อสังหา</summary>
+    <div class="kv"><span>รายได้งานประจำ/เดือน</span><b>${fmt(r.inc)}</b></div><div class="kv"><span>ค่าครองชีพ/เดือน</span><b>${fmt(r.exp)}</b></div>
+    <div class="kv"><span>รายได้ไม่ต้องทำงาน/เดือน</span><b>${fmt(lpXPassive(r))}</b></div><div class="kv"><span>ภาระผ่อนหนี้ทุกก้อน/เดือน</span><b>${fmt(lpXDebtPay(r))}</b></div>
+    <div class="kv"><span>ทรัพย์สินสุทธิ (รวมธุรกิจและอสังหา)</span><b>${fmt(lpNW(r))}</b></div>${B}${P}
+    <p class="xs mute" style="margin-top:6px">${r.chk&&r.chk.ok?"🛡️ ตรวจระบบเดือนนี้: บัญชีตรงกัน ไม่พบตัวเลขผิดปกติ":r.chk?"🛠️ ตรวจระบบเดือนนี้: แก้ตัวเลขผิดปกติ "+r.chk.n+" จุดแล้ว":""}</p></details></div>`;
+}
+const lpXNav=r=>`<div class="lpxnav">${[["lpXB","🏪","ธุรกิจ",(r.biz||[]).length],["lpXP","🏢","อสังหา",(r.prop||[]).length],["lpXN","👥","คนรอบตัว",0],["lpXQ","🎯","ภารกิจ",(r.qs||[]).filter(q=>q.st==="on").length],["lpXL","📒","บัญชี",0]].map(([id,e,n,c])=>`<button type="button" class="btn soft sm" id="${id}">${e}<span>${n}${c?" "+c:""}</span></button>`).join("")}</div>`;
+function lpXBind(r,ok,back){
+  const on=(id,f)=>{ const b=$(id); if(b) b.onclick=()=>{ if(ok()) f(r,back); }; };
+  on("lpXB",lpXBizS); on("lpXP",lpXPropS); on("lpXN",lpXNpcS); on("lpXQ",lpXQS); on("lpXL",lpXLedS);
+}
+/* money comes from cash first, then savings. Returns false when there is not enough */
+function lpXPay(r,a){ a=Math.round(a); if(Math.max(0,r.cash)+r.save<a) return false; const c=Math.min(a,Math.max(0,r.cash)); r.cash-=c; r.save-=a-c; return true; }
+function lpXBank(r){ return r.bkr?"เป็นบุคคลล้มละลาย":r.judg?"ถูกบังคับคดีอยู่":r.ncb?"ติดเครดิตบูโร":r.rep<25?"ชื่อเสียงและประวัติยังไม่ดีพอ":""; }
+function lpXBizAct(r,x,i,t){
+  const cpi=r.cpi||1, wage=LXWAGE*cpi*((r.eco&&r.eco.wage)||1);
+  if(x==="new"||x==="newL"){ const Z=LXBZ[t]; if(!Z||r.biz.length>=3) return ""; const c=lpN(Z.cap*cpi);
+    let L=0, rate=0, lp=0;
+    if(x==="newL"){ const no=lpXBank(r); if(no) return "🏦 ธนาคารไม่ปล่อยกู้: "+no; L=lpN(c*.7); rate=.07+r.eco.pr/100; lp=Math.round(lpXAmort(L,rate,60));
+      if(lpXDebtPay(r)+lp>(r.inc+lpXPassive(r))*.6) return "🏦 ธนาคารไม่ปล่อยกู้: ภาระผ่อนทุกก้อนจะเกิน 60% ของรายได้"; }
+    if(!lpXPay(r,c-L)) return "เงินสดและเงินออมไม่พอ ต้องมี "+fmt(c-L)+" บาท";
+    const b=lpXBizNew(r,t); b.loan=L; b.lr=rate; b.lp=lp; r.biz.push(b); r.flags.biz=1; r.lc.fun=r.m;
+    return Z.e+" เปิด"+Z.n+"แล้ว! "+(L?"กู้ "+fmt(L)+" บาท ผ่อนเดือนละ "+fmt(lp)+" · ":"")+"เดือนแรก ๆ ลูกค้ายังน้อย ต้องสร้างชื่อเสียงก่อน"; }
+  const b=r.biz[i]; if(!b) return ""; const Z=LXBZ[b.t];
+  if(x==="hire"){ if(b.st>=Z.need*b.lv*2) return "พนักงานเต็มแล้ว"; const f=lpN(2000*cpi); if(!lpXPay(r,f)) return "เงินไม่พอค่าสรรหา "+fmt(f); b.st++; return "จ้างพนักงานเพิ่มแล้ว (ค่าสรรหา "+fmt(f)+") ค่าจ้างเดือนละ "+fmt(wage); }
+  if(x==="fire"){ if(b.st<1) return "ไม่มีพนักงานแล้ว"; r.cash-=Math.round(wage); b.st--; b.rep=lpC(b.rep-2,0,100); lpCover(r); return "เลิกจ้าง 1 คน จ่ายค่าชดเชยตามกฎหมาย "+fmt(wage)+" บาท"; }
+  if(x==="mk"){ b.mk=(b.mk+1)%4; return b.mk?"การตลาดระดับ "+b.mk+" ค่าโฆษณาเดือนละ "+fmt(b.mk*3000*cpi*b.lv)+" บาท ลูกค้ารู้จักร้านมากขึ้น":"หยุดทำการตลาด ประหยัดเงิน แต่ลูกค้าใหม่น้อยลง"; }
+  if(x==="mgr"){ if(b.mgr){ b.mgr=0; return "กลับมาดูแลร้านเอง ประหยัดเงินเดือนผู้จัดการ แต่ใช้เวลาและแรงของคุณ"; } const f=lpN(5000*cpi); if(!lpXPay(r,f)) return "เงินไม่พอค่าสรรหา "+fmt(f); b.mgr=1; return "จ้างผู้จัดการแล้ว เงินเดือน "+fmt(LXMGR*cpi)+" คุณมีเวลาเหลือ แต่ต้องคอยตรวจบัญชีบ้าง"; }
+  if(x==="exp"){ if(b.lv>=3) return "ขยายเต็มที่แล้ว"; const c=lpN(Z.cap*cpi*.6); if(!lpXPay(r,c)) return "เงินไม่พอ ต้องมี "+fmt(c); b.lv++; b.val+=Math.round(c*.5); return "ขยายเป็นขนาด "+b.lv+" แล้ว ใช้เงิน "+fmt(c)+" อย่าลืมจ้างพนักงานให้พอ ("+Z.need*b.lv+" คน)"; }
+  if(x==="aud"){ const c=lpN(5000*cpi); if(!lpXPay(r,c)) return "เงินไม่พอค่าตรวจ "+fmt(c); if(b.fr){ b.fr=0; b.rep=lpC(b.rep+2,0,100); return "🔍 เจอการยักยอกเงิน! ให้คนทำออกและวางระบบใหม่แล้ว เงินที่หายไปตามคืนไม่ได้"; } return "🔍 ตรวจบัญชีแล้ว ตัวเลขตรงกัน ไม่พบความผิดปกติ"; }
+  if(x==="stake"){ if((b.own??1)<.4||b.val<=0) return ""; const a=Math.round(b.val*.2*.95); r.cash+=a; b.own=Math.round(((b.own??1)-.2)*100)/100; return "ขายหุ้น 20% ได้เงิน "+fmt(a)+" บาท กำไรต่อจากนี้ต้องแบ่งให้นักลงทุน"; }
+  if(x==="sell"){ const a=Math.round(b.val*(b.own??1)*.9); r.cash+=a-b.loan; r.biz.splice(i,1); lpCover(r); return "ขาย"+b.n+"ได้ "+fmt(a)+" บาท"+(b.loan?" ปิดสินเชื่อธุรกิจ "+fmt(b.loan):""); }
+  if(x==="close"){ const a=Math.round(Z.cap*cpi*.15*b.lv), sev=Math.round(wage*b.st); r.cash+=a-sev-b.loan; r.biz.splice(i,1); lpCover(r); return "ปิด"+b.n+" ขายอุปกรณ์ได้ "+fmt(a)+" จ่ายชดเชยพนักงาน "+fmt(sev)+(b.loan?" และปิดสินเชื่อ "+fmt(b.loan):""); }
+  return "";
+}
+function lpXBizS(r,back){
+  lpXInit(r);
+  const draw=()=>{ const el=$("lpXb"); if(!el) return; const cpi=r.cpi||1;
+    let h=`<p class="xs mute">เงินสด+เงินออม ${fmt(Math.max(0,r.cash)+r.save)} บาท · มีได้สูงสุด 3 กิจการ · ดูแลเองเหนื่อยแต่ชื่อเสียงดี จ้างผู้จัดการได้เวลาคืนแต่ต้องคอยตรวจบัญชี</p>`;
+    r.biz.forEach((b,i)=>{ const Z=LXBZ[b.t], need=Z.need*b.lv;
+      h+=`<div class="card" style="margin-top:10px"><b>${Z.e} ${esc(b.n)}</b> <span class="xs mute">ขนาด ${b.lv} · ถือหุ้น ${Math.round((b.own??1)*100)}%</span>
+       <div class="kv"><span>ยอดขายเดือนล่าสุด</span><b>${fmt(b.R||0)}</b></div>
+       <div class="kv"><span>กำไรสุทธิหลังภาษี (ทั้งร้าน)</span><b class="${(b.pf||0)<0?"dn":"up"}">${fmt(b.pf||0)}</b></div>
+       <div class="kv"><span>เงินสดเข้ากระเป๋าคุณจริง</span><b>${fmt(b.cf||0)}</b></div>
+       <div class="kv"><span>ลูกค้าต้องการ / ร้านรับไหว</span><b>${fmt(b.dem||0)} / ${fmt(b.cap||0)}</b></div>
+       <div class="kv"><span>พนักงาน</span><b class="${b.st<need?"dn":""}">${b.st}/${need}${b.mgr?" + ผู้จัดการ":" (คุณดูแลเอง)"}</b></div>
+       <div class="kv"><span>ชื่อเสียงร้าน · แรงกดดันคู่แข่ง</span><b>${Math.round(b.rep)} · ${Math.round(b.cp*100)}%</b></div>
+       <div class="kv"><span>มูลค่ากิจการ (ประเมิน)</span><b>${fmt(b.val)}</b></div>
+       ${b.loan>0?`<div class="kv"><span>สินเชื่อธุรกิจ</span><b>${fmt(b.loan)} · ${(b.lr*100).toFixed(1)}% · ผ่อน ${fmt(b.lp)}/เดือน</b></div>`:""}
+       <div class="chips" style="margin-top:6px">${[["hire","➕ จ้างคน"],["fire","➖ เลิกจ้าง"],["mk","📣 การตลาด "+b.mk+"/3"],["mgr",b.mgr?"🙋 ดูแลเอง":"👔 จ้างผู้จัดการ"],b.lv<3?["exp","🏗️ ขยาย "+fmt(lpN(Z.cap*cpi*.6))]:null,["aud","🔍 ตรวจบัญชี "+fmt(lpN(5000*cpi))],(b.own??1)>=.4&&b.val>0?["stake","🤝 ขายหุ้น 20%"]:null,["sell","🏷️ ขาย ~"+fmt(b.val*(b.own??1)*.9)],["close","🚪 ปิดกิจการ"]].filter(Boolean).map(([x,l])=>`<button class="chip" data-x="${x}" data-i="${i}">${l}</button>`).join("")}</div></div>`; });
+    if(r.biz.length<3){ h+=`<h3 style="margin-top:14px">เริ่มกิจการใหม่</h3>`;
+      Object.entries(LXBZ).forEach(([k,Z])=>{ const c=lpN(Z.cap*cpi);
+        h+=`<div class="card" style="margin-top:8px"><b>${Z.e} ${Z.n}</b><p class="xs mute">ทุน ${fmt(c)} บาท · ขายได้เต็มที่ราว ${fmt(Z.rev*cpi)}/เดือน · ต้นทุนสินค้า ${Math.round(Z.cg*100)}% · ค่าเช่า ${fmt(Z.rent*cpi)} · พนักงาน ${Z.need} คน</p>
+        <div class="chips"><button class="chip" data-x="new" data-t="${k}">💵 ใช้เงินตัวเอง</button><button class="chip" data-x="newL" data-t="${k}">🏦 กู้ 70% (${((.07+r.eco.pr/100)*100).toFixed(1)}% · 5 ปี)</button></div></div>`; }); }
+    el.innerHTML=h; };
+  sheet(`<h2>🏪 ธุรกิจของฉัน</h2>`,`<div id="lpXb"></div><button class="btn w acc" id="lpXbX" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{
+    $("lpXbX").onclick=()=>back&&back();
+    $("lpXb").onclick=e=>{ const t=e.target.closest("[data-x]"); if(!t||t.disabled) return; const sure=t.dataset.x==="sell"||t.dataset.x==="close";
+      if(sure&&t.dataset.ok!=="1"){ t.dataset.ok="1"; t.textContent="แตะอีกครั้งเพื่อยืนยัน"; return; }
+      const msg=lpXBizAct(r,t.dataset.x,+t.dataset.i,t.dataset.t); if(msg){ lpXM(r,"🏪 ลงทุน/ปรับธุรกิจ"); lpClamp(r); saveState(); buzz(); toast(msg); draw(); } };
+    draw(); });
+}
+function lpXPropPrice(r,t){ return lpN(LXPR[t].p*((r.eco&&r.eco.pidx)||1)*(r.cpi||1)); }
+function lpXPropAct(r,x,i,t){
+  if(x==="sell"){ const p=r.prop[i]; if(!p) return ""; const a=Math.round(p.v*.967); r.cash+=a-p.loan; r.prop.splice(i,1); lpCover(r); return "ขาย"+LXPR[p.t].n+"ได้ "+fmt(a)+" บาท (หักค่าธรรมเนียมโอนและภาษีราว 3.3%)"+(p.loan?" ปิดสินเชื่อ "+fmt(p.loan):""); }
+  const Z=LXPR[t]; if(!Z||r.prop.length>=6) return ""; const price=lpXPropPrice(r,t), fee=Math.round(price*.03);
+  if(x==="cash"){ if(!lpXPay(r,price+fee)) return "เงินไม่พอ ต้องมี "+fmt(price+fee)+" บาท (รวมค่าโอน)"; r.prop.push({t,v:price,loan:0,pay:0,occ:0,s:r.m,net:0}); return Z.e+" ซื้อ"+Z.n+"แล้ว"+(Z.rent&&!Z.tour?" กำลังหาผู้เช่า":""); }
+  if(x==="loan"){ const no=lpXBank(r); if(no) return "🏦 ธนาคารไม่ปล่อยกู้: "+no;
+    const down=Math.round(price*(Z.land?.5:.2)), L=price-down, pay=Math.round(lpXAmort(L,lpXRate(r),(Z.land?10:25)*12));
+    const rents=(r.prop||[]).reduce((s,p)=>s+Math.max(0,(LXPR[p.t].rent||0)*(r.cpi||1)*(p.occ?1:0)),0)+(Z.rent||0)*(r.cpi||1);
+    if(lpXDebtPay(r)+pay>(r.inc+rents*.7)*.4) return "🏦 ธนาคารไม่ปล่อยกู้: ค่างวด "+fmt(pay)+" บาท ทำให้ภาระผ่อนเกิน 40% ของรายได้";
+    if(!lpXPay(r,down+fee)) return "เงินดาวน์ไม่พอ ต้องมี "+fmt(down+fee)+" บาท (ดาวน์ + ค่าโอน)";
+    r.prop.push({t,v:price,loan:L,pay,occ:0,s:r.m,net:0}); return Z.e+" ซื้อ"+Z.n+"แล้ว ผ่อนเดือนละ "+fmt(pay)+" บาท ดอกเบี้ยลอยตัวตามดอกเบี้ยนโยบาย"; }
+  return "";
+}
+function lpXPropS(r,back){
+  lpXInit(r);
+  const draw=()=>{ const el=$("lpXp"); if(!el) return;
+    let h=`<p class="xs mute">เงินสด+เงินออม ${fmt(Math.max(0,r.cash)+r.save)} บาท · ดอกเบี้ยบ้านตอนนี้ ${(lpXRate(r)*100).toFixed(2)}% ต่อปี (ลอยตัว) · ธนาคารให้ผ่อนรวมไม่เกิน 40% ของรายได้</p>`;
+    r.prop.forEach((p,i)=>{ const Z=LXPR[p.t];
+      h+=`<div class="card" style="margin-top:10px"><b>${Z.e} ${esc(Z.n)}</b>
+       <div class="kv"><span>ราคาตลาดตอนนี้</span><b>${fmt(p.v)}</b></div>${p.loan>0?`<div class="kv"><span>หนี้คงเหลือ · ค่างวด</span><b>${fmt(p.loan)} · ${fmt(p.pay)}/เดือน</b></div>`:""}
+       <div class="kv"><span>${Z.rent?(Z.tour?"รายได้รีสอร์ต":"ผู้เช่า"):"การใช้ประโยชน์"}</span><b>${Z.rent?(Z.tour?"ตามฤดูท่องเที่ยว":p.occ?"มีผู้เช่า":"ว่าง กำลังหา"):"ที่ดินเปล่า (ภาษีสูงกว่าที่ใช้ประโยชน์)"}</b></div>
+       <div class="kv"><span>กำไรจากการถือ (หลังดอกเบี้ย ค่าดูแล ภาษี)</span><b class="${(p.net||0)<0?"dn":"up"}">${fmt(p.net||0)}/เดือน</b></div>
+       <div class="kv"><span>เงินสดสุทธิหลังผ่อนเงินต้น</span><b class="${(p.cf||0)<0?"dn":""}">${fmt(p.cf||0)}/เดือน</b></div>
+       <div class="chips"><button class="chip" data-x="sell" data-i="${i}">🏷️ ขาย ~${fmt(p.v*.967)}</button></div></div>`; });
+    if(r.prop.length<6){ h+=`<h3 style="margin-top:14px">ซื้ออสังหา</h3>`;
+      Object.entries(LXPR).forEach(([k,Z])=>{ const pr=lpXPropPrice(r,k), dn=Math.round(pr*(Z.land?.5:.2)), pay=Math.round(lpXAmort(pr-dn,lpXRate(r),(Z.land?10:25)*12));
+        h+=`<div class="card" style="margin-top:8px"><b>${Z.e} ${Z.n}</b><p class="xs mute">ราคา ${fmt(pr)} บาท · ค่าโอนราว 3% · ${Z.rent?(Z.tour?"รายได้ขึ้นกับนักท่องเที่ยว":"ค่าเช่าราว "+fmt(Z.rent*(r.cpi||1))+"/เดือน"):"ไม่มีค่าเช่า ราคาขึ้นระยะยาว"}</p>
+        <div class="chips"><button class="chip" data-x="cash" data-t="${k}">💵 ซื้อเงินสด ${fmt(pr*1.03)}</button><button class="chip" data-x="loan" data-t="${k}">🏦 ดาวน์ ${fmt(dn)} ผ่อน ${fmt(pay)}/เดือน</button></div></div>`; }); }
+    el.innerHTML=h; };
+  sheet(`<h2>🏢 อสังหาริมทรัพย์</h2>`,`<div id="lpXp"></div><button class="btn w acc" id="lpXpX" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{
+    $("lpXpX").onclick=()=>back&&back();
+    $("lpXp").onclick=e=>{ const t=e.target.closest("[data-x]"); if(!t||t.disabled) return;
+      if(t.dataset.ok!=="1"){ t.dataset.ok="1"; t.textContent="แตะอีกครั้งเพื่อยืนยัน"; return; }
+      const msg=lpXPropAct(r,t.dataset.x,+t.dataset.i,t.dataset.t); if(msg){ lpXM(r,"🏢 ซื้อขายอสังหา (ค่าโอน/ส่วนต่าง)"); lpClamp(r); saveState(); buzz(); toast(msg); } draw(); };
+    draw(); });
+}
+function lpXNpcS(r,back){
+  lpXInit(r);
+  const ST={ok:"",rich:"💰 กำลังรุ่ง",broke:"📉 ลำบากเรื่องเงิน",sick:"🤒 ป่วย",gone:"🧳 ห่างกันไปแล้ว",dead:"🕯️ จากไปแล้ว"};
+  const draw=()=>{ const el=$("lpXn"); if(!el) return; r.nact=r.nact||{};
+    el.innerHTML=`<p class="xs mute">ทุกคนมีชีวิตของตัวเอง มีเป้าหมาย และมีบางเรื่องที่ยังไม่บอกคุณ ความผูกพันขึ้นกับสิ่งที่คุณทำ และพวกเขาจำได้</p>`+r.npc.map((p,i)=>{ const done=r.nact[p.k]===r.turn, live=p.st!=="dead"&&p.st!=="gone";
+      return `<div class="card" style="margin-top:10px"><b>${esc(lpXPn(p))}</b> <span class="xs mute">อายุ ${Math.floor(p.age)} · ${esc(p.tr)}${ST[p.st]?" · "+ST[p.st]:""}</span>
+      <div class="lpbars" style="grid-template-columns:1fr;margin:6px 0">${lpBar("ความผูกพัน",p.att)}</div>
+      <p class="xs">🎯 อยาก${esc(p.goal.replace(/^อยาก/,""))}</p><p class="xs">${p.rv?"🔓 ความลับ: "+esc(p.sect):"🔒 มีบางเรื่องที่ยังไม่รู้"}</p>
+      ${(p.mem||[]).length?`<p class="xs mute">จำได้ว่า: ${p.mem.slice(-3).map(esc).join(" · ")}</p>`:""}
+      ${live?`<div class="chips" style="margin-top:6px"><button class="chip" data-n="meal" data-i="${i}" ${done?"disabled":""}>🍜 ชวนกินข้าว ${fmt(lpN(Math.max(200,r.exp*.04)))}</button>${p.k==="mentor"?`<button class="chip" data-n="ask" data-i="${i}" ${done?"disabled":""}>📚 ขอคำปรึกษา</button>`:""}${!p.rv?`<button class="chip" data-n="spy" data-i="${i}" ${done?"disabled":""}>🔎 สืบข้อมูล ${fmt(lpN(1500*(r.cpi||1)))}</button>`:""}</div>`:""}</div>`; }).join(""); };
+  sheet(`<h2>👥 คนรอบตัว</h2>`,`<div id="lpXn"></div><button class="btn w acc" id="lpXnX" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{
+    $("lpXnX").onclick=()=>back&&back();
+    $("lpXn").onclick=e=>{ const t=e.target.closest("[data-n]"); if(!t||t.disabled) return; const p=r.npc[+t.dataset.i]; if(!p) return; let msg="";
+      if(t.dataset.n==="meal"){ const c=lpN(Math.max(200,r.exp*.04)); if(!lpXPay(r,c)){ toast("เงินไม่พอ"); return; } p.att=lpC(p.att+6,0,100); if(p.k!=="rival"){ r.rel+=2*lpC((100-r.rel)/40,.12,1); r.lc.fam=r.m; } lpXMem(p,"กินข้าวด้วยกันตอนอายุ "+Math.floor(r.age)); msg="ได้คุยกับ"+lpXPn(p)+" ความผูกพันเพิ่มขึ้น"; }
+      if(t.dataset.n==="ask"){ p.att=lpC(p.att+2,0,100); r.sk+=2; msg=lpXPn(p)+" แนะนำว่า: "+lpP(["อย่ากู้มาขยายเร็วกว่ากระแสเงินสด","ตรวจบัญชีร้านทุกเดือน แม้จะไว้ใจคน","เงินสดสำรองคือออกซิเจนของธุรกิจ","ราคาไม่ใช่อาวุธเดียว คุณภาพทำให้ลูกค้ากลับมา"]); }
+      if(t.dataset.n==="spy"){ const c=lpN(1500*(r.cpi||1)); if(!lpXPay(r,c)){ toast("เงินไม่พอ"); return; } if(Math.random()<.35){ p.rv=1; msg="🔓 รู้แล้ว: "+lpXPn(p)+" "+p.sect; } else { msg="ยังไม่พบอะไร ลองใหม่ครั้งหน้า"; if(Math.random()<.2){ p.att=lpC(p.att-6,0,100); msg+=" (และเขาเริ่มรู้ตัวว่าถูกสืบ ความผูกพันลดลง)"; } } }
+      r.nact[p.k]=r.turn; lpXM(r,"👥 ใช้จ่ายกับคนรอบตัว"); lpClamp(r); saveState(); buzz(); toast(msg); draw(); };
+    draw(); });
+}
+function lpXQS(r,back){
+  lpXInit(r);
+  const m=LXMAIN[r.qm], on=r.qs.filter(q=>q.st==="on"), past=r.qs.filter(q=>q.st!=="on").slice(-8).reverse(), TN={side:"เสริม",emg:"ฉุกเฉิน",opp:"โอกาส"};
+  sheet(`<h2>🎯 ภารกิจ</h2>`,`<div class="card"><b>🧭 ภารกิจหลัก ${Math.min(r.qm+1,LXMAIN.length)}/${LXMAIN.length}</b><p class="sm" style="margin-top:4px">${m?esc(m.n)+" · +"+m.pts+" คะแนน":"ทำครบทุกภารกิจหลักแล้ว สุดยอด!"}</p>${LXMAIN.slice(0,r.qm).map(x=>`<p class="xs mute">✅ ${esc(x.n)}</p>`).join("")}</div>
+    <div class="card" style="margin-top:10px"><b>กำลังทำ</b>${on.length?on.map(q=>`<p class="sm" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="tag">${TN[q.t]||q.t}</span> ${esc(q.n)} <span class="xs mute">${q.dl?"· เหลือ "+Math.max(0,q.dl-r.m)+" เดือน":""} · +${q.pts}</span></p>`).join(""):`<p class="xs mute" style="margin-top:4px">ยังไม่มี ภารกิจใหม่จะมาเองตามสถานการณ์ บางอย่างมาแบบไม่บอกล่วงหน้า และบางโอกาสถ้าพลาดแล้วจะหายไปตลอดกาล</p>`}</div>
+    <div class="card" style="margin-top:10px"><b>🔒 ภารกิจลับ</b><p class="xs mute" style="margin-top:4px">ค้นพบแล้ว ${(r.qsec||[]).length}/${LXSEC.length} · จะเปิดเผยเมื่อทำสำเร็จเท่านั้น</p>${LXSEC.filter(s=>(r.qsec||[]).includes(s.k)).map(s=>`<p class="xs">✅ ${esc(s.n)}</p>`).join("")}</div>
+    ${past.length?`<div class="card" style="margin-top:10px"><b>ที่ผ่านมา</b>${past.map(q=>`<p class="xs" style="padding:4px 0">${q.st==="ok"?"✅":"⌛"} ${esc(q.n)}</p>`).join("")}</div>`:""}
+    <button class="btn w acc" id="lpXqX" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{ $("lpXqX").onclick=()=>back&&back(); });
+}
+function lpXLedS(r,back){
+  lpXInit(r); lpXM(r,"🔁 ซื้อขาย/ค่าธรรมเนียมระหว่างเดือน");
+  const rows=L=>(L||[]).length?L.map(([c,d])=>`<div class="kv"><span>${esc(c)}</span><b class="${d<0?"dn":"up"}">${d>0?"+":"−"}${fmt(Math.abs(d))}</b></div>`).join(""):`<p class="xs mute">ยังไม่มีรายการ</p>`;
+  const sum=L=>(L||[]).reduce((s,x)=>s+x[1],0), now=lpNW(r);
+  sheet(`<h2>📒 บัญชีชีวิต</h2>`,`<p class="xs mute">ทุกบาทที่ทรัพย์สินสุทธิเปลี่ยน ต้องมีที่มาที่ไป ไม่มีเงินงอกเองหรือหายเอง</p>
+    <div class="card" style="margin-top:10px"><b>เดือนนี้</b>${rows(r.led)}<div class="kv"><span><b>รวม</b></span><b>${fmt(sum(r.led))}</b></div><div class="kv"><span>ทรัพย์สินสุทธิ ต้นเดือน → ตอนนี้</span><b>${fmt(r.nw0||0)} → ${fmt(now)}</b></div></div>
+    <div class="card" style="margin-top:10px"><b>เดือนที่แล้ว</b>${rows(r.ledP)}<div class="kv"><span><b>รวม</b></span><b>${fmt(sum(r.ledP))}</b></div></div>
+    <div class="card" style="margin-top:10px"><b>บัญชีแยกประเภท</b>
+     <div class="kv"><span>💵 เงินสด</span><b>${fmt(r.cash)}</b></div><div class="kv"><span>🏦 เงินฝาก/เงินออม (ถอนได้ทุกเมื่อ)</span><b>${fmt(r.save)}</b></div><div class="kv"><span>📈 เงินลงทุน (ขายได้ทุกเมื่อ ราคาตลาด)</span><b>${fmt(r.inv)}</b></div>
+     ${(r.prop||[]).map(p=>`<div class="kv"><span>${LXPR[p.t].e} ${esc(LXPR[p.t].n)}</span><b>${fmt(p.v)}</b></div>`).join("")}${(r.biz||[]).map(b=>`<div class="kv"><span>${LXBZ[b.t].e} ${esc(b.n)} (ส่วนของคุณ)</span><b>${fmt(b.val*(b.own??1))}</b></div>`).join("")}
+     <div class="kv"><span>💳 หนี้ส่วนบุคคล (${Math.round(r.dr*100)}%/ปี)</span><b class="dn">${fmt(r.debt)}</b></div>${r.mort>0?`<div class="kv"><span>🏠 ผ่อนบ้าน/รถ (${(lpXRate(r)*100).toFixed(2)}%)</span><b class="dn">${fmt(r.mort)}</b></div>`:""}${r.sl>0?`<div class="kv"><span>🎓 กยศ. (1%)</span><b class="dn">${fmt(r.sl)}</b></div>`:""}
+     ${(r.prop||[]).filter(p=>p.loan>0).map(p=>`<div class="kv"><span>🏦 สินเชื่อ${esc(LXPR[p.t].n)}</span><b class="dn">${fmt(p.loan)}</b></div>`).join("")}${(r.biz||[]).filter(b=>b.loan>0).map(b=>`<div class="kv"><span>🏦 สินเชื่อ${esc(b.n)}</span><b class="dn">${fmt(b.loan)}</b></div>`).join("")}
+     <div class="kv"><span><b>ทรัพย์สินสุทธิ</b></span><b>${fmt(now)}</b></div></div>
+    <p class="xs mute" style="margin-top:8px">${r.chk&&r.chk.ok?"🛡️ ตรวจระบบล่าสุด: บัญชีตรงกัน ไม่พบตัวเลขผิดปกติ":r.chk?"🛠️ ตรวจระบบล่าสุด: แก้ตัวเลขผิดปกติ "+r.chk.n+" จุด":""}</p>
+    <button class="btn w acc" id="lpXlX" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{ $("lpXlX").onclick=()=>back&&back(); });
+}
+/* ---------- the end of a ranked life: judged on many sides, not money alone ---------- */
+function lpXEval(r){
+  lpXInit(r);
+  const ex=Math.max(300,r.exp)*12, D=[
+   ["💰 ความมั่งคั่ง",lpC(lpNW(r)/ex*4,0,100)],["🌊 รายได้ไม่ต้องทำงาน",lpC(lpXPassive(r)/Math.max(300,r.exp)*100,0,100)],
+   ["❤️ สุขภาพ",r.hp],["😊 ความสุข",r.joy],["👨‍👩‍👧 ครอบครัว/เพื่อน",r.rel],["🛡️ ความมั่นคง",r.stb],["🧠 ทักษะ",r.sk],["⭐ ชื่อเสียง",r.rep],
+   ["🏗️ สิ่งที่สร้างไว้",lpC((r.biz||[]).length*20+(r.prop||[]).length*15+(r.flags.biz?10:0),0,100)],["🎯 ภารกิจ",lpC(r.qm/LXMAIN.length*60+(r.qsec||[]).length*8,0,100)],
+   ["⏳ อายุยืน",lpC((r.age-20)/60*100,0,100)],["🧭 การตัดสินใจ",r.picks?r.good/r.picks*100:0]].map(([n,v])=>[n,Math.round(v)]);
+  const avg=Math.round(D.reduce((s,x)=>s+x[1],0)/D.length), g=avg>=85?"S":avg>=70?"A":avg>=55?"B":avg>=40?"C":"D";
+  return {D,avg,g,bonus:Math.round(avg/2)};
+}
+/* inheritance: debts are already netted; Thai inheritance tax is 5% for children above 100 million; feuds cost lawyers */
+function lpXHeir(r){
+  const base=Math.max(0,Math.round(lpNW(r))), tax=Math.round(Math.max(0,base-1e8)*.05), feud=r.rel<30?Math.round((base-tax)*.2):0;
+  return {base,tax,feud,leave:Math.max(0,Math.round((base-tax-feud)*.5/1000)*1000)};
+}
+function lpCauseStb(r){
+  const a=Math.floor(r.age);
+  return {c:"stb",t:"ชีวิตล่มสลายทางการเงิน · จากไปในวัย "+a+" ปี",d:"หนี้ท่วม รายได้ไม่พอ ไม่มีเงินสำรอง ความกดดันสะสมทุกเดือนจนร่างกายและใจรับไม่ไหว ในชีวิตจริงปัญหาหนี้มีทางออกเสมอ: เจรจากับเจ้าหนี้ คลินิกแก้หนี้ ไกล่เกลี่ยที่ศาล และสายด่วนสุขภาพจิต 1323 รับฟังฟรี 24 ชม."};
+}
+/* ---------- tap the character: knowledge that never runs out, levelling up as you learn ---------- */
+const LKN=[
+ [1,"การเงิน","จ่ายตัวเองก่อน: เงินเดือนออกปุ๊บ แยกเงินออมไว้ก่อน ที่เหลือค่อยใช้"],
+ [1,"การเงิน","เงินฉุกเฉินควรมี 3-6 เดือนของค่าใช้จ่าย เก็บไว้ในที่ถอนได้ทันที"],
+ [1,"สุขภาพ","นอน 7-8 ชั่วโมงช่วยให้ตัดสินใจเรื่องเงินได้ดีขึ้น คนอดนอนเสี่ยงซื้อของเกินจำเป็น"],
+ [1,"จิตใจ","เครียดเมื่อไหร่ ลองหายใจช้า ๆ 4 วินาที กลั้น 4 วินาที ปล่อย 4 วินาที ใจจะนิ่งขึ้น"],
+ [1,"ครอบครัว","ความสัมพันธ์ต้องเติมสม่ำเสมอ กินข้าวด้วยกันสัปดาห์ละครั้งมีพลังกว่าของขวัญราคาแพงปีละครั้ง"],
+ [1,"กฎหมาย","เจ้าหนี้ทวงหนี้ได้แค่ 08.00-20.00 น. วันธรรมดา และห้ามข่มขู่หรือประจาน (พ.ร.บ.ทวงถามหนี้)"],
+ [1,"การตลาด","ลูกค้าเก่าซื้อซ้ำง่ายกว่าหาลูกค้าใหม่ 5 เท่า ดูแลคนที่ซื้อแล้วให้ดี"],
+ [1,"วางแผน","ตั้งเป้าให้ชัด: จำนวนเงิน + วันที่ เช่น 30,000 บาทใน 10 เดือน = เดือนละ 3,000"],
+ [2,"ธุรกิจ","กำไรไม่ใช่เงินสด ร้านกำไรดีก็เจ๊งได้ถ้าเงินจมอยู่กับสต็อกหรือลูกหนี้"],
+ [2,"ธุรกิจ","จุดคุ้มทุน = ต้นทุนคงที่ ÷ อัตรากำไรขั้นต้น ถ้าค่าเช่า+ค่าแรง 50,000 และกำไรขั้นต้น 50% ต้องขายเดือนละ 100,000"],
+ [2,"ลงทุน","กระจายความเสี่ยง: อย่าใส่ไข่ทุกฟองในตะกร้าเดียว หุ้นไทย หุ้นโลก ตราสารหนี้ ทอง ขึ้นลงไม่พร้อมกัน"],
+ [2,"ลงทุน","DCA คือลงทุนเท่า ๆ กันทุกเดือน ไม่ต้องเดาจังหวะ ได้ราคาเฉลี่ยทั้งตอนแพงและตอนถูก"],
+ [2,"กฎหมาย","ค้ำประกันให้ใคร = พร้อมจ่ายแทนเขาทั้งก้อน ถ้าไม่พร้อมเสียเงินนั้น อย่าเซ็น"],
+ [2,"เจรจา","ต่อรองให้ได้ผล: รู้ทางเลือกสำรองของตัวเองก่อน (BATNA) ถ้าไม่มีทางเลือก เราจะต่อรองไม่ได้"],
+ [2,"ข้อมูล","ข่าวลือที่เร่งให้รีบตัดสินใจ มักเป็นกับดัก เช็กแหล่งทางการก่อนเสมอ เช่น ก.ล.ต. แบงก์ชาติ"],
+ [2,"เศรษฐกิจ","ดอกเบี้ยนโยบายขึ้น = กู้แพงขึ้น ผ่อนบ้านลอยตัวหนักขึ้น แต่เงินฝากได้ดอกมากขึ้น"],
+ [2,"สุขภาพ","ออกกำลังกาย 150 นาทีต่อสัปดาห์ ลดความเสี่ยงโรคหัวใจและเบาหวานได้มาก และค่ารักษาลดลงตามไปด้วย"],
+ [3,"ธุรกิจ","ขยายสาขาเร็วเกินกระแสเงินสด คือสาเหตุเจ๊งอันดับต้น ๆ ของ SME โตด้วยกำไร ไม่ใช่ด้วยหนี้อย่างเดียว"],
+ [3,"ธุรกิจ","ระบบป้องกันโกง: แยกคนรับเงินกับคนลงบัญชี ใช้ POS ตรวจยอดทุกวัน และสุ่มตรวจสต็อก"],
+ [3,"การเงิน","DSR (ภาระผ่อนต่อรายได้) ไม่ควรเกิน 40% ถ้าเกิน ชีวิตจะเปราะบางทันทีที่รายได้สะดุด"],
+ [3,"กฎหมาย","ถูกฟ้องหนี้ ให้ไปศาลตามนัดเสมอ ศาลมีการไกล่เกลี่ย ขอลดดอก ผ่อนยาวได้ ถ้าไม่ไปจะแพ้คดีฝ่ายเดียว"],
+ [3,"กฎหมาย","ศาลอายัดเงินเดือนได้เฉพาะส่วนที่เกิน 20,000 บาท และยึดทรัพย์ขายทอดตลาดได้หลังมีคำพิพากษา"],
+ [3,"อสังหา","ผลตอบแทนค่าเช่า = ค่าเช่าทั้งปี ÷ ราคา อย่าลืมหักห้องว่าง ค่าส่วนกลาง ภาษี และค่าซ่อม ตัวเลขจริงมักต่ำกว่าที่โฆษณา"],
+ [3,"เศรษฐกิจ","ช่วงวิกฤต ของดีมักลดราคา แต่คนที่ซื้อได้คือคนที่มีเงินสดและไม่มีหนี้บังคับขาย"],
+ [3,"กลยุทธ์","อย่าแข่งด้วยราคาอย่างเดียว ถ้าคู่แข่งทุนหนากว่า เราจะหมดแรงก่อน แข่งด้วยคุณภาพหรือความเฉพาะทางแทน"],
+ [3,"คน","จ้างคนให้ดูที่ทัศนคติและความซื่อสัตย์ก่อนทักษะ ทักษะสอนได้ นิสัยสอนยาก"],
+ [3,"จิตใจ","หมดไฟ (Burnout) ไม่ใช่ความขี้เกียจ คือสัญญาณว่าทำงานหนักเกินโดยไม่ได้ฟื้นตัว การพักคือส่วนหนึ่งของงาน"],
+ [4,"การเงิน","อิสรภาพทางการเงิน: เงินลงทุนราว 25 เท่าของค่าใช้จ่ายทั้งปี ถอนปีละ 4% มีโอกาสสูงที่เงินจะอยู่ได้ยาว"],
+ [4,"ลงทุน","ผลตอบแทนสูงไม่มีจริงถ้าไม่มีความเสี่ยงสูง ใครการันตีกำไรสูงทุกเดือน ให้สงสัยไว้ก่อนว่าเป็นแชร์ลูกโซ่"],
+ [4,"ธุรกิจ","มูลค่ากิจการมักประเมินจากกำไรหลายปี (P/E) ธุรกิจที่เจ้าของไม่อยู่ก็เดินได้ จะมีมูลค่าสูงกว่ามาก"],
+ [4,"ธุรกิจ","ขายหุ้นให้นักลงทุน = ได้เงินและเครือข่าย แต่เสียสิทธิ์ตัดสินใจบางส่วน อ่านสัญญาเรื่องสิทธิ์ออกเสียงให้ดี"],
+ [4,"กฎหมาย","มรดก: หนี้ของผู้ตายตกทอดถึงทายาทไม่เกินทรัพย์มรดกที่ได้รับ ทายาทไม่ต้องเอาเงินตัวเองจ่าย"],
+ [4,"กฎหมาย","ภาษีมรดกไทยเก็บเฉพาะส่วนที่เกิน 100 ล้านบาท ผู้สืบสันดานเสีย 5% คนอื่นเสีย 10%"],
+ [4,"กลยุทธ์","คิดแบบลำดับที่สอง: ถามเสมอว่า \"แล้วหลังจากนั้นจะเกิดอะไรต่อ\" ปัญหาส่วนใหญ่เกิดจากผลกระทบทอดที่สองที่สาม"],
+ [4,"เศรษฐกิจ","เงินเฟ้อ 3% ต่อปี ทำให้เงิน 1 ล้านวันนี้ ซื้อของได้เหลือราว 5.5 แสนใน 20 ปี เงินต้องโตชนะเงินเฟ้อ"],
+ [5,"กลยุทธ์","สร้างความได้เปรียบที่ยั่งยืน (Moat): แบรนด์ ต้นทุนต่ำกว่า เครือข่าย หรือการเปลี่ยนเจ้ายาก ทำให้คู่แข่งตามไม่ทัน"],
+ [5,"ข้อมูล","ตัดสินใจด้วยข้อมูล: แยกข้อเท็จจริง ความเห็น และข่าวลือออกจากกัน แล้วถามว่าข้อมูลไหนที่ยังไม่รู้"],
+ [5,"วางแผน","วางแผนแบบหลายฉากทัศน์: ดีที่สุด ปกติ แย่ที่สุด ถ้ารอดฉากแย่ที่สุดได้ ค่อยเดินหน้า"],
+ [5,"การเงิน","ความเสี่ยงที่ทำให้เกมจบ (หนี้ล้นตัว ค้ำประกันใหญ่ ทุ่มหมดหน้าตัก) ต้องหลีกเลี่ยงก่อนคิดเรื่องผลตอบแทน"]];
+function lpKnGen(r){
+  const T=lpP(["cmp","r72","inf","debt","be","yield","dsr","em"]), I=x=>Math.round(x), c=r.cpi||1;
+  if(T==="cmp"){ const m=lpP([500,1000,2000,3000,5000]), y=lpP([5,10,15,20,25,30]), p=lpP([3,5,7,8]); let v=0; for(let i=0;i<y*12;i++) v=v*(1+p/1200)+m;
+    return ["cmp"+m+y+p,"ลงทุน","ออมเดือนละ "+fmt(m)+" บาท ผลตอบแทน "+p+"% ต่อปี นาน "+y+" ปี จะมีราว "+fmt(I(v))+" บาท (เงินต้นจริงแค่ "+fmt(m*12*y)+") นี่คือพลังดอกเบี้ยทบต้น"]; }
+  if(T==="r72"){ const p=lpP([2,3,4,6,8,9,12]); return ["r72"+p,"การเงิน","กฎ 72: เงินโต "+p+"% ต่อปี จะเพิ่มเป็น 2 เท่าในราว "+(72/p).toFixed(1)+" ปี ส่วนหนี้ดอก "+p+"% ก็โตเป็น 2 เท่าเร็วเท่ากัน"]; }
+  if(T==="inf"){ const p=lpP([2,3,4,5]), y=lpP([10,20,30]), x=lpP([60,500,15000]); return ["inf"+p+y+x,"เศรษฐกิจ","เงินเฟ้อ "+p+"% ต่อปี ของราคา "+fmt(x)+" บาทวันนี้ อีก "+y+" ปีจะราคาราว "+fmt(I(x*Math.pow(1+p/100,y)))+" บาท"]; }
+  if(T==="debt"){ const D=lpP([20000,50000,100000,300000]), p=lpP([16,25,33]), pay=lpP([1000,2000,3000,5000]), i=p/1200; if(pay<=D*i) return ["dx"+D+p+pay,"การเงิน","หนี้ "+fmt(D)+" บาท ดอก "+p+"% ถ้าผ่อนเดือนละ "+fmt(pay)+" จะไม่มีวันหมด เพราะจ่ายไม่พอแม้แต่ค่าดอกเบี้ย ("+fmt(I(D*i))+"/เดือน)"];
+    const n=Math.ceil(-Math.log(1-D*i/pay)/Math.log(1+i)); return ["d"+D+p+pay,"การเงิน","หนี้ "+fmt(D)+" บาท ดอก "+p+"% ต่อปี ผ่อนเดือนละ "+fmt(pay)+" จะหมดใน "+n+" เดือน เสียดอกเบี้ยรวมราว "+fmt(I(n*pay-D))+" บาท"]; }
+  if(T==="be"){ const F=lpP([30000,50000,80000,120000]), g=lpP([30,40,50,60]); return ["be"+F+g,"ธุรกิจ","ร้านมีต้นทุนคงที่ "+fmt(F)+" บาท/เดือน กำไรขั้นต้น "+g+"% ต้องขายเดือนละ "+fmt(I(F/(g/100)))+" บาทจึงเท่าทุน ขายต่ำกว่านั้นคือขาดทุน"]; }
+  if(T==="yield"){ const k=lpP(Object.keys(LXPR).filter(k=>LXPR[k].rent&&!LXPR[k].tour)), Z=LXPR[k], y=Z.rent*12/Z.p*100; return ["y"+k,"อสังหา",Z.n+" ราคาราว "+fmt(lpN(Z.p*c))+" ค่าเช่า "+fmt(Z.rent*c)+"/เดือน ผลตอบแทนก่อนหักค่าใช้จ่าย "+y.toFixed(1)+"% ต่อปี หักห้องว่างและค่าดูแลแล้วเหลือน้อยกว่านี้"]; }
+  if(T==="dsr"){ const d=lpXInit(r)&&r.ranked?lpXDebtPay(r):0, inc=Math.max(1,r.inc), p=Math.round(d/inc*100); return ["dsr"+r.m,"การเงิน","ตอนนี้ภาระผ่อนหนี้ของคุณราว "+p+"% ของรายได้ "+(p>40?"เกินเส้นปลอดภัย 40% ลองลดหนี้ก่อนก่อหนี้ใหม่":"ยังอยู่ในเส้นปลอดภัย (ไม่เกิน 40%)")]; }
+  const em=lpLiq(r)/Math.max(300,r.exp); return ["em"+r.m,"วางแผน","เงินสำรองของคุณตอนนี้อยู่ได้ราว "+em.toFixed(1)+" เดือน "+(em<3?"ยังบาง ถ้ารายได้หยุดจะลำบากเร็ว ลองเติมให้ถึง 3-6 เดือน":"ดีแล้ว เป็นเกราะเวลาเกิดเรื่องไม่คาดฝัน")];
+}
+function lpKnTap(r){
+  let o=lsGet("aomt:lpkn"); if(!o||typeof o!=="object"||!Array.isArray(o.s)) o={n:0,s:[]};
+  const lv=Math.min(5,1+Math.floor(o.n/8)); let k=null, cat="", t="";
+  const pool=LKN.map((x,i)=>[i,x]).filter(([i,x])=>x[0]<=lv&&!o.s.includes("s"+i));
+  if(pool.length&&(o.n%3!==2||!pool.length)){ const [i,x]=pool.sort((a,b)=>a[1][0]-b[1][0])[0]; k="s"+i; cat=x[1]; t=x[2]; }
+  else { for(let i=0;i<40;i++){ const g=lpKnGen(r); if(!o.s.includes(g[0])){ [k,cat,t]=g; break; } } if(!k){ const g=lpKnGen(r); [k,cat,t]=g; k+=":"+o.n; } }
+  o.n++; o.s.push(k); if(o.s.length>3000) o.s=o.s.slice(-3000); lsSet("aomt:lpkn",o);
+  return {lv,cat,t,n:o.n};
+}
+/* tap the character for knowledge, hold to talk about this life */
+function lpAvBind(r){
+  const el=$("lpAvW"); if(!el) return; let tm=null, held=false, sx=0, sy=0;
+  const tip=()=>{ const k=lpKnTap(r), b=$("lpKn"); if(!b) return; b.hidden=false; b.innerHTML=`<span class="tag acc">💡 ความรู้ Lv.${k.lv} · ${esc(k.cat)}</span><p class="sm" style="margin-top:4px">${esc(k.t)}</p><p class="xs mute">แตะอีกเพื่อรับความรู้ใหม่ (${k.n} เรื่องแล้ว) · กดค้างเพื่อคุยเรื่องชีวิตนี้</p>`; chirp("tap"); };
+  el.addEventListener("pointerdown",e=>{ if(e.button>0) return; held=false; sx=e.clientX; sy=e.clientY; el.classList.add("hold"); tm=setTimeout(()=>{ held=true; el.classList.remove("hold"); buzz(); chirp("up"); chatOpen(null,"life"); },480); });
+  el.addEventListener("pointermove",e=>{ if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){ clearTimeout(tm); tm=null; el.classList.remove("hold"); } });
+  const up=e=>{ el.classList.remove("hold"); if(!tm) return; clearTimeout(tm); tm=null; if(!held&&e.type==="pointerup") tip(); };
+  el.addEventListener("pointerup",up); el.addEventListener("pointercancel",up); el.addEventListener("pointerleave",up);
+  el.addEventListener("contextmenu",e=>e.preventDefault());
+  el.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tip(); } if(e.key==="c"||e.key==="C"){ e.preventDefault(); chatOpen(null,"life"); } };
+}
+/* ---------- chat about this life: answers come from the real state; chat never changes the game ---------- */
+function lpAdvice(r){
+  const o=[], liq=lpLiq(r), em=liq/Math.max(300,r.exp);
+  const low=[["hp","สุขภาพ","ออกกำลัง ตรวจสุขภาพ (ปุ่ม 🏦 → ดูแลตัวเอง)"],["joy","ความสุข","พักผ่อน ให้รางวัลตัวเอง"],["rel","ครอบครัว/เพื่อน","ชวนคนที่รักกินข้าว (👥 คนรอบตัว)"]].concat(r.ranked?[["stb","ความมั่นคง","เพิ่มเงินสำรอง ลดภาระผ่อน เจรจาหนี้"]]:[]).filter(x=>r[x[0]]!=null).sort((a,b)=>r[a[0]]-r[b[0]]);
+  if(low.length&&r[low[0][0]]<40) o.push("🚨 "+low[0][1]+"ต่ำสุด ("+Math.round(r[low[0][0]])+") ดูแลก่อน: "+low[0][2]);
+  if(r.miss) o.push("📵 ค้างหนี้ "+r.miss+" งวด เจรจาปรับโครงสร้างหนี้ที่ปุ่ม 🏦 ก่อนโดนฟ้อง");
+  if(r.debt>0&&r.dr>=.2) o.push("💳 หนี้ดอก "+Math.round(r.dr*100)+"% แพงมาก โปะก้อนนี้ก่อนลงทุนอะไรเพิ่ม");
+  if(em<3) o.push("🛟 เงินสำรองอยู่ได้แค่ "+em.toFixed(1)+" เดือน ค่อย ๆ เติมให้ถึง 3-6 เดือน");
+  (r.biz||[]).forEach(b=>{ if(b.ls>=2) o.push("📉 "+b.n+" ขาดทุน "+b.ls+" เดือน ลองดูว่าพนักงานพอไหม ตรวจบัญชี หรือคิดเรื่องปิด/ขายก่อนลามถึงเงินส่วนตัว"); });
+  if(r.ranked&&!(r.biz||[]).length&&!(r.prop||[]).length&&em>=6) o.push("🌱 มีเงินสำรองพอแล้ว ลองสร้างทรัพย์สินที่ทำเงินเอง เช่น ธุรกิจเล็ก ๆ หรือกองทุนระยะยาว");
+  if(!o.length) o.push("✨ ทุกอย่างดูสมดุลดี รักษาจังหวะนี้ไว้ ออม ลงทุนสม่ำเสมอ และอย่าลืมพักกับคนที่รัก");
+  return o.slice(0,4).join("\n");
+}
+function lpChatLocal(text){
+  const r=S.life&&S.life.run; if(!r) return null; if(r.ranked) lpXInit(r);
+  const t=String(text||""), has=re=>re.test(t), chips=["สถานะชีวิตฉัน","ควรทำอะไรต่อ","ความเสี่ยงตอนนี้","หนี้ของฉัน","ธุรกิจและอสังหา","คนรอบตัว","▶️ กลับไปเล่นต่อ"];
+  let say="";
+  if(has(/สถานะ|ตอนนี้เป็น|สรุป/)) say=`อายุ ${lpAge(r.age)} · ${r.job}\n❤️ ${Math.round(r.hp)} · 😊 ${Math.round(r.joy)} · 👨‍👩‍👧 ${Math.round(r.rel)}${r.ranked?" · 🛡️ "+Math.round(r.stb):""} · 🧠 ${Math.round(r.sk)}\nรายได้ ${fmt(r.inc)} จ่าย ${fmt(r.exp)} ต่อเดือน · ทรัพย์สินสุทธิ ${fmt(lpNW(r))} บาท${r.ranked&&r.eco?"\n"+LXEC[r.eco.ph].e+" "+LXEC[r.eco.ph].n+" ดอกเบี้ยนโยบาย "+r.eco.pr.toFixed(2)+"%":""}`;
+  else if(has(/ควร|แนะนำ|ทำอะไรต่อ|ช่วยคิด|ยังไงดี/)) say=lpAdvice(r);
+  else if(has(/เสี่ยง|อันตราย|ระวัง/)){ const L=r.ranked?lpXRisks(r):[]; if(r.miss) L.unshift("ค้างหนี้ "+r.miss+" งวด"); if(r.court) L.unshift("มีหมายศาล"); say=L.length?"ความเสี่ยงตอนนี้:\n• "+L.join("\n• "):"ตอนนี้ไม่มีความเสี่ยงเร่งด่วน แต่เหตุไม่คาดฝันมาได้ทุกเมื่อ เก็บเงินสำรองไว้เสมอ"; }
+  else if(has(/หนี้|ผ่อน|กู้/)) say=r.debt+r.mort+(r.sl||0)+(r.ranked?(r.prop||[]).reduce((s,p)=>s+p.loan,0)+(r.biz||[]).reduce((s,b)=>s+b.loan,0):0)<=0?"ตอนนี้ไม่มีหนี้เลย เยี่ยมมาก!":
+    `หนี้ส่วนบุคคล ${fmt(r.debt)} (${Math.round(r.dr*100)}%/ปี)${r.mort>0?"\nบ้าน/รถ "+fmt(r.mort):""}${r.sl>0?"\nกยศ. "+fmt(r.sl):""}${r.ranked?(r.prop||[]).filter(p=>p.loan>0).map(p=>"\n"+LXPR[p.t].n+" "+fmt(p.loan)).join("")+(r.biz||[]).filter(b=>b.loan>0).map(b=>"\n"+b.n+" "+fmt(b.loan)).join("")+"\nผ่อนรวมเดือนละราว "+fmt(lpXDebtPay(r))+" บาท ("+Math.round(lpXDebtPay(r)/Math.max(1,r.inc)*100)+"% ของรายได้)":""}${r.miss?"\n⚠️ ค้าง "+r.miss+" งวด":""}`;
+  else if(has(/ธุรกิจ|ร้าน|อสังหา|บ้าน|คอนโด|ที่ดิน/)) say=!r.ranked?"ธุรกิจและอสังหาแบบละเอียดมีในโหมดแรงค์ ⚔️":((r.biz||[]).map(b=>LXBZ[b.t].e+" "+b.n+": ยอดขาย "+fmt(b.R||0)+" กำไร "+fmt(b.pf||0)+"/เดือน ชื่อเสียง "+Math.round(b.rep)).concat((r.prop||[]).map(p=>LXPR[p.t].e+" "+LXPR[p.t].n+": ราคา "+fmt(p.v)+" สุทธิ "+fmt(p.cf||0)+"/เดือน")).join("\n")||"ยังไม่มีธุรกิจหรืออสังหา เปิดได้จากปุ่ม 🏪 และ 🏢 ในเกม");
+  else if(has(/คนรอบตัว|ครอบครัว|เพื่อน|แม่|แฟน|คู่แข่ง/)) say=!r.ranked?"ความสัมพันธ์ตอนนี้ "+Math.round(r.rel)+"/100":(r.npc||[]).map(p=>lpXPn(p)+" · ผูกพัน "+Math.round(p.att)+(p.st==="dead"?" (จากไปแล้ว)":p.st==="gone"?" (ห่างกันไปแล้ว)":"")).join("\n");
+  else return null;
+  return {mood:"happy",say,chips};
+}
+function lpXState(r){
+  if(!r||!r.ranked) return ""; lpXInit(r);
+  return `Ranked extra: stability ${Math.round(r.stb)}/100, reputation ${Math.round(r.rep)}/100, economy ${LXEC[r.eco.ph].n} with policy rate ${r.eco.pr}%. Businesses: ${(r.biz||[]).map(b=>b.n+" profit "+Math.round(b.pf||0)+"/month").join("; ")||"none"}. Property: ${(r.prop||[]).map(p=>LXPR[p.t].n+" value "+Math.round(p.v)+" loan "+Math.round(p.loan)).join("; ")||"none"}. Monthly debt payments ${Math.round(lpXDebtPay(r))}. Risks: ${lpXRisks(r).join("; ")||"none"}.`;
 }
 
 /* ---------- event templates (st: stages it can happen in) ---------- */
@@ -5399,11 +6180,11 @@ function lpProc(r){
       lpCh("ทำงานหนักขึ้นให้หัวหน้าเห็น","รอดรอบนี้ แต่หมดแรง",0,{hp:-6,joy:-4,fl:"overwork"},{p:.4,r:"สุดท้ายก็โดนเลิกจ้างอยู่ดี ได้เงินชดเชยแต่ต้องหางานใหม่",fx:{m:N(inc*3),inc:-35,joy:-10}}),
       lpCh("ขอสมัครใจลาออกรับเงินก้อน","ได้เงินชดเชยก้อนใหญ่ แต่ต้องหางานใหม่ รายได้ช่วงแรกลดลง",0,{m:N(inc*4),inc:-25,joy:-4}),
       lpCh("ทำเป็นไม่รู้ ไม่เตรียมอะไร","ลุ้นทุกวัน",-2,{joy:-3},{p:.5,r:"โดนเลิกจ้างจริง ไม่มีงานรองรับ ต้องใช้เงินเก็บประทังชีวิต",fx:{m:N(inc*2),inc:-50,joy:-12}})],{bg:"office",pr:["📦","😰"]}); }];
-  let ev=null, seen=lsGet("aomt:lptxt"); if(!Array.isArray(seen)) seen=[];
+  let ev=null, seen=lpSeenTx();
   const rec=(r.pfam=Array.isArray(r.pfam)?r.pfam:[]), idx=F.map((_,i)=>i).filter(i=>!rec.includes(i)); let fi=0;
-  for(let i=0;i<25;i++){ fi=lpP(idx.length?idx:F.map((_,i)=>i)); ev=F[fi](); if(!seen.includes(ev.t+"|"+ev.d)) break; }
+  for(let i=0;i<25;i++){ fi=lpP(idx.length?idx:F.map((_,i)=>i)); ev=F[fi](); if(!seen.includes(lpTxH(ev))) break; }
   rec.push(fi); if(rec.length>7) rec.shift();
-  seen.push(ev.t+"|"+ev.d); if(seen.length>3000) seen=seen.slice(-3000); lsSet("aomt:lptxt",seen);
+  seen.push(lpTxH(ev)); if(seen.length>3000) seen=seen.slice(-3000); lsSet("aomt:lptxt",seen);
   const ch=ev.ch; for(let i=ch.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [ch[i],ch[j]]=[ch[j],ch[i]]; }
   ev.v=Math.random().toString(36).slice(2,9); ev.k="px:"+ev.v; ev.src="gen"; return ev;
 }
@@ -5420,7 +6201,7 @@ function lpGen(r){
   /* prefer templates with a variant this life has not seen */
   const fresh=T.filter(t=>t.wt>1||!r.used.some(x=>x.split(":")[0]===t.k)); /* weighted ones (quizzes) have new questions each time */ if(fresh.length&&Math.random()<.7) T=fresh;
   T=T.flatMap(t=>Array(t.wt||1).fill(t)); /* some templates come up more often */
-  if(r.ranked&&r.age>=18&&Math.random()<.55) return lpProc(r);
+  if(r.ranked&&r.age>=18){ const x=Math.random(); if(x<.35){ const e=lpXProc(r); if(e) return e; } if(x<.6) return lpProc(r); }
   let ev=null, ok=false;
   for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)&&!(r.ranked&&LPS.has(ev.k))){ ok=true; break; } }
   if(!ok&&r.ranked&&r.age>=18) return lpProc(r);
@@ -5448,7 +6229,7 @@ Money in Thai baht RIGHT NOW: monthly income ${Math.round(r.inc)}, monthly livin
 Prices: inflation this year about ${((r.infl||0)*100).toFixed(1)}% a year; prices are ${Math.round(((r.cpi||1)-1)*100)}% higher than when this life began (a plate of kaphrao rice now costs about ${lpKap(r)} baht). Bank savings pay about 1% a year.
 ${mktEn()} This life's markets started from those real prices; now in this game: SET ${Math.round(r.px?r.px.set:MKT.a.set.p)}, gold ${Math.round(r.px?r.px.gold:MKT.a.gold.p)} baht per baht-weight, Bitcoin ${Math.round(r.px?r.px.btc:MKT.a.btc.p)} USD, S&P 500 ${Math.round(r.px?r.px.world:MKT.a.world.p)}. Their investments are split: ${Object.entries(lpMixOK(r)).map(x=>x[0]+" "+Math.round(x[1]*100)+"%").join(", ")} (fund = mixed fund, set = Thai stocks, world = world stocks, gold, btc = Bitcoin).
 Scores out of 100: health ${Math.round(r.hp)}${r.hp<50?" (sick and weak)":""}, happiness ${Math.round(r.joy)}${r.flags.blue&&r.joy<35?" (going through a sad, low time)":""}, skill ${Math.round(r.sk)}, relationships ${Math.round(r.rel)}${r.flags.alone&&r.rel<30?" (lonely, almost no friends left)":""}. Habits so far: ${Object.entries(r.hab||{}).filter(x=>x[1]>0).map(x=>LHABN[x[0]]+" x"+x[1]).join(", ")||"none yet"}.
-Recent choices: ${r.log.slice(-4).map(x=>x.t+" → "+x.c).join(" | ")||"none yet"}.`;
+Recent choices: ${r.log.slice(-4).map(x=>x.t+" → "+x.c).join(" | ")||"none yet"}.${r.ranked?"\n"+lpXState(r):""}`;
 }
 const LP_SHAPE=`{"title":"<= 40 Thai characters","story":"<= 150 Thai characters","choices":[{"label":"<= 48 Thai characters","result":"<= 150 Thai characters: what happened and why","wise":-3..3,"money":integer baht gained (+) or spent (-) once,"income_pct":-40..40,"cost_pct":-20..20,"debt":integer new debt >= 0,"save":integer moved from cash into savings,"invest":integer moved from cash into investments,"asset":null or one of "fund|set|world|gold|btc": where the invest money goes (mixed fund, Thai SET index, world stocks, gold, Bitcoin),"health":-25..25,"happy":-25..25,"skill":-15..15,"relation":-20..20,"insurance":true or false,"job":null or "<= 30 Thai characters: their new job or role, only when this choice changes it","chance":null or {"p":0.1..0.9,"result":"<= 150 Thai characters","money":integer,"health":integer,"happy":integer,"debt":integer}}],"lesson":"<= 90 Thai characters","scene":{"place":"one of ${LBGN.join("|")}","props":["1 to 3 emoji that show this story"]}}`;
 function lpPrompt(r,n){
@@ -5615,6 +6396,7 @@ function lpOwnLocal(r,ev,text){
 /* ---------- apply a choice ---------- */
 function lpApply(r,c){
   act("เล่นเกมเส้นทางชีวิต (ตัวละครอายุ "+Math.floor(r.age)+" ปี)");
+  if(r.ranked){ lpXInit(r); lpXM(r,"🔁 ซื้อขาย/ค่าธรรมเนียมระหว่างเดือน"); }
   let fx=c.fx||{}, txt=c.r, luck=null;
   if(c.risk&&Math.random()<c.risk.p){ fx=Object.assign({},fx,c.risk.fx); txt=c.risk.r||txt; luck=c.risk.back?"bad":"twist"; }
   else if(c.risk&&c.risk.back){ fx=Object.assign({},fx,{m:(fx.m||0)+c.risk.back}); }
@@ -5639,19 +6421,21 @@ function lpApply(r,c){
   if(fx.drSet&&r.debt>0) r.dr=fx.drSet;
   if(fx.inc) r.inc*=1+fx.inc/100;
   if(fx.exp) r.exp*=1+fx.exp/100;
-  ["hp","joy","sk","rel"].forEach(k=>{ const d=+fx[k]||0; if(d) r[k]+=d>0?d*lpC((100-r[k])/40,.12,1):d*(r.ranked?1.3:1); });
+  ["hp","joy","sk","rel"].concat(r.ranked?["stb"]:[]).forEach(k=>{ const d=+fx[k]||0; if(d) r[k]+=d>0?d*lpC((100-r[k])/40,.12,1):d*(r.ranked?1.3:1); });
   if(fx.incAdd) r.inc+=fx.incAdd; if(fx.expAdd) r.exp+=fx.expAdd;
   if(fx.path&&LPATH[fx.path]&&!r.path){ r.path=fx.path; r.job=fx.path==="uni"?"นักเรียน ม.6 เตรียมเข้ามหาลัย":r.job; }
   if(fx.sl>0) r.sl=(r.sl||0)+fx.sl;
   if(fx.job&&r.age>=15){ const j=lpTxt(fx.job); if(j&&j!==r.job){ r.job=j; r.flags.jobc=(r.flags.jobc|0)+1; } }
   lpHabit(r,lpClean(c.l)+" "+lpClean(txt),fx);
   if(fx.ins) r.ins=1; if(fx.pvd) r.pvd=1; if(fx.car) r.flags.car=1; if(fx.home) r.flags.home=1; if(fx.fl) r.flags[fx.fl]=1;
+  if(r.ranked){ lpXFx(r,fx); if(fx.lc&&r.lc[fx.lc]!=null) r.lc[fx.lc]=r.m; if((+fx.rel||0)>0) r.lc.fam=r.m; if((+fx.joy||0)>=2) r.lc.fun=r.m; if((+fx.hp||0)>0) r.lc.fit=r.m; }
   lpCover(r); lpClamp(r);
   if(r.rebound&&r.inv>0){ r.inv=Math.round(r.inv*(1+r.rebound/100)); r.rebound=0; }
   const w=lpC(c.w,-3,3); r.wise+=w; r.picks++; if(w>0) r.good++;
   /* points for the choice itself; wealth and balance are scored once a year on the birthday */
   const pts=w>0?[0,2,4,6][Math.round(w)]:w===0?1:0;
   r.score+=pts;
+  if(r.ranked){ r.rep=lpC(r.rep+w*.4,0,100); lpXM(r,"🎯 "+lpClean(c.l).slice(0,40)); }
   return {txt,pts,luck,w};
 }
 
@@ -5662,12 +6446,12 @@ const lpT=(s,r)=>esc(lpTk(lpClean(s),r));
 const lpBar=(n,v)=>`<div><span>${n}</span><span class="bar${v<25?" low":""}"><i style="width:${Math.round(v)}%"></i></span><b>${Math.round(v)}</b></div>`;
 function lpStats(r){
   return `<div class="simst"><div><span>เงินสด</span><b>${fmt(r.cash)}</b></div><div><span>เงินออม</span><b>${fmt(r.save)}</b></div><div><span>ลงทุน</span><b>${fmt(r.inv)}</b></div><div class="${r.debt+r.mort+(r.sl||0)>0?"neg":""}"><span>${r.age<20&&!r.mort&&!r.sl?"ยืมพ่อแม่":"หนี้"}</span><b>${fmt(r.debt+r.mort+(r.sl||0))}</b></div></div>
-  <div class="lpbars">${lpBar("สุขภาพ",r.hp)}${lpBar("ความสุข",r.joy)}${lpBar("ทักษะ",r.sk)}${lpBar("ครอบครัว/เพื่อน",r.rel)}</div>`;
+  <div class="lpbars">${lpBar("สุขภาพ",r.hp)}${lpBar("ความสุข",r.joy)}${lpBar("ทักษะ",r.sk)}${lpBar("ครอบครัว/เพื่อน",r.rel)}${r.ranked&&r.stb!=null?lpBar("ความมั่นคง",r.stb)+lpBar("ชื่อเสียง",r.rep):""}</div>`;
 }
-const lpHead=r=>`<div><p class="xs b mute">อายุ ${lpAge(r.age)} · ${lpSt(r).n}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><p class="lpsc"><b>${fmt(r.total+r.score)}</b> คะแนน <span class="xs mute">· เหตุการณ์ที่ ${r.turn+1}</span></p></div>`;
+const lpHead=r=>`<div><p class="xs b mute">อายุ ${lpAge(r.age)} · ${lpSt(r).n}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><p class="lpsc"><b>${fmt(r.total+r.score)}</b> คะแนน <span class="xs mute">· ${r.ranked?"เดือนที่":"เหตุการณ์ที่"} ${r.turn+1}</span></p></div>`;
 function lpDelta(a,b){
   a=Object.assign({},a,{debt:a.debt+(a.mort||0)+(a.sl||0)}); b=Object.assign({},b,{debt:b.debt+(b.mort||0)+(b.sl||0)});
-  const D=[["เงินสด","cash"],["ออม","save"],["ลงทุน","inv"],["หนี้","debt"],["รายได้/เดือน","inc"],["รายจ่าย/เดือน","exp"],["สุขภาพ","hp"],["ความสุข","joy"],["ทักษะ","sk"],["ครอบครัว/เพื่อน","rel"]];
+  const D=[["เงินสด","cash"],["ออม","save"],["ลงทุน","inv"],["หนี้","debt"],["รายได้/เดือน","inc"],["รายจ่าย/เดือน","exp"],["สุขภาพ","hp"],["ความสุข","joy"],["ทักษะ","sk"],["ครอบครัว/เพื่อน","rel"],["ความมั่นคง","stb"],["ชื่อเสียง","rep"]];
   return D.map(([n,k])=>{ const d=Math.round(b[k]-a[k]); if(!d||(Math.abs(d)<1)) return ""; const good=k==="debt"||k==="exp"?d<0:d>0; const money=["cash","save","inv","debt","inc","exp"].includes(k);
     return `<span class="${good?"up":"dn"}">${n} ${d>0?"+":"−"}${money?fmt(Math.abs(d)):Math.abs(d)}</span>`; }).join("");
 }
@@ -5681,13 +6465,14 @@ function lpCost(c,r){
   if(f.inc) o.push([f.inc>0?"up":"dn","รายได้ "+(f.inc>0?"+":"−")+Math.abs(f.inc)+"%"]); if(f.incAdd) o.push(["up","รายได้ +"+N(f.incAdd)+"/เดือน"]);
   if(f.exp) o.push([f.exp<0?"up":"dn","ค่าใช้จ่าย "+(f.exp>0?"+":"−")+Math.abs(f.exp)+"%"]); if(f.expAdd) o.push(["dn","ค่าใช้จ่าย +"+N(f.expAdd)+"/เดือน"]);
   if(r&&f.m<0&&-f.m>Math.max(0,r.cash+r.save)+1) o.push(["dn",(r.age<20?"เงินไม่พอ ต้องยืมพ่อแม่ ":"เงินไม่พอ ต้องยืม ")+N(-f.m-Math.max(0,r.cash+r.save))]);
+  if(f.bx&&f.bx.new&&LXBZ[f.bx.new]) o.push(["up",LXBZ[f.bx.new].e+" ได้กิจการ"+(f.bx.own&&f.bx.own<1?" "+Math.round(f.bx.own*100)+"%":"")]);
   if(c.risk) o.push(["","มีลุ้น"]); if(Array.isArray(c.tag)) c.tag.slice(0,3).forEach(t=>o.push(["",esc(String(t))]));
   return o.length?`<span class="lpcost">${o.map(([k,t])=>`<i class="${k}">${t}</i>`).join("")}</span>`:"";
 }
 const lpStat=r=>{ const o=[]; if(r.hp<50) o.push(r.sick?"🤒 ป่วยเป็น"+r.sick.n:"🤒 สุขภาพไม่ดี ป่วยง่าย"); if(r.flags.blue&&r.joy<35) o.push("🌧️ ช่วงใจไม่ไหว"); if(r.flags.alone&&r.rel<30) o.push("🥀 ไม่มีใครคบ");
   if(r.miss) o.push("📵 ค้างหนี้ "+r.miss+" งวด"); if(r.court) o.push("📜 มีหมายศาล"); if(r.judg) o.push("⚖️ ถูกบังคับคดี"); if(r.bkr) o.push("🏚️ บุคคลล้มละลาย"); if(r.ncb) o.push("🚫 ติดเครดิตบูโร");
   return o.length?`<p class="lpstat">${o.map(x=>`<i>${esc(x)}</i>`).join("")}</p>`:""; };
-const lpHero=r=>`<div class="lphero">${lpAvatar(r,70)}<div class="mid"><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">${esc(r.job)} · ${esc(LTIER[lpTier(r)][2])}</p>${lpStat(r)}</div><button class="btn soft sm" id="lpGrow" type="button">📈 พัฒนาการ</button></div>`;
+const lpHero=r=>`<div class="lphero"><span class="lpavw" id="lpAvW" role="button" tabindex="0" aria-label="แตะเพื่อรับความรู้ กดค้างเพื่อคุยเรื่องชีวิตนี้" title="แตะ = ความรู้ · กดค้าง = คุย">${lpAvatar(r,70)}</span><div class="mid"><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">${esc(r.job)} · ${esc(LTIER[lpTier(r)][2])}</p>${lpStat(r)}</div><button class="btn soft sm" id="lpGrow" type="button">📈 พัฒนาการ</button></div>`;
 let lpTok=0;
 async function lpTurn(){
   const r=S.life.run; if(!r) return;
@@ -5716,7 +6501,7 @@ async function lpTurn(){
 const LCARE={fun:{e:"🏖️",n:"พักผ่อน เที่ยว ให้รางวัลตัวเอง",c:.3,fx:{joy:8,hp:1}},fam:{e:"👨‍👩‍👧",n:"พาครอบครัว/เพื่อนไปกินข้าว",c:.1,fx:{rel:7,joy:2}},fit:{e:"🏃",n:"ออกกำลังกาย ตรวจสุขภาพ",c:.05,fx:{hp:5,joy:1}}};
 const lpCareCost=(r,k)=>lpN(Math.max(100,r.exp*LCARE[k].c));
 function lpCare(r,k){ const x=LCARE[k]; if(!x||(r.care||{})[k]===r.turn) return false; r.care=r.care||{}; r.care[k]=r.turn;
-  r.cash-=lpCareCost(r,k); Object.entries(x.fx).forEach(([s,d])=>{ r[s]+=d*lpC((100-r[s])/40,.12,1); }); if(k==="fit") r.hab.move=(r.hab.move|0)+1; lpCover(r); lpClamp(r); return true; }
+  if(r.lc) r.lc[k]=r.m; r.cash-=lpCareCost(r,k); Object.entries(x.fx).forEach(([s,d])=>{ r[s]+=d*lpC((100-r[s])/40,.12,1); }); if(k==="fit") r.hab.move=(r.hab.move|0)+1; lpCover(r); lpClamp(r); return true; }
 /* the bank: money can be moved any time, between events */
 function lpBank(r,back){
   const row=(lab,sub,key,on)=>`<div class="card" style="margin-top:10px"><b>${lab}</b><p class="xs mute">${sub}</p><div class="chips">${[25,50,100].map(p=>`<button class="chip" data-bk="${key}" data-p="${p}" ${on?"":"disabled"}>${p===100?"ทั้งหมด":p+"%"}</button>`).join("")}</div></div>`;
@@ -5727,7 +6512,7 @@ function lpBank(r,back){
       +row("📉 ขายเงินลงทุนเป็นเงินสด","ขายได้ทุกเมื่อ ค่าธรรมเนียม 0.5% ขายตอนตลาดตกคือขาดทุนจริง · ลงทุนอยู่ "+fmt(r.inv)+" บาท","s",r.inv>0)
       +row("💳 โปะหนี้ด้วยเงินสดและเงินออม","หนี้ "+fmt(r.debt)+" บาท ดอกเบี้ย "+Math.round(r.dr*100)+"% ต่อปี · โปะได้สูงสุด "+fmt(pay)+" บาท","p",r.debt>0&&pay>0)
       +`<div class="card" style="margin-top:10px"><b>💚 ดูแลตัวเอง</b><p class="xs mute">ใช้เงินดูแลสุขภาพ ความสุข และคนที่รัก ทำได้อย่างละครั้งระหว่างเหตุการณ์${r.ranked?" · โหมดแรงค์ หลอดไหนเหลือ 0 คือจบชีวิต":""}</p><div class="chips">${Object.entries(LCARE).map(([k,x])=>`<button class="chip" data-bk="c" data-c="${k}" ${(r.care||{})[k]===r.turn?"disabled":""}>${x.e} ${x.n} · ${fmt(lpCareCost(r,k))} บาท</button>`).join("")}</div></div>`
-      +(r.ranked&&r.debt>0?`<div class="card" style="margin-top:10px"><b>⏸️ งดจ่ายหนี้งวดหน้า</b><p class="xs mute">เก็บเงินสดไว้ใช้ก่อน แต่โดนค่าทวงถาม ดอกเบี้ยทบ ค้าง 3 งวดติดเครดิตบูโร และหนี้ก้อนใหญ่จะโดนฟ้องศาล · ค้างอยู่ ${r.miss|0} งวด</p><div class="chips"><button class="chip${r.skip?" on":""}" data-bk="k">${r.skip?"✓ งวดหน้างดจ่าย (แตะเพื่อยกเลิก)":"งดจ่ายงวดหน้า"}</button></div></div>`:"")
+      +(r.ranked&&r.debt>0?`<div class="card" style="margin-top:10px"><b>⏸️ งดจ่ายหนี้งวดหน้า</b><p class="xs mute">เก็บเงินสดไว้ใช้ก่อน แต่โดนค่าทวงถาม ดอกเบี้ยทบ ค้าง 3 งวดติดเครดิตบูโร และหนี้ก้อนใหญ่จะโดนฟ้องศาล · ค้างอยู่ ${r.miss|0} งวด</p><div class="chips"><button class="chip${r.skip?" on":""}" data-bk="k">${r.skip?"✓ งวดหน้างดจ่าย (แตะเพื่อยกเลิก)":"งดจ่ายงวดหน้า"}</button></div></div>`:"")+(r.ranked&&r.debt>0&&r.miss>=1&&!r.judg?`<div class="card" style="margin-top:10px"><b>🤝 เจรจาปรับโครงสร้างหนี้</b><p class="xs mute">คุยกับเจ้าหนี้ก่อนถูกฟ้อง: ลดดอกเหลือไม่เกิน 7% ผ่อนยาวขึ้น ค่างวดลดลง (ทำได้ทุก 2 ปี) ในชีวิตจริงติดต่อธนาคารเจ้าของหนี้ หรือคลินิกแก้หนี้</p><div class="chips"><button class="chip" data-bk="n" ${r.rstM!=null&&r.m-r.rstM<24?"disabled":""}>🤝 ขอเจรจา</button></div></div>`:"")
       +`<p class="xs mute" style="margin-top:10px">${r.judg?"⚖️ ถูกบังคับคดี: เงินเดือนส่วนเกิน 20,000 ถูกอายัดจ่ายหนี้ทุกเดือน · ":""}${r.ncb?"🚫 ติดเครดิตบูโร: ถ้าเงินขาด ต้องยืมนอกระบบดอกราว 60% ต่อปี · ":""}ย้ายเงินได้ทุกเมื่อระหว่างเหตุการณ์</p>`; };
   sheet(`<h2>🏦 จัดการเงิน</h2>`,`<div id="lpBk"></div><button class="btn w acc" id="lpBkX" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{
     $("lpBkX").onclick=()=>back&&back();
@@ -5738,6 +6523,8 @@ function lpBank(r,back){
       if(k==="p"){ const a=Math.round(Math.min(r.debt,Math.max(0,r.cash)+r.save)*p), c=Math.min(a,Math.max(0,r.cash)); r.cash-=c; r.save-=a-c; r.debt-=a; if(r.debt<1){ r.debt=0; r.dr=.16; r.judg=0; r.med=0; } msg=r.debt?"โปะหนี้ "+fmt(a)+" บาท เหลือ "+fmt(r.debt):"ปลดหนี้หมดแล้ว!"; const N=lpMilestones(r); if(N.length) r.notes=(r.notes||[]).concat(N); }
       if(k==="c"){ const c=b.dataset.c; if(!lpCare(r,c)) return; msg=LCARE[c].e+" "+LCARE[c].n+" แล้ว"; }
       if(k==="k"){ r.skip=r.skip?0:1; msg=r.skip?"งวดหน้าจะไม่จ่ายหนี้ ระวังผลทางกฎหมายนะ":"ยกเลิกแล้ว งวดหน้าจ่ายตามปกติ"; }
+      if(k==="n"){ if(r.rstM!=null&&r.m-r.rstM<24) return; r.rst=1; r.rstM=r.m; r.dr=Math.min(r.dr,.07); r.miss=0; r.joy+=2; msg="🤝 เจรจาสำเร็จ ดอกเบี้ยเหลือไม่เกิน 7% ผ่อนยาวขึ้น ค่างวดลดลง ประวัติที่ค้างไปแล้วยังอยู่ในเครดิตบูโร"; }
+      if(r.ranked) lpXM(r,k==="c"?"💚 ดูแลตัวเอง":k==="s"?"📉 ค่าธรรมเนียมขายลงทุน":"🏦 ย้ายเงิน/โปะหนี้");
       lpClamp(r); saveState(); buzz(); toast(msg); draw(); };
     draw(); });
 }
@@ -5793,10 +6580,11 @@ function lpGrowth(r,back){
 const lpMoney=r=>`💰 ใช้ได้ตอนนี้ ${fmt(Math.max(0,r.cash+r.save))} บาท <span class="mute">(เงินสด ${fmt(r.cash)} · ออม ${fmt(r.save)})</span>`;
 function lpShow(r){
   const ev=r.ev, notes=r.notes||[], sc=ev.sc||(ev.sc=lpSceneOf(ev));
-  sheet(lpHead(r),`${lpHero(r)}${notes.length?`<div class="lpnotes">${notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div>`:""}
-    ${lpStats(r)}<button class="btn soft w sm" id="lpMk" style="margin-top:8px">📊 ตลาด · พอร์ตลงทุน${r.inv>0?" "+esc(lpMixT(r)):""}</button>${r.debt>0&&r.cash+r.save>0?`<button class="btn soft w sm" id="lpPay" style="margin-top:8px">💳 ใช้เงินสด/เงินออมโปะหนี้ ${fmt(Math.min(r.debt,Math.max(0,r.cash)+r.save))} บาท</button>`:""}<button class="btn soft w sm" id="lpBankB" style="margin-top:8px">🏦 จัดการเงิน · ดูแลตัวเอง: ถอนเงินออม · ขายลงทุน · โปะหนี้ · พักผ่อน${r.ranked&&r.debt>0?" · งดจ่าย":""}</button>
+  if(r.ranked) lpXInit(r);
+  sheet(lpHead(r),`${lpHero(r)}<div class="lpkn" id="lpKn" hidden></div>${notes.length?`<div class="lpnotes">${notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div>`:""}
+    ${lpStats(r)}${r.ranked?lpXPanel(r):""}<button class="btn soft w sm" id="lpMk" style="margin-top:8px">📊 ตลาด · พอร์ตลงทุน${r.inv>0?" "+esc(lpMixT(r)):""}</button>${r.debt>0&&r.cash+r.save>0?`<button class="btn soft w sm" id="lpPay" style="margin-top:8px">💳 ใช้เงินสด/เงินออมโปะหนี้ ${fmt(Math.min(r.debt,Math.max(0,r.cash)+r.save))} บาท</button>`:""}<button class="btn soft w sm" id="lpBankB" style="margin-top:8px">🏦 จัดการเงิน · ดูแลตัวเอง: ถอนเงินออม · ขายลงทุน · โปะหนี้ · พักผ่อน${r.ranked&&r.debt>0?" · งดจ่าย":""}</button>${r.ranked?lpXNav(r):""}
     ${lpScene(r,sc,[],{label:lpClean(ev.t)})}
-    <div class="card evc"><div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${lpT(ev.t,r)}</b><p class="sm mute">${lpT(ev.d,r)}</p>
+    <div class="card evc"><div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${lpT(ev.t,r)}</b><p class="sm mute">${lpT(ev.d,r)}</p>${(ev.kn||[]).length||(ev.unk||[]).length?`<div class="lpku">${(ev.kn||[]).map(x=>`<p class="xs">✅ รู้แล้ว: ${esc(x)}</p>`).join("")}${(ev.unk||[]).map(x=>`<p class="xs">❔ ยังไม่รู้: ${esc(x)}</p>`).join("")}</div>`:""}${r.ranked?`<p class="xs mute" style="margin-top:4px">⏳ ต้องตัดสินใจภายในเดือนนี้ · ไม่มีคำตอบไหนสมบูรณ์แบบ</p>`:""}
       <p class="xs lpmoney">${lpMoney(r)}</p></div></div>
     <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${lpT(c.l,r)}${lpCost(c,r)}</button>`).join("")}<button class="qopt lpown" id="lpOwnB">✏️ เลือกทางของฉันเอง (พิมพ์เอง)</button></div>
     <div id="lpOwn" hidden style="margin-top:8px"><textarea id="lpOwnT" maxlength="120" rows="2" placeholder="เช่น ขอทำงานแลกเงินแทน หรือ ชวนเพื่อนลงขันกัน" style="width:100%;border-radius:14px;padding:10px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical"></textarea>
@@ -5810,6 +6598,8 @@ function lpShow(r){
     $("lpGrow").onclick=()=>{ if(!done) lpGrowth(r,()=>lpShow(r)); };
     $("lpMk").onclick=()=>{ if(!done) lpMarket(r,()=>lpShow(r)); };
     $("lpBankB").onclick=()=>{ if(!done) lpBank(r,()=>lpShow(r)); };
+    if(r.ranked) lpXBind(r,()=>!done,()=>lpShow(r));
+    lpAvBind(r);
     let done=false, busy=false;
     const pick=(c,b)=>{ if(done) return; done=true;
       const before=Object.assign({},r), job0=r.job, res=lpApply(r,c);
@@ -5882,15 +6672,19 @@ function lpLessons(r){
 function lpCount(r){ if(r.counted) return; r.counted=1; S.life.plays++; if(r.ranked) S.life.rplays++; if(r.over&&r.over.k==="100") r.score+=200; lpBest(r); markDay(); saveState(); }
 function lpEnd(r){
   lpCount(r);
-  const L=S.life, t=r.total+r.score, nw=lpNW(r), leave=Math.max(0,Math.round(nw*.5/1000)*1000);
+  const XE=r.ranked?lpXEval(r):null; if(XE&&!r.evB){ r.evB=1; r.score+=XE.bonus; lpBest(r); saveState(); }
+  const XH=r.ranked?lpXHeir(r):null;
+  const L=S.life, t=r.total+r.score, nw=lpNW(r), leave=XH?XH.leave:Math.max(0,Math.round(nw*.5/1000)*1000);
   const o=r.over, good=o.k==="100";
-  sheet(`<div></div>`,`${o.k==="hp"||r.ranked&&(o.k==="joy"||o.k==="rel")?lpScene(r,{bg:"heaven",pr:["🪷","🕊️"]},["peace"],{size:96,halo:1,calm:1,label:"ชีวิตนี้จบลงอย่างสงบ"}):o.k==="joy"||o.k==="rel"?lpScene(r,{bg:"night",pr:[o.k==="joy"?"🌧️":"🪑"]},["rain"],{size:96,calm:1,label:o.k==="joy"?"ใจหมดแรง":"เหลือตัวคนเดียว"}):lpScene(r,{bg:"party",pr:["🏆","🎉"]},["party","star"],{size:96,label:"ชีวิตที่ยืนยาว"})}<div style="text-align:center"><p class="b">${esc(r.title||lpTitle(r))}</p>
+  sheet(`<div></div>`,`${o.k==="hp"||r.ranked&&(o.k==="joy"||o.k==="rel"||o.k==="stb")?lpScene(r,{bg:"heaven",pr:["🪷","🕊️"]},["peace"],{size:96,halo:1,calm:1,label:"ชีวิตนี้จบลงอย่างสงบ"}):o.k==="joy"||o.k==="rel"?lpScene(r,{bg:"night",pr:[o.k==="joy"?"🌧️":"🪑"]},["rain"],{size:96,calm:1,label:o.k==="joy"?"ใจหมดแรง":"เหลือตัวคนเดียว"}):lpScene(r,{bg:"party",pr:["🏆","🎉"]},["party","star"],{size:96,label:"ชีวิตที่ยืนยาว"})}<div style="text-align:center"><p class="b">${esc(r.title||lpTitle(r))}</p>
     <p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><h2 style="margin-top:4px">${esc(o.t)}</h2><p class="sm mute" style="margin-top:4px">${esc(o.d)}</p>
     <p style="font-size:46px;font-weight:700;line-height:1.1;margin-top:10px">${fmt(r.total+r.score)}</p>${r.custom?`<span class="tag lpcus" style="font-size:13px">ชีวิตที่ปรับเอง · ไม่นับอันดับ</span>`:t>(r.prevBest||0)?`<span class="tag good" style="font-size:13px">สถิติใหม่!</span>`:""}<p class="xs mute">${r.ranked?"⚔️ แรงค์ · ":""}คะแนนรวม${r.gen>1?"ทั้งตระกูล":""} · สถิติดีสุด${r.ranked?"แรงค์":""} ${fmt(r.ranked?L.rbest:L.best)}</p></div>
     <div class="card" style="margin-top:14px">
       <div class="kv"><span>อายุที่ไปถึง</span><b>${lpAge(r.age)} (เริ่มที่ ${lpAge(r.start)})</b></div>
       <div class="kv"><span>ความมั่งคั่งสุทธิ</span><b>${fmt(nw)} บาท</b></div>
       <div class="kv"><span>อันดับของคุณ</span><b id="lpRank">กำลังดู…</b></div></div>
+    ${XE?`<div class="card" style="margin-top:12px"><h3>ประเมินชีวิตหลายมิติ · เกรด ${XE.g}</h3><p class="xs mute">เฉลี่ย ${XE.avg}/100 · โบนัสประเมิน +${XE.bonus} คะแนน (รวมในคะแนนแล้ว) · ไม่ได้วัดที่เงินอย่างเดียว</p><div class="lpbars">${XE.D.map(([n,v])=>lpBar(n,v)).join("")}</div></div>`:""}
+    ${XH?`<div class="card" style="margin-top:12px"><h3>มรดก</h3><div class="kv"><span>ทรัพย์สินสุทธิหลังหักหนี้</span><b>${fmt(XH.base)}</b></div>${XH.tax?`<div class="kv"><span>ภาษีมรดก (5% ส่วนที่เกิน 100 ล้าน)</span><b class="dn">−${fmt(XH.tax)}</b></div>`:""}${XH.feud?`<div class="kv"><span>ครอบครัวแย่งมรดก จ้างทนาย (ความสัมพันธ์ต่ำ)</span><b class="dn">−${fmt(XH.feud)}</b></div>`:""}<div class="kv"><span>ส่วนที่รุ่นลูกได้รับ (แบ่งกับทายาทอื่นครึ่งหนึ่ง)</span><b>${fmt(XH.leave)}</b></div></div>`:""}
     <div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">บทเรียนจากชีวิตนี้</h3>${lpLessons(r).map(x=>`<p class="sm" style="padding:6px 0;border-bottom:1px solid var(--line)">• ${esc(x)}</p>`).join("")}</div>
     ${r.log.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">เส้นทางที่ผ่านมา</h3>${r.log.slice(-8).reverse().map(x=>`<p class="xs" style="padding:5px 0;border-bottom:1px solid var(--line)"><b>${lpAge(x.a)}</b> · ${esc(lpClean(x.t))} → ${esc(lpClean(x.c))}</p>`).join("")}</div>`:""}
     <button class="btn w soft" id="lpEG" style="margin-top:14px">📈 ดูพัฒนาการทั้งชีวิต</button>
@@ -5901,7 +6695,7 @@ function lpEnd(r){
     $("lpAgain").onclick=()=>{ S.life.run=null; saveState(); lpStart(); };
     $("lpHeir").onclick=()=>{ const kid=lpNew(lpI(6,12),-1,r.jar,r.ai,{gen:r.gen,total:r.total+r.score,leave,custom:r.custom,ranked:r.ranked}); S.life.gens=Math.max(S.life.gens,kid.gen-1); S.life.run=kid; saveState(); lpIntro(kid); checkBadges(); };
   });
-  if(!r.shown){ r.shown=1; if(good||(!r.custom&&!["hp","joy","rel"].includes(o.k)&&t>(r.prevBest||0))) confetti(); changed(); }
+  if(!r.shown){ r.shown=1; if(good||(!r.custom&&!["hp","joy","rel","stb"].includes(o.k)&&t>(r.prevBest||0))) confetti(); changed(); }
   (async()=>{ await lbPush(); const rows=await loadLB(true), el=$("lpRank"); if(!el) return;
     const s=rows?lbSort(rows,"l"):null, i=s?s.findIndex(x=>x.me):-1;
     el.textContent=!r.ranked?"ชิงอันดับได้ในโหมดแรงค์ ⚔️":!lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; })();
@@ -5924,7 +6718,7 @@ function lpIntro(r){
     <div class="acts" style="margin-top:10px"><button class="btn soft" id="lpReroll">🎲 สุ่มใหม่</button>${rk?"":`<button class="btn soft" id="lpEditB">✏️ ปรับเองทุกอย่าง</button>`}</div>
     ${rk?`<p class="hint" style="margin-top:8px">ชีวิตแรงค์: สุ่มบ้านเกิด ครอบครัว นิสัยใหม่ได้ แต่${r.gen>1?"":"อายุ 20 ทักษะ 15 เงิน 0 "}ปรับเองไม่ได้ ทุกคนเริ่มเท่ากัน</p>`:""}
     ${r.custom?`<p class="hint" style="margin-top:8px">ชีวิตนี้ปรับตัวเลขเอง เล่นสนุกได้ตามปกติ แต่คะแนนไม่ขึ้นตารางอันดับ เพื่อความแฟร์กับเพื่อน ๆ</p>`:""}
-    <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">ปีหนึ่งมี 5–8 เหตุการณ์ แต่ละครั้งเวลาผ่านไป 1–3 เดือน ครบปีมีรายงานวันเกิดให้ดูว่าเติบโตด้านไหน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง เลือกทางไหนก็ได้ ทั้งทางดีและทางพลาด พลาดแล้วชีวิตยังไปต่อได้ (มีคลินิกแก้หนี้ หมอ และคนที่รักช่วย) แต่ทุกการพลาดมีราคาที่ต้องจ่าย ชีวิตจบเมื่ออายุครบ 100 ปี หรือร่างกายทรุดหนักเกินไป</div></div>
+    <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">${rk?"⚔️ แรงค์: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ถึง 0 คือจบชีวิตทันที ไม่มีชุบชีวิต ไม่มีย้อนเวลา ทุกหลอดขยับเพราะมีเหตุผลและบอกให้รู้ทุกเดือน เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน · แตะตัวละคร = ความรู้ใหม่ กดค้าง = คุยเรื่องชีวิตนี้ ":""}ปีหนึ่งมี 5–8 เหตุการณ์ แต่ละครั้งเวลาผ่านไป 1–3 เดือน ครบปีมีรายงานวันเกิดให้ดูว่าเติบโตด้านไหน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง เลือกทางไหนก็ได้ ทั้งทางดีและทางพลาด พลาดแล้วชีวิตยังไปต่อได้ (มีคลินิกแก้หนี้ หมอ และคนที่รักช่วย) แต่ทุกการพลาดมีราคาที่ต้องจ่าย ชีวิตจบเมื่ออายุครบ 100 ปี หรือร่างกายทรุดหนักเกินไป</div></div>
     <button class="btn w acc" id="lpGo" style="margin-top:14px">เริ่มใช้ชีวิต</button>`,()=>{
     $("lpGo").onclick=()=>{ r.notes=[]; r.began=1; saveState(); lpTurn(); };
     if(!rk){ $("lpCard").onclick=e=>{ const b=e.target.closest("[data-e]"); if(b) lpEdit(r,b.dataset.e); };
@@ -6941,7 +7735,7 @@ setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; if(!(ST
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
