@@ -435,6 +435,11 @@ canvas.chart{display:block;width:100%}
 .stg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .stt{background:var(--card2,var(--bg));border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .stt b{font-size:20px}
+.dvcol{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;align-items:end;height:150px;margin-top:10px}
+.dvc{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;border:0;background:none;padding:0;color:var(--ink);min-width:0;cursor:pointer}
+.dvc i{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}.dvc i b{display:block;width:min(70%,18px);background:var(--acc);border-radius:4px 4px 0 0}
+.dvc:hover i b,.dvc:focus-visible i b{filter:brightness(1.12)}
+.chatb.msgnew::before{content:"";position:absolute;top:0;right:0;width:11px;height:11px;border-radius:50%;background:var(--bad,#e5484d);border:2px solid var(--bg);z-index:2}
 .stb{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:8px;align-items:center;margin-top:6px}
 .stb i{height:8px;border-radius:8px;background:color-mix(in srgb,var(--acc) 15%,transparent);overflow:hidden}
 .stb i b{display:block;height:100%;background:var(--acc);border-radius:8px}
@@ -802,7 +807,7 @@ canvas.chart{display:block;width:100%}
     </div>
     <div class="sec"><h2>ติดต่อผู้พัฒนา</h2></div>
     <div class="list" id="devList">
-      <div class="li"><span class="jic gemo">💌</span><span class="mid"><b>อยากให้อัปเดตส่วนไหน ทักบอกได้เลยนะจ้ะ</b><p>ติชม แจ้งปัญหา หรือเสนอไอเดียใหม่ได้ทุกเรื่อง</p></span></div>
+      <button class="li" type="button" id="msgRow"><span class="jic gemo">💌</span><span class="mid"><b>อยากให้อัปเดตส่วนไหน ทักบอกได้เลยนะจ้ะ <span class="tag good" id="msgRowN" style="font-size:11px"></span></b><p>💬 ทักแชทหาผู้พัฒนาผ่านวาวา ติชม แจ้งปัญหา หรือเสนอไอเดียใหม่ ผู้พัฒนาตอบกลับในแอปเลย</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <div class="li"><span class="jic gemo">📞</span><span class="mid"><b>โทร 083-431-7893</b><p>ผู้พัฒนาแอป Aom-T</p><span class="devb"><a class="btn soft sm" href="tel:0834317893">โทร</a><button class="btn soft sm" type="button" data-copy="0834317893" data-what="เบอร์โทร">คัดลอก</button></span></span></div>
       <div class="li"><span class="jic gemo">💚</span><span class="mid"><b>LINE ID: 0834317893</b><p>เพิ่มเพื่อนแล้วทักได้เลย</p><span class="devb"><a class="btn soft sm" href="https://line.me/ti/p/~0834317893" target="_blank" rel="noopener noreferrer">เปิด LINE</a><button class="btn soft sm" type="button" data-copy="0834317893" data-what="ไอดีไลน์">คัดลอก</button></span></span></div>
       <button class="li" type="button" id="devInfo"><span class="jic gemo">📋</span><span class="mid"><b>คัดลอกข้อมูลเครื่องสำหรับแจ้งปัญหา</b><p>รุ่นแอปและเครื่องที่ใช้ แนบไปตอนทักหาผู้พัฒนา ไม่มีข้อมูลเงินของคุณ</p></span><svg class="ic chev"><use href="#i-copy"/></svg></button>
@@ -1627,7 +1632,7 @@ function saveKey(k){
   syncUI();
 }
 const saveState = () => saveKey("state");
-const saveMonth = m => { saveKey("log-"+m); if(typeof act==="function") act("บันทึกรายรับรายจ่าย"); };
+const saveMonth = m => { saveKey("log-"+m); if(typeof act==="function"){ act("บันทึกรายรับรายจ่าย"); fuHit("add"); } };
 async function flush(k){
   if(SV.inflight[k]){ SV.again[k]=true; return; }
   SV.inflight[k]=true; syncUI();
@@ -1894,7 +1899,7 @@ async function startSession(newName){
   else if(MODE==="web"&&!DB.live) banner("ยังไม่ได้ต่ออินเทอร์เน็ต ใช้ต่อได้ตามปกติ ข้อมูลจะขึ้นระบบเองเมื่อออนไลน์");
   else if(WEB&&MODE==="device"&&!offline&&S.days.length>=3&&Date.now()-(+lsGet(bakK())||0)>30*864e5) banner("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ สำรองเป็นไฟล์ไว้กันหายนะ","สำรองเลย",()=>{ banner(""); backup(); });
   if(!S.income) onboarding(); else checkBadges();
-  setTimeout(()=>{ stPush(true); webStPush(true); if(DEVOK===null) devCheck(); },4000);
+  setTimeout(()=>{ stPush(true); webStPush(true); if(DEVOK===null) devCheck(); msgPoll(); },4000);
   setTimeout(newVer,2500); setTimeout(lbLive,5000);
 }
 async function loadMonth(m){
@@ -1938,7 +1943,7 @@ function changed(month){ if(month) saveMonth(month); saveState(); renderAll(); c
 /* ================== NAV ================== */
 let tab="home";
 const ACTN={home:"ดูหน้าหลัก 6 กระปุก",goals:"ดูเป้าหมายการออม",hist:"ดูประวัติรายรับรายจ่าย",learn:"เรียนรู้ เล่นเกม",stk:"ดูหุ้นของฉัน ไม้ช้อน ตลาดวันนี้",me:"อยู่หน้า ฉัน"};
-function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; if(ACTN[t]) act(ACTN[t]); document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; if(ACTN[t]){ act(ACTN[t]); fuHit(t); } document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
   document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); sayHide(); window.scrollTo(0,0); renderAll(); palsPlace(); }
 $("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) go(b.dataset.tab); });
 $("fab").addEventListener("click",()=>{ if(!store) return; buzz(); addSheet(); });
@@ -2749,7 +2754,7 @@ async function chLocal(raw){
   if(/เงินเดือน|รายได้/.test(lo)&&!big) return {mood:"happy",say:hasInc?"ตอนนี้รายได้ "+fmt(S.income)+" บาท "+PER[S.period]+" ถ้าเปลี่ยน พิมพ์ เช่น \"เงินเดือน 18000\"":"ยังไม่ได้บอกรายได้เลย พิมพ์ เช่น \"เงินเดือน 15000\" หรือ \"ค่าขนมวันละ 100\" ฉันแบ่งกระปุกให้เอง",chips:hasInc?null:["เงินเดือน 15000","ค่าขนมวันละ 100"]};
   return null;
 }
-const CH_HELP=()=>"ฉันช่วยได้หลายอย่างเลย แค่พิมพ์บอก ไม่ต้องตั้งค่าเอง\n• จดรายจ่าย: \"กินข้าว 60\" \"ค่าไฟ 850\"\n• เงินเข้า: \"แม่ให้ 100\" \"โบนัส 5000\"\n• ตั้งรายได้: \"เงินเดือน 20000\" \"ค่าขนมวันละ 100\"\n• ตั้งเป้า: \"อยากได้จักรยาน 3000 ใน 5 เดือน\"\n• ปรับกระปุก: \"ออมให้มากขึ้น\" \"ลงทุน 15%\"\n• หุ้น (ไทยและอเมริกา): \"หุ้น PTT\" \"หุ้น NVDA\" \"ไม้ช้อน CPALL 10000\"\n• ถาม: \"เดือนนี้เหลือเท่าไร\" \"สรุปเดือนนี้\" \"แนะนำหน่อย\"\nพิมพ์ \"ย้อนกลับ\" ถ้าฉันทำผิด";
+const CH_HELP=()=>"ฉันช่วยได้หลายอย่างเลย แค่พิมพ์บอก ไม่ต้องตั้งค่าเอง\n• จดรายจ่าย: \"กินข้าว 60\" \"ค่าไฟ 850\"\n• เงินเข้า: \"แม่ให้ 100\" \"โบนัส 5000\"\n• ตั้งรายได้: \"เงินเดือน 20000\" \"ค่าขนมวันละ 100\"\n• ตั้งเป้า: \"อยากได้จักรยาน 3000 ใน 5 เดือน\"\n• ปรับกระปุก: \"ออมให้มากขึ้น\" \"ลงทุน 15%\"\n• ทักผู้พัฒนา: \"ทักผู้พัฒนาว่าอยากได้...\" \"แจ้งบัค ...\"\n• หุ้น (ไทยและอเมริกา): \"หุ้น PTT\" \"หุ้น NVDA\" \"ไม้ช้อน CPALL 10000\"\n• ถาม: \"เดือนนี้เหลือเท่าไร\" \"สรุปเดือนนี้\" \"แนะนำหน่อย\"\nพิมพ์ \"ย้อนกลับ\" ถ้าฉันทำผิด";
 /* ----- actions ----- */
 function chAct(o){ const id="a"+(++CHAT.seq); CHAT.acts[id]=Object.assign({st:o.now?"run":"ask"},o); return id; }
 async function chRecord(j,a,n,lo,d){
@@ -2939,6 +2944,7 @@ function chActHtml(id){
   return `<div class="chAct mute">ไม่ได้ปรับ</div>`;
 }
 function chChipsFor(){
+  if(MSG.unread>0&&!(CHAT.chips&&CHAT.chips.length)) return ["💌 อ่านข้อความจากผู้พัฒนา","ทำอะไรได้บ้าง"];
   if(CHAT.chips&&CHAT.chips.length) return CHAT.chips;
   if(CHAT.wait&&CHAT.wait.k==="goal") return ["1000","3000 ใน 3 เดือน","10000 ใน 1 ปี"];
   if(CHAT.from==="stk") return ["หุ้น PTT","หุ้น NVDA 5000","หุ้น CPALL","หุ้น VOO","หุ้นของฉัน"];
@@ -2955,6 +2961,10 @@ function chPaint(typing){
 }
 async function chSend(text){
   text=chNorm(text); if(!text||CHAT.busy) return;
+  { const m=text.match(/^(?:💌\s*)?(?:อ่านข้อความจากผู้พัฒนา|(?:อยาก|ขอ)?(?:ทัก|ติดต่อ|คุยกับ|ส่งข้อความ(?:ถึง|หา)?|บอก|แจ้ง|ฝาก(?:บอก|ถึง)?)\s*(?:แชท)?\s*(?:หา|ถึง|กับ)?\s*(?:ผู้พัฒนา|คนทำแอป|คนสร้างแอป|แอดมิน|ทีมงาน|dev(?:eloper)?)(?:\s*(?:ว่า|:)?\s*([\s\S]*))?)$/i);
+    if(m||/^(แจ้งบัค|แจ้งบั๊ก|เจอบัค|เจอบั๊ก)/.test(text)){ chPush("me",text); chPush("bot","💌 เปิดแชทถึงผู้พัฒนาให้แล้ว พิมพ์เล่าได้เลย ผู้พัฒนาจะตอบกลับในนั้น และฉันจะบอกเมื่อมีคำตอบนะ"); chPaint(false);
+      const pre=m&&m[1]?m[1].trim():/^(แจ้งบัค|แจ้งบั๊ก|เจอบัค|เจอบั๊ก)/.test(text)?"แจ้งปัญหา: "+text.replace(/^(แจ้งบัค|แจ้งบั๊ก|เจอบัค|เจอบั๊ก)\s*/,""):"";
+      setTimeout(()=>msgOpen(pre),350); return; } }
   if(CHAT.from==="life"&&/กลับไปเล่นต่อ/.test(text)){ if(S.life&&S.life.run&&!S.life.run.over){ closeSheet(); lpTurn(); } else { closeSheet(); renderLearn(); } return; }
   CHAT.busy=true; CHAT.chips=null; chPush("me",text); CHAT.mood="think"; chPaint(true);
   const t0=Date.now(); let r=null;
@@ -2975,7 +2985,7 @@ function chStkGo(v){
 async function chatOpen(pre,from){
   if(!store) return;
   if(CHAT.who!==chWho()) chReset();
-  CHAT.from=from||"";
+  CHAT.from=from||""; fuHit("chat");
   if(from==="life"&&!CHAT.m.some(x=>/ชีวิตในเกม/.test(x.t))) chPush("bot","🌱 ถามเรื่องชีวิตในเกมได้เลย ฉันตอบจากสถานะจริงของตัวละครตอนนี้ เช่น \"ควรทำอะไรต่อ\" \"ความเสี่ยงตอนนี้\" การคุยไม่เปลี่ยนอะไรในเกม กด ▶️ เพื่อกลับไปเล่นต่อ");
   if(from==="stk"&&!CHAT.m.some(x=>x.stk!=null||/พี่ทุน/.test(x.t))) chPush("bot","🐃 พี่ทุนส่งมาถามเรื่องหุ้นใช่ไหม พิมพ์ชื่อหุ้นได้เลย เช่น \"หุ้น PTT\" \"หุ้น NVDA 5000\" ฉันจะบอกราคา สุขภาพบริษัท และแบ่งไม้ช้อนให้",{stk:""});
   lsSet("aomt:chatSeen",1); document.querySelectorAll(".chatb").forEach(b=>b.classList.add("seen"));
@@ -3022,7 +3032,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.32";
+const APPV="13.33";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -3531,10 +3541,10 @@ const tierTag=v=>{ const t=rTier(v); return `<span class="rtier" style="--tc:${t
 const dailyQ = () => { const [y,m,d]=today().split("-").map(Number); const n=Math.floor(Date.UTC(y,m-1,d)/864e5); return QB[(n*31)%QB.length]; };
 
 function quizRun(mode,opt){
-  act("ทำแบบทดสอบความรู้การเงิน");
+  act("ทำแบบทดสอบความรู้การเงิน"); fuHit("quiz");
   opt=opt||{};
   const RK=mode==="rank", R={mode,l:opt.l||0,topic:opt.topic||"",i:0,score:0,right:0,combo:0,bestC:0,lives:RK?2:3,max:RK?2:3,answered:0,used:new Set(),newBest:false};
-  if(RK) act("เล่นโหมดแรงค์ ตอบคำถาม");
+  if(RK){ act("เล่นโหมดแรงค์ ตอบคำถาม"); fuHit("rquiz"); }
   if(mode==="test"){ R.list=pickTest(R.l,R.topic); saveState(); }
   if(mode==="daily"){ if(S.quiz.daily[today()]!=null) return; R.list=[dailyQ()]; }
   const stat=()=>{ if(mode!=="endless"&&!RK) return;
@@ -3663,7 +3673,10 @@ function stEntry(){
     d30:S.days.filter(d=>d>=from).length,st:Math.min(999,streak()),
     g:g.length,gp:g.length?Math.round(g.reduce((t,x)=>t+Math.min(1,(+x.saved||0)/x.target),0)/g.length*100):null,
     inv:S.free.have>0?1:0,debt:+S.debt.amt>0?1:0,q:[1,2,3].filter(l=>S.quiz.pass[l]>0).length,lp:Math.min(9999,S.life.plays|0),
-    ac:String(ACT||"").slice(0,40),nm:S.stName!==false&&S.name?String(S.name).slice(0,30):undefined};
+    ac:String(ACT||"").slice(0,40),nm:S.stName!==false&&S.name?String(S.name).slice(0,30):undefined,
+    dd:today(),dm:stDays(),fu:S.fu&&S.fu.m===curM()?S.fu.c:undefined,mg:S.msgN>0?1:0,
+    sk:(()=>{ try{ return Math.min(99,stkMine().length); }catch(e){ return 0; } })(),
+    lk:(()=>{ const r=S.life&&S.life.run; return r&&r.ranked&&!r.over&&r.car&&r.car.k?r.car.k:undefined; })()};
 }
 /* what the person is doing right now, in a few words (no amounts, no item names) */
 let ACT="เปิดแอป";
@@ -3695,42 +3708,10 @@ async function devDash(){
   sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB"><p class="mute sm">กำลังโหลด…</p></div>`,async()=>{
     const q=await devCheck(), box=$("dvB"); if(!box) return;
     if(!q){ box.innerHTML=`<p class="mute sm">เปิดได้เฉพาะเจ้าของแอป หรือยังเชื่อมต่อไม่ได้</p>`; return; }
-    const src="ผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ";
+    const src="ผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ"; DV.web=null; DV.inbox=null;
     devRender(box,stRows(q),src);
     devLive(async()=>{ const q2=await devCheck(); if(q2&&$("dvB")) devRender($("dvB"),stRows(q2),src); });
   });
-}
-function devRender(box,R,src){
-    R=(R||[]).filter(x=>x&&typeof x==="object");
-    const N=R.length, now=Date.now(), day=864e5, t=today();
-    const act7=R.filter(x=>x.last&&x.last>=addDays(t,-6)).length, act30=R.filter(x=>x.last&&x.last>=addDays(t,-29)).length, nw=R.filter(x=>x.since===curM()).length;
-    const cnt=f=>{ const o={}; R.forEach(x=>{ const k=f(x); if(k) o[k]=(o[k]||0)+1; }); return o; };
-    const incB=x=>!x.inc?"ยังไม่ใส่รายได้":x.inc<5000?"ต่ำกว่า 5,000":x.inc<15000?"5,000–14,999":x.inc<30000?"15,000–29,999":x.inc<60000?"30,000–59,999":"60,000 ขึ้นไป";
-    const spB=x=>x.sp==null?"":x.sp<=50?"ใช้ไม่เกินครึ่ง":x.sp<=90?"ใช้ 51–90%":x.sp<=100?"ใช้ 91–100%":"ใช้เกินรายได้";
-    const med=stMed(R.map(x=>x.inc||null)), sv=stAvg(R.map(x=>x.sv)), sp=stMed(R.map(x=>x.sp)), gp=stAvg(R.map(x=>x.gp)), st=stAvg(R.map(x=>x.st));
-    const pct=n=>N?Math.round(n/N*100)+"%":"–", tile=(v,l)=>`<div class="stt"><b>${esc(v)}</b><span class="xs mute">${esc(l)}</span></div>`;
-    const onl=R.filter(x=>x.at&&now-x.at<4*60e3).length, named=R.filter(x=>x.nm).length;
-    const ago=ms=>{ const m=Math.max(0,Math.round((now-ms)/60e3)); return m<4?"ออนไลน์อยู่":m<60?m+" นาทีก่อน":m<1440?Math.round(m/60)+" ชม.ก่อน":Math.round(m/1440)+" วันก่อน"; };
-    const L=R.slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,300);
-    const people=`<div class="card" style="margin-top:12px"><h3>ผู้ใช้แต่ละคน <span class="xs mute">(ล่าสุดก่อน · มีชื่อ ${fmt(named)} คน คนที่ปิดจะไม่แสดงชื่อ)</span></h3>
-      <div class="list" id="dvPeople">${L.map((x,i)=>{ const on=x.at&&now-x.at<4*60e3;
-        return `<div class="li" style="align-items:flex-start"><span class="jic gemo">${on?"🟢":"⚪"}</span><span class="mid"><b>${esc(x.nm||"ไม่ระบุชื่อ #"+(i+1))}</b>${x.ag?` <span class="xs mute">· ${esc(x.ag)}</span>`:""}
-          <p>${esc(x.at?ago(x.at):"")}${x.ac?" · "+esc(x.ac):""}</p>
-          <p class="xs mute">รายได้ ~${x.inc?fmt(x.inc):"–"} · ออม ${x.sv!=null?x.sv+"%":"–"} · ใช้จ่าย ${x.sp!=null?x.sp+"%":"–"} · ต่อเนื่อง ${x.st|0} วัน${x.g?" · เป้าหมาย "+x.g+" อัน "+(x.gp|0)+"%":""}${x.debt?" · มีหนี้":""}${x.inv?" · ลงทุนแล้ว":""} · รุ่น ${esc(x.v||"")}</p></span></div>`; }).join("")}</div></div>`;
-    box.innerHTML=N?`<p class="xs mute">${esc(src)} · ตัวเลขปัดเป็นช่วง ไม่มีรายการ · อัปเดตสดทุก 20 วินาที · ${new Date().toLocaleTimeString("th-TH")}</p>
-      <div class="stg">${tile(fmt(N),"บัญชีทั้งหมด")}${tile(fmt(onl),"ออนไลน์ตอนนี้")}${tile(fmt(act7),"ใช้ใน 7 วัน")}${tile(fmt(act30),"ใช้ใน 30 วัน")}${tile(fmt(nw),"ใหม่เดือนนี้")}${tile(fmt(named),"บอกชื่อ")}</div>
-      <div class="card" style="margin-top:12px"><h3>ภาพรวมการเงิน</h3>
-        <div class="stg">${tile(med!=null?fmt(med):"–","รายได้ต่อเดือน (มัธยฐาน)")}${tile(sv!=null?Math.round(sv)+"%":"–","ตั้งใจออม+ลงทุน เฉลี่ย")}${tile(sp!=null?Math.round(sp)+"%":"–","ใช้จ่ายเดือนนี้ เทียบรายได้")}${tile(gp!=null?Math.round(gp)+"%":"–","ความคืบหน้าเป้าหมาย")}</div>
-        <p class="xs" style="margin-top:8px">มีเป้าหมาย ${pct(R.filter(x=>x.g>0).length)} · เริ่มลงทุน ${pct(R.filter(x=>x.inv).length)} · มีหนี้ ${pct(R.filter(x=>x.debt).length)} · ปรับกระปุกเอง ${pct(R.filter(x=>x.cu).length)}</p></div>
-      ${stBars("รายได้ต่อเดือน",cnt(incB),N)}${stBars("การใช้จ่ายเดือนนี้",cnt(spB),N)}${stBars("ช่วงอายุ",cnt(x=>x.ag||"ไม่ระบุ"),N)}
-      <div class="card" style="margin-top:12px"><h3>ความสนุกและความต่อเนื่อง</h3><p class="xs">ใช้ต่อเนื่องเฉลี่ย ${st!=null?st.toFixed(1):"–"} วัน · สอบผ่านอย่างน้อย 1 ระดับ ${pct(R.filter(x=>x.q>0).length)} · เล่นเส้นทางชีวิต ${pct(R.filter(x=>x.lp>0).length)} · บันทึกรายการเดือนนี้เฉลี่ย ${(stAvg(R.map(x=>x.n))||0).toFixed(1)} รายการ</p></div>
-      ${stBars("รุ่นแอป",cnt(x=>x.v?"รุ่น "+x.v:""),N)}
-      ${people}
-      <button class="btn w soft" id="dvCsv" style="margin-top:14px">ดาวน์โหลดเป็นไฟล์ตาราง (CSV)</button>`
-      :`<p class="mute sm">ยังไม่มีข้อมูล เมื่อมีคนใช้แอปและเปิดแบ่งปันสถิติ ตัวเลขจะขึ้นที่นี่</p>`;
-    const c=$("dvCsv"); if(c) c.onclick=async()=>{ const H=["nm","ac","at","v","since","last","ag","inc","sv","cu","sp","n","d30","st","g","gp","inv","debt","q","lp"];
-      const csv="﻿"+H.join(",")+"\n"+R.map(x=>H.map(h=>{ const v=x[h]==null?"":h==="at"?new Date(x[h]).toLocaleString("th-TH"):String(x[h]); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(",")).join("\n");
-      const r=await saveBlob(new Blob([csv],{type:"text/csv"}),"aom-t-stats-"+t+".csv"); if(r) toast("บันทึกไฟล์แล้ว"); else if(r===false){ await copyTxt(csv,"คัดลอกตารางแล้ว"); } };
 }
 /* the website sends the same anonymous numbers to the developer's own Supabase (only through 2 locked functions) */
 const webSt=()=>WEB&&!!CONFIG.statsUrl&&!!CONFIG.statsKey&&/^https:\/\//.test(CONFIG.statsUrl);
@@ -3846,13 +3827,236 @@ async function webStPush(force){
   if(!webSt()||!store||!navigator.onLine) return; if(!force&&Date.now()-stLast<10*60e3) return; stLast=Date.now();
   try{ const k=await stKey(); if(!k) return; await webRpc("aomt_ping",{p_id:k,p_data:S.stOff?null:stEntry()}); }catch(e){ console.warn("st",e); }
 }
+/* ================== CHAT WITH THE DEVELOPER (through Wawa) ==================
+   Claude link: msg/<my id> holds what I write, rep/<my id> what the developer answers (only the app owner reads all).
+   Website: Supabase functions in web/supabase-msg.sql; the thread is keyed by a random token kept in my locked data. */
+const MSG={th:null,at:0,unread:0,busy:false,off:false};
+const msgCloud=()=>MODE==="cloud"&&!!DB&&!!LBID&&!!store&&acct.kind!=="supabase";
+const msgOn=()=>{ const w=acct&&acct.id||""; if(MSG.who!==w){ MSG.who=w; MSG.th=null; MSG.unread=0; msgDot(); } return msgCloud()||(webSt()&&!!store); }; /* a different account never sees the last one's thread */
+function msgTok(){ if(!S.msgTok){ const a=crypto.getRandomValues(new Uint8Array(24)); S.msgTok=b64(a).replace(/[+/=]/g,c=>c==="+"?"-":c==="/"?"_":""); saveState(); } return S.msgTok; }
+async function msgLoad(){
+  if(msgCloud()){ const [a,b]=await withTimeout(Promise.all([DB.doc("msg/"+LBID).get(),DB.doc("rep/"+LBID).get()]),10000);
+    const u=((a.exists&&a.data())||{}).m||[], d=((b.exists&&b.data())||{}).m||[];
+    return u.map(x=>({f:"u",t:String(x.t||""),at:+x.at||0})).concat(d.map(x=>({f:"d",t:String(x.t||""),at:+x.at||0}))).sort((x,y)=>x.at-y.at); }
+  if(webSt()){ const R=await webRpc("aomt_msg_mine",{p_tok:msgTok()}); return (Array.isArray(R)?R:[]).map(x=>({f:x.f==="d"?"d":"u",t:String(x.t||""),at:+x.at||0})); }
+  return null;
+}
+async function msgSend(t){
+  t=String(t||"").trim().slice(0,1000); if(!t) return false;
+  const nm=S.name?String(S.name).slice(0,30):"";
+  if(msgCloud()){ const ref=DB.doc("msg/"+LBID), sn=await withTimeout(ref.get(),10000), d=(sn.exists&&sn.data())||{};
+    const m=(Array.isArray(d.m)?d.m:[]).concat([{t,at:Date.now()}]).slice(-60); await withTimeout(ref.set({nm,v:APPV,m,at:Date.now()}),10000); }
+  else if(webSt()) await webRpc("aomt_msg_send",{p_tok:msgTok(),p_name:nm,p_body:t});
+  else return false;
+  S.msgN=(S.msgN|0)+1; saveState(); return true;
+}
+function msgMark(){ const L=MSG.th||[]; const last=L.filter(x=>x.f==="d").reduce((m,x)=>Math.max(m,x.at),0); if(last>(S.msgSeen||0)){ S.msgSeen=last; saveState(); } MSG.unread=0; msgDot(); }
+function msgDot(){ document.querySelectorAll(".chatb").forEach(b=>b.classList.toggle("msgnew",MSG.unread>0)); const r=$("msgRowN"); if(r) r.textContent=MSG.unread?MSG.unread+" ใหม่":""; }
+async function msgPoll(){
+  if(!msgOn()||!(S.msgN>0)||MSG.busy||!navigator.onLine) return;
+  try{ const L=await msgLoad(); if(!L) return; MSG.th=L; MSG.at=Date.now();
+    const n=L.filter(x=>x.f==="d"&&x.at>(S.msgSeen||0)).length;
+    const open=!!$("msgLog")&&$("modal").classList.contains("on");
+    if(n>MSG.unread&&!open) toast("💌 ผู้พัฒนาตอบข้อความแล้ว แตะวาวาเพื่ออ่าน");
+    MSG.unread=n; msgDot(); if(open){ msgPaint(); msgMark(); } }catch(e){}
+}
+setInterval(()=>{ if(!document.hidden) msgPoll(); },150e3);
+function msgPaint(){
+  const L=$("msgLog"); if(!L) return; const T=MSG.th||[];
+  const tm=at=>{ try{ return new Date(at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } };
+  L.innerHTML=`<div class="chM bot">💌 ตรงนี้คือแชทถึง<b>ผู้พัฒนาแอป</b>โดยตรง (ไม่ใช่วาวา) ติชม แจ้งปัญหา หรือขอฟีเจอร์ใหม่ได้เลย ผู้พัฒนาจะตอบกลับในนี้ และวาวาจะบอกเมื่อมีคำตอบ<br><small class="mute">อย่าส่งรหัสผ่าน เลขบัญชี หรือข้อมูลส่วนตัวนะ</small></div>`+
+    T.map(x=>`<div class="chM ${x.f==="u"?"me":"bot"}">${x.f==="d"?`<b>👩‍💻 ผู้พัฒนา</b><br>`:""}${chEsc(x.t)}<br><small style="opacity:.7">${esc(tm(x.at))}</small></div>`).join("")+
+    (MSG.busy?`<div class="chM bot chDots" aria-label="กำลังส่ง"><i></i><i></i><i></i></div>`:"");
+  L.scrollTop=L.scrollHeight;
+}
+async function msgOpen(pre){
+  if(!store) return;
+  if(!msgOn()){ sheet(`<h2>💌 ทักผู้พัฒนา</h2>`,`${say("wawa","happy",56,"ทักผู้พัฒนาได้ทาง LINE หรือโทรเลย","แอปแบบเก็บในเครื่องนี้ส่งข้อความในแอปไม่ได้ ใช้ LINE ID 0834317893 หรือโทร 083-431-7893 ได้เลยนะ")}
+    <div class="acts"><a class="btn soft" href="https://line.me/ti/p/~0834317893" target="_blank" rel="noopener">💚 เปิด LINE</a><a class="btn" href="tel:0834317893">📞 โทร</a></div>`); return; }
+  fuHit("msg");
+  sheet(`<div class="chHead"><span class="chAv">${wawa("cheer",56)}</span><div><h2>ทักผู้พัฒนา</h2><p class="sm mute">วาวาส่งให้ถึงมือผู้พัฒนาเลย${S.name?" · ส่งในชื่อ "+esc(S.name):""}</p></div></div>`,
+    `<div class="chLog" id="msgLog" aria-live="polite"></div>
+    <div class="chChips" id="msgChips">${["แจ้งปัญหา: ","อยากได้ฟีเจอร์: ","ชอบตรงนี้: ","ตรงนี้ใช้ยาก: "].map(c=>`<button type="button" data-mc="${esc(c)}">${esc(c.replace(/: $/,""))}</button>`).join("")}</div>
+    <form class="chIn" id="msgForm" autocomplete="off"><textarea id="msgTxt" class="in" rows="2" maxlength="1000" placeholder="พิมพ์ข้อความถึงผู้พัฒนา" aria-label="ข้อความถึงผู้พัฒนา" style="resize:none;line-height:1.45"></textarea><button class="btn" id="msgGo" aria-label="ส่งถึงผู้พัฒนา">${ic("send")}</button></form>
+    <p class="err" id="msgE"></p>`,sh=>{
+    const f=$("msgTxt"); if(pre) f.value=pre;
+    msgPaint();
+    if(!MSG.th){ $("msgLog").insertAdjacentHTML("beforeend",`<div class="chM bot chDots"><i></i><i></i><i></i></div>`); }
+    msgLoad().then(L=>{ if(L){ MSG.th=L; MSG.at=Date.now(); } msgPaint(); msgMark(); }).catch(()=>{ if(!MSG.th){ MSG.th=[]; msgPaint(); } });
+    $("msgChips").onclick=e=>{ const b=e.target.closest("[data-mc]"); if(!b) return; f.value=b.dataset.mc+f.value.replace(/^(แจ้งปัญหา|อยากได้ฟีเจอร์|ชอบตรงนี้|ตรงนี้ใช้ยาก): /,""); f.focus(); };
+    f.onkeydown=e=>{ if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){ e.preventDefault(); $("msgForm").requestSubmit(); } };
+    $("msgForm").onsubmit=async e=>{ e.preventDefault(); const v=f.value.trim(); if(!v||MSG.busy) return;
+      if(!navigator.onLine) return $("msgE").textContent="ต้องต่ออินเทอร์เน็ตก่อนนะ ข้อความยังอยู่ในช่องพิมพ์";
+      if(/\b\d{10,16}\b/.test(v.replace(/[\s-]/g,""))&&!$("msgForm").dataset.ok){ $("msgForm").dataset.ok="1"; return $("msgE").textContent="ดูเหมือนมีเลขบัญชีหรือเลขบัตร แน่ใจไหม? กดส่งอีกครั้งถ้าตั้งใจส่ง"; }
+      MSG.busy=true; $("msgE").textContent=""; $("msgGo").disabled=true; MSG.th=(MSG.th||[]).concat([{f:"u",t:v,at:Date.now()}]); f.value=""; msgPaint();
+      let ok=false, why="";
+      try{ ok=await msgSend(v); }catch(x){ why=/too many|rpc 403/.test(String(x&&x.message))?"วันนี้ส่งครบแล้ว พรุ่งนี้ส่งต่อได้นะ":/rpc 404/.test(String(x&&x.message))?"ผู้พัฒนายังไม่ได้เปิดระบบข้อความบนเว็บ ทักทาง LINE 0834317893 ไปก่อนนะ":"ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"; }
+      MSG.busy=false; $("msgGo").disabled=false; delete $("msgForm").dataset.ok;
+      if(ok){ buzz(); chirp("tap"); toast("ส่งถึงผู้พัฒนาแล้ว 💌 วาวาจะบอกเมื่อมีคำตอบ"); try{ const L=await msgLoad(); if(L) MSG.th=L; }catch(e){} }
+      else { MSG.th=MSG.th.slice(0,-1); f.value=v; $("msgE").textContent=why||"ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"; }
+      msgPaint(); };
+    if(matchMedia("(pointer:fine)").matches) setTimeout(()=>f.focus(),120);
+  });
+}
+
+/* how often each part of the app is used this month (counts only, for the developer's usage chart) */
+let fuSaveT=0;
+function fuHit(k){ if(!S) return; const m=curM(); if(!S.fu||S.fu.m!==m) S.fu={m,c:{}}; S.fu.c[k]=Math.min(9999,(S.fu.c[k]|0)+1); if(Date.now()-fuSaveT>60e3&&store){ fuSaveT=Date.now(); saveState(); } }
+const FUN={home:"หน้าหลัก 6 กระปุก",goals:"เป้าหมาย",hist:"ประวัติ",learn:"เรียนรู้",stk:"หน้าหุ้น",me:"หน้าฉัน",chat:"คุยกับวาวา",msg:"ทักผู้พัฒนา",life:"เกมเส้นทางชีวิต",rlife:"แรงค์เส้นทางชีวิต",quiz:"แบบทดสอบ",rquiz:"แรงค์ตอบคำถาม",stk1:"เปิดดูหุ้นรายตัว",add:"บันทึกรายการ"};
+function stDays(){ /* which of the last 14 days the app was used, as bits (bit 0 = today) */
+  const set=new Set(S.days||[]); let b=0; for(let i=0;i<14;i++) if(set.has(addDays(today(),-i))) b|=1<<i; return b; }
+
+/* ================== DEVELOPER DASHBOARD ================== */
+const DV={tab:"ov",R:[],src:"",q:"",f:"all",inbox:null,ib:0,web:null,open:null};
+function devRender(box,R,src){
+  DV.R=(R||[]).filter(x=>x&&typeof x==="object"); DV.src=src||""; DV.box=box;
+  if(DV.tab==="msg"&&box.querySelector("#dvBody")){ devInbox(!DV.open); return; } /* never wipe a reply being typed */
+  devDraw(); if(DV.inbox==null||Date.now()-(DV.ibT||0)>15e3){ DV.ibT=Date.now(); devInbox(false); }
+}
+function devDraw(){
+  const box=DV.box; if(!box||!box.isConnected) return;
+  const R=DV.R, N=R.length;
+  const tabs=[["ov","📊 ภาพรวม"],["pp","👥 คน"],["use","🎮 ใช้อะไร"],["msg","💌 แชท"+(DV.ib?" "+DV.ib:"")]];
+  const keep=box.querySelector("#dvQ"), hadFocus=keep&&document.activeElement===keep, pos=keep?keep.selectionStart:0;
+  box.innerHTML=`<div class="seg" id="dvTabs" style="margin-bottom:10px">${tabs.map(([k,n])=>`<button type="button" data-dt="${k}" class="${DV.tab===k?"on":""}" style="font-size:13.5px;padding:0 4px;white-space:nowrap">${n}</button>`).join("")}</div>
+    <p class="xs mute">${esc(DV.src)} · อัปเดตสดทุก 20 วินาที · ${new Date().toLocaleTimeString("th-TH")}</p><div id="dvBody"></div>`;
+  const body=box.querySelector("#dvBody");
+  if(DV.tab==="msg") devMsgDraw(body);
+  else if(!N) body.innerHTML=`<p class="mute sm" style="margin-top:12px">ยังไม่มีข้อมูล เมื่อมีคนใช้แอปและเปิดแบ่งปันสถิติ ตัวเลขจะขึ้นที่นี่</p>`;
+  else body.innerHTML=DV.tab==="pp"?devPeople(R):DV.tab==="use"?devUse(R):devOverview(R);
+  box.querySelector("#dvTabs").onclick=e=>{ const b=e.target.closest("[data-dt]"); if(!b) return; DV.tab=b.dataset.dt; DV.open=null; devDraw(); if(DV.tab==="msg") devInbox(true); };
+  const q=box.querySelector("#dvQ"); if(q){ q.oninput=()=>{ DV.q=q.value; const L=box.querySelector("#dvPeople"); if(L) L.innerHTML=devPeopleList(R); }; if(hadFocus){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(e){} } }
+  const fs=box.querySelector("#dvF"); if(fs) fs.onclick=e=>{ const b=e.target.closest("[data-df]"); if(!b) return; DV.f=b.dataset.df; devDraw(); };
+  const c=box.querySelector("#dvCsv"); if(c) c.onclick=devCsv;
+  box.querySelectorAll("[data-dtip]").forEach(el=>{ el.onclick=()=>toast(el.dataset.dtip); });
+}
+const dvTile=(v,l)=>`<div class="stt"><b>${esc(v)}</b><span class="xs mute">${esc(l)}</span></div>`;
+const dvPct=(n,N)=>N?Math.round(n/N*100)+"%":"–";
+const dvOn=x=>x.at&&Date.now()-x.at<4*60e3;
+function dvActive(R){ /* people active on each of the last 14 days, from each person's own day bits */
+  const t=today(), out=[];
+  for(let i=13;i>=0;i--){ const d=addDays(t,-i); let n=0;
+    R.forEach(x=>{ if(x.dd&&x.dm!=null){ const off=Math.round((new Date(x.dd)-new Date(d))/864e5); if(off>=0&&off<14&&(x.dm>>off)&1) n++; } else if(x.last===d) n++; });
+    out.push([d,n]); }
+  return out; }
+function dvCols(title,rows,note){
+  const mx=Math.max(1,...rows.map(r=>r[1])), wd=["อา","จ","อ","พ","พฤ","ศ","ส"];
+  return `<div class="card" style="margin-top:12px"><h3>${esc(title)}</h3>${note?`<p class="xs mute">${esc(note)}</p>`:""}
+    <div class="dvcol" role="img" aria-label="${esc(title)}">${rows.map(([d,n])=>{ const dt=new Date(d), lab=dt.getDate()+" "+(dt.toLocaleDateString("th-TH",{month:"short"})), h=Math.round(n/mx*100);
+      return `<button type="button" class="dvc" data-dtip="${esc(lab+" · ใช้แอป "+n+" คน")}" title="${esc(lab+" · "+n+" คน")}"><span class="xs">${n||""}</span><i><b style="height:${n?Math.max(4,h):0}%"></b></i><span class="xs mute">${wd[dt.getDay()]}</span></button>`; }).join("")}</div>
+    <details style="margin-top:6px"><summary class="xs mute">ดูเป็นตาราง</summary><p class="xs">${rows.map(([d,n])=>esc(d)+": "+n).join(" · ")}</p></details></div>`; }
+function devOverview(R){
+  const N=R.length, t=today(), now=Date.now();
+  const act7=R.filter(x=>x.last&&x.last>=addDays(t,-6)).length, act30=R.filter(x=>x.last&&x.last>=addDays(t,-29)).length, nw=R.filter(x=>x.since===curM()).length;
+  const onl=R.filter(dvOn).length, named=R.filter(x=>x.nm).length, td=R.filter(x=>x.last===t).length;
+  const cnt=f=>{ const o={}; R.forEach(x=>{ const k=f(x); if(k) o[k]=(o[k]||0)+1; }); return o; };
+  const incB=x=>!x.inc?"ยังไม่ใส่รายได้":x.inc<5000?"ต่ำกว่า 5,000":x.inc<15000?"5,000–14,999":x.inc<30000?"15,000–29,999":x.inc<60000?"30,000–59,999":"60,000 ขึ้นไป";
+  const spB=x=>x.sp==null?"":x.sp<=50?"ใช้ไม่เกินครึ่ง":x.sp<=90?"ใช้ 51–90%":x.sp<=100?"ใช้ 91–100%":"ใช้เกินรายได้";
+  const med=stMed(R.map(x=>x.inc||null)), sv=stAvg(R.map(x=>x.sv)), sp=stMed(R.map(x=>x.sp)), gp=stAvg(R.map(x=>x.gp)), st=stAvg(R.map(x=>x.st));
+  const sum=R.reduce((s,x)=>s+(+x.inc||0),0), wi=R.filter(x=>x.inc>0).length;
+  const ret=R.filter(x=>x.since&&x.since<curM()&&x.last&&x.last>=addDays(t,-29)).length, old=R.filter(x=>x.since&&x.since<curM()).length;
+  return `<div class="stg">${dvTile(fmt(N),"บัญชีที่แบ่งปันสถิติ")}${dvTile(fmt(onl),"🟢 ออนไลน์ตอนนี้")}${dvTile(fmt(td),"ใช้วันนี้")}${dvTile(fmt(act7),"ใช้ใน 7 วัน")}${dvTile(fmt(act30),"ใช้ใน 30 วัน")}${dvTile(fmt(nw),"คนใหม่เดือนนี้")}${dvTile(old?dvPct(ret,old):"–","คนเก่ายังกลับมาใช้ (30 วัน)")}${dvTile(fmt(named),"บอกชื่อเล่น")}</div>
+    ${dvCols("คนใช้แอปแต่ละวัน (14 วันล่าสุด)",dvActive(R),"แตะแท่งเพื่อดูตัวเลข")}
+    <div class="card" style="margin-top:12px"><h3>ภาพรวมการเงิน</h3>
+      <div class="stg">${dvTile(med!=null?fmt(med):"–","รายได้ต่อเดือน (มัธยฐาน)")}${dvTile(wi?fmt(sum):"–","รายได้รวมทุกคนต่อเดือน (ปัดแล้ว)")}${dvTile(sv!=null?Math.round(sv)+"%":"–","ตั้งใจออม+ลงทุน เฉลี่ย")}${dvTile(sp!=null?Math.round(sp)+"%":"–","ใช้จ่ายเดือนนี้ เทียบรายได้")}${dvTile(gp!=null?Math.round(gp)+"%":"–","ความคืบหน้าเป้าหมาย")}${dvTile(st!=null?st.toFixed(1)+" วัน":"–","ใช้ต่อเนื่องเฉลี่ย")}</div>
+      <p class="xs" style="margin-top:8px">มีเป้าหมาย ${dvPct(R.filter(x=>x.g>0).length,N)} · เริ่มลงทุน ${dvPct(R.filter(x=>x.inv).length,N)} · มีหนี้ ${dvPct(R.filter(x=>x.debt).length,N)} · ปรับกระปุกเอง ${dvPct(R.filter(x=>x.cu).length,N)}</p></div>
+    ${stBars("รายได้ต่อเดือน",cnt(incB),N)}${stBars("การใช้จ่ายเดือนนี้",cnt(spB),N)}${stBars("ช่วงอายุ",cnt(x=>x.ag||"ไม่ระบุ"),N)}${stBars("รุ่นแอป",cnt(x=>x.v?"รุ่น "+x.v:""),N)}
+    <p class="xs mute" style="margin-top:10px">🔒 เห็นเฉพาะคนที่เปิด "ส่งสถิติช่วยผู้พัฒนา" ตัวเลขเงินปัดเป็นช่วง ไม่เห็นรายการ ไม่เห็นรหัสผ่าน</p>
+    <button class="btn w soft" id="dvCsv" style="margin-top:12px">ดาวน์โหลดเป็นไฟล์ตาราง (CSV)</button>`;
+}
+function devUse(R){
+  const N=R.length, tot={}, who={};
+  R.forEach(x=>{ const c=x.fu&&typeof x.fu==="object"?x.fu:{}; for(const k in c){ const v=Math.max(0,+c[k]||0); if(!v) continue; tot[k]=(tot[k]||0)+v; who[k]=(who[k]||0)+1; } });
+  const keys=Object.keys(tot).sort((a,b)=>who[b]-who[a]||tot[b]-tot[a]);
+  const rows=keys.map(k=>{ const w=Math.round(who[k]/N*100); return `<div class="stb"><span class="xs">${esc(FUN[k]||k)}</span><i><b style="width:${w}%"></b></i><span class="xs">${who[k]} คน · ${fmt(tot[k])} ครั้ง</span></div>`; }).join("");
+  const doing={}; R.filter(dvOn).forEach(x=>{ const a=x.ac||"เปิดแอป"; doing[a]=(doing[a]||0)+1; });
+  const car={}; R.forEach(x=>{ if(x.lk&&LXCAR[x.lk]) { const n=LXCAR[x.lk].e+" "+LXCAR[x.lk].n; car[n]=(car[n]||0)+1; } });
+  const lifeP=R.filter(x=>x.lp>0).length, rq=R.filter(x=>x.q>0).length, stk=R.filter(x=>x.sk>0).length, ms=R.filter(x=>x.mg).length;
+  return `<div class="stg">${dvTile(dvPct(lifeP,N),"เคยเล่นเส้นทางชีวิต")}${dvTile(dvPct(rq,N),"สอบผ่านอย่างน้อย 1 ระดับ")}${dvTile(dvPct(stk,N),"ติดตามหุ้น")}${dvTile(fmt(ms),"เคยทักผู้พัฒนา")}</div>
+    ${Object.keys(doing).length?stBars("🟢 คนที่ออนไลน์ กำลังทำอะไร",doing,R.filter(dvOn).length):`<div class="card" style="margin-top:12px"><h3>🟢 คนที่ออนไลน์ กำลังทำอะไร</h3><p class="xs mute">ตอนนี้ยังไม่มีใครออนไลน์</p></div>`}
+    <div class="card" style="margin-top:12px"><h3>ส่วนที่คนใช้เดือนนี้</h3><p class="xs mute">เรียงจากจำนวนคนที่ใช้ · นับเฉพาะรุ่น 13.33 ขึ้นไป</p>${rows||`<p class="xs mute">ยังไม่มีข้อมูล รอคนอัปเดตเป็นรุ่นใหม่</p>`}</div>
+    ${Object.keys(car).length?stBars("อาชีพในแรงค์เส้นทางชีวิตตอนนี้",car,Object.values(car).reduce((a,b)=>a+b,0)):""}
+    <div class="card" style="margin-top:12px"><h3>ความต่อเนื่อง</h3><p class="xs">บันทึกรายการเดือนนี้เฉลี่ย ${(stAvg(R.map(x=>x.n))||0).toFixed(1)} รายการ · ใช้ใน 30 วันเฉลี่ย ${(stAvg(R.map(x=>x.d30))||0).toFixed(1)} วัน · เล่นเส้นทางชีวิตรวม ${fmt(R.reduce((s,x)=>s+(x.lp|0),0))} รอบ</p></div>`;
+}
+function devPeopleList(R){
+  const now=Date.now(), t=today(), q=(DV.q||"").trim().toLowerCase();
+  const ago=ms=>{ const m=Math.max(0,Math.round((now-ms)/60e3)); return m<4?"ออนไลน์อยู่":m<60?m+" นาทีก่อน":m<1440?Math.round(m/60)+" ชม.ก่อน":Math.round(m/1440)+" วันก่อน"; };
+  let L=R.slice();
+  if(DV.f==="on") L=L.filter(dvOn); else if(DV.f==="new") L=L.filter(x=>x.since===curM()); else if(DV.f==="7") L=L.filter(x=>x.last&&x.last>=addDays(t,-6)); else if(DV.f==="gone") L=L.filter(x=>!x.last||x.last<addDays(t,-29));
+  if(q) L=L.filter(x=>[x.nm,x.ac,x.ag,x.v].some(v=>String(v||"").toLowerCase().includes(q)));
+  L.sort((a,b)=>(b.at||0)-(a.at||0)); const more=L.length>300; L=L.slice(0,300);
+  if(!L.length) return `<p class="xs mute" style="padding:12px 16px">ไม่มีคนที่ตรงกับตัวกรองนี้</p>`;
+  return L.map((x,i)=>{ const on=dvOn(x), fu=x.fu&&typeof x.fu==="object"?Object.entries(x.fu).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>FUN[k]||k):[];
+    return `<div class="li" style="align-items:flex-start"><span class="jic gemo">${on?"🟢":"⚪"}</span><span class="mid"><b>${esc(x.nm||"ไม่ระบุชื่อ")}</b>${x.ag?` <span class="xs mute">· ${esc(x.ag)}</span>`:""}${x.since===curM()?` <span class="tag good" style="font-size:11px">ใหม่</span>`:""}
+      <p>${esc(x.at?ago(x.at):"")}${x.ac?" · "+esc(x.ac):""}</p>
+      <p class="xs mute">รายได้ ~${x.inc?fmt(x.inc):"–"} · ออม ${x.sv!=null?x.sv+"%":"–"} · ใช้จ่าย ${x.sp!=null?x.sp+"%":"–"} · ต่อเนื่อง ${x.st|0} วัน · ใช้ ${x.d30|0}/30 วัน${x.g?" · เป้าหมาย "+x.g+" อัน "+(x.gp|0)+"%":""}${x.debt?" · มีหนี้":""}${x.inv?" · ลงทุนแล้ว":""}${x.lp?" · เล่นชีวิต "+x.lp+" รอบ":""}${x.lk&&LXCAR[x.lk]?" · อาชีพในเกม "+esc(LXCAR[x.lk].n):""}${fu.length?" · ใช้บ่อย: "+esc(fu.join(", ")):""} · รุ่น ${esc(x.v||"")}</p></span></div>`; }).join("")+(more?`<p class="xs mute" style="padding:10px 16px">แสดง 300 คนล่าสุด ดาวน์โหลด CSV เพื่อดูทั้งหมด</p>`:"");
+}
+function devPeople(R){
+  const t=today(), F=[["all","ทั้งหมด",R.length],["on","ออนไลน์",R.filter(dvOn).length],["7","ใช้ใน 7 วัน",R.filter(x=>x.last&&x.last>=addDays(t,-6)).length],["new","ใหม่เดือนนี้",R.filter(x=>x.since===curM()).length],["gone","หายไป 30 วัน",R.filter(x=>!x.last||x.last<addDays(t,-29)).length]];
+  return `<input class="in" id="dvQ" placeholder="ค้นหาชื่อเล่น กำลังทำอะไร อายุ รุ่น" value="${esc(DV.q)}" style="margin-top:4px">
+    <div class="chips" id="dvF" style="margin-top:8px">${F.map(([k,n,c])=>`<button type="button" class="chip${DV.f===k?" on":""}" data-df="${k}">${n} ${c}</button>`).join("")}</div>
+    <div class="card" style="margin-top:10px;padding:0"><div class="list" id="dvPeople">${devPeopleList(R)}</div></div>
+    <p class="xs mute" style="margin-top:8px">คนที่ปิด "ผู้พัฒนาเห็นชื่อเล่นของฉัน" จะขึ้นว่าไม่ระบุชื่อ</p>`;
+}
+async function devCsv(){
+  const R=DV.R, t=today(), H=["nm","ac","at","v","since","last","ag","inc","sv","cu","sp","n","d30","st","g","gp","inv","debt","q","lp","lk","sk","mg","fu"];
+  const csv="﻿"+H.join(",")+"\n"+R.map(x=>H.map(h=>{ const v=x[h]==null?"":h==="at"?new Date(x[h]).toLocaleString("th-TH"):h==="fu"?Object.entries(x[h]||{}).map(([k,n])=>(FUN[k]||k)+" "+n).join("; "):String(x[h]); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(",")).join("\n");
+  const r=await saveBlob(new Blob([csv],{type:"text/csv"}),"aom-t-stats-"+t+".csv"); if(r) toast("บันทึกไฟล์แล้ว"); else if(r===false){ await copyTxt(csv,"คัดลอกตารางแล้ว"); }
+}
+/* developer inbox: one thread per person */
+async function devInboxLoad(){
+  if(DV.web){ const R=await webRpc("aomt_msg_all",{p_key:DV.web}); const T={};
+    (Array.isArray(R)?R:[]).forEach(x=>{ const th=T[x.th]=T[x.th]||{id:x.th,nm:"",m:[]}; if(x.nm) th.nm=x.nm; th.m.push({f:x.f==="d"?"d":"u",t:String(x.t||""),at:+x.at||0}); });
+    return Object.values(T); }
+  if(MODE==="cloud"&&DB){ const [a,b]=await withTimeout(Promise.all([DB.collection("msg").get(),DB.collection("rep").get()]),10000), T={};
+    (a.docs||[]).forEach(d=>{ const x=(d.data&&d.data())||{}; T[d.id]={id:d.id,nm:String(x.nm||""),v:x.v,m:(x.m||[]).map(y=>({f:"u",t:String(y.t||""),at:+y.at||0}))}; });
+    (b.docs||[]).forEach(d=>{ const x=(d.data&&d.data())||{}; if(!T[d.id]) return; T[d.id].m=T[d.id].m.concat((x.m||[]).map(y=>({f:"d",t:String(y.t||""),at:+y.at||0}))); });
+    return Object.values(T); }
+  return null;
+}
+async function devReply(id,t){
+  t=String(t||"").trim().slice(0,1000); if(!t) return;
+  if(DV.web) return webRpc("aomt_msg_reply",{p_key:DV.web,p_th:id,p_body:t});
+  const ref=DB.doc("rep/"+id), sn=await withTimeout(ref.get(),10000), d=(sn.exists&&sn.data())||{};
+  await withTimeout(ref.set({m:(Array.isArray(d.m)?d.m:[]).concat([{t,at:Date.now()}]).slice(-60),at:Date.now()}),10000);
+}
+const dvSeen=()=>lsGet("aomt:dvseen")||{};
+function devUnread(T){ const s=dvSeen(); return (T||[]).filter(th=>{ const lu=th.m.filter(x=>x.f==="u").reduce((m,x)=>Math.max(m,x.at),0), ld=th.m.filter(x=>x.f==="d").reduce((m,x)=>Math.max(m,x.at),0); return lu>Math.max(ld,s[th.id]||0); }).length; }
+async function devInbox(draw){
+  try{ const T=await devInboxLoad(); if(T){ T.forEach(th=>th.m.sort((x,y)=>x.at-y.at)); T.sort((a,b)=>(b.m.length?b.m[b.m.length-1].at:0)-(a.m.length?a.m[a.m.length-1].at:0)); DV.inbox=T; DV.ib=devUnread(T); } }
+  catch(e){ DV.inbox=DV.inbox||[]; DV.ibErr=/rpc 404/.test(String(e&&e.message))?"sql":"net"; }
+  if(draw&&DV.tab==="msg") devDraw(); else { const b=DV.box&&DV.box.querySelector('[data-dt="msg"]'); if(b) b.textContent="💌 แชท"+(DV.ib?" "+DV.ib:""); }
+}
+function devMsgDraw(body){
+  const T=DV.inbox, s=dvSeen();
+  if(!T){ body.innerHTML=`<p class="mute sm" style="margin-top:12px">กำลังโหลดข้อความ…</p>`; return; }
+  if(DV.ibErr==="sql"&&!T.length){ body.innerHTML=`<div class="card" style="margin-top:12px"><h3>เปิดระบบข้อความบนเว็บ</h3><p class="xs">รันไฟล์ <b>web/supabase-msg.sql</b> ใน Supabase &gt; SQL Editor หนึ่งครั้ง (ใช้รหัสผู้พัฒนาเดิม) แล้วคนบนเว็บจะทักผ่านวาวาได้</p></div>`; return; }
+  const th=DV.open&&T.find(x=>x.id===DV.open);
+  const tm=at=>{ try{ return new Date(at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } };
+  if(th){ const last=th.m.reduce((m,x)=>Math.max(m,x.at),0); if(last>(s[th.id]||0)){ s[th.id]=last; lsSet("aomt:dvseen",s); DV.ib=devUnread(T); }
+    body.innerHTML=`<button class="btn soft sm" id="dvBack" style="margin-top:8px">← ข้อความทั้งหมด</button>
+      <h3 style="margin-top:10px">${esc(th.nm||"ไม่ระบุชื่อ")}</h3>
+      <div class="chLog" id="dvLog" style="height:min(46dvh,420px)">${th.m.map(x=>`<div class="chM ${x.f==="d"?"me":"bot"}">${chEsc(x.t)}<br><small style="opacity:.7">${x.f==="d"?"คุณตอบ · ":""}${esc(tm(x.at))}</small></div>`).join("")}</div>
+      <form class="chIn" id="dvRF" autocomplete="off" style="margin-top:8px"><textarea id="dvRT" class="in" rows="2" maxlength="1000" placeholder="ตอบกลับ (วาวาจะบอกเขาให้)" style="resize:none"></textarea><button class="btn" id="dvRG" aria-label="ส่งคำตอบ">${ic("send")}</button></form><p class="err" id="dvRE"></p>`;
+    const lg=body.querySelector("#dvLog"); lg.scrollTop=lg.scrollHeight;
+    body.querySelector("#dvBack").onclick=()=>{ DV.open=null; devDraw(); };
+    body.querySelector("#dvRF").onsubmit=async e=>{ e.preventDefault(); const f=body.querySelector("#dvRT"), v=f.value.trim(); if(!v) return; const g=body.querySelector("#dvRG"); g.disabled=true;
+      try{ await devReply(th.id,v); th.m.push({f:"d",t:v,at:Date.now()}); f.value=""; toast("ส่งคำตอบแล้ว"); devDraw(); }catch(x){ body.querySelector("#dvRE").textContent="ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"; g.disabled=false; } };
+    return; }
+  body.innerHTML=!T.length?`<p class="mute sm" style="margin-top:12px">ยังไม่มีใครทักมา เมื่อมีคนพิมพ์หาผู้พัฒนาผ่านวาวา ข้อความจะขึ้นที่นี่</p>`:
+    `<div class="card" style="margin-top:10px;padding:0"><div class="list">${T.map(th=>{ const l=th.m[th.m.length-1]||{t:"",at:0}, lu=th.m.filter(x=>x.f==="u").reduce((m,x)=>Math.max(m,x.at),0), ld=th.m.filter(x=>x.f==="d").reduce((m,x)=>Math.max(m,x.at),0), nw=lu>Math.max(ld,s[th.id]||0);
+      return `<button type="button" class="li" data-th="${esc(th.id)}"><span class="jic gemo">${nw?"🔴":ld>=lu?"✅":"💬"}</span><span class="mid"><b>${esc(th.nm||"ไม่ระบุชื่อ")}</b> <span class="xs mute">· ${esc(tm(l.at))}</span><p>${esc((l.f==="d"?"คุณ: ":"")+l.t.slice(0,80))}</p></span></button>`; }).join("")}</div></div>
+     <p class="xs mute" style="margin-top:8px">🔴 ยังไม่ได้อ่าน · ✅ ตอบแล้ว · ข้อความเก็บ 180 วัน</p>`;
+  body.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{ DV.open=b.dataset.th; devDraw(); });
+}
+
 let devTap=0, devTapT=0, devT=null;
 /* the dashboard refreshes itself while it is open */
 function devLive(fn){ clearInterval(devT); devT=setInterval(()=>{ if(!$("dvB")||!$("modal").classList.contains("on")){ clearInterval(devT); return; } if(!document.hidden&&navigator.onLine) fn().catch(()=>{}); },20e3); }
 function devWeb(){
   if(!webSt()) return toast("ยังไม่ได้ตั้งค่าฐานข้อมูลสถิติ");
   const go=async key=>{ const box=$("dvB"); box.innerHTML=`<p class="mute sm">กำลังโหลด…</p>`;
-    try{ const R=await webRpc("aomt_stats_read",{p_key:key}); if(!Array.isArray(R)) throw new Error("key"); lsSet("aomt:devkey",key);
+    try{ const R=await webRpc("aomt_stats_read",{p_key:key}); if(!Array.isArray(R)) throw new Error("key"); lsSet("aomt:devkey",key); DV.web=key; DV.inbox=null;
       let on=null; try{ on=await webRpc("aomt_accounts_count",{p_key:key}); }catch(e){}
       const src=()=>"ผู้ใช้บนเว็บ aom-t.github.io ที่เปิดแบ่งปันสถิติ"+(on!=null&&+on>=0?" · บัญชีออนไลน์ทั้งหมด "+fmt(+on)+" บัญชี (นับรวมคนที่ปิดสถิติ)":"");
       devRender(box,R,src());
@@ -3864,6 +4068,7 @@ function devWeb(){
 }
 document.addEventListener("click",e=>{ if(!WEB||!e.target.closest("#appVer")) return; const n=Date.now(); devTap=n-devTapT<900?devTap+1:1; devTapT=n; if(devTap>=5){ devTap=0; devWeb(); } });
 $("devDash").addEventListener("click",devDash);
+$("msgRow").addEventListener("click",()=>{ buzz(); msgOpen(); });
 $("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); renderMe(); await stPush(true); await webStPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
 $("stName").addEventListener("change",async()=>{ S.stName=$("stName").checked; saveState(); await stPush(true); await webStPush(true); toast(S.stName?"ผู้พัฒนาจะเห็นชื่อเล่นของคุณ ขอบคุณนะ":"ซ่อนชื่อจากผู้พัฒนาแล้ว"); });
 let LBID=null, lbQ=Promise.resolve(), lbT=null, LBC={at:0,rows:null,err:false};
@@ -4358,7 +4563,7 @@ function lpRankify(r){ r.ranked=1; r.jar=false; r.ai=false; r.exp=Math.round(r.e
 /* ranked starts the same hard way for everyone: age 20, skill 15, no money, nothing invested. It cannot be edited. */
 const LP_RK_AGE=20;
 function lpRankStart(r){ r.sk=15; r.exp=Math.min(r.exp,Math.round(r.inc*.9)); r.cash=0; r.save=0; r.inv=0; r.inh=0; r.debt=0; r.dr=.16; r.flags.debt0=0; r.mix={fund:1}; r.stb=50; r.rep=50; lpXInit(r); r.hist=[lpSnap(r)]; r.title=lpTitle(r); return r; }
-function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 มี 4 หลอดชีวิต: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ตัวไหนหมดเป็น 0 = แพ้ทันที จบชีวิต ไม่มีชุบชีวิต ต่ำกว่า 20 คือวิกฤต","📅 1 เหตุการณ์ = 1 เดือน · เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน"); S.life.run=r; saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
+function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 มี 4 หลอดชีวิต: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ตัวไหนหมดเป็น 0 = แพ้ทันที จบชีวิต ไม่มีชุบชีวิต ต่ำกว่า 20 คือวิกฤต","📅 1 เหตุการณ์ = 1 เดือน · เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน"); S.life.run=r; fuHit("rlife"); saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
 function lpClamp(r){
   ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100)); if(r.stb!=null) r.stb=lpC(r.stb,0,100); if(r.rep!=null) r.rep=lpC(r.rep,0,100);
   ["cash","save","inv","debt","mort","sl"].forEach(k=>{ r[k]=Math.round(+r[k]||0); if(k!=="cash"&&r[k]<0) r[k]=0; });
@@ -5744,6 +5949,41 @@ function lpXProc(r){
      lpCh("ช่วยเพื่อนบ้านและคนรอบตัวด้วย","เหนื่อยกว่าเดิมแต่ได้มิตรภาพและความเคารพ",2,{m:-N(D*.5),rel:6,rep:3,hp:-2})];
     if(r.ins) ch.push(lpCh("เคลมประกันตามสิทธิ์","ประกันจ่ายส่วนใหญ่ จ่ายเองแค่ส่วนเล็ก ๆ",2,{m:-N(D*.25)}));
     return mk(T,"เหตุไม่คาดฝันที่มาพร้อมค่าใช้จ่าย และเรื่องอื่นตามมาอีกเป็นทอด ๆ",ch,{bg:"city",pr:["⛈️","🔦"]},["ความเสียหายราว "+fmt(D)+" บาท"],["จะลากยาวกี่วัน","จะมีเรื่องอื่นตามมาอีกไหม"]); });
+  const C=r.car&&r.car.k&&LXCAR[r.car.k]?r.car:null, CT=C?LXCAR[C.k]:null;
+  if(C&&!C.un&&r.age>=22) F.push(()=>{ const up=lpI(15,35), co=lpXCoName(CT);
+    return mk("Headhunter ทักมาชวนไปทำงานที่ "+co,"ตำแหน่งเท่าเดิม แต่เสนอเงินเดือนมากกว่าเดิมราว "+up+"% เขาบอกว่าต้องตอบภายในเดือนนี้ ที่ทำงานเดิมยังไม่รู้เรื่องนี้",[
+     lpCh("ขอรับข้อเสนอเป็นลายลักษณ์อักษรไว้ก่อน","ได้ข้อเสนองานจริงอยู่ในปุ่มอาชีพ ตอบได้ภายใน 2 เดือน",2,{car:{off:up},stb:1}),
+     lpCh("เอาข้อเสนอไปคุยกับหัวหน้าเพื่อขอขึ้นเงินเดือน","หัวหน้ายอมปรับเงินเดือนให้เพื่อรั้งคุณไว้",1,{inc:Math.round(up/3),joy:2},{p:.4,r:"หัวหน้าไม่พอใจ มองว่าคุณไม่ภักดี บรรยากาศที่ทำงานอึดอัดไปหลายเดือน",fx:{inc:0,stb:-5,joy:-4,car:{perf:-8}}}),
+     lpCh("ขอบคุณแต่ปฏิเสธ ตั้งใจทำงานที่เดิมต่อ","ไม่มีอะไรเปลี่ยน ใจสงบ",1,{stb:2,car:{perf:3}}),
+     lpCh("ถามคนที่เคยทำที่นั่นก่อนว่าเป็นยังไง","ได้รู้ว่าบริษัทนั้นคนลาออกบ่อยมาก ดีที่ถามก่อน",2,{rel:1,sk:1})],{bg:"office",pr:["📩","💼"]},["เงินเดือนเพิ่มราว "+up+"%"],["บริษัทใหม่จริง ๆ เป็นยังไง","ถ้าบอกหัวหน้า เขาจะรู้สึกยังไง"]); });
+  if(C&&!C.un&&CT.ai>=.15) F.push(()=>{ const fee=N(Math.max(3000,inc*.15));
+    return mk("บริษัทเริ่มเอาระบบอัตโนมัติและ AI มาใช้ในงานของคุณ","งานหลายอย่างที่เคยทำเองจะถูกระบบทำแทน หัวหน้าบอกว่าใครปรับตัวได้จะได้ดูแลงานใหม่ ใครไม่ปรับอาจถูกลดคน",[
+     lpCh("ลงคอร์สเรียนใช้เครื่องมือใหม่ ("+fmt(fee)+" บาท)","ใช้เป็นก่อนคนอื่น หัวหน้าเห็นฝีมือ",2,{m:-fee,sk:4,car:{perf:8},joy:-1}),
+     lpCh("อาสาเป็นคนนำโปรเจกต์ปรับระบบ","งานหนักขึ้นมาก แต่ชื่อเสียงในบริษัทดีขึ้น",2,{hp:-3,rep:3,car:{perf:12}},{p:.3,r:"โปรเจกต์ล่าช้า โดนตำหนิไปหลายรอบ",fx:{hp:-4,joy:-5,car:{perf:-6}}}),
+     lpCh("ทำงานแบบเดิม รอดูไปก่อน","สบายตอนนี้ แต่ตำแหน่งของคุณเสี่ยงขึ้น",0,{stb:-4,car:{perf:-6}}),
+     lpCh("เรียนเองฟรีจากคลิปออนไลน์ตอนกลางคืน","ช้ากว่าแต่ไม่เสียเงิน เหนื่อยหน่อย",1,{sk:2,hp:-2,car:{perf:4}})],{bg:"office",pr:["🤖","💻"]},["ค่าคอร์ส "+fmt(fee)+" บาท"],["งานไหนจะหายไปก่อน","บริษัทจะลดคนจริงไหม"]); });
+  if(C&&!C.un&&(r.hp<60||C.side)) F.push(()=>
+    mk("ร่างกายเริ่มส่งสัญญาณ: นอนไม่หลับ ปวดหัวทุกวัน","ทำงานหนักติดต่อกันมาหลายเดือน"+(C.side?" บวกกับงานเสริมหลังเลิกงาน":"")+" หมอบอกว่าเป็นอาการหมดไฟ (Burnout)",[
+     lpCh("ลาพักร้อน 1 สัปดาห์ ปิดมือถือ","กลับมาสดชื่นขึ้นมาก งานรอได้",2,{hp:7,joy:5,car:{perf:-3}}),
+     lpCh("คุยกับหัวหน้าขอลดงานชั่วคราว","หัวหน้าเข้าใจ แบ่งงานบางส่วนให้คนอื่น",2,{hp:4,joy:2,stb:-1},{p:.25,r:"หัวหน้าไม่เข้าใจ บอกว่าทุกคนก็เหนื่อย",fx:{joy:-4,hp:1}}),
+     C.side?lpCh("หยุดงานเสริมก่อน ให้ร่างกายพัก","รายได้เสริมหายไป แต่ได้เวลานอนคืนมา",2,{hp:5,joy:3,rel:2}):null,
+     lpCh("ฝืนต่อ เดี๋ยวก็หาย","ผลงานยังดี แต่ร่างกายแย่ลงอีก",0,{hp:-7,joy:-4,car:{perf:4}},{p:.35,r:"ล้มป่วยต้องนอนโรงพยาบาล 3 วัน",fx:{hp:-12,m:-N(8000),car:{perf:-5}}})],{bg:"home",pr:["😵‍💫","🛌"]},["อาการหมดไฟ"],["ถ้าฝืนต่อจะเป็นอะไรไหม"]));
+  if(C&&!C.un) F.push(()=>{ const loss=N(Math.max(20000,inc*2));
+    return mk("เพื่อนร่วมงานทำพลาด ลูกค้าเสียหายราว "+fmt(loss)+" บาท","เขามาขอร้องให้ช่วยบอกหัวหน้าว่าเป็นความผิดพลาดของระบบ ไม่ใช่ของเขา",[
+     lpCh("ช่วยกันหาทางแก้ แล้วให้เขาบอกหัวหน้าเอง","เพื่อนกล้ายอมรับ หัวหน้าชมที่แก้ปัญหาไว",2,{rel:2,rep:2,sk:1}),
+     lpCh("ช่วยปิดเรื่องตามที่เพื่อนขอ","เพื่อนขอบคุณมาก",0,{rel:2},{p:.5,r:"หัวหน้าตรวจย้อนหลังเจอความจริง คุณโดนตำหนิไปด้วย",fx:{rep:-8,stb:-6,joy:-5,car:{perf:-12}}}),
+     lpCh("บอกหัวหน้าตามความจริงเลย","ถูกต้อง แต่เพื่อนคนนั้นไม่คุยด้วยอีก",1,{rep:3,rel:-3,car:{perf:3}}),
+     lpCh("ไม่ยุ่ง ปล่อยให้เขาจัดการเอง","ไม่เดือดร้อน แต่รู้สึกไม่ดีในใจ",0,{joy:-2})],{bg:"office",pr:["😰","📉"]},["ความเสียหาย "+fmt(loss)+" บาท"],["ถ้าปิดเรื่อง จะมีใครรู้ไหม"]); });
+  if(r.age>=18) F.push(()=>{ const pay=N(lpR(2000,6000)), fine=N(lpR(30000,120000));
+    return mk("มีคนทักมาจ้างเปิดบัญชีธนาคารให้ใช้ "+fmt(pay)+" บาท","บอกว่าแค่เปิดบัญชีแล้วส่งสมุดกับรหัสให้ ไม่ต้องทำอะไรอีก เพื่อนคนหนึ่งบอกว่าทำแล้วได้เงินง่าย ๆ",[
+     lpCh("รับงาน เงินง่ายดี","ได้เงินมาก้อนหนึ่ง",0,{m:pay},{p:.7,r:"บัญชีถูกใช้รับเงินโกง ตำรวจออกหมายเรียก คุณโดนคดีบัญชีม้า ต้องจ่ายค่าทนายและค่าเสียหาย",fx:{m:pay-fine,stb:-12,rep:-15,joy:-8}}),
+     lpCh("ปฏิเสธ และเตือนเพื่อนว่านี่คือบัญชีม้า","ไม่ได้เงิน แต่ปลอดภัย เพื่อนเลิกทำตาม",2,{rep:2,rel:1}),
+     lpCh("ปฏิเสธ แล้วแจ้งสายด่วน 1441","ตำรวจไซเบอร์ขอบคุณ ช่วยตัดวงจรมิจฉาชีพได้",2,{rep:3,sk:1})],{bg:"city",pr:["🐴","🏦"]},["ได้ "+fmt(pay)+" บาท"],["ใครจะใช้บัญชีนี้ทำอะไร"]); });
+  if(r.age>=22&&r.inc>=26000) F.push(()=>{ const ref=N(Math.max(1500,r.inc*lpR(.4,1.2))), acc=N(lpR(1500,3500));
+    return mk("ถึงเวลายื่นภาษีเงินได้ประจำปี","ปีนี้มีรายได้ถึงเกณฑ์ต้องยื่น ถ้าใส่ค่าลดหย่อนครบ เช่น ประกันสังคม ประกันชีวิต และกองทุนลดหย่อนภาษี อาจได้เงินคืนราว "+fmt(ref)+" บาท",[
+     lpCh("ยื่นออนไลน์เอง ใส่ค่าลดหย่อนครบ","ได้เงินภาษีคืนเข้าบัญชีในไม่กี่สัปดาห์",2,{m:ref,sk:1}),
+     lpCh("จ้างนักบัญชีช่วยยื่น ("+fmt(acc)+" บาท)","ไม่ต้องปวดหัว ได้เงินคืนครบ",1,{m:ref-acc}),
+     lpCh("ไม่ยื่น ไม่อยากยุ่ง","สบายตอนนี้",0,{m:0},{p:.5,r:"กรมสรรพากรส่งจดหมายเรียก ต้องจ่ายภาษีย้อนหลังพร้อมเงินเพิ่ม",fx:{m:-N(ref*1.5),stb:-4,joy:-3}})],{bg:"home",pr:["🧾","💰"]},["เงินคืนราว "+fmt(ref)+" บาท"],["ลืมลดหย่อนอะไรไปบ้าง"]); });
   if(!F.length) return null;
   let ev=null, seen=lpSeenTx();
   for(let i=0;i<20;i++){ ev=lpP(F)(); if(ev&&!seen.includes(lpTxH(ev))) break; }
@@ -5968,6 +6208,9 @@ const LKN=[
  [3,"ธุรกิจ","ซื้อกิจการต่อ (เซ้ง) ให้ตรวจสอบก่อนเสมอ (Due Diligence): ขอดูบัญชีย้อนหลัง สต็อกจริง หนี้ค้างกับซัพพลายเออร์ สัญญาเช่า และไปนั่งดูลูกค้าจริงหลายวัน ผู้ขายมักโชว์ตัวเลขเดือนที่ดีที่สุด"],
  [3,"เจรจา","ต่อราคาให้มีเหตุผลรองรับ เช่น ราคาตลาดของที่คล้ายกัน หรือจุดอ่อนที่ตรวจเจอ ขอลดแบบไม่มีเหตุผลอาจทำให้อีกฝ่ายไม่อยากขายให้"],
  [3,"อสังหา","สร้างบ้านขายบนที่ดินตัวเอง: กำไรมาจากส่วนต่างราคาขายกับ (ที่ดิน+ค่าก่อสร้าง) แต่เงินจมหลายเดือน ถ้าเศรษฐกิจซบตอนสร้างเสร็จ อาจขายไม่ได้ราคา"],
+ [2,"ภาษี","มีเงินเดือนเกินราว 26,000 บาทต่อเดือน (ทั้งปีเกินเกณฑ์) ต้องยื่นภาษีทุกปีภายในสิ้นมีนาคม ใส่ค่าลดหย่อนครบอาจได้เงินคืน ไม่ยื่นอาจโดนเงินเพิ่มย้อนหลัง"],
+ [3,"สุขภาพ","อาการหมดไฟ (Burnout): เหนื่อยแม้นอนพอ หงุดหงิด งานแย่ลง พักให้จริงและคุยกับหัวหน้าเรื่องภาระงาน ดีกว่าฝืนจนป่วยหนัก"],
+ [3,"อาชีพ","Headhunter เสนองานเงินเดือนสูงกว่า ให้ขอข้อเสนอเป็นลายลักษณ์อักษร และถามคนที่เคยทำที่นั่นก่อน เงินเดือนไม่ใช่ทุกอย่าง"],
  [2,"อาชีพ","ถูกเลิกจ้างโดยไม่ได้ทำผิด กฎหมายแรงงานให้ค่าชดเชยตามอายุงาน: 120 วันขึ้นไปได้ 30 วัน · 1 ปีได้ 90 วัน · 3 ปีได้ 180 วัน · 6 ปีได้ 240 วัน · 10 ปีได้ 300 วัน · 20 ปีได้ 400 วัน"],
  [2,"อาชีพ","ผู้ประกันตนมาตรา 33 ถ้าถูกเลิกจ้างได้เงินทดแทน 50% ของค่าจ้าง (ฐานสูงสุด 15,000) นาน 6 เดือน ถ้าลาออกเองได้ 30% นาน 3 เดือน ต้องขึ้นทะเบียนว่างงานภายใน 30 วัน"],
  [2,"อาชีพ","ขอขึ้นเงินเดือนให้ได้ผล: เตรียมตัวเลขผลงานจริง เทียบเงินเดือนตลาด และเลือกจังหวะหลังผลงานดี ไม่ใช่ตอนบริษัทกำลังลดคน"],
@@ -6760,7 +7003,7 @@ function lpOwnLocal(r,ev,text){
 
 /* ---------- apply a choice ---------- */
 function lpApply(r,c){
-  act("เล่นเกมเส้นทางชีวิต (ตัวละครอายุ "+Math.floor(r.age)+" ปี)");
+  act("เล่นเกมเส้นทางชีวิต (ตัวละครอายุ "+Math.floor(r.age)+" ปี)"); if(!r.ranked&&!r.fuH){ r.fuH=1; fuHit("life"); }
   if(r.ranked){ lpXInit(r); lpXM(r,"🔁 ซื้อขาย/ค่าธรรมเนียมระหว่างเดือน"); }
   let fx=c.fx||{}, txt=c.r, luck=null;
   if(c.risk&&Math.random()<c.risk.p){ fx=Object.assign({},fx,c.risk.fx); txt=c.risk.r||txt; luck=c.risk.back?"bad":"twist"; }
@@ -6787,6 +7030,9 @@ function lpApply(r,c){
   if(fx.inc) r.inc*=1+fx.inc/100;
   if(fx.inc&&r.ranked&&r.car&&r.car.k&&!r.car.un&&r.car.pay) r.car.pay=Math.round(r.car.pay*lpC(1+fx.inc/100,.7,1.3));
   if(fx.exp) r.exp*=1+fx.exp/100;
+  if(fx.car&&r.ranked&&r.car&&r.car.k&&LXCAR[r.car.k]){ const c=r.car, T=LXCAR[c.k];
+    if(fx.car.perf) c.perf=lpC((c.perf??50)+fx.car.perf,0,100);
+    if(fx.car.off&&!c.un){ const lv=Math.min(c.lv|0,T.L.length-1); c.offs=(c.offs||[]).concat([{k:c.k,lv,co:lpXCoName(T),pay:Math.round((c.pay||T.L[lv][1])*(1+fx.car.off/100)),dl:r.m+2}]).slice(-3); } }
   ["hp","joy","sk","rel"].concat(r.ranked?["stb"]:[]).forEach(k=>{ const d=+fx[k]||0; if(d) r[k]+=d>0?d*lpC((100-r[k])/40,.12,1):d*(r.ranked?1.3:1); });
   if(fx.incAdd) r.inc+=fx.incAdd; if(fx.expAdd) r.exp+=fx.expAdd;
   if(fx.path&&LPATH[fx.path]&&!r.path){ r.path=fx.path; r.job=fx.path==="uni"?"นักเรียน ม.6 เตรียมเข้ามหาลัย":r.job; }
@@ -7849,7 +8095,7 @@ let STKO={s:"",tm:0};
 function stkOpen(s){
   s=stkSym(s); if(!s) return; const x=stkX(s);
   if(!x&&!STKI.m[s]&&!stkUS(s)){ toast("ยังไม่มีข้อมูลหุ้น "+stkD(s)); return; }
-  STKO.s=s; act&&act("ดูหุ้น "+stkD(s));
+  STKO.s=s; act&&act("ดูหุ้น "+stkD(s)); fuHit("stk1");
   sheet(`<h2>📈 ${esc(stkD(s))} <span class="sm mute">${stkFlag(s)} ${esc(stkName(s))}</span></h2>`,`<div id="stkBody"></div>`,sh=>{
     sh.onclick=e=>{ const b=e.target.closest("[data-sn],[data-sg],[data-sadd],[data-sdel],[data-sbuy],[data-sbud],[data-sre],[data-sgo],[data-cm]"); if(!b) return;
       if(b.dataset.sgo) return stkOpen(b.dataset.sgo);
@@ -8102,7 +8348,7 @@ setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; if(!(ST
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
