@@ -25,6 +25,22 @@ GENERIC = {"the", "first", "american", "united", "general", "international", "na
 EN_RISK = ("lawsuit", "sues ", "sued", "probe", "investigation", "fraud", "downgrade", "bankrupt", "chapter 11", "recall", "layoff",
            "job cuts", "cuts forecast", "cuts outlook", "lowers guidance", "cuts guidance", "slashes", "misses", "sec charges", "delist",
            "default", "short seller", "dilution", "share offering", "accounting", "antitrust", "fined", "penalty", "warning")
+EN_GOOD = ("beats", "record", "upgrade", "raises guidance", "raises outlook", "raises forecast", "surge", "soars", "jumps", "rallies",
+           "buyback", "dividend increase", "hikes dividend", "all-time high", "wins contract", "approval", "approved", "partnership")
+TH_GOOD = ("กำไรเพิ่ม", "กำไรโต", "กำไรพุ่ง", "พุ่ง", "นิวไฮ", "ทะยาน", "ทุบสถิติ", "สูงสุดเป็นประวัติการณ์", "ปันผลเพิ่ม", "ได้งาน",
+           "คว้างาน", "ชนะประมูล", "อัปเกรด", "ปรับเป้าขึ้น", "ฟื้นตัว", "โตแรง", "เติบโต", "ซื้อหุ้นคืน", "ได้รับอนุมัติ",
+           "เชียร์", "แนะนำซื้อ", "น่าลงทุน", "อัพไซด์", "อัปไซด์", "ขึ้นเป้า", "ปรับขึ้นเป้า")
+TH_WARN = ("ร่วง", "ดิ่ง", "ฉุด", "ทรุด", "วูบ", "ผวา", "หั่น", "เลื่อนงบ", "ติดลบ", "แผ่ว", "กดดัน")
+EN_WARN = ("plunge", "tumble", "slump", "sinks", "falls", "drops", "cuts price target", "downgrade", "delay", "probe", "sell-off", "selloff")
+
+def tone(n):
+    """r: worth a careful look, g: good news; the rest is neutral"""
+    t = n.get("t", ""); low = t.lower()
+    r = n.get("r") or any(w in t for w in TH_WARN + Y.RISK) or any(w in low for w in EN_WARN + EN_RISK)
+    n["r"] = 1 if r else 0
+    n["g"] = 0 if r else 1 if any(w in t for w in TH_GOOD) or any(w in low for w in EN_GOOD) else 0
+    return n
+NEWS_DAYS, NEWS_KEEP = 5, 15
 
 def hb(k):
     h = 5381
@@ -142,22 +158,71 @@ def gnews(q, hl, gl, ceid, must, risk, days=30):
         except Exception: continue
         link = html.unescape(l.group(1)).strip()
         low = title.lower()
-        out.append({"t": title[:200], "s": sname[:40], "at": at, "u": link if link.startswith("https://") else "", "r": 1 if any(w.lower() in low for w in risk) else 0})
+        rk = 1 if any(w.lower() in low for w in risk) else 0
+        out.append({"t": title[:200], "s": sname[:40], "at": at, "u": link if link.startswith("https://") else "", "r": rk,
+                    "g": 0 if rk else 1 if any(w.lower() in low for w in EN_GOOD + TH_GOOD) else 0})
     out.sort(key=lambda n: -n["at"])
-    return out[:5]
+    return out[:20]
 
 def news_for(k, name, mk):
     if mk == "D": return []
-    if not k.endswith(".US"): return Y.thai_news(k)
+    if not k.endswith(".US"):
+        n = Y.thai_news(k, 20)
+        return [tone(x) for x in n] if n is not None else None
     s = k[:-3]
     first = re.sub(r"[^A-Za-z0-9&]", "", (name or "").split(" ")[0])
     alt = first if len(first) >= 4 and first.lower() not in GENERIC and first.upper() != s else ""
     must = re.compile(r"(?<![A-Za-z0-9])(" + re.escape(s) + (r"|" + re.escape(alt) if alt else "") + r")(?![A-Za-z0-9])", re.I if alt else 0)
     th = gnews(f'"{s}" หุ้น' if not alt else f'({s} OR {alt}) หุ้น', "th", "TH", "TH:th", must, Y.RISK) or []
-    if len(th) >= 3: return th
+    recent = [n for n in th if n["at"] > time.time() - NEWS_DAYS * 86400]
+    if len(recent) >= 6: return [tone(x) for x in th]
     en = gnews(f'"{s}" stock' if not alt else f'"{alt}" OR "{s}" stock', "en-US", "US", "US:en", must, EN_RISK, 14)
     if en is None and not th: return None
-    return (th + (en or []))[:5]
+    return [tone(x) for x in sorted(th + (en or []), key=lambda n: -n["at"])[:30]]
+
+def news_merge(new, old):
+    """keep 5 days of news: today's fetch plus what earlier runs saw; if the stock is quiet, the newest few older ones"""
+    seen, out = set(), []
+    for n in sorted((new or []) + (old or []), key=lambda n: -(n.get("at") or 0)):
+        key = re.sub(r"\W+", "", n.get("t", "").lower())[:30]
+        if not key or key in seen: continue
+        seen.add(key); out.append(n)
+    cut = time.time() - NEWS_DAYS * 86400
+    recent = [n for n in out if n["at"] >= cut][:NEWS_KEEP]
+    return recent if len(recent) >= 3 else out[:max(3, len(recent))]
+
+def refresh_news(k, name, mk, o, old):
+    n = news_for(k, name, mk)
+    if n is None: o["news"], o["na"] = (old or {}).get("news", []), (old or {}).get("na")
+    else: o["news"], o["na"] = news_merge(n, (old or {}).get("news")), int(time.time())
+
+# ---------- cash flow and balance sheet, 4 fiscal years (Yahoo fundamentals timeseries; no crumb needed) ----------
+FIN = {"ocf": "annualOperatingCashFlow", "cap": "annualCapitalExpenditure", "fcf": "annualFreeCashFlow",
+       "ta": "annualTotalAssets", "tl": "annualTotalLiabilitiesNetMinorityInterest", "eq": "annualStockholdersEquity",
+       "cash": "annualCashCashEquivalentsAndShortTermInvestments", "debt": "annualTotalDebt", "rev": "annualOperatingRevenue", "ni": "annualNetIncome",
+       "rev2": "annualTotalRevenue"}
+def fin(y):
+    now = int(time.time())
+    r = Y.get(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{urllib.parse.quote(y)}?type={','.join(FIN.values())}&period1={now - 6 * 366 * 86400}&period2={now}")
+    by, cur = {}, ""
+    for it in (r.get("timeseries") or {}).get("result") or []:
+        t = ((it.get("meta") or {}).get("type") or [""])[0]
+        k = next((a for a, b in FIN.items() if b == t), None)
+        if not k: continue
+        for v in it.get(t) or []:
+            if not v or not v.get("asOfDate"): continue
+            raw = (v.get("reportedValue") or {}).get("raw")
+            if not isinstance(raw, (int, float)): continue
+            by.setdefault(v["asOfDate"][:4], {})[k] = Y.r(raw / 1e9, 3)
+            cur = cur or v.get("currencyCode") or ""
+    yrs = sorted(by)[-4:]
+    if len(yrs) < 2 or not any("ocf" in by[y] or "ta" in by[y] for y in yrs): return None
+    o = {"y": yrs, "cur": cur[:3]}
+    for k in FIN:
+        if k != "rev2": o[k] = [by[y].get(k) for y in yrs]
+    o["rev"] = [by[y].get("rev", by[y].get("rev2")) for y in yrs]
+    o["tl"] = [l if l is not None else Y.r(a - e, 3) if a is not None and e is not None else None for l, a, e in zip(o["tl"], o["ta"], o["eq"])]
+    return o
 
 def deep(k, cr, name, mk, old):
     y = ysym(k)
@@ -193,11 +258,18 @@ def deep(k, cr, name, mk, old):
     o["fy"] = [[str(datetime.datetime.fromtimestamp(raw(x, "endDate"), datetime.timezone.utc).year) if raw(x, "endDate") else "",
                 Y.r((raw(x, "totalRevenue") or 0) / 1e9, 2), Y.r((raw(x, "netIncome") or 0) / 1e9, 2)] for x in inc[:4]][::-1]
     old = old or {}
-    if old.get("na") and time.time() - old["na"] < 2 * 3600:
+    if mk != "D":   # financial statements change once a quarter: fetch them once a day
+        if old.get("fin") and time.time() - (old.get("fa") or 0) < 20 * 3600: o["fin"], o["fa"] = old["fin"], old["fa"]
+        else:
+            try: f = fin(y)
+            except Exception: f = None
+            o["fin"], o["fa"] = (f, int(time.time())) if f else (old.get("fin"), old.get("fa"))
+        if len(o["fy"]) < 2 and o.get("fin") and o["fin"].get("rev"):
+            o["fy"] = [[yy, rv, ni] for yy, rv, ni in zip(o["fin"]["y"], o["fin"]["rev"], o["fin"]["ni"]) if rv is not None]
+    if old.get("na") and time.time() - old["na"] < 30 * 60:
         o["news"], o["na"] = old.get("news", []), old["na"]
     else:
-        n = news_for(k, name, mk)
-        o["news"], o["na"] = (n, int(time.time())) if n is not None else (old.get("news", []), old.get("na"))
+        refresh_news(k, name, mk, o, old)
     o["da"] = int(time.time())
     return {k2: v for k2, v in o.items() if v not in (None, "", [])}
 
@@ -264,12 +336,18 @@ def main():
         except Exception as e:
             bad += 1
         time.sleep(0.3)
+    sweep = sorted((k for k in CORE if k in det and k not in todo and time.time() - (det[k].get("na") or 0) > 15 * 60), key=lambda k: det[k].get("na") or 0)
+    nn = 0
+    for k in sweep:
+        if time.time() - T0 > 33 * 60 or nn >= 160: break
+        o = dict(det[k]); refresh_news(k, name.get(k, k), mk.get(k, "T"), o, det[k])
+        det[k] = o; DF[hb(k) % ND]["s"][k] = o; nn += 1; time.sleep(0.15)
     for b in range(ND):
         DF[b]["s"] = {k: v for k, v in DF[b]["s"].items() if k in name}
         DF[b]["at"] = at
         jsave(os.path.join(D, "d", f"{b:02x}.json"), DF[b])
     pack_claude(D, I, QF, det, at)
-    jsave(os.path.join(D, "meta.json"), {"v": 1, "at": at, "fx": fx, "n": len(keys), "q": len(have), "deep": len(det), "run": {"ok": ok, "bad": bad, "s": round(time.time() - T0)}})
+    jsave(os.path.join(D, "meta.json"), {"v": 1, "at": at, "fx": fx, "n": len(keys), "q": len(have), "deep": len(det), "run": {"ok": ok, "bad": bad, "news": nn, "s": round(time.time() - T0)}})
     print(f"{len(keys)} stocks, {len(Q)} prices now, fx {fx}, deep {ok} ok {bad} failed, {len(det)} with charts, {round(time.time() - T0)}s")
 
 if __name__ == "__main__":

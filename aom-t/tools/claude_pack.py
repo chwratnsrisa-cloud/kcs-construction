@@ -49,6 +49,7 @@ def main():
         if k not in det: det[k] = v
     docs, size = [{}], 0
     for k, v in det.items():
+        if len(v.get("news") or []) > 8: v = dict(v, news=v["news"][:8])   # the database documents are small: the newest 8 headlines
         n = len(json.dumps(v, ensure_ascii=False).encode()) + len(k) + 4
         if size + n > CAP:
             if len(docs) == 4: break
