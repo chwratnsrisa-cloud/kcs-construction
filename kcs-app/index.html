@@ -318,6 +318,24 @@ body.dev .edrow{display:flex}
 .pal{width:64px;height:74px}
 .say{font-size:14.5px}
 .chead .mid{min-width:0}.chead #aiName,.chead #aiState{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talk{display:flex;align-items:flex-end;gap:8px;margin-top:16px;animation:tpop .55s cubic-bezier(.3,1.6,.5,1)}
+.talk[hidden]{display:none}
+body.talking.pg-calc .pal{opacity:0;pointer-events:none;transition:opacity .25s}body.talking.pg-calc .say{display:none}
+.talk .tpal{flex:0 0 74px;height:86px}.talk .tpal svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 6px rgba(0,0,0,.18))}
+.talk .tpal .bod{animation:pfloat 3s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+.talk .tpal .eyes{animation:blink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+.talk.speak .tpal .bod{animation:tbob .32s ease-in-out infinite}
+.talk .tpal .mouth{transform-origin:center;transform-box:fill-box}.talk.speak .tpal .mouth{animation:tmouth .18s ease-in-out infinite alternate}
+.talk .tbub{flex:1;min-width:0;position:relative;background:var(--card2);border:2px solid var(--acc);border-radius:18px 18px 18px 6px;padding:12px 14px;animation:tbub .45s .12s cubic-bezier(.3,1.6,.5,1) backwards}
+.talk .tbub b{display:block;font-size:13px;color:var(--accink);margin-bottom:2px}
+.talk .tbub p{margin:0;font-size:15px;line-height:1.6;min-height:3.2em;color:var(--ink)}
+.talk .tbub p.typing::after{content:"▍";color:var(--acc);animation:blink2 .7s steps(1) infinite}
+.talk .tact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.talk .tact .btn{flex:1 1 120px}
+@keyframes tpop{from{opacity:0;transform:translateY(24px) scale(.85)}}
+@keyframes tbub{from{opacity:0;transform:scale(.4);transform-origin:0 100%}}
+@keyframes tbob{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -5px;rotate:3deg}}
+@keyframes tmouth{to{scale:1 2.2}}
+@keyframes blink2{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -416,13 +434,16 @@ body.dev .edrow{display:flex}
     <div class="seg tabs" id="infoTabs" role="tablist"><button data-tab="calc" class="on" role="tab">ประเมินงบ</button><button data-tab="pay" role="tab">ขั้นตอน & งวด</button><button data-tab="spec" role="tab">สเปกงาน</button></div>
     <div class="tab on" data-tab="calc">
     <div class="card calc">
-      <p class="sm mute">งบเริ่มต้นโดยประมาณ</p>
+      <label for="cType" style="margin-top:0">ประเภทงาน</label><select class="in" id="cType"></select>
+      <div id="cEst">
+      <p class="sm mute" style="margin-top:16px">งบเริ่มต้นโดยประมาณ</p>
       <div class="big" id="cRes">-</div>
       <p class="xs mute" id="cPer"></p>
-      <label>ประเภทงาน</label><select class="in" id="cType"></select>
-      <label>พื้นที่ใช้สอย <b id="cAreaL" style="color:var(--ink)"></b></label>
+      <label for="cArea">พื้นที่ใช้สอย <b id="cAreaL" style="color:var(--ink)"></b></label>
       <input type="range" id="cArea" min="10" max="500" step="5" value="120">
       <button class="btn w" style="margin-top:16px" id="cAsk"><svg class="ic"><use href="#i-chat"/></svg>ส่งตัวเลขนี้ให้ทีมงานประเมินจริง</button>
+      </div>
+      <div class="talk" id="cTalk" hidden><div class="tpal" id="cTalkPal" aria-hidden="true"></div><div class="tbub"><b id="cTalkN"></b><p id="cTalkT" aria-live="polite"></p><div class="tact"><button class="btn sm" id="tChat"><svg class="ic"><use href="#i-chat"/></svg>คุยกับทีมงาน</button><button class="btn sm line" id="tPic"><svg class="ic"><use href="#i-cam"/></svg>ส่งรูปหน้างาน</button></div></div></div>
       <p class="xs mute" style="margin-top:8px" id="cNote"></p>
     </div>
     </div>
@@ -533,7 +554,7 @@ const DEF={v:1,
  videos:[],reviews:[],
  steps:[{"t": "นัดพูดคุยรายละเอียดงาน", "d": "ทางเราจะนัดพูดคุยรายละเอียดงานกับลูกค้าให้เข้าใจอย่างชัดเจนก่อนดำเนินการ"}, {"t": "ทำสัญญา (ฝ่ายละ 1 ฉบับ)", "d": "เข้าสู่ขั้นตอนการทำสัญญา โดยสัญญาจะจัดทำไว้ฝ่ายละ 1 ฉบับ"}, {"t": "รับเงินล่วงหน้า 20% + ค่าเดินทาง", "d": "วันทำสัญญาขอรับเงินล่วงหน้า 20% ของราคางาน พร้อมค่าขนย้าย/เดินทาง 25,000 บาท เพื่อจัดหาวัสดุอุปกรณ์เข้าเตรียมหน้างาน"}, {"t": "ชำระเป็นงวดๆ", "d": "ส่วนที่เหลือชำระเป็น 4 งวดตามงานที่เสร็จ เพื่อให้งานดำเนินไปอย่างต่อเนื่องและมีประสิทธิภาพ"}, {"t": "งานเสร็จสิ้น & รับประกัน 1 ปีเต็ม", "d": "หลังงานเสร็จสิ้น รับประกันงาน 1 ปีเต็ม เพื่อความมั่นใจและความสบายใจของลูกค้า"}],
  pay:[{"t": "วันทำสัญญา · เงินล่วงหน้า", "p": 20, "d": "20% ADVANCE PAYMENT ของราคางานทั้งหมด + ค่าขนย้าย/เดินทาง 25,000 บาท เพื่อซื้อวัสดุอุปกรณ์เข้าเตรียมหน้างาน"}, {"t": "งวดที่ 1", "p": "", "d": "ปักผัง – ขุดหลุม – ลงตะแกรง – เทฟุตติ้ง – ตั้งเสาทุกต้น – เทฟุตติ้งอมตีนเสาทุกต้นแล้วเสร็จ"}, {"t": "งวดที่ 2", "p": "", "d": "มัดเหล็กคาน – เข้าแบบคาน – เทคาน – ปรับดิน – เทพื้น – ทำโครงหลังคาแล้วเสร็จ"}, {"t": "งวดที่ 3", "p": "", "d": "มุงหลังคา – ยิงไม้ฝาหน้าจั่ว – ก่อ – ฉาบ แล้วเสร็จ"}, {"t": "งวดที่ 4", "p": "", "d": "ทำฝ้า – ทำไฟ – ทาสี – ปูกระเบื้อง – ติดตั้งบานประตูหน้าต่าง – ติดตั้งสุขภัณฑ์ – ลงบ่อส้วม – เก็บงานส่งงาน"}],
- rates:[{t:"สร้างบ้านชั้นเดียว",p:10000},{t:"สร้างบ้าน 2 ชั้น",p:10000},{t:"ต่อเติม ครัว โรงรถ",p:10000},{t:"รีโนเวทบ้านเก่า",p:10000}],
+ rates:[{t:"สร้างบ้านชั้นเดียว",p:10000,x:"",ask:false,say:""},{t:"สร้างบ้าน 2 ชั้น",p:"",x:2,ask:false,say:""},{t:"ต่อเติม ครัว โรงรถ",p:"",x:"",ask:true,say:"งานต่อเติมแต่ละที่ไม่เหมือนกันเลยครับ ต้องคุยกันและดูหน้างานจริงก่อน ถึงจะประเมินราคาได้ตรง ส่งรูปหน้างานหรือทักแชทมาคุยกันได้เลยนะครับ"},{t:"รีโนเวทบ้านเก่า",p:"",x:"",ask:true,say:"บ้านเก่าต้องดูสภาพจริงก่อนครับ ทั้งโครงสร้าง หลังคา ระบบไฟน้ำ เลยยังให้ราคาตรงนี้ไม่ได้ ส่งรูปหน้างานหรือทักแชทมาคุยรายละเอียดกันก่อนนะครับ"}],
  rateNote:"เป็นราคาเริ่มต้น (++) ราคาจริงขึ้นกับแบบ วัสดุ และหน้างาน ทีมงานจะวัดพื้นที่และประเมินให้อีกครั้ง",
  scope:["เสาสำเร็จ เสาปูนขนาด 5 x 5 ความยาวตามหน้างานจริง", "อิฐก่อเป็นอิฐบล็อก", "ประตูทางเข้าใหญ่เป็นอลูมิเนียมสีขาว ขนาด 1.60 x 2.05 เมตร (ไม่มีมุ้งลวด)", "ประตูห้องนอนเป็นวงกบไม้ ขนาด 80 x 2.00 เมตร", "บานประตูห้องนอนเป็นบานไม้อัดขึ้นรูป", "ชุดประตูห้องน้ำ วงกบ+บานเป็น PVC ขนาด 70 x 1.80 เมตร", "ชุดบานหน้าต่างเป็นอลูมิเนียมสีขาว ขนาด 1.00 x 1.00 เมตร (ไม่มีมุ้งลวด)", "เหล็กคอสองรัดหัวเสา ใช้เหล็กกล่องกัลวาไนซ์ขนาด นิ้วครึ่ง x สามนิ้ว", "เหล็กโครงบนเป็น C3 กัลวาไนซ์ทั้งหมด", "แปบ้านเป็นแปสำเร็จทั้งหมด", "หน้าจั่วรอบบ้านปูด้วยไม้ฝาเฌอร่า ขนาด 6 นิ้ว", "ไม้เชิงชายสำเร็จรูป ขนาด 6 นิ้ว", "มุงหลังคาด้วย METAL SHEET สีซิงค์ ความหนา 28 พร้อมครอบข้าง", "เหล็กตะแกรงใช้เหล็กขนาด 12 มิล ความกว้างตะแกรง 80 x 80 ซ.ม.", "เหล็กคานใช้เหล็กขนาด 12 มิล 4 เส้นทุกคาน", "ปอกคานใช้เหล็กขนาด 6 มิล ระยะปอก 20 ซ.ม.", "ทำคานใช้ฝากหนวดกุ้งเจาะใส่ตามระยะเสา", "เทคานสูง 40 ซ.ม.", "ระบบไฟใช้สายขาวแบบตีกิ๊ฟ", "หลอดไฟใช้หลอดดาวไลท์ขนาด 4 นิ้ว", "งานสีจะกำหนดให้ 2 สี", "งานฝ้าเป็นแบบแผ่นยิปซั่มฉาบเรียบ นอก-ใน", "งานพื้น เจ้าของบ้านเอาดินเข้าถมในตัวบ้านเอง ทางทีมงานมีหน้าที่ปรับดิน อัดน้ำให้แน่น พร้อมเท ไม่มี WIRE MESH (ตะแกรงวายเม็ด)", "กระเบื้องพื้นใช้ขนาด 60 x 60 แกรนิตโต้ครีมนาโน", "กระเบื้องห้องน้ำ ผนัง+พื้น กำหนดให้ตารางเมตรละไม่เกิน 140 บาท ติดสูงระดับหลังวงกบประตู", "ถ้ามีอะไรเปลี่ยนแปลงเพิ่มเติม ต้องมีการตกลงรายละเอียดเพิ่มเติมกันใหม่อีกที", "สุขภัณฑ์ตามแบบในรูปที่เราส่งตัวอย่างให้ดู", "ภายนอก-ภายในผนังฉาบปูนเรียบ ทาสี ไม่มีบัวตกแต่ง", "ค่าน้ำค่าไฟในช่วงที่สร้างบ้าน เจ้าของบ้านเป็นผู้รับผิดชอบค่าใช้จ่ายทั้งหมด"],
  faq:[{"q": "รับงานพื้นที่ไหนบ้าง", "a": "รับงานทั่วประเทศครับ บอกจังหวัดและอำเภอมาได้เลย"}, {"q": "จองคิวล่วงหน้าได้ไหม", "a": "เราไม่มีระบบจองคิวล่วงหน้า เพราะเน้นทำงานให้เสร็จเป็นหลังๆ ไป เมื่อบ้านหลังปัจจุบันใกล้เสร็จ เราจะประกาศเปิดรับคิวใหม่ทันทีครับ"}, {"q": "กรณีจองคิวทำสัญญา ต้องวางเงินเท่าไร", "a": "ในวันทำสัญญาจองคิว ทางเราจะเบิก 5,000 บาท ซึ่งเงินส่วนนี้จะนำไปหักจากค่าเดินทาง 25,000 บาท ถ้าลูกค้าสะดวกค่อยนัดวันทำสัญญาจองคิวกันอีกที เพราะถือเป็นค่าน้ำมันค่าที่พักในตัวด้วยครับ"}, {"q": "จ่ายเงินยังไง", "a": "วันทำสัญญาจ่ายล่วงหน้า 20% ของราคางาน พร้อมค่าขนย้าย/เดินทาง 25,000 บาท ส่วนที่เหลือแบ่งจ่าย 4 งวดตามงานที่เสร็จจริง"}, {"q": "มีรับประกันไหม", "a": "รับประกันงาน 1 ปีเต็มหลังงานเสร็จสิ้นครับ"}, {"q": "ค่าน้ำค่าไฟช่วงก่อสร้างใครจ่าย", "a": "เจ้าของบ้านเป็นผู้รับผิดชอบค่าน้ำค่าไฟในช่วงที่สร้างบ้านทั้งหมดครับ"}, {"q": "ขอดูผลงานจริงก่อนได้ไหม", "a": "ได้ครับ เราอยากให้ลูกค้าได้เห็นผลงานจริงของบ้านที่กำลังจะเสร็จก่อนตัดสินใจ ทักมานัดได้เลย"}, {"q": "ใช้เวลาสร้างนานไหม", "a": "ขึ้นกับขนาดและแบบ จะแจ้งระยะเวลาในสัญญาก่อนเริ่มงาน"}],
@@ -624,7 +645,7 @@ function merge(def,v){ if(Array.isArray(def)) return Array.isArray(v)?v:def;
   return v===undefined||v===null?def:v }
 let seed=null;try{seed=JSON.parse($("#seed").textContent)}catch(e){}
 let S=merge(DEF,ls.get("site")||seed||{});
-function fix(){ if(S.rateV!==2){ S.rates=clone(DEF.rates); S.rateNote=DEF.rateNote; S.rateV=2 } if(!Array.isArray(S.rates)||!S.rates.length) S.rates=clone(DEF.rates); S.rates=S.rates.map(r=>({t:r.t,p:+r.p>0?+r.p:10000})); if(!Array.isArray(S.scope)) S.scope=clone(DEF.scope); if(!S.dev.pin||S.dev.pin==="1234") S.dev.pin=DEF.dev.pin; if(!Array.isArray(S.tips)||!S.tips.length) S.tips=clone(DEF.tips) } fix();
+function fix(){ if(S.rateV!==3){ const b=S.rateV===2&&Array.isArray(S.rates)&&S.rates[0]&&+S.rates[0].p>0?+S.rates[0].p:0; S.rates=clone(DEF.rates); if(b) S.rates[0].p=b; S.rateNote=DEF.rateNote; S.rateV=3 } if(!Array.isArray(S.rates)||!S.rates.length) S.rates=clone(DEF.rates); S.rates=S.rates.map(r=>{ const o={t:String(r.t||"งาน"),p:+r.p>0?+r.p:"",x:+r.x>0?+r.x:"",ask:!!r.ask,say:String(r.say||"")}; if(!o.ask&&!o.p&&!o.x) o.p=10000; return o }); if(!Array.isArray(S.scope)) S.scope=clone(DEF.scope); if(!S.dev.pin||S.dev.pin==="1234") S.dev.pin=DEF.dev.pin; if(!Array.isArray(S.tips)||!S.tips.length) S.tips=clone(DEF.tips) } fix();
 
 /* ---------- media ---------- */
 const isVid=u=>/\.(mp4|webm|mov)(\?|#|$)/i.test(u)||/^data:video/.test(u)||/#v$/.test(u);
@@ -702,13 +723,32 @@ function renderWorks(){ const cats=[...new Set(S.works.map(w=>w.cat).filter(Bool
   const list=S.works.map((w,i)=>[w,i]).filter(([w])=>!wCat||(wCat==="\u2665"?FAV.includes(favKey(w)):w.cat===wCat));
   $("#works").innerHTML=list.map(([w,i])=>workCard(w,i)).join("")||`<div class="empty" style="grid-column:1/-1">ยังไม่มีผลงาน</div>`;
   $("#wSamp").hidden=!S.works.some(w=>w.sample) }
-function renderCalc(){ const sel=$("#cType"), cur=sel.value; sel.innerHTML=S.rates.map((r,i)=>`<option value="${i}">${esc(r.t)}</option>`).join(""); if(cur&&S.rates[cur])sel.value=cur;
+function baseRate(){ const b=S.rates.find(r=>!r.ask&&!(+r.x>0)&&+r.p>0); return b?+b.p:10000 }
+function rateOf(r){ if(!r||r.ask) return 0; return +r.x>0?baseRate()*(+r.x):(+r.p||0) }
+function talkText(r){ return r.say||`งาน${r.t} ต้องคุยกันและดูหน้างานจริงก่อนครับ ถึงจะประเมินราคาได้ตรง ส่งรูปหน้างานหรือทักแชทมาคุยกันได้เลยนะครับ` }
+let talkKey="", talkTimer=null;
+function talkShow(r,animate){ const box=$("#cTalk"), p=$("#cTalkT"), txt=talkText(r);
+  if(!$("#cTalkPal").firstChild){ const sv=$("#pal svg"); if(sv){ const c=sv.cloneNode(true); c.querySelectorAll(".arm").forEach(x=>x.removeAttribute("class")); const m=c.querySelector('path[d^="M44 58"]'); if(m) m.setAttribute("class","mouth"); $("#cTalkPal").appendChild(c) } }
+  $("#cTalkN").textContent=S.pal.name||"ช่างน้อย";
+  const key=r.t+"|"+txt; if(!animate&&talkKey===key&&!box.hidden) return; talkKey=key;
+  clearInterval(talkTimer); box.hidden=false;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  p.style.minHeight=""; p.textContent=txt; p.style.minHeight=p.offsetHeight+"px";
+  if(!animate||reduce){ box.classList.remove("speak"); p.classList.remove("typing"); return }
+  box.style.animation="none"; void box.offsetWidth; box.style.animation="";
+  const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter("th",{granularity:"grapheme"}).segment(txt)].map(x=>x.segment):Array.from(txt);
+  let i=0; p.textContent=""; p.classList.add("typing"); box.classList.add("speak"); tone(SND.hi);
+  talkTimer=setInterval(()=>{ i=Math.min(seg.length,i+2); p.textContent=seg.slice(0,i).join(""); if(i%8===0) tone([[520+Math.random()*260,620+Math.random()*260,.045,"triangle",.05]]);
+    if(i>=seg.length){ clearInterval(talkTimer); p.classList.remove("typing"); box.classList.remove("speak") } },38) }
+function renderCalc(animate){ const sel=$("#cType"), cur=sel.value; sel.innerHTML=S.rates.map((r,i)=>`<option value="${i}">${esc(r.t)}</option>`).join(""); if(cur&&S.rates[cur])sel.value=cur;
   const r=S.rates[+sel.value||0], a=+$("#cArea").value; $("#cAreaL").textContent=a+" ตร.ม.";
   if(!r){$("#cRes").textContent="-";return}
-  $("#cRes").textContent=fmt(+r.p*a)+" บาท ++";
+  $("#cEst").hidden=!!r.ask; document.body.classList.toggle("talking",!!r.ask); if(r.ask) talkShow(r,animate===true); else { clearInterval(talkTimer); $("#cTalk").hidden=true; talkKey="" }
+  $("#cNote").hidden=!!r.ask;
+  $("#cRes").textContent=fmt(rateOf(r)*a)+" บาท ++";
   $("#cPer").textContent=`${r.t} · พื้นที่ ${a} ตร.ม.`;
   $("#cNote").textContent=S.rateNote }
-function renderPay(){ const a=+$("#cArea").value, r=S.rates[+$("#cType").value||0], tot=r?(+r.p||0)*a:0;
+function renderPay(){ const a=+$("#cArea").value, r=S.rates[+$("#cType").value||0], tot=r?rateOf(r)*a:0;
   const has=p=>p.p!==""&&p.p!=null&&!isNaN(+p.p)&&+p.p>0, all=S.pay.every(has), sum=S.pay.reduce((s,p)=>s+(+p.p||0),0);
   $("#pay").innerHTML=S.pay.map(p=>`<div class="pay"><b>${esc(p.t)}</b><span class="pc">${has(p)?esc(p.p)+"%":"ตามสัญญา"}</span>${has(p)?`<div class="bar"><i style="width:${Math.min(100,+p.p)}%"></i></div>`:""}<p>${esc(p.d)}${tot&&has(p)?` · ประมาณ ${money(tot*(+p.p)/100)} บาท`:""}</p></div>`).join("")+(all&&sum!==100&&devOn?`<p class="err">รวม ${sum}% (ควรเป็น 100%)</p>`:"") }
 function renderContact(){ const B=S.brand,C=S.contact;
@@ -734,7 +774,7 @@ let page="home";
 function go(p){ if(p==="scope"||p==="steps"){ go("calc"); setTab(p==="scope"?"spec":"pay"); return }
   if(["quote","contact","faq","about","set"].includes(p)){ go("me"); openSub(p); return }
   if(p==="me") openSub("");
-  page=p; document.body.classList.toggle("pg-chat",p==="chat"); if(p==="chat") palHide(); $$(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p)); $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  page=p; document.body.classList.toggle("pg-chat",p==="chat"); document.body.classList.toggle("pg-calc",p==="calc"); if(p==="chat") palHide(); $$(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p)); $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
   if(p==="chat"){openChat()} else window.scrollTo({top:0});
   try{history.replaceState(null,"",p==="home"?location.pathname+location.search:"#"+p)}catch(e){} }
 
@@ -812,7 +852,7 @@ const F={
  steps:{label:"ขั้นตอนการทำงาน",f:[["t","ขั้นตอน"],["d","รายละเอียด","area"]]},
  reviews:{label:"รีวิวลูกค้า (ใส่เฉพาะของจริง)",f:[["n","ชื่อลูกค้า"],["s","ดาว 1-5","num"],["t","ข้อความรีวิว","area"],["img","รูปลูกค้า","img"],["photo","รูปงาน","img"]]},
  pay:{label:"งวดงาน",f:[["t","ชื่องวด"],["p","เปอร์เซ็นต์","num"],["d","งานในงวดนี้","area"]]},
- rates:{label:"ราคาประเมิน (ลูกค้าเห็นแค่ยอดรวม)",f:[["t","ประเภทงาน"],["p","ราคาต่อ ตร.ม. (เห็นเฉพาะเจ้าของ)","num"]],extra:"rateNote"},
+ rates:{label:"ราคาประเมิน (ลูกค้าเห็นแค่ยอดรวม)",f:[["t","ประเภทงาน"],["p","ราคาต่อ ตร.ม. (เห็นเฉพาะเจ้าของ)","num"],["x","หรือคิดเป็นกี่เท่าของราคาบ้านชั้นเดียว (เช่น 2 · เว้นว่างถ้าใส่ราคาเอง)","num"],["ask","ต้องดูหน้างานก่อน ไม่โชว์ราคา (ช่างน้อยจะเด้งขึ้นมาบอกลูกค้า)","bool"],["say","ข้อความที่ช่างน้อยพูด (เว้นว่างใช้ข้อความอัตโนมัติ)","area"]],extra:"rateNote"},
  faq:{label:"คำถามที่พบบ่อย",f:[["q","คำถาม"],["a","คำตอบ","area"]]},
  links:{label:"ลิงก์เพิ่มเติม",f:[["t","ชื่อปุ่ม"],["d","คำอธิบาย"],["url","ลิงก์ (https://…)","url"]]},
  kb:{label:"ความรู้ของ AI",f:[["q","หัวข้อ / คำถาม"],["k","คำสำคัญ คั่นด้วย , (ใช้ตอนไม่มี AI)"],["a","คำตอบที่ถูกต้อง","area"]]},
@@ -876,7 +916,7 @@ function form(n,title,fields,obj,onSave,onDel){ const tmp=clone(obj);
     closeM(n); onSave(tmp) };
   if(onDel) $("#fDel"+n).onclick=()=>confirmBox("ลบรายการนี้?","ลบแล้วกู้คืนไม่ได้",()=>{closeM(n);onDel()}) }
 function listEd(key){ const sc=F[key], arr=key==="kb"?S.ai.kb:S[key];
-  const sub=it=>key==="rates"?`${fmt(+it.p||0)} บาท/ตร.ม. ++`:it.d||it.a||it.cat||it.url||(it.p!==undefined?it.p+"%":"");
+  const sub=it=>key==="rates"?(it.ask?"ต้องดูหน้างานก่อน · ช่างน้อยบอกลูกค้า":+it.x>0?`${it.x} เท่าของราคาบ้านชั้นเดียว = ${fmt(rateOf(it))} บาท/ตร.ม. ++`:`${fmt(+it.p||0)} บาท/ตร.ม. ++`):it.d||it.a||it.cat||it.url||(it.p!==undefined?it.p+"%":"");
   openM(1,head(sc.label)+(key==="kb"?`<p class="sm mute">AI จะตอบลูกค้าจากความรู้ตรงนี้ บวกข้อมูลทั้งหน้าเว็บ (บริการ ราคา งวดงาน คำถามที่พบบ่อย ช่องทางติดต่อ) ยิ่งป้อนละเอียด ยิ่งตอบตรง</p>`:"")+
    `<div class="list" style="margin-top:10px">${arr.map((it,i)=>`<div class="erow"><div class="ord"><button data-up2="${i}" ${i?"":"disabled"} aria-label="เลื่อนขึ้น">▲</button><button data-dn="${i}" ${i<arr.length-1?"":"disabled"} aria-label="เลื่อนลง">▼</button></div><div class="mid"><b>${esc(it.t||it.q||it.n||"(ไม่มีชื่อ)")}</b><p>${esc(sub(it))}</p></div><button class="btn sm soft" data-edit="${i}">${ic("edit")}แก้</button></div>`).join("")||`<div class="empty" style="border:0">ยังไม่มีรายการ</div>`}</div>
    <button class="btn w" id="leAdd" style="margin-top:12px">${ic("plus")}เพิ่มรายการ</button>${sc.extra?`<div class="fld"><label>หมายเหตุใต้ผลประเมิน</label><textarea class="in" id="leExtra">${esc(S[sc.extra])}</textarea><button class="btn sm soft" id="leExtraSave" style="margin-top:6px">บันทึกหมายเหตุ</button></div>`:""}`);
@@ -904,7 +944,7 @@ function knowledge(){ const B=S.brand,C=S.contact;
    "จุดเด่น: "+S.perks.map(p=>p.t+" ("+p.d+")").join(", "),
    "บริการ: "+S.services.map(s=>s.t+" — "+s.d).join(" | "),
    "ผลงาน/แบบบ้าน: "+S.works.map(w=>`${w.t} [${w.cat}] ${w.area?w.area+" ตร.ม.":""} ${w.price||""}${w.sample?" (ตัวอย่าง)":""}`).join(" | "),
-   "การประเมินราคา (ข้อมูลภายใน ห้ามบอกราคาต่อตารางเมตรกับลูกค้า): คิดจากพื้นที่ใช้สอย "+S.rates.map(r=>`${r.t} ${fmt(+r.p||0)} บาท/ตร.ม.++`).join(" | ")+` · หมายเหตุ: ${S.rateNote}`,
+   "การประเมินราคา (ข้อมูลภายใน ห้ามบอกราคาต่อตารางเมตรกับลูกค้า): คิดจากพื้นที่ใช้สอย "+S.rates.map(r=>r.ask?`${r.t}: ห้ามให้ราคา ต้องคุยและดูหน้างานก่อน ให้ชวนส่งรูปหน้างานหรือนัดคุย`:`${r.t} ${fmt(rateOf(r))} บาท/ตร.ม.++`).join(" | ")+` · หมายเหตุ: ${S.rateNote}`,
    "งวดงาน: "+S.pay.map(p=>`${p.t} ${p.p?p.p+"%":"(ยอดตามสัญญา)"} (${p.d})`).join(" | "),
    (S.scope||[]).length&&"รายละเอียดเนื้องาน/สเปกมาตรฐาน:\n"+S.scope.map((t,i)=>`${i+1}. ${t}`).join("\n"),
    linkUrl(B.plans)&&`ลิงก์ดูแบบบ้านและแปลนบ้าน: ${B.plans}`,
@@ -1042,7 +1082,9 @@ document.addEventListener("click",e=>{ const t=e.target.closest("[data-go],[data
   else if(t.dataset.cat!==undefined){ wCat=t.dataset.cat; renderWorks() }
   else if(t.dataset.gal){ const g=$("#gal"); g.scrollBy({left:+t.dataset.gal*g.clientWidth,behavior:"smooth"}) }
   else if(t.dataset.thr){ openThread(t.dataset.thr) } });
-$("#cType").onchange=()=>{renderCalc();renderPay()}; $("#cArea").oninput=()=>{renderCalc();renderPay()};
+$("#cType").onchange=()=>{renderCalc(true);renderPay()}; $("#cArea").oninput=()=>{renderCalc();renderPay()};
+$("#tChat").onclick=()=>{ const r=S.rates[+$("#cType").value||0]; askChat(`สนใจงาน${r?r.t:""} ครับ อยากให้ทีมงานช่วยดูหน้างานและประเมินราคา`) };
+$("#tPic").onclick=()=>{ go("chat"); $("#cPic").click() };
 $("#cAsk").onclick=()=>{ const r=S.rates[+$("#cType").value||0]; askChat(`ประเมินงบ: ${r?r.t:""} ขนาด ${$("#cArea").value} ตร.ม. งบเริ่มต้นประมาณ ${$("#cRes").textContent} อยากให้ช่วยประเมินจริงครับ`) };
 $("#topShare").onclick=()=>{ const u=linkUrl(S.brand.url)||location.href.split("#")[0]; copy(u,"คัดลอกลิงก์เว็บแล้ว ส่งให้เพื่อนได้เลย") };
 $("#theme").onclick=e=>{const b=e.target.closest("button");if(!b)return;ls.set("theme",b.dataset.t);applyTheme()};
