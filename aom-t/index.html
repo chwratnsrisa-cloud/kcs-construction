@@ -561,6 +561,9 @@ canvas.chart{display:block;width:100%}
 .chChips button{flex:none;border:0;background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600}
 .chIn{display:flex;gap:8px}.chIn .in{flex:1;min-width:0}.chIn .btn{width:52px;padding:0;flex:none}
 @media (prefers-reduced-motion:reduce){.chAv,.chatb svg,.chDots i{animation:none}}
+.chtag{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:0;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--ink);border-radius:999px 999px 6px 999px;padding:7px 12px;font-size:13px;font-weight:600;line-height:1.3;text-align:left}.chtag .wv{display:inline-block;animation:chTag 1.6s ease-in-out infinite}
+@keyframes chTag{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.chtag .wv{animation:none}}
 </style>
 </head>
 <body>
@@ -663,7 +666,7 @@ canvas.chart{display:block;width:100%}
       <button class="pill" id="sync"><i></i><span id="syncTxt">พร้อม</span></button>
       <button class="av" id="av" aria-label="บัญชีของฉัน">?</button>
     </div>
-    <div class="hello"><div><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1></div><span id="hiPal" class="pal" data-pal="home" title="ลากไปวางตรงไหนก็ได้"></span></div>
+    <div class="hello"><div><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1><button type="button" class="chtag" id="hiChat"><span class="wv" aria-hidden="true">💬</span>คุยกับวาวาได้เสมอนะ แตะที่ตัวเลย 👉</button></div><span id="hiPal" class="pal" data-pal="home" title="ลากไปวางตรงไหนก็ได้"></span></div>
     <div class="bal">
       <div class="mnav">
         <button class="arr" id="mPrev" aria-label="เดือนก่อน"><svg class="ic"><use href="#i-left"/></svg></button>
@@ -1026,9 +1029,9 @@ const GUIDE=[
  {id:"pay",pics:[[0,"bank","เลือกแอปธนาคาร"],[1,"pay","ปุ่มโอนเงิน สแกนจ่าย โยกเงิน"],[2,"pay2","ใส่ยอดและเลือกกระปุก"]],e:"📲",t:"โอน สแกน โยกเงิน",who:"wawa",intro:"จ่ายผ่านแอปธนาคารก็ยังรู้ว่าเงินแต่ละกระปุกเหลือเท่าไร",
   steps:["ไปที่หน้า ฉัน แล้วกด \"แอปธนาคารที่เชื่อมไว้\" เลือกแอปที่ใช้ เช่น K PLUS","หน้าหลัก กด \"โอนเงิน\" หรือ \"สแกนจ่าย\" ใส่ยอดเงินและเลือกกระปุก","กดบันทึก แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารให้","ในแอปธนาคาร โอนหรือสแกนตามปกติ ยอดเงินถูกคัดลอกไว้แล้ว กดวางได้เลย","อยากย้ายงบ เช่น จากความสุขไปจำเป็น กด \"โยกเงิน\""],
   tip:"กดผิดหรือสุดท้ายไม่ได้โอน กด \"ยกเลิกรายการนี้\" ได้ทันที",go:{l:"ลองโอนเงิน",f:()=>paySheet("tr")}},
- {id:"pals",pics:[[0,"pals","แตะน้องวาวาแล้วน้องเล่าเคล็ดลับ"]],e:"💬",t:"คุยกับน้องวาวา น้องออม",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะแล้วคุยได้ ลากไปวางตรงไหนก็ได้",
-  steps:["แตะน้องวาวาข้างชื่อ (หรือน้องออมในหน้าเป้าหมาย) น้องจะเล่าเคล็ดลับเรื่องเงินให้ฟัง","แตะอีกทีได้เรื่องใหม่ มีทั้งหมด 110 เรื่อง ไม่ซ้ำจนกว่าจะครบ","แตะค้างที่ตัวน้องแล้วลาก ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
-  tip:"แตะน้องวันละครั้ง ได้ความรู้วันละเรื่อง ไม่นานก็เก่งเรื่องเงินแล้ว",go:{l:"ไปคุยกับน้องวาวา",f:()=>{ go("home"); setTimeout(()=>{ const el=$("hiPal"); if(el&&tab==="home") palSay(el); },450); }}}
+ {id:"pals",pics:[[0,"pals","แตะน้องวาวาแล้วคุยกันได้เลย"]],e:"💬",t:"คุยกับน้องวาวา น้องออม",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะวาวาแล้วพิมพ์คุยได้ทันที ลากไปวางตรงไหนก็ได้",
+  steps:["แตะน้องวาวาข้างชื่อ หรือปุ่มหน้าวาวาบนหัวจอ แล้วพิมพ์คุยได้เลย เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"เดือนนี้เหลือเท่าไร\" วาวาจดและปรับกระปุกให้เอง","แตะน้องออมในหน้าเป้าหมาย น้องจะเล่าเคล็ดลับเรื่องเงิน มีทั้งหมด "+TIPS.length+" เรื่อง ไม่ซ้ำจนกว่าจะครบ","แตะค้างที่ตัวน้องแล้วลาก ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
+  tip:"วาวาทำอะไรผิด พิมพ์ \"ย้อนกลับ\" ได้ทุกครั้ง เรื่องใหญ่วาวาจะถามก่อนเสมอ",go:{l:"ไปคุยกับน้องวาวา",f:()=>{ closeSheet(); setTimeout(()=>chatOpen(),250); }}}
 ];
 const gDone=()=>GUIDE.filter(x=>S.guide[x.id]).length;
 function guideList(){
@@ -1201,7 +1204,7 @@ function palBind(el){
       el.style.left=r.left+"px"; el.style.top=r.top+"px"; chirp("up"); buzz(); }
     el.style.left=(e.clientX-st.dx)+"px"; el.style.top=(e.clientY-st.dy)+"px"; e.preventDefault(); });
   const end=e=>{ if(!st||e.pointerId!==st.id) return; const moved=st.mv; st=null; el.classList.remove("held");
-    if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palSay(el); return; }
+    if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palTap(el); return; }
     const r=el.getBoundingClientRect(), P=palPos();
     /* dropped back near its first spot: it goes home */
     el.classList.remove("free"); const h=el.getBoundingClientRect(); el.classList.add("free");
@@ -1225,12 +1228,13 @@ function sayPlace(el){
   b.classList.toggle("up",!below); b.style.left=left+"px"; b.style.top=Math.max(6,top)+"px";
   b.style.setProperty("--tx",Math.min(Math.max(22,cx-left),w-22)+"px");
 }
+function palTap(el){ if(el.dataset.pal==="home"&&store){ sayHide(); chatOpen(); } else palSay(el); }
 function palSay(el,hint){
   const b=$("palSay"); if(!b||!el||!el.offsetWidth) return;
   let html;
-  if(hint) html=`<b>${palName(el)}</b>แตะฉันสิ มีเคล็ดลับเรื่องเงินมาเล่าให้ฟัง ${TIPS.length} เรื่อง`;
+  if(hint) html=el.dataset.pal==="home"?`<b>วาวา</b>แตะฉันสิ คุยกันได้เลย ถามเรื่องเงิน หรือให้ช่วยจดก็ได้`:`<b>${palName(el)}</b>แตะฉันสิ มีเคล็ดลับเรื่องเงินมาเล่าให้ฟัง ${TIPS.length} เรื่อง`;
   else { nextTip(); const [c,t]=TIPS[tipCur]; let n=0; try{ n=(JSON.parse(localStorage.getItem("wawaTips")||"[]")||[]).length; }catch(_){}
-    html=`<b>${palName(el)} · ${esc(c)}</b>${esc(t)}<span class="more">แตะ${palName(el)}อีกทีฟังเรื่องต่อไป · ${Math.max(1,n)}/${TIPS.length}</span>`; }
+    html=`<b>${palName(el)} · ${esc(c)}</b>${esc(t)}<span class="more">แตะ${palName(el)}อีกทีฟังเรื่องต่อไป · ${Math.max(1,n)}/${TIPS.length} · 💬 คุยกับวาวาได้เสมอ</span>`; }
   b.innerHTML=html; b.classList.toggle("hint",!!hint); b.hidden=false;
   b.style.animation="none"; void b.offsetWidth; b.style.animation="";
   sayPlace(el); sayEl=hint?null:el; clearTimeout(sayT); sayT=setTimeout(sayHide,hint?4500:10000);
@@ -1240,7 +1244,7 @@ document.addEventListener("pointerdown",e=>{ if($("palSay").hidden) return; if(e
 addEventListener("scroll",()=>{ if(!$("palSay").hidden){ const el=sayEl||document.querySelector(".page.on .pal"); if(el&&el.classList.contains("free")) sayPlace(el); else sayHide(); } },{passive:true});
 addEventListener("resize",()=>{ if(!$("palSay").hidden) sayHide(); });
 document.querySelectorAll(".pal").forEach(el=>{ el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-label","แตะเพื่อฟังเคล็ดลับจาก"+palName(el));
-  el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palSay(el); } }); });
+  el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palTap(el); } }); });
 /* once a day, a little hello so people find out the characters talk */
 function sayHello(){ if(lsGet("wawa:sayHi")===today()) return; setTimeout(()=>{ const el=$("hiPal");
   if(tab!=="home"||!el||!el.offsetWidth||$("modal").classList.contains("on")||!$("palSay").hidden) return;
@@ -2777,7 +2781,7 @@ async function chatOpen(pre){
   if(CHAT.who!==chWho()) chReset();
   lsSet("aomt:chatSeen",1); document.querySelectorAll(".chatb").forEach(b=>b.classList.add("seen"));
   if(!CHAT.m.length){ chPush("bot","สวัสดี"+(S.name?" "+S.name:"")+"! ฉันวาวา ผู้ช่วยเรื่องเงินของคุณ 💚\nพิมพ์บอกฉันเหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" หรือ \""+(mIncome()>0?"เดือนนี้เหลือเท่าไร":"เงินเดือน 15000")+"\" ฉันจดและปรับกระปุกให้เอง ไม่ต้องตั้งค่าเลย"); CHAT.mood="cheer"; }
-  sheet(`<div class="chHead"><span class="chAv" id="chAv" data-mood=""></span><div><h2>คุยกับวาวา</h2><p class="sm mute" id="chSub">ผู้ช่วยการเงินของคุณ</p></div></div>`,
+  sheet(`<div class="chHead"><span class="chAv" id="chAv" data-mood=""></span><div><h2>คุยกับวาวา</h2><p class="sm mute" id="chSub">คุยกับวาวาได้เสมอนะ</p></div></div>`,
     `<div class="chLog" id="chLog" aria-live="polite"></div>
     <div class="chChips" id="chChips"></div>
     <form class="chIn" id="chForm" autocomplete="off"><input id="chTxt" class="in" maxlength="200" placeholder="พิมพ์ เช่น กินข้าว 60" enterkeyhint="send" aria-label="พิมพ์ข้อความถึงวาวา"><button class="btn" id="chGo" aria-label="ส่ง">${ic("send")}</button></form>`,sh=>{
@@ -2788,10 +2792,11 @@ async function chatOpen(pre){
       if(b.dataset.ok){ b.disabled=true; await chRun(b.dataset.ok); CHAT.mood="cheer"; chirp("tap"); chPaint(); return; }
       if(b.dataset.no){ const a=CHAT.acts[b.dataset.no]; if(a&&a.st==="ask"){ a.st="no"; chPush("bot","ได้เลย ไม่ปรับนะ บอกใหม่ได้ตลอด"); CHAT.mood="happy"; } chPaint(); return; }
       if(b.dataset.undo){ b.disabled=true; await chUndo(b.dataset.undo); CHAT.mood="happy"; chPaint(); } };
-    getSample().then(sm=>{ const s=$("chSub"); if(s&&sm) s.innerHTML="ผู้ช่วยการเงิน · <b>AI</b>"; });
+    getSample().then(sm=>{ const s=$("chSub"); if(s&&sm) s.innerHTML="คุยกับวาวาได้เสมอนะ · <b>AI</b>"; });
     if(pre) chSend(pre); else if(matchMedia("(pointer:fine)").matches) setTimeout(()=>{ const f=$("chTxt"); if(f) f.focus(); },120);
   });
 }
+$("hiChat").onclick=()=>{ buzz(); chatOpen(); };
 document.querySelectorAll(".page>div.top").forEach(tp=>{ const b=document.createElement("button"); b.type="button"; b.className="chatb"+(lsGet("aomt:chatSeen")?" seen":""); b.setAttribute("aria-label","คุยกับวาวา ผู้ช่วยการเงิน"); b.innerHTML=wawa("happy",34);
   b.onclick=()=>{ buzz(); chatOpen(); }; const s=tp.querySelector("#sync"); if(s) tp.insertBefore(b,s); else tp.appendChild(b); });
 
@@ -2816,7 +2821,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.19";
+const APPV="13.20";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -3711,7 +3716,7 @@ function renderLearn(){
   $("lRank").innerHTML=`<p class="xs" style="margin-bottom:4px">ความรู้โหด ๆ แข่งกันจริง แยกตารางอันดับ ใครได้ที่ 1 ขึ้นเป็นราชา 👑</p>
     <div class="rkrow"><span class="ico">🧠</span><div class="mid"><b>แรงค์ตอบคำถาม</b> ${tierTag(RQ.best)}<p class="xs">ข้อยากล้วน ข้อละ ${RKT} วินาที หัวใจ 2 ดวง ยิ่งเร็วยิ่งคอมโบยิ่งได้แต้ม</p>
       <p class="xs">สถิติ <b>${fmt(RQ.best)}</b> แต้ม${nx?` · อีก ${fmt(nx[0]-RQ.best)} ขึ้น${nx[1]}`:""}</p></div><button class="btn sm acc" id="rkQ">ลุย</button></div>
-    <div class="rkrow"><span class="ico">🧬</span><div class="mid"><b>แรงค์เส้นทางชีวิต</b><p class="xs">เริ่มอายุ 22 ปี ไม่มีตัวช่วย ของแพงขึ้นเร็ว ค่าใช้จ่ายสูงกว่า</p>
+    <div class="rkrow"><span class="ico">🧬</span><div class="mid"><b>แรงค์เส้นทางชีวิต</b><p class="xs">โหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ไม่มีตัวช่วย ของแพงขึ้นเร็ว พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้</p>
       <p class="xs">สถิติ <b>${fmt(Lr.rbest)}</b> คะแนน · อายุสูงสุด ${Math.floor(Lr.ra)||"–"} ปี</p></div><button class="btn sm acc" id="rkL">${cr&&cr.ranked&&!cr.over?"เล่นต่อ":"ลุย"}</button></div>`;
   $("rkQ").onclick=()=>quizRun("rank");
   if(cr&&cr.ranked&&!cr.over) $("rkL").onclick=()=>lpFresh(cr)?lpIntro(cr):lpTurn();
@@ -4046,7 +4051,10 @@ function lpNew(age,dreamI,jar,ai,heir,real){
 /* ranked life: the same game, but hard and the same for everyone. Start at 22, no auto jars, no AI,
    costs 12% higher, prices rise faster. Its score goes to its own board. */
 function lpRankify(r){ r.ranked=1; r.jar=false; r.ai=false; r.exp=Math.round(r.exp*1.12/50)*50; r.prevBest=(S.life&&S.life.rbest)||0; return r; }
-function lpRankNew(){ const r=lpRankify(lpNew(22,-1,false,false,null,null)); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์: ไม่มีกระปุกอัตโนมัติ ไม่มี AI ค่าใช้จ่ายสูงกว่าปกติ ของแพงขึ้นเร็วกว่า ทุกการตัดสินใจคือของจริง"); S.life.run=r; saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
+/* ranked starts the same hard way for everyone: age 20, skill 15, no money, nothing invested. It cannot be edited. */
+const LP_RK_AGE=20;
+function lpRankStart(r){ r.sk=15; r.cash=0; r.save=0; r.inv=0; r.inh=0; r.mix={fund:1}; r.hist=[lpSnap(r)]; r.title=lpTitle(r); return r; }
+function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 สุขภาพ ความสุข หรือครอบครัว/เพื่อน ตัวไหนหมดเป็น 0 = แพ้ทันที ดูแลให้ครบทั้ง 3 อย่าง"); S.life.run=r; saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
 function lpClamp(r){
   ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100));
   ["cash","save","inv","debt","mort","sl"].forEach(k=>{ r[k]=Math.round(+r[k]||0); if(k!=="cash"&&r[k]<0) r[k]=0; });
@@ -4545,6 +4553,8 @@ function lpTick(r){
   r.hp+=(hb-r.hp)*.05*f+lpR(-1.5,1)*Math.sqrt(f);
   const F=r.flags, alone=F.alone&&r.rel<30; r.joy+=((alone?40:55)-r.joy)*.08*f+lpR(-2,2)*Math.sqrt(f);
   r.sk+=(sb-r.sk)*.03*f; r.rel+=(60-r.rel)*.04*f;
+  /* ranked: life wears you down. Money trouble makes it worse; only good choices keep the three bars up */
+  if(r.ranked){ const tough=(r.debt>r.inc*2||r.cash<0)?1.5:1; r.hp-=.75*f*tough+lpR(0,.8)*Math.sqrt(f); r.joy-=1.1*f*tough+lpR(0,1)*Math.sqrt(f); r.rel-=.9*f+lpR(0,.8)*Math.sqrt(f); r.sk-=.4*f; }
   /* income follows the career curve: raises come with age and skill; events move it, inside a believable band */
   const w=lpWage(r);
   if(w>0){ r.inc+=(w-r.inc)*.05*f; const lo=w*.5, hi=w*(st.k==="kid"||st.k==="teen"?2:2.2);
@@ -4559,6 +4569,7 @@ function lpTick(r){
   if(r.cash>r.exp*3){ const x=r.cash-r.exp*2; r.cash-=x; r.save+=x; } /* spare cash goes to the bank */
   lpClamp(r);
   const liq=lpLiq(r);
+  if(r.ranked) [["hp","❤️ สุขภาพ","พักผ่อน กินดี ออกกำลังกาย"],["joy","😊 ความสุข","ให้รางวัลตัวเองบ้าง พักใจ ทำสิ่งที่ชอบ"],["rel","👨‍👩‍👧 ครอบครัว/เพื่อน","ให้เวลากับคนที่รัก"]].forEach(([k,n,h])=>{ if(r[k]<20) lpWarn(r,N,"rk"+k,"⚠️ "+n+" เหลือ "+Math.round(r[k])+" ถ้าถึง 0 แพ้ทันที! "+h); });
   if(r.debt>Math.max(r.inc*20,150000)&&liq<r.debt*.3) lpWarn(r,N,"debt","⚠️ หนี้เริ่มท่วมแล้ว ถ้าปล่อยไว้อาจล้มละลาย รีบลดรายจ่ายหรือหารายได้เพิ่ม");
   else if(st.k==="old"&&r.inc<r.exp&&liq<(r.exp-r.inc)*24) lpWarn(r,N,"old","⚠️ เงินเก็บเหลือใช้ได้อีกไม่ถึง 2 ปี ลองลดค่าใช้จ่ายหรือหารายได้เล็ก ๆ น้อย ๆ");
   /* below half health, illness comes more often, and what it is follows the habits of this life */
@@ -4636,6 +4647,8 @@ function lpRescue(r){
 }
 function lpOver(r){
   if(r.hp<=0){ const c=lpCause(r); return {k:"hp",c:c.c,t:c.t,d:c.d}; }
+  if(r.ranked&&r.joy<=0) return {k:"joy",t:"ใจหมดแรง ไปต่อไม่ไหวแล้ว · แพ้",d:"ความเครียดสะสมจนหมดกำลังใจในวัย "+Math.floor(r.age)+" ปี ในชีวิตจริงถ้ารู้สึกหนักแบบนี้ อย่าสู้คนเดียว คุยกับคนที่ไว้ใจ หรือโทรสายด่วนสุขภาพจิต 1323 ได้ตลอด 24 ชม."};
+  if(r.ranked&&r.rel<=0) return {k:"rel",t:"เหลือตัวคนเดียว ไม่มีใครข้างกาย · แพ้",d:"ห่างเหินครอบครัวและเพื่อนจนไม่เหลือใครในวัย "+Math.floor(r.age)+" ปี เงินซื้อคนที่รักเราจริงไม่ได้ แบ่งเวลาให้พวกเขาเสมอ"};
   if(r.age>=100) return {k:"100",t:"ครบ 100 ปีอย่างสง่างาม",d:"ใช้ชีวิตยาวนานและมั่นคง สุดยอดมาก!"};
   return null;
 }
@@ -5260,7 +5273,7 @@ function lpApply(r,c){
   if(fx.drSet&&r.debt>0) r.dr=fx.drSet;
   if(fx.inc) r.inc*=1+fx.inc/100;
   if(fx.exp) r.exp*=1+fx.exp/100;
-  ["hp","joy","sk","rel"].forEach(k=>{ const d=+fx[k]||0; if(d) r[k]+=d>0?d*lpC((100-r[k])/40,.12,1):d; });
+  ["hp","joy","sk","rel"].forEach(k=>{ const d=+fx[k]||0; if(d) r[k]+=d>0?d*lpC((100-r[k])/40,.12,1)*(r.ranked?.8:1):d*(r.ranked?1.6:1); });
   if(fx.incAdd) r.inc+=fx.incAdd; if(fx.expAdd) r.exp+=fx.expAdd;
   if(fx.path&&LPATH[fx.path]&&!r.path){ r.path=fx.path; r.job=fx.path==="uni"?"นักเรียน ม.6 เตรียมเข้ามหาลัย":r.job; }
   if(fx.sl>0) r.sl=(r.sl||0)+fx.sl;
@@ -5465,6 +5478,7 @@ function lpLessons(r){
   if(r.flags.alone) L.push("เคยถึงช่วงที่ไม่มีใครคบ ความสัมพันธ์ต้องรดน้ำทุกวัน เหมือนต้นไม้");
   if(r.flags.jobc) L.push("เปลี่ยนอาชีพ "+r.flags.jobc+" ครั้ง ทักษะใหม่ ๆ เปิดประตูใหม่เสมอ");
   if((r.cpi||1)>1.15) L.push("ตลอดชีวิตนี้ของแพงขึ้น "+Math.round(((r.cpi||1)-1)*100)+"% (ข้าวกะเพราจาก 60 เป็น "+lpKap(r)+" บาท) เงินที่ไม่งอกเงย ค่าจะลดลงเรื่อย ๆ");
+  if(r.over&&r.over.k==="rel") L.push("ครอบครัวและเพื่อนคือทรัพย์สินที่สำคัญที่สุด ให้เวลาเขาบ้างแม้งานจะยุ่ง");
   if(r.over&&r.over.k==="joy") L.push("อย่าลืมกระปุกใช้สนุกและเวลาให้คนที่รัก");
   return L;
 }
@@ -5473,7 +5487,7 @@ function lpEnd(r){
   lpCount(r);
   const L=S.life, t=r.total+r.score, nw=lpNW(r), leave=Math.max(0,Math.round(nw*.5/1000)*1000);
   const o=r.over, good=o.k==="100";
-  sheet(`<div></div>`,`${o.k==="hp"?lpScene(r,{bg:"heaven",pr:["🪷","🕊️"]},["peace"],{size:96,halo:1,calm:1,label:"ชีวิตนี้จบลงอย่างสงบ"}):lpScene(r,{bg:"party",pr:["🏆","🎉"]},["party","star"],{size:96,label:"ชีวิตที่ยืนยาว"})}<div style="text-align:center"><p class="b">${esc(r.title||lpTitle(r))}</p>
+  sheet(`<div></div>`,`${o.k==="hp"?lpScene(r,{bg:"heaven",pr:["🪷","🕊️"]},["peace"],{size:96,halo:1,calm:1,label:"ชีวิตนี้จบลงอย่างสงบ"}):o.k==="joy"||o.k==="rel"?lpScene(r,{bg:"night",pr:[o.k==="joy"?"🌧️":"🪑"]},["rain"],{size:96,calm:1,label:o.k==="joy"?"ใจหมดแรง":"เหลือตัวคนเดียว"}):lpScene(r,{bg:"party",pr:["🏆","🎉"]},["party","star"],{size:96,label:"ชีวิตที่ยืนยาว"})}<div style="text-align:center"><p class="b">${esc(r.title||lpTitle(r))}</p>
     <p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><h2 style="margin-top:4px">${esc(o.t)}</h2><p class="sm mute" style="margin-top:4px">${esc(o.d)}</p>
     <p style="font-size:46px;font-weight:700;line-height:1.1;margin-top:10px">${fmt(r.total+r.score)}</p>${r.custom?`<span class="tag lpcus" style="font-size:13px">ชีวิตที่ปรับเอง · ไม่นับอันดับ</span>`:t>(r.prevBest||0)?`<span class="tag good" style="font-size:13px">สถิติใหม่!</span>`:""}<p class="xs mute">${r.ranked?"⚔️ แรงค์ · ":""}คะแนนรวม${r.gen>1?"ทั้งตระกูล":""} · สถิติดีสุด${r.ranked?"แรงค์":""} ${fmt(r.ranked?L.rbest:L.best)}</p></div>
     <div class="card" style="margin-top:14px">
@@ -5490,15 +5504,15 @@ function lpEnd(r){
     $("lpAgain").onclick=()=>{ S.life.run=null; saveState(); lpStart(); };
     $("lpHeir").onclick=()=>{ const kid=lpNew(lpI(6,12),-1,r.jar,r.ai,{gen:r.gen,total:r.total+r.score,leave,custom:r.custom,ranked:r.ranked}); S.life.gens=Math.max(S.life.gens,kid.gen-1); S.life.run=kid; saveState(); lpIntro(kid); checkBadges(); };
   });
-  if(!r.shown){ r.shown=1; if(good||(!r.custom&&o.k!=="hp"&&t>(r.prevBest||0))) confetti(); changed(); }
+  if(!r.shown){ r.shown=1; if(good||(!r.custom&&!["hp","joy","rel"].includes(o.k)&&t>(r.prevBest||0))) confetti(); changed(); }
   (async()=>{ await lbPush(); const rows=await loadLB(true), el=$("lpRank"); if(!el) return;
     const s=rows?lbSort(rows,"l"):null, i=s?s.findIndex(x=>x.me):-1;
     el.textContent=!r.ranked?"ชิงอันดับได้ในโหมดแรงค์ ⚔️":!lbOn()?"ไม่ได้เปิดใช้":S.lbHide?"ซ่อนชื่อไว้":i>=0?"ที่ "+(i+1)+" จาก "+s.length:"–"; })();
 }
 function lpIntro(r){
   lpFill(r);
-  const row=(k,l,v)=>`<button type="button" class="kv lpkv" data-e="${k}"><span>${l}</span><b>${v}</b>${ic("edit")}</button>`;
-  sheet(`<h2>ชีวิตของคุณเริ่มแล้ว</h2>`,`<div class="lphero">${lpAvatar(r,80)}<div class="mid"><p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.ranked?' <span class="tag rkb">⚔️ แรงค์</span>':""}${r.custom?' <span class="tag lpcus">ปรับเอง</span>':""}</p><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">ไม่มีใครในโลกได้ชีวิตแบบนี้เหมือนคุณ ไม่ชอบตรงไหน แตะแก้ได้ทุกช่อง</p></div></div>
+  const rk=!!r.ranked, row=(k,l,v)=>rk?`<div class="kv lpkv"><span>${l}</span><b>${v}</b></div>`:`<button type="button" class="kv lpkv" data-e="${k}"><span>${l}</span><b>${v}</b>${ic("edit")}</button>`;
+  sheet(`<h2>ชีวิตของคุณเริ่มแล้ว</h2>`,`<div class="lphero">${lpAvatar(r,80)}<div class="mid"><p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.ranked?' <span class="tag rkb">⚔️ แรงค์</span>':""}${r.custom?' <span class="tag lpcus">ปรับเอง</span>':""}</p><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">${rk?"ทุกคนเริ่มจากศูนย์เท่ากัน รอดให้ได้นานที่สุด สู้ ๆ!":"ไม่มีใครในโลกได้ชีวิตแบบนี้เหมือนคุณ ไม่ชอบตรงไหน แตะแก้ได้ทุกช่อง"}</p></div></div>
     <div class="card lpcard" id="lpCard" style="margin-top:12px">
       ${row("age","อายุ",lpAge(r.age)+" · "+lpSt(r).n)}
       ${row("prov","บ้านเกิด",esc(r.prov))}
@@ -5510,15 +5524,16 @@ function lpIntro(r){
       ${row("dream","ความฝัน",esc(r.dream.n)+" ("+fmt(r.dream.c)+" บาท)")}</div>
     ${(r.notes||[]).map(n=>`<div class="tip good" style="margin-top:10px">${ic("star")}<div>${esc(n)}</div></div>`).join("")}
     <div class="lpstedit" id="lpStE" role="button" tabindex="0" aria-label="แก้เงินและพลังชีวิต">${lpStats(r)}</div>
-    <div class="acts" style="margin-top:10px"><button class="btn soft" id="lpReroll">🎲 สุ่มใหม่</button><button class="btn soft" id="lpEditB">✏️ ปรับเองทุกอย่าง</button></div>
-    ${r.ranked&&!r.custom?`<p class="hint" style="margin-top:8px">ชีวิตแรงค์: สุ่มใหม่ได้ แต่ถ้าปรับตัวเลขเอง คะแนนจะไม่ขึ้นอันดับแรงค์</p>`:""}
+    <div class="acts" style="margin-top:10px"><button class="btn soft" id="lpReroll">🎲 สุ่มใหม่</button>${rk?"":`<button class="btn soft" id="lpEditB">✏️ ปรับเองทุกอย่าง</button>`}</div>
+    ${rk?`<p class="hint" style="margin-top:8px">ชีวิตแรงค์: สุ่มบ้านเกิด ครอบครัว นิสัยใหม่ได้ แต่${r.gen>1?"":"อายุ 20 ทักษะ 15 เงิน 0 "}ปรับเองไม่ได้ ทุกคนเริ่มเท่ากัน</p>`:""}
     ${r.custom?`<p class="hint" style="margin-top:8px">ชีวิตนี้ปรับตัวเลขเอง เล่นสนุกได้ตามปกติ แต่คะแนนไม่ขึ้นตารางอันดับ เพื่อความแฟร์กับเพื่อน ๆ</p>`:""}
     <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">ปีหนึ่งมี 5–8 เหตุการณ์ แต่ละครั้งเวลาผ่านไป 1–3 เดือน ครบปีมีรายงานวันเกิดให้ดูว่าเติบโตด้านไหน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง เลือกทางไหนก็ได้ ทั้งทางดีและทางพลาด พลาดแล้วชีวิตยังไปต่อได้ (มีคลินิกแก้หนี้ หมอ และคนที่รักช่วย) แต่ทุกการพลาดมีราคาที่ต้องจ่าย ชีวิตจบเมื่ออายุครบ 100 ปี หรือร่างกายทรุดหนักเกินไป</div></div>
     <button class="btn w acc" id="lpGo" style="margin-top:14px">เริ่มใช้ชีวิต</button>`,()=>{
     $("lpGo").onclick=()=>{ r.notes=[]; r.began=1; saveState(); lpTurn(); };
-    $("lpCard").onclick=e=>{ const b=e.target.closest("[data-e]"); if(b) lpEdit(r,b.dataset.e); };
-    $("lpStE").onclick=()=>lpEdit(r,"cash"); $("lpStE").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); lpEdit(r,"cash"); } };
-    $("lpEditB").onclick=()=>lpEdit(r);
+    if(!rk){ $("lpCard").onclick=e=>{ const b=e.target.closest("[data-e]"); if(b) lpEdit(r,b.dataset.e); };
+      $("lpStE").onclick=()=>lpEdit(r,"cash"); $("lpStE").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); lpEdit(r,"cash"); } };
+      $("lpEditB").onclick=()=>lpEdit(r); }
+    else { const e=$("lpStE"); e.removeAttribute("role"); e.removeAttribute("tabindex"); e.removeAttribute("aria-label"); }
     $("lpReroll").onclick=()=>{ const n=lpRedo(r,r.age); S.life.run=n; saveState(); buzz(); lpIntro(n); };
   });
 }
@@ -5527,11 +5542,14 @@ const lpFresh=r=>r&&!r.over&&!r.began&&!r.turn&&!(r.log||[]).length;
 /* the same life again from a new random start: keeps who started it (generation, score so far, own-money mode) */
 function lpRedo(r,age){
   const n=lpNew(age,-1,r.jar,r.ai,r.gen>1?{gen:r.gen-1,total:r.total,custom:r.custom,leave:r.inh||0}:null,null);
-  n.custom=r.custom?1:0; if(r.ranked) lpRankify(n); return n;
+  n.custom=r.custom?1:0; if(r.ranked) lpRankify(n);
+  if(r.ranked&&r.gen<=1&&!r.custom){ const k=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); k.notes=(r.notes||[]).slice(); return k; }
+  return n;
 }
 const lpTxt=(v,old)=>{ const t=String(v||"").replace(/[\u0000-\u001f<>"`\\]/g,"").replace(/\s+/g," ").trim().slice(0,40); return t||old; };
 /* ---- edit everything about the starting life ---- */
 function lpEdit(r,focus){
+  if(r&&r.ranked){ toast("โหมดแรงค์ปรับตัวเลขไม่ได้ ทุกคนเริ่มเท่ากัน"); return; }
   let D=JSON.parse(JSON.stringify(r));
   const base=x=>({inc:x.inc,exp:x.exp,cash:x.cash,save:x.save,inv:x.inv,debt:x.debt,dr:Math.round(x.dr*1000),dc:x.dream.c,hp:x.hp,joy:x.joy,sk:x.sk,rel:x.rel});
   let B=base(r), cus=!!r.custom;
@@ -5767,7 +5785,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
