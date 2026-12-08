@@ -1,7 +1,7 @@
--- Aom-T website: live Thai stock prices for "หุ้นของฉัน" (optional).
+-- Aom-T website: live Thai and US stock prices for "หุ้นของฉัน" (optional).
 -- Paste ALL of this into Supabase > SQL Editor > New query > Run. Safe to run again.
 -- The website asks this function for prices; it fetches Yahoo Finance (delayed quotes),
--- keeps each answer 20 seconds, and refuses anything that is not a plain Thai ticker.
+-- keeps each answer 20 seconds, and refuses anything that is not a plain ticker (Thai, DR, or US written as NVDA.US).
 
 create extension if not exists http with schema extensions;
 
@@ -15,7 +15,7 @@ alter table public.aomt_quote_cache enable row level security;   -- no policies:
 create or replace function public.aomt_quote(p_syms text[], p_hist boolean default false)
 returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
-  s text; ck text; res jsonb := '[]'::jsonb; c jsonb; r extensions.http_response; j jsonb; m jsonb;
+  s text; ys text; cur text; ck text; res jsonb := '[]'::jsonb; c jsonb; r extensions.http_response; j jsonb; m jsonb;
   closes jsonb; fresh interval := case when p_hist then interval '6 hours' else interval '20 seconds' end;
   fetched int := 0;
 begin
@@ -23,20 +23,22 @@ begin
   perform extensions.http_set_curlopt('CURLOPT_TIMEOUT', '6');
   foreach s in array p_syms[1:12] loop
     s := upper(coalesce(s, ''));
-    if s !~ '^[A-Z][A-Z0-9&-]{0,9}$' then continue; end if;
+    if s !~ '^[A-Z][A-Z0-9&-]{0,11}(\.US)?$' then continue; end if;
+    if s like '%.US' then ys := replace(left(s, length(s) - 3), '&', '%26'); cur := 'USD';
+    else ys := replace(s, '&', '%26') || '.BK'; cur := 'THB'; end if;
     ck := s || case when p_hist then ':h' else '' end;
     select data into c from aomt_quote_cache where aomt_quote_cache.k = ck and at > now() - fresh;
     if c is null and fetched < 12 and (select count(*) from aomt_quote_cache where at > now() - interval '1 minute') < 240 then
       fetched := fetched + 1;
       begin
         r := extensions.http(('GET',
-              'https://query1.finance.yahoo.com/v8/finance/chart/' || replace(s, '&', '%26') || '.BK?interval=1d&range=' || case when p_hist then '1y' else '1d' end,
+              'https://query1.finance.yahoo.com/v8/finance/chart/' || ys || '?interval=1d&range=' || case when p_hist then '1y' else '1d' end,
               array[extensions.http_header('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36')],
               null, null)::extensions.http_request);
         if r.status = 200 then
           j := r.content::jsonb -> 'chart' -> 'result' -> 0;
           m := j -> 'meta';
-          if m ? 'regularMarketPrice' and (m ->> 'currency') = 'THB' then
+          if m ? 'regularMarketPrice' and (m ->> 'currency') = cur then
             c := jsonb_build_object('s', s, 'p', (m ->> 'regularMarketPrice')::numeric,
                    'pc', case when p_hist then null else coalesce(m ->> 'chartPreviousClose', m ->> 'previousClose')::numeric end,
                    't', (m ->> 'regularMarketTime')::bigint,
