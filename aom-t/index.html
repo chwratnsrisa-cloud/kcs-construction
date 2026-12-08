@@ -539,6 +539,28 @@ canvas.chart{display:block;width:100%}
 .celebpic .bigcoin .ic{width:30px;height:30px}
 .back{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--card);border-radius:99px;padding:7px 12px 7px 8px;font-size:14px}
 .back .ic{width:18px;height:18px}
+.chatb{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;flex:none;position:relative;padding:0;overflow:visible}
+.chatb svg{width:36px;height:36px;display:block;animation:chBob 3s ease-in-out infinite}
+.chatb::after{content:"";position:absolute;top:2px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
+.chatb.seen::after{display:none}
+.chHead{display:flex;align-items:center;gap:12px;flex:1;min-width:0}.chHead h2{margin:0}
+.chAv{flex:none;display:block;width:56px;height:56px;animation:chBob 2.6s ease-in-out infinite}.chAv svg{width:56px;height:56px;display:block}
+.chAv.hop{animation:chHop .5s ease,chBob 2.6s ease-in-out .5s infinite}
+@keyframes chBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+@keyframes chHop{0%{transform:scale(1)}40%{transform:scale(1.15) translateY(-6px)}100%{transform:scale(1)}}
+.chLog{display:flex;flex-direction:column;gap:8px;height:min(50dvh,460px);min-height:200px;overflow-y:auto;padding:6px 2px 8px;overscroll-behavior:contain}
+.chM{max-width:86%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.chM.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
+.chM.me{align-self:flex-end;background:var(--pri);color:var(--onpri);border-bottom-right-radius:6px}
+.chAct{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px}
+.chAct .row{display:flex;gap:8px;margin-top:8px}.chAct .btn{flex:1}.chAct.done b{color:var(--good)}
+.chDots{display:flex;gap:4px;padding:14px 16px}.chDots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:chDot 1s infinite}
+.chDots i:nth-child(2){animation-delay:.15s}.chDots i:nth-child(3){animation-delay:.3s}
+@keyframes chDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.chChips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}.chChips::-webkit-scrollbar{display:none}
+.chChips button{flex:none;border:0;background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600}
+.chIn{display:flex;gap:8px}.chIn .in{flex:1;min-width:0}.chIn .btn{width:52px;padding:0;flex:none}
+@media (prefers-reduced-motion:reduce){.chAv,.chatb svg,.chDots i{animation:none}}
 </style>
 </head>
 <body>
@@ -2396,6 +2418,383 @@ function goalSheet(i){
   });
 }
 
+/* ================== CHAT: talk to Wawa, she changes the money plan for you ================== */
+/* Works without AI (a Thai rule engine on this phone). With the Claude link, free questions go to AI.
+   Every change the chat makes can be undone; big changes ask first. Chat history stays on this phone only, in memory. */
+let CHAT={who:null,m:[],acts:{},seq:0,busy:false,wait:null,mood:"happy"};
+const CH_KEEP=40;
+const chWho=()=>acct.kind+":"+(acct.id||acct.user||"");
+function chReset(){ CHAT={who:chWho(),m:[],acts:{},seq:0,busy:false,wait:null,mood:"happy"}; }
+const TH_DIG="๐๑๒๓๔๕๖๗๘๙", TH_W={"หนึ่ง":1,"สอง":2,"สาม":3,"สี่":4,"ห้า":5,"หก":6,"เจ็ด":7,"แปด":8,"เก้า":9,"สิบ":10,"ยี่สิบ":20,"ครึ่ง":0.5};
+function chNorm(t){
+  return String(t==null?"":t).replace(/[๐-๙]/g,d=>TH_DIG.indexOf(d))
+    .replace(/(ยี่สิบ|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ครึ่ง)\s*(ล้าน|แสน|หมื่น|พัน|ร้อย|เดือน|ปี)/g,(x,w,u)=>TH_W[w]+u)
+    .replace(/[\u0000-\u001f]/g," ").replace(/\s+/g," ").trim().slice(0,200);
+}
+const CH_U={"ร้อย":100,"พัน":1e3,"หมื่น":1e4,"แสน":1e5,"ล้าน":1e6,k:1e3,m:1e6};
+/* every number in the text: amounts (with ร้อย/พัน/หมื่น/แสน/ล้าน/k), percents, and months/years */
+function chNums(t){
+  const out=[], re=/(\d+(?:,\d{3})*(?:\.\d+)?)\s*(ล้าน|แสน|หมื่น|พัน|ร้อย|k(?![a-z])|m(?![a-z])|%|เปอร์เซ็นต์|เปอร์เซนต์|เดือน(?!นี้|ที่|ละ|หน้า|ก่อน)|ปี(?!นี้|ที่|ละ|หน้า|ก่อน))?/gi;
+  let x;
+  while((x=re.exec(t))){
+    let v=parseFloat(x[1].replace(/,/g,"")); const u=(x[2]||"").toLowerCase(); if(!isFinite(v)) continue;
+    let k="amt";
+    if(u==="%"||u.startsWith("เปอร์")) k="pct";
+    else if(u==="เดือน"&&v<=120) k="mon"; else if(u==="ปี"&&v<=50){ k="mon"; v*=12; }
+    else if(CH_U[u]) v*=CH_U[u];
+    const prev=out[out.length-1];
+    /* 2หมื่น5พัน = 25,000 */
+    if(k==="amt"&&prev&&prev.k==="amt"&&prev.u&&CH_U[u]&&CH_U[u]<CH_U[prev.u]&&x.index-prev.end<=1){ prev.v+=v; prev.end=x.index+x[0].length; prev.u=u; continue; }
+    out.push({k,v,u:CH_U[u]?u:"",i:x.index,end:x.index+x[0].length});
+  }
+  return out;
+}
+const CH_KW=[["give",/ทำบุญ|บริจาค|ใส่บาตร|ถวาย|ซองงาน|ซองกฐิน|ผ้าป่า|ช่วยเหลือ|แบ่งปัน|มูลนิธิ|ทำทาน/],
+  ["learn",/หนังสือ|คอร์ส|ค่าเรียน|เรียนพิเศษ|ติว|สัมมนา|ค่าเทอม|อบรม|ฝึกงาน|ภาษาอังกฤษ|อุปกรณ์การเรียน|เครื่องเขียน/],
+  ["invest",/ลงทุน|กองทุน|หุ้น|ออมทอง|ซื้อทอง|dca|คริปโต|บิตคอยน์|บิทคอยน์|bitcoin|ssf|rmf|thaiesg|พันธบัตร/i],
+  ["save",/ออม|ฝากเงิน|ฝากธนาคาร|เก็บเงิน|เงินฉุกเฉิน|หยอดกระปุก/],
+  ["fun",/เที่ยว|ดูหนัง|เกม|ช้อป|ช็อป|เสื้อ|รองเท้า|กระเป๋า|ขนม|ชานม|ชาไข่มุก|กาแฟ|ชาบู|หมูกระทะ|บุฟเฟ่ต์|คอนเสิร์ต|ของเล่น|ไอติม|ไอศกรีม|เค้ก|ปาร์ตี้|สังสรรค์|ของขวัญ|ตุ๊กตา|กาชา|netflix|spotify|youtube|ชานมไข่มุก|สตาร์บัค|เครื่องสำอาง|ลิปสติก/i],
+  ["need",/ข้าว|อาหาร|กับข้าว|ก๋วยเตี๋ยว|ค่าหอ|ค่าห้อง|ค่าเช่า|ค่าน้ำ|ค่าไฟ|ค่ารถ|รถเมล์|bts|mrt|วินมอไซ|แท็กซี่|grab|น้ำมัน|ค่าเน็ต|ค่าโทร|ยารักษา|ซื้อยา|หาหมอ|โรงพยาบาล|ตลาด|ซุปเปอร์|ของใช้|สบู่|ยาสีฟัน|ค่าบ้าน|ค่างวด|ประกัน|ค่าส่วนกลาง|เซเว่น|7-11/i]];
+/* which jar the words talk about: the user's own jar names first, then common words */
+function chJar(t){
+  const lo=t.toLowerCase();
+  for(const j of JARS.slice().sort((a,b)=>b.s.length-a.s.length)) if(j.s.length>=2&&lo.includes(j.s.toLowerCase())) return j.k;
+  for(const [k,re] of CH_KW) if(re.test(lo)&&JARS.some(j=>j.k===k)) return k;
+  return "";
+}
+const jarOf=k=>JARS.find(j=>j.k===k)||{s:k,n:k};
+const chPct=n=>Math.round(n*10)/10;
+/* move percent into (or out of) one jar; the rest stays at 100 */
+function chShift(k,delta){
+  const p=pcts(); if(!(k in p)) return null;
+  const want=Math.max(0,Math.min(80,chPct(p[k]+delta))); let d=chPct(want-p[k]); if(!d) return null;
+  const n=Object.assign({},p); n[k]=want;
+  if(d>0){
+    /* take 1% at a time from the jar with the most room, so fun and giving never drop to nothing */
+    const MIN={need:30,fun:3,give:2,learn:3}, room=x=>chPct(n[x]-(MIN[x]??2));
+    const donors=JARS.map(j=>j.k).filter(x=>x!==k&&!KEEP.includes(x));
+    while(d>0){ const x=donors.slice().sort((a,b)=>room(b)-room(a))[0]; if(!x||room(x)<=0) return null; const take=Math.min(1,d,room(x)); n[x]=chPct(n[x]-take); d=chPct(d-take); }
+  } else { const to=k==="save"?"need":"save"; n[to]=chPct(n[to]-d); }
+  const tot=JARS.reduce((a,j)=>a+n[j.k],0); if(Math.abs(tot-100)>0.01) n.need=chPct(n.need+100-tot);
+  if(n.need<0) return null;
+  return n;
+}
+const chSplitTxt=p=>JARS.map(j=>j.s+" "+chPct(p[j.k])+"%").join(" · ");
+function chSetSplit(n){
+  const old=S.custom?clone(S.custom):null;
+  S.custom=!JARS.some(j=>j.x)&&J0.every(j=>n[j.k]===STD[j.k])?null:n; changed();
+  return ()=>{ S.custom=old; changed(); };
+}
+function chMonthsDate(mo){ const d=new Date(); d.setMonth(d.getMonth()+Math.max(1,Math.round(mo))); return ds(d); }
+function chName(t,drop){
+  let s=t.replace(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*(ล้าน|แสน|หมื่น|พัน|ร้อย|k|m|%|บาท|เดือน|ปี)?/gi," ");
+  (drop||[]).forEach(re=>{ s=s.replace(re," "); });
+  return jName(s.replace(/(ภายใน|ใน|ราคา|ประมาณ|ทั้งหมด|บาท|นะ|น้า|จ้า|ค่ะ|ครับ|คับ|หน่อย|ให้ที|ด้วย)/g," "),40);
+}
+/* ----- what to say, and what to do ----- */
+async function chLocal(raw){
+  const t=chNorm(raw), lo=t.toLowerCase(), N=chNums(t), A=N.filter(x=>x.k==="amt"&&x.v>0), P=N.find(x=>x.k==="pct"), MO=N.find(x=>x.k==="mon");
+  const big=A.length?Math.max(...A.map(x=>x.v)):0, wait=CHAT.wait; CHAT.wait=null;
+  const hasInc=mIncome()>0;
+  if(!t) return null;
+  if(/^(ย้อน|ยกเลิก|undo|เอาคืน|เมื่อกี้ผิด|ผิด\s*$)/i.test(lo)||/ย้อนกลับ|ยกเลิกอันล่าสุด|ยกเลิกเมื่อกี้|ลบอันเมื่อกี้/.test(lo)) return chUndoLast();
+  if(/ทำอะไรได้|ช่วยอะไรได้|วิธีใช้|ใช้ยังไง|ใช้งานยังไง|^help|^ช่วยด้วย|^เมนู/i.test(lo)) return {mood:"cheer",say:CH_HELP()};
+  if(/^(สวัสดี|หวัดดี|ดีจ้า|ดีค่ะ|ดีครับ|ฮัลโหล|hello|hi\b|hey\b)/i.test(lo)&&!A.length) return {mood:"cheer",say:"สวัสดี"+(S.name?"จ้า "+S.name:"จ้า")+"! วันนี้ให้ฉันช่วยอะไรดี บอกได้เลย เช่น \"กินข้าว 60\" หรือ \"เดือนนี้เหลือเท่าไร\""};
+  if(/ขอบคุณ|ขอบใจ|thank|thx|เก่งมาก|น่ารัก/i.test(lo)&&!A.length) return {mood:"cheer",say:"ยินดีมากเลย! มีอะไรบอกฉันได้ตลอดนะ"};
+  /* a goal waiting for its price */
+  if(wait&&wait.k==="goal"&&big) return chGoal(wait.n,big,MO?MO.v:0,wait.j);
+  /* split back to the standard plan */
+  if(/(แบ่ง|กระปุก).*(มาตรฐาน|แบบเดิม|ค่าเริ่มต้น|เหมือนเดิม)|รีเซ็ต|reset/i.test(lo)) return chSplitAsk(Object.assign({},STD,Object.fromEntries(JARS.filter(j=>j.x).map(j=>[j.k,0]))),"กลับไปแบ่งแบบมาตรฐาน");
+  /* a jar to an exact percent: "ลงทุน 20%" */
+  if(P){ const k=chJar(t.slice(0,P.i))||chJar(t); if(k){ const n=chShift(k,P.v-pcts()[k]);
+      if(!n) return {mood:"think",say:"ปรับ "+jarOf(k).s+" เป็น "+P.v+"% ไม่ได้ เพราะกระปุกจำเป็นต้องเหลืออย่างน้อย 30% ลองตัวเลขที่น้อยกว่านี้นะ"};
+      return chSplitAsk(n,jarOf(k).s+" "+chPct(n[k])+"%"); } }
+  /* save or invest more / spend less, no amount */
+  if(!big){
+    const up=/(มากขึ้น|เพิ่มขึ้น|เพิ่ม|เยอะขึ้น|อีกนิด)/.test(lo), down=/(น้อยลง|ลดลง|ลด)/.test(lo);
+    if(/ลงทุน/.test(lo)&&up) return chMore("invest");
+    if(/(ออม|เก็บเงิน|เก็บ)/.test(lo)&&up||/ประหยัด|ใช้(จ่าย|เงิน)?(ให้)?น้อยลง|อยากรวย|อยากมีเงินเก็บ/.test(lo)) return chMore("save");
+    if(/(เที่ยว|ความสุข|ใช้เล่น|สนุก)/.test(lo)&&up) return chMore("fun");
+    if(/(ทำบุญ|แบ่งปัน)/.test(lo)&&up) return chMore("give");
+    if(/(พัฒนาตัวเอง|เรียน)/.test(lo)&&up) return chMore("learn");
+    if(/(ความสุข|เที่ยว|ช้อป)/.test(lo)&&down) return chMore("save");
+  }
+  /* regular income: "เงินเดือน 25000", "ค่าขนมวันละ 100" */
+  if(big&&/เงินเดือน|รายได้|ค่าขนม|ค่าจ้าง|ได้(เงิน)?(วัน|เดือน|อาทิตย์|สัปดาห์)ละ|ค่าแรง/.test(lo)&&!/พิเศษ|โบนัส|ครั้งนี้|วันนี้ได้/.test(lo)){
+    const per=/วันละ|ต่อวัน|รายวัน|ค่าแรง/.test(lo)?"day":/สัปดาห์ละ|อาทิตย์ละ|ต่อสัปดาห์|ต่ออาทิตย์|รายสัปดาห์/.test(lo)?"week":"month";
+    let a=big; if(/ขึ้น|เพิ่ม/.test(lo)&&!/เป็น/.test(lo)&&S.income&&a<S.income&&per===S.period) a=S.income+a;
+    if(/ลด|ลดลง/.test(lo)&&!/เป็น/.test(lo)&&S.income&&a<S.income&&per===S.period) a=S.income-a;
+    return chIncome(a,per);
+  }
+  /* one-time money in */
+  if(big&&/โบนัส|รายได้พิเศษ|เงินพิเศษ|ได้เงิน|ได้มา|ได้รับ|ขายของ|ขายได้|ให้มา|ให้เงิน|ถูกหวย|ถูกรางวัล|ค่าคอม|ได้ทิป|รับจ้าง|ได้ค่า|แต๊ะเอีย|(แม่|พ่อ|ยาย|ย่า|ตา|ปู่|ป้า|น้า|อา|ลุง|พี่|แฟน|เพื่อน|ครู)ให้(เงิน|มา|ค่าขนม)?\s*\d|อั่งเปา|ปันผล|เงินคืน|ได้คืน/.test(lo)&&!/ให้เงิน(น้อง|เพื่อน|แม่|พ่อ|ยาย|ตา|ลูก|แฟน)/.test(lo))
+    return chRecord("inc",big,chName(t,[/โบนัส|รายได้พิเศษ|เงินพิเศษ|ได้เงิน|ได้มา|ได้รับ|ให้มา|วันนี้|เมื่อวาน/g])||"รายรับพิเศษ",lo);
+  if(!big&&/เป้า/.test(lo)&&/เป็นไง|ถึงไหน|กี่|ยังไง|เท่าไร|ไหม|มั้ย|บ้าง|ดู|ของฉัน/.test(lo)) return {mood:"happy",say:chGoalsTxt()};
+  /* a goal */
+  if(/อยากได้|อยากซื้อ|อยากมี|เป้าหมาย|ตั้งเป้า|เก็บ(เงิน)?(ไว้)?ซื้อ|ออม(ไว้)?ซื้อ|เก็บเงินไป|อยากไป|เก็บเงินเรียน|เก็บไว้เป็น/.test(lo)&&!/^เป้าหมาย(ของฉัน)?(เป็นไง|ถึงไหน)/.test(lo)){
+    const nm=chName(t,[/อยากได้|อยากซื้อ|อยากมี|ตั้งเป้าหมาย|ตั้งเป้า|เป้าหมาย|เก็บเงินไว้ซื้อ|เก็บเงินซื้อ|เก็บไว้ซื้อ|ออมไว้ซื้อ|ออมซื้อ|เก็บเงินไป|อยากไป|เก็บไว้เป็น|ฉัน|เรา|หนู|ผม|ซื้อ/g])||"ของที่อยากได้";
+    const j=chJar(t); const gj=j&&!["need","save"].includes(j)?j:(/ไป|เที่ยว/.test(lo)?"fun":"fun");
+    if(!big){ CHAT.wait={k:"goal",n:nm,j:gj}; return {mood:"wow",say:"\""+nm+"\" น่าสนใจ! ราคาประมาณเท่าไรเหรอ? พิมพ์ตัวเลขมาได้เลย เช่น 3000 หรือ 3000 ใน 6 เดือน"}; }
+    return chGoal(nm,big,MO?MO.v:0,gj);
+  }
+  /* debt */
+  if(/หนี้|บัตรเครดิต|กู้|ผ่อน.*ดอก/.test(lo)){
+    if(!big) return {mood:"think",say:chDebtTxt()};
+    const pay=A.find(x=>/(เดือนละ|ผ่อน|จ่าย)\s*$/.test(t.slice(Math.max(0,x.i-10),x.i)));
+    const amt=A.filter(x=>x!==pay).reduce((m,x)=>Math.max(m,x.v),0)||big;
+    return chDebt(amt,P?P.v:S.debt.rate,pay?pay.v:(S.debt.pay||0));
+  }
+  /* emergency money I already have */
+  if(/ฉุกเฉิน/.test(lo)){ if(big&&/มี|เก็บได้|ตอนนี้|แล้ว/.test(lo)) return chEmer(big); return {mood:"think",say:chEmerTxt()}; }
+  /* spending, or putting money in a keep jar */
+  if(big){
+    const j=chJar(t), verb=/จ่าย|ซื้อ|ใช้ไป|ใช้เงิน|ค่า|กิน|เติม|โอน|เสีย|หมดไป|สั่ง|เลี้ยง|ทำบุญ|ฝาก|ออม|ลงทุน/.test(lo), words=t.replace(/[\d,.\s]|บาท/g,"").length;
+    if(j||verb||words>=2){ let d=today(); if(/เมื่อวานซืน/.test(lo)) d=addDays(d,-2); else if(/เมื่อวาน/.test(lo)) d=addDays(d,-1);
+      return chRecord(j||"need",big,chName(t,[/จ่ายค่า|จ่าย|ซื้อ|ใช้ไป|ใช้เงิน|วันนี้|เมื่อวานซืน|เมื่อวาน/g])||(j?jarOf(j).s:""),lo,d); }
+    return {mood:"think",say:fmt(big)+" บาทนี้คืออะไรเหรอ? แตะเลือกด้านล่าง หรือพิมพ์บอกฉัน",chips:["จ่ายค่ากิน "+big,"ได้เงินพิเศษ "+big,"เงินเดือน "+big,"อยากได้ของ "+big]};
+  }
+  /* questions about my money */
+  if(/เหลือ|ใช้ได้อีก|ใช้ได้เท่า|งบ(เหลือ)?|เหลือกี่/.test(lo)) return {mood:"happy",say:await chLeftTxt()};
+  if(/สรุป|ใช้ไป(เท่า|กี่)|จ่ายไป(เท่า|กี่)|เดือนนี้|ภาพรวม|เป็นไงบ้าง|เป็นยังไงบ้าง|สถานะ|เงินของฉัน/.test(lo)) return {mood:"happy",say:await chSumTxt()};
+  if(/อิสระ|เกษียณ|ไม่ต้องทำงาน|freedom|เมื่อไหร่จะรวย|เมื่อไรจะรวย/i.test(lo)) return {mood:"wow",say:chFreeTxt()};
+  if(/เป้า/.test(lo)) return {mood:"happy",say:chGoalsTxt()};
+  if(/แบ่ง(เงิน)?ยังไง|กระปุก.*(กี่|เท่าไร|ยังไง)|สัดส่วน/.test(lo)) return {mood:"happy",say:"ตอนนี้แบ่งแบบนี้จ้า\n"+chSplitTxt(pcts())+(hasInc?"\nเงินเข้า "+fmt(mIncome())+" บาท/เดือน":"")+"\nอยากปรับ พิมพ์ เช่น \"ออม 20%\" หรือ \"ออมให้มากขึ้น\""};
+  if(/เงินเดือน|รายได้/.test(lo)&&!big) return {mood:"happy",say:hasInc?"ตอนนี้รายได้ "+fmt(S.income)+" บาท "+PER[S.period]+" ถ้าเปลี่ยน พิมพ์ เช่น \"เงินเดือน 18000\"":"ยังไม่ได้บอกรายได้เลย พิมพ์ เช่น \"เงินเดือน 15000\" หรือ \"ค่าขนมวันละ 100\" ฉันแบ่งกระปุกให้เอง",chips:hasInc?null:["เงินเดือน 15000","ค่าขนมวันละ 100"]};
+  return null;
+}
+const CH_HELP=()=>"ฉันช่วยได้หลายอย่างเลย แค่พิมพ์บอก ไม่ต้องตั้งค่าเอง\n• จดรายจ่าย: \"กินข้าว 60\" \"ค่าไฟ 850\"\n• เงินเข้า: \"แม่ให้ 100\" \"โบนัส 5000\"\n• ตั้งรายได้: \"เงินเดือน 20000\" \"ค่าขนมวันละ 100\"\n• ตั้งเป้า: \"อยากได้จักรยาน 3000 ใน 5 เดือน\"\n• ปรับกระปุก: \"ออมให้มากขึ้น\" \"ลงทุน 15%\"\n• ถาม: \"เดือนนี้เหลือเท่าไร\" \"สรุปเดือนนี้\" \"แนะนำหน่อย\"\nพิมพ์ \"ย้อนกลับ\" ถ้าฉันทำผิด";
+/* ----- actions ----- */
+function chAct(o){ const id="a"+(++CHAT.seq); CHAT.acts[id]=Object.assign({st:o.now?"run":"ask"},o); return id; }
+async function chRecord(j,a,n,lo,d){
+  if(a>1e8) return {mood:"wow",say:"ตัวเลขเยอะเกินไปนะ ลองใหม่อีกที"};
+  if(j!=="inc"&&!JARS.some(x=>x.k===j)) j="need";
+  d=d||today(); const m=monthOf(d), keep=KEEP.includes(j);
+  const id=chAct({now:1,txt:(j==="inc"?"รายรับพิเศษ +":keep?"เก็บเข้า "+jarOf(j).s+" ":jarOf(j).s+" -")+fmt(a)+" บาท"+(n?" · "+n:"")+(d!==today()?" · "+dLabel(d):""),
+    run:async()=>{ await loadMonth(m); const it={id:uid8(),j,a,n:String(n||"").slice(0,60),d,t:Date.now()}; LOG[m].push(it); markDay(d); changed(m);
+      return async()=>{ await loadMonth(m); const i=(LOG[m]||[]).findIndex(x=>x.id===it.id); if(i>=0){ LOG[m].splice(i,1); changed(m); } }; }});
+  await chRun(id);
+  if(j==="inc") return {mood:"cheer",act:id,say:"เย้! ได้เงินเพิ่ม "+fmt(a)+" บาท ฉันแบ่งเข้ากระปุกให้แล้ว"};
+  if(keep) return {mood:"cheer",act:id,say:"เก่งมาก! เก็บเข้า "+jarOf(j).s+" "+fmt(a)+" บาทแล้ว"};
+  const rest=alloc(m)[j]-spentBy(m)[j];
+  return {mood:rest<0?"sad":"happy",act:id,say:"จดแล้ว "+(n?n+" ":"")+fmt(a)+" บาท ในกระปุก "+jarOf(j).s+"\n"+(mIncome(m)>0?(rest<0?"กระปุกนี้เกินมา "+fmt(-rest)+" บาทแล้วนะ ค่อย ๆ ระวังหน่อย":"กระปุกนี้เหลือ "+fmt(rest)+" บาท"):"บอกรายได้ด้วยนะ ฉันจะได้บอกว่าเหลือเท่าไร")+(j==="need"&&!chJar(lo)?"\n(ถ้ากระปุกผิด พิมพ์ \"ย้อนกลับ\" แล้วบอกใหม่ เช่น \"ขนม 50\")":"")};
+}
+function chIncome(a,per){
+  if(a<=0||a>1e8) return {mood:"think",say:"ตัวเลขนี้ดูแปลก ๆ ลองบอกใหม่นะ"};
+  const mo=Math.round(a*TO_MONTH[per]), sp=split(mo);
+  const id=chAct({txt:"รายได้ "+fmt(a)+" บาท "+PER[per]+" (เดือนละ ~"+fmt(mo)+")",
+    run:()=>{ const old={i:S.income,p:S.period,h:clone(S.incH)}; setIncome(a,per); markDay(); changed();
+      return ()=>{ S.income=old.i; S.period=old.p; S.incH=old.h; changed(); }; }});
+  return {mood:"wow",act:id,say:"ตั้งรายได้เป็น "+fmt(a)+" บาท "+PER[per]+" ใช่ไหม?\nฉันจะแบ่งให้: "+JARS.map(j=>j.s+" "+fmt(sp[j.k])).join(" · ")};
+}
+function chGoal(n,t,mo,j){
+  if(t>1e8) return {mood:"wow",say:"เป้าใหญ่มาก! ลองตัวเลขที่ไม่เกิน 100 ล้านนะ"};
+  if(S.goals.length>=30) return {mood:"think",say:"มีเป้าหมายเยอะมากแล้ว ลบอันที่ไม่ใช้ก่อนนะ"};
+  const g={id:uid8(),n:n.slice(0,40),target:Math.round(t),saved:0,date:mo?chMonthsDate(mo):"",monthly:mo?0:0,j:JARS.some(x=>x.k===j)?j:"fun"};
+  if(!mo){ const pot=Math.max(0,alloc()[g.j]||0); if(pot>0) g.monthly=Math.max(1,Math.min(g.target,Math.round(pot/2))); }
+  const id=chAct({txt:"เป้าหมาย \""+g.n+"\" "+fmt(g.target)+" บาท · "+goalPlan(g),
+    run:()=>{ S.goals.push(g); markDay(); chirp("tap"); changed();
+      return ()=>{ const i=S.goals.findIndex(x=>x.id===g.id); if(i>=0){ S.goals.splice(i,1); changed(); } }; }});
+  return {mood:"wow",act:id,say:"ตั้งเป้า \""+g.n+"\" "+fmt(g.target)+" บาท\n"+goalPlan(g)+(g.date||!g.monthly?"":"\n(ถ้าอยากได้เร็ว บอกเวลาด้วย เช่น \"ใน 6 เดือน\")")};
+}
+function chSplitAsk(n,lab){
+  const id=chAct({txt:"แบ่งใหม่: "+chSplitTxt(n),run:()=>chSetSplit(n)});
+  return {mood:"wow",act:id,say:lab+" ใช่ไหม? ฉันขยับกระปุกอื่นให้รวมยังเป็น 100% เอง\n"+chSplitTxt(n)};
+}
+function chMore(k){
+  const n=chShift(k,5);
+  if(!n) return {mood:"think",say:"กระปุกอื่นเหลือน้อยแล้ว ขยับ "+jarOf(k).s+" เพิ่มไม่ได้ ลองลดรายจ่ายจำเป็นก่อนนะ"};
+  return chSplitAsk(n,"เพิ่ม "+jarOf(k).s+" อีก 5% (เป็น "+chPct(n[k])+"%)");
+}
+function chDebt(amt,rate,pay){
+  rate=Math.max(0,Math.min(100,+rate||0)); pay=Math.max(0,+pay||0);
+  const r=pay?payoff(amt,rate,pay):null;
+  const id=chAct({txt:"หนี้ "+fmt(amt)+" บาท"+(rate?" ดอก "+rate+"%":"")+(pay?" จ่ายเดือนละ "+fmt(pay):""),
+    run:()=>{ const old=clone(S.debt); S.debt={amt,rate,pay:pay||null}; changed(); return ()=>{ S.debt=old; changed(); }; }});
+  return {mood:"think",act:id,say:"จดหนี้ "+fmt(amt)+" บาท"+(rate?" ดอกเบี้ย "+rate+"% ต่อปี":"")+(r?"\n"+(isFinite(r.n)?"จ่ายเดือนละ "+fmt(pay)+" หมดใน "+dur(r.n)+" ดอกเบี้ยรวม "+fmt(r.int)+" บาท":"จ่ายเท่านี้น้อยกว่าดอกเบี้ย หนี้จะไม่ลด ต้องจ่ายมากขึ้นนะ"):"\nบอกด้วยว่าจ่ายเดือนละเท่าไร เช่น \"หนี้ 20000 ดอก 16% จ่ายเดือนละ 2000\"")+(rate?"":"\nถ้ารู้ดอกเบี้ย เติม เช่น \"16%\"")};
+}
+function chEmer(a){
+  const id=chAct({txt:"เงินฉุกเฉินมีแล้ว "+fmt(a)+" บาท",run:()=>{ const o=S.emer.saved; S.emer.saved=a; changed(); return ()=>{ S.emer.saved=o; changed(); }; }});
+  return {mood:"cheer",act:id,say:"เงินฉุกเฉินมีแล้ว "+fmt(a)+" บาท ใช่ไหม? เป้าคือ "+fmt(emTarget())+" บาท"+(a>=emTarget()&&emTarget()>0?" ครบแล้ว เยี่ยมมาก!":"")};
+}
+/* ----- answers ----- */
+async function chLeftTxt(){
+  const m=curM(); await loadMonth(m); if(!(mIncome(m)>0)) return "ยังไม่รู้รายได้เลย บอกฉันก่อน เช่น \"เงินเดือน 15000\" หรือ \"ค่าขนมวันละ 100\"";
+  const a=alloc(m), sp=spentBy(m); let tot=0;
+  const L=useJars.map(j=>{ const r=a[j.k]-sp[j.k]; tot+=Math.max(0,r); return "• "+j.s+(r<0?" เกินมา "+fmt(-r):" เหลือ "+fmt(r)); });
+  const dl=Math.max(1,new Date(+m.slice(0,4),+m.slice(5,7),0).getDate()-new Date().getDate()+1);
+  return "เดือนนี้ใช้ได้อีก "+fmt(tot)+" บาท\n"+L.join("\n")+"\nเหลืออีก "+dl+" วัน ใช้ได้วันละประมาณ "+fmt(tot/dl)+" บาท";
+}
+async function chSumTxt(){
+  const m=curM(); await loadMonth(m); const inc=mIncome(m)+extraIn(m), sp=spentBy(m);
+  const use=useJars.reduce((t,j)=>t+sp[j.k],0), keep=KEEP.filter(k=>k in sp).reduce((t,k)=>t+sp[k],0);
+  const top=useJars.slice().sort((a,b)=>sp[b.k]-sp[a.k])[0];
+  if(!inc&&!use) return "เดือนนี้ยังไม่มีรายการเลย ลองบอกฉัน เช่น \"กินข้าว 60\" ฉันจดให้";
+  return "สรุปเดือนนี้\n• เงินเข้า "+fmt(inc)+" บาท\n• ใช้ไป "+fmt(use)+" บาท"+(top&&sp[top.k]?" (มากสุด: "+top.s+" "+fmt(sp[top.k])+")":"")+"\n• เก็บ/ลงทุน "+fmt(keep)+" บาท"+(inc?"\n"+(use<=inc*0.7?"ใช้เงินเก่งมาก เก็บได้ตามแผน!":"ใช้ไปเยอะแล้ว ลองชะลอของไม่จำเป็นนะ"):"");
+}
+function chFreeTxt(){
+  if(!(mIncome()>0)) return "บอกรายได้ก่อน แล้วฉันจะคำนวณว่าเมื่อไรจะอิสระทางการเงิน";
+  const T=frTarget(), pm=frMonthly(), n=monthsTo(T,S.free.have||0,pm,S.free.rate);
+  return "อิสระทางการเงิน = มีเงินลงทุน "+fmt(T)+" บาท แล้วดอกผลพอจ่ายค่าใช้จ่ายทุกเดือน\nถ้าลงทุนเดือนละ "+fmt(pm)+" บาท ผลตอบแทน "+S.free.rate+"% ต่อปี จะถึงใน "+dur(n)+"\nอยากเร็วขึ้น พิมพ์ \"ลงทุนให้มากขึ้น\"";
+}
+function chGoalsTxt(){
+  if(!S.goals.length) return "ยังไม่มีเป้าหมายเลย ลองพิมพ์ เช่น \"อยากได้จักรยาน 3000 ใน 5 เดือน\"";
+  return "เป้าหมายของคุณ\n"+S.goals.slice(0,5).map(g=>"• "+g.n+" "+Math.min(100,Math.round(g.saved*100/Math.max(1,g.target)))+"% · "+goalPlan(g)).join("\n");
+}
+function chDebtTxt(){
+  const d=S.debt; if(!d.amt) return "ยังไม่มีหนี้ที่จดไว้ ถ้ามี พิมพ์ เช่น \"หนี้บัตร 20000 ดอก 16% จ่ายเดือนละ 2000\"";
+  const r=d.pay?payoff(d.amt,d.rate,d.pay):null;
+  return "หนี้ "+fmt(d.amt)+" บาท ดอก "+d.rate+"%"+(r?(isFinite(r.n)?" จ่ายเดือนละ "+fmt(d.pay)+" หมดใน "+dur(r.n):" จ่ายน้อยกว่าดอกเบี้ย ต้องจ่ายเพิ่ม"):"")+"\nหนี้ดอกสูงควรปิดก่อนลงทุนนะ";
+}
+function chEmerTxt(){
+  const T=emTarget(), s=S.emer.saved||0;
+  if(!T) return "บอกรายได้ก่อน ฉันจะคำนวณเงินฉุกเฉินที่ควรมีให้";
+  if(s>=T) return "เงินฉุกเฉินครบแล้ว "+fmt(s)+" บาท เก่งมาก! ต่อไปเน้นลงทุนได้เลย";
+  const pm=emContrib(), n=pm>0?Math.ceil((T-s)/pm):Infinity;
+  return "เงินฉุกเฉินควรมี "+fmt(T)+" บาท ("+S.emer.months+" เดือน) ตอนนี้มี "+fmt(s)+" บาท\nเก็บเดือนละ "+fmt(pm)+" ครบใน "+dur(n)+"\nถ้ามีอยู่แล้ว พิมพ์ \"เงินฉุกเฉินมีแล้ว 10000\"";
+}
+async function chAdvice(){
+  if(!(mIncome()>0)) return {mood:"think",say:"เริ่มจากบอกรายได้ก่อนนะ เช่น \"เงินเดือน 15000\" หรือ \"ค่าขนมวันละ 100\" แล้วฉันจะแบ่งเงินเป็นกระปุกให้",chips:["เงินเดือน 15000","ค่าขนมวันละ 100"]};
+  const m=curM(); await loadMonth(m); const a=alloc(m), sp=spentBy(m), over=useJars.filter(j=>sp[j.k]>a[j.k]);
+  if(S.debt.amt>0&&S.debt.rate>=10) return {mood:"think",say:"เรื่องสำคัญที่สุดตอนนี้: หนี้ดอก "+S.debt.rate+"% ดอกสูงกว่าผลตอบแทนการลงทุน รีบจ่ายหนี้ก่อน ได้กำไรเท่ากับดอกเบี้ยที่ไม่ต้องจ่าย"};
+  if(over.length) return {mood:"think",say:"กระปุก "+over.map(j=>j.s).join(", ")+" ใช้เกินแล้วเดือนนี้ ลองพักของที่ไม่จำเป็น 1 สัปดาห์ แล้วจดทุกครั้งที่จ่าย จะเห็นว่าเงินไปไหน"};
+  if(!emDone()&&(S.emer.saved||0)<emTarget()/2) return {mood:"happy",say:chEmerTxt()};
+  nextTip(); const [c,tx]=TIPS[tipCur]; return {mood:"happy",say:"เคล็ดลับเรื่อง"+c+": "+tx};
+}
+/* ----- AI (Claude link only) ----- */
+let chCool=0;
+function chCtx(){
+  const m=curM(), a=alloc(m), sp=spentBy(m), r=x=>Math.round(x);
+  return `Money now in Thai baht (rounded): regular income ${r(S.income)} ${S.period} (about ${r(mIncome())} a month); extra income this month ${r(extraIn(m))}.
+Jars (key = Thai name: % of income, budget this month, spent this month): ${JARS.map(j=>`${j.k} = ${j.s}: ${chPct(pcts()[j.k])}%, ${r(a[j.k])}, ${r(sp[j.k])}`).join("; ")}. Keep jars (money is put in, not spent): ${KEEP.join(", ")}.
+Emergency fund: has ${r(S.emer.saved||0)} of ${r(emTarget())}. Debt: ${r(S.debt.amt)} at ${S.debt.rate}% a year, paying ${r(S.debt.pay||0)} a month.
+Goals: ${S.goals.slice(0,6).map(g=>`${jName(g.n,30)} ${r(g.saved)}/${r(g.target)}`).join("; ")||"none"}. Today is ${today()}.`;
+}
+async function chAI(text){
+  if(Date.now()<chCool) return null;
+  const sm=await getSample(); if(!sm) return null;
+  const hist=CHAT.m.slice(-7,-1).map(x=>(x.who==="me"?"User: ":"Wawa: ")+String(x.t).slice(0,200)).join("\n");
+  const prompt=`You are วาวา (Wawa), a cute, warm green mascot inside the Thai money app "Aom-T". The user may be a child or an adult. Help them with their own money.
+${chCtx()}
+Recent chat:
+${hist||"(none)"}
+User now: ${JSON.stringify(String(text).slice(0,200))}
+
+Reply in simple, warm Thai a 10-year-old understands, at most 280 characters, plain text only (no markdown, no HTML). Base numbers on the data above. Give safe, general money advice (spend less than you earn, emergency fund first, pay high-interest debt, diversified index funds and DCA for the long term); never name a specific stock or coin to buy, never promise returns, and warn about scams. If the question is not about money, answer kindly in one line and steer back.
+If the user clearly asks to record or change something, add ONE action and the app will ask them to confirm; otherwise action is null. Never invent amounts they did not say.
+JSON only: {"reply":"...","mood":"happy|cheer|think|wow|sad","action":null}
+action can be one of:
+{"type":"expense","amount":number,"jar":"<jar key>","note":"<=40 chars"}
+{"type":"extra_income","amount":number,"note":"<=40 chars"}
+{"type":"income","amount":number,"period":"day|week|month"}
+{"type":"goal","name":"<=30 chars","target":number,"months":number or 0}
+{"type":"split","percent":{"<jar key>":number, ...every jar...}} (numbers add up to exactly 100)
+{"type":"debt","amount":number,"rate":number,"pay":number}
+{"type":"emergency","saved":number}`;
+  try{
+    let o;
+    if(typeof sm.json==="function") o=await withTimeout(sm.json(prompt,{modelTier:"quick"}),25000);
+    else { const a=await withTimeout(sm(prompt,{modelTier:"quick"}),25000); const mm=String(a&&a.text||"").match(/\{[\s\S]*\}/); o=mm?JSON.parse(mm[0]):null; }
+    if(!o||typeof o!=="object") return null;
+    const say=lpS(o.reply,400); if(!say) return null;
+    const mood=["happy","cheer","think","wow","sad"].includes(o.mood)?o.mood:"happy";
+    return chFromAI(o.action,say,mood);
+  }catch(e){ chCool=Date.now()+(e&&e.code==="rate_limited"?90000:e&&e.code==="not_granted"?36e5:15000); return null; }
+}
+/* AI actions are checked like typed numbers, and always asked before they change anything */
+function chFromAI(x,say,mood){
+  const out={say,mood}; if(!x||typeof x!=="object") return out;
+  const n=v=>{ v=+v; return isFinite(v)&&v>0&&v<=1e8?Math.round(v*100)/100:0; };
+  let r=null;
+  if(x.type==="expense"&&n(x.amount)){ const j=JARS.some(q=>q.k===x.jar)?x.jar:"need", a=n(x.amount), nt=jName(lpS(x.note,60),40);
+    const id=chAct({txt:(KEEP.includes(j)?"เก็บเข้า "+jarOf(j).s+" ":jarOf(j).s+" -")+fmt(a)+" บาท"+(nt?" · "+nt:""),run:async()=>{ const m=curM(); await loadMonth(m); const it={id:uid8(),j,a,n:nt,d:today(),t:Date.now()}; LOG[m].push(it); markDay(); changed(m);
+      return async()=>{ await loadMonth(m); const i=LOG[m].findIndex(q=>q.id===it.id); if(i>=0){ LOG[m].splice(i,1); changed(m); } }; }}); r={act:id}; }
+  else if(x.type==="extra_income"&&n(x.amount)){ const a=n(x.amount), nt=jName(lpS(x.note,60),40)||"รายรับพิเศษ";
+    const id=chAct({txt:"รายรับพิเศษ +"+fmt(a)+" บาท · "+nt,run:async()=>{ const m=curM(); await loadMonth(m); const it={id:uid8(),j:"inc",a,n:nt,d:today(),t:Date.now()}; LOG[m].push(it); markDay(); changed(m);
+      return async()=>{ await loadMonth(m); const i=LOG[m].findIndex(q=>q.id===it.id); if(i>=0){ LOG[m].splice(i,1); changed(m); } }; }}); r={act:id}; }
+  else if(x.type==="income"&&n(x.amount)) r=chIncome(n(x.amount),PER[x.period]?x.period:"month");
+  else if(x.type==="goal"&&n(x.target)) r=chGoal(jName(lpS(x.name,60),40)||"เป้าหมายใหม่",n(x.target),Math.max(0,Math.min(600,+x.months||0)),"fun");
+  else if(x.type==="split"&&x.percent&&typeof x.percent==="object"){ const p={}; let t=0, ok=true;
+    JARS.forEach(j=>{ const v=+x.percent[j.k]; if(!isFinite(v)||v<0||v>100) ok=false; p[j.k]=chPct(v||0); t+=p[j.k]; });
+    if(ok&&Math.abs(t-100)<0.05&&p.need>=20){ const id=chAct({txt:"แบ่งใหม่: "+chSplitTxt(p),run:()=>chSetSplit(p)}); r={act:id}; } }
+  else if(x.type==="debt"&&n(x.amount)) r=chDebt(n(x.amount),+x.rate||0,n(x.pay));
+  else if(x.type==="emergency"&&n(x.saved)) r=chEmer(n(x.saved));
+  if(r&&r.act) out.act=r.act; else if(r&&r.say) out.say+="\n"+r.say; else out.say+="\n(ตัวเลขนี้ฉันปรับให้ไม่ได้ ลองบอกใหม่ชัด ๆ เช่น \"ออม 20%\")";
+  return out;
+}
+/* ----- run / undo ----- */
+async function chRun(id){
+  const a=CHAT.acts[id]; if(!a||a.st==="done"||a.st==="undone"||a.st==="no") return;
+  try{ a.undo=await a.run(); a.st="done"; buzz(); }catch(e){ a.st="no"; toast("ทำไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+}
+async function chUndo(id){
+  const a=CHAT.acts[id]; if(!a||a.st!=="done"||typeof a.undo!=="function") return false;
+  try{ await a.undo(); a.st="undone"; buzz(); return true; }catch(e){ return false; }
+}
+async function chUndoLast(){
+  const id=Object.keys(CHAT.acts).reverse().find(k=>CHAT.acts[k].st==="done");
+  if(!id) return {mood:"think",say:"ยังไม่มีอะไรให้ย้อนกลับเลย"};
+  const ok=await chUndo(id); return ok?{mood:"happy",say:"ย้อนกลับแล้ว: "+CHAT.acts[id].txt+"\nบอกใหม่ได้เลย"}:{mood:"sad",say:"ย้อนกลับไม่ได้ ลองแก้ในหน้ารายการแทนนะ"};
+}
+/* ----- the chat sheet ----- */
+const chEsc=t=>esc(t).replace(/\n/g,"<br>");
+function chPush(who,t,x){ CHAT.n=(CHAT.n||0)+1; CHAT.m.push(Object.assign({who,t:String(t).slice(0,600)},x||{})); if(CHAT.m.length>CH_KEEP) CHAT.m.splice(0,CHAT.m.length-CH_KEEP); }
+function chActHtml(id){
+  const a=CHAT.acts[id]; if(!a) return "";
+  const last=Object.keys(CHAT.acts).reverse().find(k=>CHAT.acts[k].st==="done")===id;
+  if(a.st==="ask") return `<div class="chAct"><div>${chEsc(a.txt)}</div><div class="row"><button class="btn sm" data-ok="${id}">ตกลง ปรับเลย</button><button class="btn sm soft" data-no="${id}">ไม่ใช่</button></div></div>`;
+  if(a.st==="done") return `<div class="chAct done"><div><b>✓ เรียบร้อย</b> ${chEsc(a.txt)}</div>${last?`<div class="row"><button class="btn sm soft" data-undo="${id}">${ic("left")} ย้อนกลับ</button></div>`:""}</div>`;
+  if(a.st==="undone") return `<div class="chAct"><s>${chEsc(a.txt)}</s> · ย้อนกลับแล้ว</div>`;
+  return `<div class="chAct mute">ไม่ได้ปรับ</div>`;
+}
+function chChipsFor(){
+  if(CHAT.chips&&CHAT.chips.length) return CHAT.chips;
+  if(CHAT.wait&&CHAT.wait.k==="goal") return ["1000","3000 ใน 3 เดือน","10000 ใน 1 ปี"];
+  if(!(mIncome()>0)) return ["เงินเดือน 15000","ค่าขนมวันละ 100","ทำอะไรได้บ้าง"];
+  return ["เดือนนี้เหลือเท่าไร","กินข้าว 60","ออมให้มากขึ้น","แนะนำหน่อย","สรุปเดือนนี้","ทำอะไรได้บ้าง"];
+}
+function chPaint(typing){
+  const L=$("chLog"); if(!L) return;
+  L.innerHTML=CHAT.m.map(x=>`<div class="chM ${x.who}">${chEsc(x.t)}${x.act?chActHtml(x.act):""}</div>`).join("")+(typing?`<div class="chM bot chDots" aria-label="วาวากำลังพิมพ์"><i></i><i></i><i></i></div>`:"");
+  L.scrollTop=L.scrollHeight;
+  const C=$("chChips"); if(C) C.innerHTML=(CHAT.busy?[]:chChipsFor()).map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
+  const av=$("chAv"); if(av&&av.dataset.mood!==CHAT.mood){ av.dataset.mood=CHAT.mood; av.innerHTML=wawa(CHAT.mood,56); av.classList.remove("hop"); void av.offsetWidth; av.classList.add("hop"); }
+}
+async function chSend(text){
+  text=chNorm(text); if(!text||CHAT.busy) return;
+  CHAT.busy=true; CHAT.chips=null; chPush("me",text); CHAT.mood="think"; chPaint(true);
+  const t0=Date.now(); let r=null;
+  try{ r=await chLocal(text); }catch(e){ r=null; }
+  if(!r){ r=await chAI(text);
+    if(!r){ const lo=text.toLowerCase();
+      r=/แนะนำ|ทิป|เคล็ด|สอน|ควร|ยังไงดี|ช่วยคิด|ทำไง|ทำยังไง|ไหม|มั้ย|อะไร|เท่าไร|\?/.test(lo)?await chAdvice():{mood:"think",say:"ฉันยังไม่เข้าใจ ลองพิมพ์สั้น ๆ แบบนี้นะ\n\"กินข้าว 60\" · \"เงินเดือน 20000\" · \"อยากได้ของ 3000 ใน 3 เดือน\" · \"เดือนนี้เหลือเท่าไร\""}; } }
+  const wait=Math.max(0,450-(Date.now()-t0)); if(wait) await new Promise(f=>setTimeout(f,wait));
+  CHAT.mood=r.mood||"happy"; CHAT.chips=r.chips||null; chPush("bot",r.say,r.act?{act:r.act}:null); CHAT.busy=false;
+  if(r.mood==="cheer") chirp("tap");
+  chPaint(false);
+}
+async function chatOpen(pre){
+  if(!store) return;
+  if(CHAT.who!==chWho()) chReset();
+  lsSet("aomt:chatSeen",1); document.querySelectorAll(".chatb").forEach(b=>b.classList.add("seen"));
+  if(!CHAT.m.length){ chPush("bot","สวัสดี"+(S.name?" "+S.name:"")+"! ฉันวาวา ผู้ช่วยเรื่องเงินของคุณ 💚\nพิมพ์บอกฉันเหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" หรือ \""+(mIncome()>0?"เดือนนี้เหลือเท่าไร":"เงินเดือน 15000")+"\" ฉันจดและปรับกระปุกให้เอง ไม่ต้องตั้งค่าเลย"); CHAT.mood="cheer"; }
+  sheet(`<div class="chHead"><span class="chAv" id="chAv" data-mood=""></span><div><h2>คุยกับวาวา</h2><p class="sm mute" id="chSub">ผู้ช่วยการเงินของคุณ</p></div></div>`,
+    `<div class="chLog" id="chLog" aria-live="polite"></div>
+    <div class="chChips" id="chChips"></div>
+    <form class="chIn" id="chForm" autocomplete="off"><input id="chTxt" class="in" maxlength="200" placeholder="พิมพ์ เช่น กินข้าว 60" enterkeyhint="send" aria-label="พิมพ์ข้อความถึงวาวา"><button class="btn" id="chGo" aria-label="ส่ง">${ic("send")}</button></form>`,sh=>{
+    chPaint(CHAT.busy);
+    $("chForm").onsubmit=e=>{ e.preventDefault(); const f=$("chTxt"), v=f.value; f.value=""; chSend(v); };
+    sh.onclick=async e=>{ const b=e.target.closest("[data-chip],[data-ok],[data-no],[data-undo]"); if(!b) return;
+      if(b.dataset.chip) return chSend(b.dataset.chip);
+      if(b.dataset.ok){ b.disabled=true; await chRun(b.dataset.ok); CHAT.mood="cheer"; chirp("tap"); chPaint(); return; }
+      if(b.dataset.no){ const a=CHAT.acts[b.dataset.no]; if(a&&a.st==="ask"){ a.st="no"; chPush("bot","ได้เลย ไม่ปรับนะ บอกใหม่ได้ตลอด"); CHAT.mood="happy"; } chPaint(); return; }
+      if(b.dataset.undo){ b.disabled=true; await chUndo(b.dataset.undo); CHAT.mood="happy"; chPaint(); } };
+    getSample().then(sm=>{ const s=$("chSub"); if(s&&sm) s.innerHTML="ผู้ช่วยการเงิน · <b>AI</b>"; });
+    if(pre) chSend(pre); else if(matchMedia("(pointer:fine)").matches) setTimeout(()=>{ const f=$("chTxt"); if(f) f.focus(); },120);
+  });
+}
+document.querySelectorAll(".page>div.top").forEach(tp=>{ const b=document.createElement("button"); b.type="button"; b.className="chatb"+(lsGet("aomt:chatSeen")?" seen":""); b.setAttribute("aria-label","คุยกับวาวา ผู้ช่วยการเงิน"); b.innerHTML=wawa("happy",34);
+  b.onclick=()=>{ buzz(); chatOpen(); }; const s=tp.querySelector("#sync"); if(s) tp.insertBefore(b,s); else tp.appendChild(b); });
+
 /* ================== HISTORY ================== */
 $("hPrev").onclick=async()=>{ histM=shiftM(histM,-1); await loadMonth(histM); renderHist(); };
 $("hNext").onclick=async()=>{ if(histM>=curM()) return; histM=shiftM(histM,1); await loadMonth(histM); renderHist(); };
@@ -2417,7 +2816,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.18";
+const APPV="13.19";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -2586,7 +2985,7 @@ async function logout(){
   closeSheet(); setLoading(true,"กำลังบันทึกและออกจากระบบ…");
   if(lbT){ clearTimeout(lbT); lbT=null; await lbPush(); }
   await flushAll(); LBC={at:0,rows:null,err:false};
-  lsDel(SESS+":"+MODE); lsKeys(cacheP()).forEach(lsDel);
+  lsDel(SESS+":"+MODE); lsKeys(cacheP()).forEach(lsDel); chReset();
   store=null; S=normalize(null); LOG={}; celebQ=[]; lpFillP=null; lpTok++;
   if(acct.kind==="supabase"){ activeUid=null; await sb.auth.signOut(); }
   authMode="in"; $("aUser").value=""; showAuth();
@@ -5368,7 +5767,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);

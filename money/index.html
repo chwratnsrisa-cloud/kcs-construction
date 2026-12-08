@@ -2785,7 +2785,7 @@ async function chatOpen(pre){
     if(pre) chSend(pre); else if(matchMedia("(pointer:fine)").matches) setTimeout(()=>{ const f=$("chTxt"); if(f) f.focus(); },120);
   });
 }
-document.querySelectorAll(".page>.top").forEach(tp=>{ const b=document.createElement("button"); b.type="button"; b.className="chatb"+(lsGet("aomt:chatSeen")?" seen":""); b.setAttribute("aria-label","คุยกับวาวา ผู้ช่วยการเงิน"); b.innerHTML=wawa("happy",34);
+document.querySelectorAll(".page>div.top").forEach(tp=>{ const b=document.createElement("button"); b.type="button"; b.className="chatb"+(lsGet("aomt:chatSeen")?" seen":""); b.setAttribute("aria-label","คุยกับวาวา ผู้ช่วยการเงิน"); b.innerHTML=wawa("happy",34);
   b.onclick=()=>{ buzz(); chatOpen(); }; const s=tp.querySelector("#sync"); if(s) tp.insertBefore(b,s); else tp.appendChild(b); });
 
 /* ================== HISTORY ================== */
