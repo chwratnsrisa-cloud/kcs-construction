@@ -1256,7 +1256,7 @@ function palBind(el){
     if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp(el.dataset.pal==="stk"?"moo":"tap"); palTap(el); return; }
     const r=el.getBoundingClientRect(), P=palPos();
     /* dropped back near its first spot: it goes home */
-    el.classList.remove("free"); const h=el.getBoundingClientRect(); el.classList.add("free");
+    const sl=el.style.left, sp=el.style.top; el.style.left=el.style.top=""; el.classList.remove("free"); const h=el.getBoundingClientRect(); el.classList.add("free"); el.style.left=sl; el.style.top=sp;
     if(Math.hypot(r.left-h.left,r.top-h.top)<40){ delete P[el.dataset.pal]; lsSet("wawa:pals",P); el.classList.remove("free"); el.style.left=el.style.top=""; chirp("home"); }
     else { P[el.dataset.pal]={x:r.left/innerWidth,y:r.top/innerHeight}; lsSet("wawa:pals",P); palPlace(el); chirp("down"); }
     buzz(); void el.offsetWidth; el.classList.add("land"); palsPlace(); };
@@ -6620,6 +6620,7 @@ function stkRow(s,mine){
   let nx="";
   if(mine&&mine.b>0&&x){ const P=stkPlanM(mine), i=P.rows.findIndex((r,j)=>!mine.g[j]);
     nx=i<0?`<p class="xs">✓ ซื้อครบ ${P.n} ไม้แล้ว</p>`:!mine.g.some(Boolean)?`<p class="xs">🔄 ไม้แรก <b>${stkPx(P.rows[0].v)}</b> ${P.rows[0].at?"<b class=\"acc\">เริ่มได้เลย</b>":"(รอย่อ "+P.rows[0].dist.toFixed(1)+"%)"} · ไม้เลื่อนตามราคาจนกว่าจะซื้อ</p>`:`<p class="xs">ไม้ที่ ${i+1}: <b>${stkPx(P.rows[i].v)}</b> ${P.rows[i].at?"<b class=\"acc\">ถึงแล้ว</b>":"("+P.rows[i].dist.toFixed(1)+"%)"} · ซื้อแล้ว ${mine.g.filter(Boolean).length}/${P.n} ไม้</p>`; }
+  else if(mine&&mine.b>0) nx=`<p class="xs mute">⏳ กำลังโหลดราคา แล้วพี่ทุนจะบอกไม้ถัดไป</p>`;
   else if(mine) nx=`<p class="xs mute">แตะเพื่อใส่งบ แล้วพี่ทุนจะแบ่งไม้ช้อนให้</p>`;
   return `<button class="li" data-stk="${esc(s)}"><span class="jic stkic">${esc(stkD(s).slice(0,4))}</span><span class="mid"><b>${esc(stkD(s))}</b> <span class="xs mute">${stkFlag(s)} ${esc(stkName(s))}</span>${nx}</span><span class="stkp">${x?`<b>${stkPx(x.p)}</b>${stkChg(x)}`:`<span class="xs mute">แตะดู</span>`}</span></button>`;
 }
