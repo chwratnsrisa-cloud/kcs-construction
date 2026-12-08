@@ -185,6 +185,13 @@ label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:15px;padding:4px;gap:4px}
 .seg button{border:0;background:none;border-radius:11px;min-height:42px;font-size:14.5px;color:var(--mute)}
 .seg button.on{background:var(--pri);color:var(--onpri);font-weight:600}
+.stkgo{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}.stkgo .mid{flex:1}
+.shero .shst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.shero .shst div{background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}.shero .shst b{display:block;font-size:17px}
+.mkst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mkst span{border-radius:999px;padding:5px 10px;font-size:12.5px;background:var(--bg)}.mkst .op{background:color-mix(in srgb,var(--acc) 18%,var(--card));font-weight:600}
+.stkseg{margin:12px 0 8px}.tvbox{height:360px;border-radius:14px;overflow:hidden;background:var(--bg)}.tvbox iframe{width:100%;height:100%;border:0;display:block}
+.masc .tie{transform-origin:60px 71px;animation:tie 2.6s ease-in-out infinite}.masc .blink{transform-origin:60px 40px;animation:blink 5s infinite}.masc .spoon{transform-origin:90px 80px;animation:spn 3s ease-in-out infinite}
+@keyframes tie{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}@keyframes spn{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+@media (prefers-reduced-motion:reduce){.masc .tie,.masc .blink,.masc .spoon{animation:none}}
 
 /* amount input */
 .amtbox{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:16px 0 4px}
@@ -234,11 +241,11 @@ label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav .in2{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:68px}
+.nav .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;height:68px}
 .nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mute);height:100%;justify-content:center}
 .nav button.on{color:var(--ink);font-weight:600}
 .nav button.on .ic{stroke-width:2.3}
-.nav .fab{width:58px;height:58px;border-radius:20px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;margin-top:-26px;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s}
+.nav .fab{width:54px;height:54px;border-radius:20px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;margin-top:-26px;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s}
 .nav #fab:active .fab{transform:scale(.92) rotate(90deg)}
 .nav .fab .ic{width:28px;height:28px;stroke-width:2.4}
 
@@ -742,10 +749,7 @@ canvas.chart{display:block;width:100%}
     <div class="card rkcard" id="lRank"></div>
     <div class="sec"><h2 id="lbTitle">อันดับ</h2><span><button class="link" id="lbInvite">ชวนเพื่อน</button><button class="link" id="lbRefresh">รีเฟรช</button></span></div>
     <div class="card" id="lbBox"></div>
-    <div class="sec"><h2>ตลาดวันนี้ <span class="tag acc">อัปเดตอัตโนมัติ</span></h2></div>
-    <div class="card" id="lMkt"></div>
-    <div class="sec"><h2>📈 หุ้นของฉัน <span class="tag acc">ไม้ช้อน</span></h2></div>
-    <div class="card" id="lStk"></div>
+    <button class="card stkgo press" type="button" id="lStkGo"><span class="jic gemo">📈</span><span class="mid"><b>หุ้นของฉัน · ตลาดวันนี้</b><p class="xs mute">ย้ายไปอยู่หน้า "หุ้น" แล้ว มีพี่บูลโค้ชลงทุน ไม้ช้อนเลื่อนตามราคา และกราฟสด</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     <div class="sec"><h2>เส้นทางชีวิต <span class="tag acc">ไม่สิ้นสุด</span></h2></div>
     <div class="card" id="lLife"></div>
     <div class="sec"><h2>เกม 1 ปี (เล่นสั้น)</h2></div>
@@ -759,6 +763,17 @@ canvas.chart{display:block;width:100%}
       <button class="li" data-tool="rules"><span class="jic"><svg class="ic"><use href="#i-book"/></svg></span><span class="mid"><b>สูตร 6 ข้อ อิสรภาพการเงิน</b><p>อ่าน 2 นาที เข้าใจทุกกระปุก</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
     <p class="xs mute" style="text-align:center;margin:22px 0 8px">ข้อมูลภาษีและกฎหมายเป็นความรู้ทั่วไป อาจเปลี่ยนตามประกาศของรัฐ ตรวจสอบกับหน่วยงานทางการก่อนตัดสินใจ</p>
+  </section>
+
+  <!-- STOCKS -->
+  <section class="page" id="p-stk">
+    <div class="top"><div class="grow"><h1>หุ้นของฉัน</h1><p class="sm mute">ไม้ช้อน กราฟสด งบการเงิน ข่าวความเสี่ยง</p><button type="button" class="chtag" id="stkChat"><span class="wv" aria-hidden="true">💬</span><span><b>ถามพี่บูลได้ กดค้างที่ตัวเลย 👉</b><small>แตะเบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่มีวันหมด</small></span></button></div><span id="stkPal" class="pal" data-pal="stk" title="ลากไปวางตรงไหนก็ได้"></span></div>
+    <div id="sHero"></div>
+    <div class="sec"><h2>📈 ค้นหาและหุ้นของฉัน <span class="tag acc">ไม้ช้อน</span></h2></div>
+    <div class="card" id="lStk"></div>
+    <div class="sec"><h2>ตลาดวันนี้ <span class="tag acc">อัปเดตอัตโนมัติ</span></h2></div>
+    <div class="card" id="lMkt"></div>
+    <p class="xs mute" style="text-align:center;margin:22px 0 8px">ข้อมูลหุ้นจาก Yahoo Finance และกราฟสดจาก TradingView อาจล่าช้าหรือคลาดเคลื่อน · ไม้ช้อนเป็นเครื่องมือช่วยคิด ไม่ใช่คำแนะนำซื้อขาย</p>
   </section>
 
   <!-- ME -->
@@ -811,6 +826,7 @@ canvas.chart{display:block;width:100%}
   <button data-tab="home" class="on"><svg class="ic"><use href="#i-home"/></svg>หน้าหลัก</button>
   <button data-tab="goals"><svg class="ic"><use href="#i-goal"/></svg>เป้าหมาย</button>
   <button id="fab" aria-label="บันทึกรายการ"><span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+  <button data-tab="stk"><svg class="ic"><use href="#i-invest"/></svg>หุ้น</button>
   <button data-tab="learn"><svg class="ic"><use href="#i-game"/></svg>เรียนรู้</button>
   <button data-tab="me"><svg class="ic"><use href="#i-user"/></svg>ฉัน</button>
 </div></nav>
@@ -1003,7 +1019,7 @@ const GUIDE=[
  {id:"what",pics:[[0,"what","หน้าหลักของแอป"]],e:"🌱",t:"แอปนี้คืออะไร",who:"wawa",intro:"สวัสดี! เราชื่อวาวา ส่วนหมูน้อยสีชมพูชื่อน้องออม เราจะช่วยดูแลเงินของคุณด้วยกัน",
   steps:["ทุกครั้งที่ได้เงิน แอปจะแบ่งเงินใส่ \"กระปุก\" 6 ใบให้เอง","แต่ละกระปุกมีหน้าที่ของมัน เช่น ใช้จ่ายจำเป็น เงินออม ลงทุน ใช้สนุก","เมื่อใช้เงิน เราจดไว้ แอปจะบอกว่ากระปุกไหนเหลือเท่าไร","ทำทุกวันจนเป็นนิสัย เงินจะพอใช้ มีเงินเก็บ และโตขึ้นเรื่อย ๆ"],
   tip:"ไม่ต้องเก่งคณิตเลย แอปคิดให้หมด เราแค่กดและเลือกเท่านั้น"},
- {id:"jars",nu:1,pics:[[0,"jars","รายการกระปุก 6 ใบ"]],e:"🫙",t:"กระปุก 6 ใบ",who:"aom",intro:"เงินทุกบาทมีงานทำ! มาดูว่ากระปุกแต่ละใบทำหน้าที่อะไร",
+ {id:"jars",pics:[[0,"jars","รายการกระปุก 6 ใบ"]],e:"🫙",t:"กระปุก 6 ใบ",who:"aom",intro:"เงินทุกบาทมีงานทำ! มาดูว่ากระปุกแต่ละใบทำหน้าที่อะไร",
   steps:["อยากได้กระปุกแบบของตัวเอง? แตะ \"ปรับกระปุก\" แล้วไปแท็บ \"ชื่อ · ลำดับ · เพิ่ม\" แก้ชื่อ เขียนว่าใช้กับอะไร กด ▲▼ เลื่อนลำดับ หรือเพิ่มกระปุกใหม่ได้อีก 4 ใบ เช่น เลี้ยงแมว ค่าเทอม","จำเป็น 55%: ข้าว ค่าเดินทาง ค่าบ้าน ของที่ต้องใช้จริง","เงินออม/ฉุกเฉิน 15%: เก็บไว้ใช้ตอนมีเรื่องด่วน (ช่วงแรกที่ยังไม่มีเงินฉุกเฉิน แอปให้เก็บ 25%)","ลงทุน 10%: ให้เงินทำงานแทนเรา ให้เงินโต","พัฒนาตัวเอง 10%: หนังสือ คอร์สเรียน ฝึกทักษะ","ความสุข 5%: ของที่อยากได้ ขนม ของเล่น ไม่ต้องรู้สึกผิด","ทำบุญ/แบ่งปัน 5%: ช่วยเหลือคนอื่น","หน้าหลัก แตะกระปุกไหนก็ได้ จะเห็นรายละเอียดและคำแนะนำของกระปุกนั้น","อยากเปลี่ยนสัดส่วน กด \"ปรับสัดส่วน\" ข้างหัวข้อกระปุก 6 ใบ"],
   tip:"แถบสีของกระปุกบอกว่าใช้ไปเท่าไร ถ้าแถบเป็นสีแดง แปลว่าใช้เกินแล้ว",go:{l:"ดูกระปุกของฉัน",f:()=>go("home")}},
  {id:"income",pics:[[0,"income","ปุ่มรายได้ใต้ตัวเลขใหญ่"]],e:"💰",t:"ใส่รายได้",who:"wawa",intro:"แอปต้องรู้ก่อนว่าเราได้เงินเท่าไร ถึงจะแบ่งกระปุกให้ได้",
@@ -1030,7 +1046,10 @@ const GUIDE=[
  {id:"quiz",pics:[[0,"quiz","คำถามประจำวันและสอบ 10 ข้อ"]],e:"🧠",t:"ทายคำถาม",who:"aom",intro:"ในหน้า \"เรียนรู้\" มีคำถามเรื่องเงินให้ฝึกสมอง ทั้งง่าย กลาง และยาก",
   steps:["คำถามประจำวัน: วันละ 1 ข้อ ใช้เวลาไม่ถึงนาที","สอบความรู้ 10 ข้อ: เลือกระดับ ตอบถูก 8 ข้อขึ้นไปถือว่าผ่าน","โหมดไม่สิ้นสุด: มีหัวใจ 3 ดวง ตอบผิดเสียหัวใจ ตอบถูกติดกันได้คอมโบ","ตอบแล้วจะมีคำอธิบายว่าทำไมถูก ทำไมผิด"],
   tip:"ตอบผิดไม่เป็นไร อ่านคำอธิบายแล้วครั้งหน้าจะจำได้",go:{l:"ไปทายคำถาม",f:()=>go("learn")}},
- {id:"life",nu:1,pics:[[0,"life","ปุ่มเริ่มชีวิตใหม่"]],e:"🧬",t:"เกมเส้นทางชีวิต",who:"wawa",intro:"ลองใช้ชีวิตตั้งแต่เด็กจนอายุ 100 ปี ทุกการตัดสินใจมีผลจริง",
+ {id:"stk",nu:1,e:"📈",t:"หน้าหุ้นของฉัน และพี่บูล",who:"wawa",intro:"หน้าหุ้นแยกออกมาแล้ว กดแท็บ \"หุ้น\" ด้านล่าง ดูไม้ช้อน กราฟสด และให้พี่บูลช่วยสอน",
+   steps:["กดแท็บ \"หุ้น\" ด้านล่าง พิมพ์ชื่อหุ้นในช่องค้นหา เช่น PTT, CPALL, NVDA, VOO แล้วกดใส่","ใส่งบที่อยากลงทุน พี่บูลแบ่งไม้ช้อน 3–5 ไม้ให้ ราคาขยับ ไม้ที่ยังไม่ซื้อจะเลื่อนตามราคาเอง ไม้ที่ซื้อแล้วกด \"ซื้อแล้ว\" ราคาจะล็อกไว้","กราฟสดในแอปเว็บ ดูราคาได้ทันที หุ้นอเมริกาเกือบเรียลไทม์ หุ้นไทยช้าประมาณ 15 นาที","ราคาในการ์ดอัปเดตเองทุกประมาณ 10 นาทีช่วงตลาดเปิด ตลาดปิดจะบอกให้รู้","แตะพี่บูลเบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่ซ้ำ กดค้างที่ตัวพี่บูลเพื่อคุยถามเรื่องหุ้น","ถึงราคาไม้ไหน แอปเตือนให้ แต่การซื้อขายจริงทำในแอปโบรกเกอร์ของเราเอง"],
+   tip:"ไม้ช้อนช่วยไม่ให้ซื้อหมดตัวทีเดียว แต่ไม่ใช่คำแนะนำการลงทุน หุ้นขึ้นลงได้เสมอ ใช้เงินเย็นเท่านั้น",go:{l:"ไปหน้าหุ้น",f:()=>{ closeSheet(); go("stk"); }}},
+ {id:"life",pics:[[0,"life","ปุ่มเริ่มชีวิตใหม่"]],e:"🧬",t:"เกมเส้นทางชีวิต",who:"wawa",intro:"ลองใช้ชีวิตตั้งแต่เด็กจนอายุ 100 ปี ทุกการตัดสินใจมีผลจริง",
   steps:["หน้า \"เรียนรู้\" กด \"เริ่มชีวิตใหม่\" ในการ์ดเส้นทางชีวิต","ใส่อายุเริ่มต้น เลือกความฝัน แล้วกดสร้างชีวิต","ไม่ชอบจุดเริ่มต้น? แตะแก้ได้ทุกช่อง ทั้งบ้านเกิด ครอบครัว นิสัย อาชีพ เงิน ความฝัน และพลังชีวิต หรือกด \"🎲 สุ่มใหม่\"","แต่ละเหตุการณ์ให้เลือกทางที่คิดว่าดีที่สุด ป้ายสีใต้ตัวเลือกบอกว่าจ่ายหรือได้เงินเท่าไร","ตัวละครจะโตขึ้นทุกปี ครบวันเกิดมีรายงานว่าเราเก่งขึ้นด้านไหน","ทุกเหตุการณ์เล่นเป็นฉากการ์ตูน เลือกแล้วจะเห็นผลเป็นภาพ เหรียญร่วง หัวใจลอย หรือเมฆฝน ตัวละครใส่ชุดตามอาชีพ และเปลี่ยนชุดเมื่อเปลี่ยนงาน","ปุ่ม \"📊 ตลาด\" แยกหมวด หุ้นไทย หุ้นโลก ทองคำ คริปโต ค่าเงิน ดอกเบี้ย ราคาจริงอัปเดตอัตโนมัติวันละหลายรอบ ตลาดในเกมเริ่มจากราคาจริง เลือกแผนลงทุนได้ 4 แบบ และจะมี \"ควิซตลาด\" จากข่าวจริงให้ตอบ","ของแพงขึ้นทุกปีตามเงินเฟ้อจริงของไทย ดูราคาข้าวกะเพราในรายงานวันเกิด เงินที่เก็บเฉย ๆ จะซื้อของได้น้อยลง","สุขภาพต่ำกว่าครึ่งจะป่วยบ่อย โรคขึ้นกับนิสัยที่เลือกมา ถ้าหลอดสุขภาพหมด ชีวิตอาจจบลง ส่วนช่วงใจไม่ไหวหรือไม่มีใครคบ จะมีทางให้ขอความช่วยเหลือและกลับมาได้เสมอ","อายุ 17 จะได้เลือกทางชีวิต: เรียนมหาลัย สายอาชีพ ทำงานเลย หรือค้าขาย ทุกทางไปถึงความฝันได้","เลือกพลาดก็ไม่เป็นไร ชีวิตยังไปต่อได้ แต่จะมีราคาที่ต้องจ่าย มีหนี้แล้วกดปุ่ม \"โปะหนี้\" ได้","กด \"พักก่อน\" แล้วกลับมาเล่นต่อได้ทุกเมื่อ"],
   tip:"เลือกให้สมดุล: เงิน สุขภาพ ความสุข และครอบครัวสำคัญเท่ากัน",go:{l:"เล่นเกมชีวิต",f:()=>{ go("learn"); lpStart(); }}},
  {id:"badge",pics:[[0,"badge","เหรียญรางวัลในหน้า ฉัน"]],e:"🏅",t:"เหรียญและระดับ",who:"aom",intro:"ทำสิ่งดี ๆ ได้เหรียญ เหรียญเยอะระดับก็สูงขึ้น",
@@ -1039,6 +1058,9 @@ const GUIDE=[
  {id:"rank",pics:[[2,"rank","ปุ่มชวนเพื่อน"]],e:"🏆",t:"ตารางอันดับ",who:"wawa",intro:"แข่งกับเพื่อน ๆ ที่ใช้แอปเดียวกัน แบบไม่มีใครเห็นเงินของเรา",
   steps:["หน้า \"เรียนรู้\" เลื่อนลงไปที่ตารางอันดับ","มี 2 แบบ: \"ตอบคำถาม\" กับ \"เส้นทางชีวิต\" กดสลับได้","กด \"ชวนเพื่อน\" เพื่อส่งลิงก์ให้เพื่อนมาแข่งกัน","ไม่อยากให้ใครเห็นชื่อ ปิดได้ที่หน้า \"ฉัน\" > \"แสดงชื่อในตารางอันดับ\""],
   tip:"ตารางเก็บแค่ชื่อ อีโมจิ และคะแนน ไม่มีข้อมูลเงินเลย",go:{l:"ดูตารางอันดับ",f:()=>go("learn")}},
+ {id:"lrank",nu:1,e:"⚔️",t:"เส้นทางชีวิตโหมดแรงค์",who:"wawa",intro:"โหมดโหดของจริง เหตุการณ์ไม่ซ้ำเลยสักครั้ง ทุกการตัดสินใจมีผลแบบชีวิตจริง",
+   steps:["เริ่มอายุ 20 ไม่มีเงินสักบาท ทักษะ 15 เหตุการณ์สร้างใหม่ทุกครั้ง ไม่ซ้ำกับชีวิตก่อน ๆ","สุขภาพ ความสุข หรือครอบครัว/เพื่อน ตัวไหนเหลือ 0 คือจบชีวิต และจบแบบไหนขึ้นกับว่าเราใช้ชีวิตอย่างไร","ปุ่ม \"🏦 จัดการเงิน · ดูแลตัวเอง\" ถอนเงินออม ขายเงินลงทุน โปะหนี้ หรือขอเลื่อนจ่ายได้ตลอด และใช้เงินพักผ่อน พาครอบครัวไปกินข้าว หรือออกกำลังกายได้อย่างละครั้งระหว่างเหตุการณ์","หนี้มีดอกเบี้ยจริง จ่ายไม่ถึงครึ่งงวดนับว่าค้าง ค้าง 3 งวดติดเครดิตบูโร หนี้ก้อนใหญ่หรือเกิน 500,000 บาทจะโดนหมายศาล","ที่ศาลเลือกได้: ไกล่เกลี่ย ขายทรัพย์สินโปะ ขอครอบครัวช่วย หรือไม่ไป ซึ่งจะโดนยึดเงินออม เงินลงทุน และอายัดเงินเดือน","หนี้เกิน 1 ล้านหลังคำพิพากษา 1 ปี อาจถูกฟ้องล้มละลาย 3 ปี ติดเครดิตบูโรแล้วกู้ในระบบไม่ได้ ต้องพึ่งเงินกู้ดอกโหด"],
+   tip:"ใช้จ่ายน้อยกว่ารายได้ มีเงินสำรอง ไม่กู้เกินตัว และดูแลใจกับคนที่รักด้วย จึงจะรอดไปถึงแก่",go:{l:"เล่นโหมดแรงค์",f:()=>{ closeSheet(); go("learn"); }}},
  {id:"me",pics:[[0,"me","ชื่อด้านบนในหน้า ฉัน"]],e:"😊",t:"โปรไฟล์ของฉัน",who:"aom",intro:"แต่งโปรไฟล์ให้เป็นตัวเรา ใส่รูป อีโมจิ หรือคติประจำใจ",
   steps:["หน้า \"ฉัน\" แตะชื่อด้านบน แล้วกด \"แก้ไขโปรไฟล์\"","กด \"📷 เลือกรูปจากคลังภาพ\" เพื่อใช้รูปของเรา หรือเลือกอีโมจิที่ชอบ","เลือกสีพื้นหลัง ใส่คติประจำใจ และปีเกิด","กดบันทึก รูปจะเปลี่ยนทั้งแอป"],
   tip:"ใส่ปีเกิดไว้ เกมเส้นทางชีวิตจะใส่อายุให้เอง",go:{l:"แก้ไขโปรไฟล์",f:()=>renameSheet()}},
@@ -1048,8 +1070,8 @@ const GUIDE=[
  {id:"pay",pics:[[0,"bank","เลือกแอปธนาคาร"],[1,"pay","ปุ่มโอนเงิน สแกนจ่าย โยกเงิน"],[2,"pay2","ใส่ยอดและเลือกกระปุก"]],e:"📲",t:"โอน สแกน โยกเงิน",who:"wawa",intro:"จ่ายผ่านแอปธนาคารก็ยังรู้ว่าเงินแต่ละกระปุกเหลือเท่าไร",
   steps:["ไปที่หน้า ฉัน แล้วกด \"แอปธนาคารที่เชื่อมไว้\" เลือกแอปที่ใช้ เช่น K PLUS","หน้าหลัก กด \"โอนเงิน\" หรือ \"สแกนจ่าย\" ใส่ยอดเงินและเลือกกระปุก","กดบันทึก แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารให้","ในแอปธนาคาร โอนหรือสแกนตามปกติ ยอดเงินถูกคัดลอกไว้แล้ว กดวางได้เลย","อยากย้ายงบ เช่น จากความสุขไปจำเป็น กด \"โยกเงิน\""],
   tip:"กดผิดหรือสุดท้ายไม่ได้โอน กด \"ยกเลิกรายการนี้\" ได้ทันที",go:{l:"ลองโอนเงิน",f:()=>paySheet("tr")}},
- {id:"pals",pics:[[0,"pals","แตะเบา ๆ ฟังความรู้ กดค้างเพื่อคุย"]],e:"💬",t:"คุยกับน้องวาวา น้องออม",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะเบา ๆ ได้ความรู้ใหม่ไม่มีวันหมด กดค้างเพื่อคุย ลากไปวางตรงไหนก็ได้",
-  steps:["แตะน้องวาวา (หรือน้องออมในหน้าเป้าหมาย) เบา ๆ น้องจะเล่าความรู้เรื่องเงินใหม่ทุกครั้ง มีทั้งเคล็ดลับ "+TIPS.length+" เรื่อง และเรื่องจากเงินของคุณเอง ไม่มีวันหมด","กดค้างที่ตัวน้องครึ่งวินาที (หรือปุ่มหน้าวาวาบนหัวจอ) เพื่อพิมพ์คุย เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"เดือนนี้เหลือเท่าไร\" วาวาจดและปรับกระปุกให้เอง","แตะที่ตัวน้องแล้วลากทันที ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
+ {id:"pals",pics:[[0,"pals","แตะเบา ๆ ฟังความรู้ กดค้างเพื่อคุย"]],e:"💬",t:"คุยกับน้องวาวา น้องออม พี่บูล",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะเบา ๆ ได้ความรู้ใหม่ไม่มีวันหมด กดค้างเพื่อคุย ลากไปวางตรงไหนก็ได้",
+  steps:["แตะน้องวาวา (หรือน้องออมในหน้าเป้าหมาย) เบา ๆ น้องจะเล่าความรู้เรื่องเงินใหม่ทุกครั้ง มีทั้งเคล็ดลับ "+TIPS.length+" เรื่อง และเรื่องจากเงินของคุณเอง ไม่มีวันหมด","กดค้างที่ตัวน้องครึ่งวินาที (หรือปุ่มหน้าวาวาบนหัวจอ) เพื่อพิมพ์คุย เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"เดือนนี้เหลือเท่าไร\" วาวาจดและปรับกระปุกให้เอง","ในหน้าหุ้นมีพี่บูล วัวกระทิงใส่สูท ผู้ช่วยลงทุน แตะเบา ๆ ได้ความรู้ลงทุน กดค้างเพื่อถามเรื่องหุ้น","แตะที่ตัวน้องแล้วลากทันที ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
   tip:"วาวาทำอะไรผิด พิมพ์ \"ย้อนกลับ\" ได้ทุกครั้ง เรื่องใหญ่วาวาจะถามก่อนเสมอ",go:{l:"ไปคุยกับน้องวาวา",f:()=>{ closeSheet(); setTimeout(()=>chatOpen(),250); }}}
 ];
 const gDone=()=>GUIDE.filter(x=>S.guide[x.id]).length;
@@ -1240,7 +1262,7 @@ function palBind(el){
 
 /* ---- characters talk: tap one and a tip pops out of it ---- */
 let sayEl=null, sayT=0;
-function palName(el){ return el&&el.dataset.pal==="goals"?"น้องออม":"วาวา"; }
+function palName(el){ const k=el&&el.dataset.pal; return k==="goals"?"น้องออม":k==="stk"?"พี่บูล":"วาวา"; }
 function sayHide(){ const b=$("palSay"); if(b){ b.hidden=true; b.classList.remove("hint"); } sayEl=null; clearTimeout(sayT); }
 function sayPlace(el){
   const b=$("palSay"), r=el.getBoundingClientRect(), W=innerWidth, H=innerHeight, w=b.offsetWidth, h=b.offsetHeight;
@@ -1284,14 +1306,28 @@ function tipNext(){
   const n=(lsGet("wawa:tapN")|0)+1; lsSet("wawa:tapN",n); let t=null;
   if(n%4===0) t=tipMine();
   if(!t&&n%2===1&&TIPAI.length) t=TIPAI.shift();
+  if(!t&&n%5===0) t=wGen();
   if(!t){ nextTip(); t=TIPS[tipCur]; }
   tipAIFill(); return [t[0],t[1],n];
 }
+/* ---- endless facts worked out with fresh numbers each time, so taps never run dry ---- */
+const rPick=a=>a[Math.random()*a.length|0];
+const fvM=(m,yr,r)=>{ const i=r/1200, n=yr*12; return i?m*(Math.pow(1+i,n)-1)/i:m*n; };
+function wGen(){
+  const G=[
+    ()=>{ const d=rPick([10,20,30,50]), y=rPick([1,3,5,10]); return ["คิดเลขให้ดู","เก็บวันละ "+d+" บาท ครบ "+y+" ปี ได้ "+fmt(d*365*y)+" บาท แค่หยอดกระปุกทุกวัน ไม่ต้องรอรวย"]; },
+    ()=>{ const c=rPick([45,55,65,80]), w=rPick([3,5]); return ["คิดเลขให้ดู","ซื้อเครื่องดื่มแก้วละ "+c+" บาท สัปดาห์ละ "+w+" แก้ว ปีหนึ่ง "+fmt(c*w*52)+" บาท ลดครึ่งเดียวก็เก็บได้ "+fmt(c*w*26)+" บาท"]; },
+    ()=>{ const inc=rPick([300,1000,5000,15000,25000]); return ["คิดเลขให้ดู","รายได้ "+fmt(inc)+" บาท แบ่งตามสัดส่วนมาตรฐาน: ใช้จ่าย "+fmt(inc*.55)+" · ออม "+fmt(inc*.1)+" · ลงทุน "+fmt(inc*.1)+" · เรียนรู้ "+fmt(inc*.1)+" · สนุก "+fmt(inc*.1)+" · แบ่งปัน "+fmt(inc*.05)]; },
+    ()=>{ const m=rPick([500,1000,2000,3000]), y=rPick([10,20,30]), r=rPick([2,5,7]); return ["ดอกเบี้ยทบต้น","ออมเดือนละ "+fmt(m)+" บาท "+y+" ปี ผลตอบแทน "+r+"% ต่อปี ได้ราว "+fmt(fvM(m,y,r))+" บาท ทั้งที่ใส่เงินจริงแค่ "+fmt(m*12*y)+" บาท"]; },
+    ()=>{ const a=rPick([10000,50000,100000]), y=rPick([10,20]), inf=3; return ["เงินเฟ้อ","เงินเฟ้อ "+inf+"% ต่อปี เงิน "+fmt(a)+" บาทที่เก็บใต้หมอน อีก "+y+" ปี ซื้อของได้เท่ากับ "+fmt(a/Math.pow(1+inf/100,y))+" บาทวันนี้ เงินจึงควรได้งอกเงยบ้าง"]; },
+    ()=>{ const d=rPick([5000,20000,50000]), r=rPick([16,18,25]); return ["หนี้","ค้างบัตรเครดิต "+fmt(d)+" บาท ดอก "+r+"% ต่อปี จ่ายแค่ดอกเดือนละราว "+fmt(d*r/1200)+" บาท เงินต้นไม่ลดเลย ปิดหนี้ดอกสูงก่อนเริ่มลงทุนนะ"]; }];
+  return rPick(G)();
+}
 function palSay(el,hint){
   const b=$("palSay"); if(!b||!el||!el.offsetWidth) return;
-  let html;
-  if(hint) html=`<b>${palName(el)}</b>แตะเบา ๆ ได้ความรู้เรื่องเงินใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`;
-  else { const [c,t,n]=tipNext();
+  let html; const bl=el.dataset.pal==="stk";
+  if(hint) html=bl?`<b>พี่บูล · ผู้ช่วยลงทุน</b>สวัสดีครับ! แตะพี่เบา ๆ ได้ความรู้ลงทุนใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`:`<b>${palName(el)}</b>แตะเบา ๆ ได้ความรู้เรื่องเงินใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`;
+  else { const [c,t,n]=bl?stkTipNext():tipNext();
     html=`<b>${palName(el)} · ${esc(c)}</b>${esc(t)}<span class="more">ความรู้เรื่องที่ ${fmt(n)} · แตะอีกทีฟังต่อ · กดค้างเพื่อคุย 💬</span>`; }
   b.innerHTML=html; b.classList.toggle("hint",!!hint); b.hidden=false;
   b.style.animation="none"; void b.offsetWidth; b.style.animation="";
@@ -1301,7 +1337,7 @@ $("palSay").addEventListener("click",()=>{ const el=sayEl; if(el){ palSay(el); c
 document.addEventListener("pointerdown",e=>{ if($("palSay").hidden) return; if(e.target.closest("#palSay")||e.target.closest(".pal")) return; sayHide(); },true);
 addEventListener("scroll",()=>{ if(!$("palSay").hidden){ const el=sayEl||document.querySelector(".page.on .pal"); if(el&&el.classList.contains("free")) sayPlace(el); else sayHide(); } },{passive:true});
 addEventListener("resize",()=>{ if(!$("palSay").hidden) sayHide(); });
-document.querySelectorAll(".pal").forEach(el=>{ el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-label","แตะฟังความรู้เรื่องเงินจาก"+palName(el)+" กดค้างเพื่อคุยกับวาวา");
+document.querySelectorAll(".pal").forEach(el=>{ el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-label","แตะฟังความรู้"+(el.dataset.pal==="stk"?"ลงทุน":"เรื่องเงิน")+"จาก"+palName(el)+" กดค้างเพื่อคุย");
   el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palTap(el); } }); });
 /* once a day, a little hello so people find out the characters talk */
 function sayHello(){ if(lsGet("wawa:sayHi")===today()) return; setTimeout(()=>{ const el=$("hiPal");
@@ -1860,7 +1896,7 @@ function changed(month){ if(month) saveMonth(month); saveState(); renderAll(); c
 
 /* ================== NAV ================== */
 let tab="home";
-const ACTN={home:"ดูหน้าหลัก 6 กระปุก",goals:"ดูเป้าหมายการออม",hist:"ดูประวัติรายรับรายจ่าย",learn:"เรียนรู้ เล่นเกม ดูตลาด",me:"อยู่หน้า ฉัน"};
+const ACTN={home:"ดูหน้าหลัก 6 กระปุก",goals:"ดูเป้าหมายการออม",hist:"ดูประวัติรายรับรายจ่าย",learn:"เรียนรู้ เล่นเกม",stk:"ดูหุ้นของฉัน ไม้ช้อน ตลาดวันนี้",me:"อยู่หน้า ฉัน"};
 function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; if(ACTN[t]) act(ACTN[t]); document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
   document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); sayHide(); window.scrollTo(0,0); renderAll(); palsPlace(); }
 $("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) go(b.dataset.tab); });
@@ -2855,8 +2891,8 @@ async function chSend(text){
 }
 function chStkGo(v){
   const [sy,bud]=String(v||"").split("|"), s=stkSym(sy);
-  if(s&&(stkX(s)||STKI.m[s]||stkUS(s))){ if(+bud>0){ let m=stkMy(s); if(!m){ stkMine().push({s,b:0,n:0,g:[],a:today()}); m=stkMy(s); } m.b=Math.min(1e9,+bud); m.g=[]; m.L=null; saveState(); } stkOpen(s); return; }
-  closeSheet(); go("learn"); setTimeout(()=>{ const c=$("lStk"); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); const q=$("stkQ"); if(q&&matchMedia("(pointer:fine)").matches) q.focus(); } },80);
+  if(s&&(stkX(s)||STKI.m[s]||stkUS(s))){ if(+bud>0){ let m=stkMy(s); if(!m){ stkMine().push({s,b:0,n:0,g:[],a:today()}); m=stkMy(s); } m.b=Math.min(1e9,+bud); m.g=[]; m.L=null; m.px=[]; saveState(); } stkOpen(s); return; }
+  closeSheet(); go("stk"); setTimeout(()=>{ const c=$("lStk"); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); const q=$("stkQ"); if(q&&matchMedia("(pointer:fine)").matches) q.focus(); } },80);
 }
 async function chatOpen(pre){
   if(!store) return;
@@ -2880,6 +2916,8 @@ async function chatOpen(pre){
   });
 }
 $("hiChat").onclick=()=>{ buzz(); chatOpen(); };
+$("stkChat").onclick=()=>{ buzz(); chatOpen(); };
+$("lStkGo").onclick=()=>go("stk");
 document.querySelectorAll(".page>div.top").forEach(tp=>{ const b=document.createElement("button"); b.type="button"; b.className="chatb"+(lsGet("aomt:chatSeen")?" seen":""); b.setAttribute("aria-label","คุยกับวาวา ผู้ช่วยการเงิน"); b.innerHTML=wawa("happy",34);
   b.onclick=()=>{ buzz(); chatOpen(); }; const s=tp.querySelector("#sync"); if(s) tp.insertBefore(b,s); else tp.appendChild(b); });
 
@@ -2904,7 +2942,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.23";
+const APPV="13.24";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -3190,7 +3228,44 @@ function aom(mood,size){
   <ellipse cx="33" cy="72" rx="6" ry="3.5" fill="#fb7185" opacity=".7"/><ellipse cx="87" cy="72" rx="6" ry="3.5" fill="#fb7185" opacity=".7"/>
   ${mouth}</svg>`;
 }
-const say = (who,mood,size,title,text) => `<div class="say">${(who==="aom"?aom:wawa)(mood,size)}<div class="bub">${title?`<b>${title}</b>`:""}${text}</div></div>`;
+/* พี่บูล: a bull in a navy suit and red tie, holding the silver spoon he buys in steps with */
+function bull(mood,size){
+  mood=mood||"happy"; size=size||72; const up=mood==="cheer";
+  const arms=up?`<path d="M38 78q-12-8-14-24" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="24" cy="52" r="5.5" fill="#c2773a" stroke="#451a03" stroke-width="2"/>`
+    :`<path d="M38 78q-8 8-8 18" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="30" cy="98" r="5.5" fill="#c2773a" stroke="#451a03" stroke-width="2"/>`;
+  const mouth=mood==="sad"?`<path d="M55 64q5-4 10 0" stroke="#451a03" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    :mood==="wow"?`<ellipse cx="60" cy="63" rx="3.5" ry="4" fill="#7f1d1d" stroke="#451a03" stroke-width="1.6"/>`
+    :mood==="think"?`<path d="M56 63h8" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>`
+    :`<path d="M54 61q6 6 12 0" stroke="#451a03" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const extra=mood==="sad"?`<path d="M80 36q4 7 0 9q-4-2 0-9z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.4"/>`
+    :mood==="think"?`<circle cx="101" cy="18" r="11" fill="#fff" stroke="#1e3a8a" stroke-width="2.4"/><path d="M95 23l4-5 3 3 5-7" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    :up?`<path d="M12 30l3 5M60 2v6M108 30l-3 5" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>`:"";
+  return `<svg class="masc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">
+  <ellipse cx="60" cy="114" rx="30" ry="4.5" fill="#000" opacity=".1"/>
+  <rect x="45" y="97" width="12" height="13" rx="3" fill="#1e293b"/><rect x="63" y="97" width="12" height="13" rx="3" fill="#1e293b"/>
+  <ellipse cx="49" cy="110" rx="9" ry="4" fill="#0f172a"/><ellipse cx="71" cy="110" rx="9" ry="4" fill="#0f172a"/>
+  ${arms}
+  <path d="M35 103q-3-28 13-34h24q16 6 13 34z" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M50 69l10 23 10-23z" fill="#fff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+  <g class="tie"><path d="M57 71h6l-1 4 3 14-5 5-5-5 3-14z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <path d="M48 69l8 21-9-5zM72 69l-8 21 9-5z" fill="#1e40af" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M71 84h9l-1.5 3.5h-6z" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+  <circle cx="60" cy="97" r="1.8" fill="#facc15"/><circle cx="60" cy="102" r="1.8" fill="#facc15"/>
+  <path d="M82 78q10 2 10 8" stroke="#1e3a8a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <g class="spoon"><path d="M92 86l9-22" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><ellipse cx="103" cy="59" rx="4.5" ry="6.5" transform="rotate(22 103 59)" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/></g>
+  <circle cx="92" cy="86" r="5.5" fill="#c2773a" stroke="#451a03" stroke-width="2"/>
+  <path d="M36 28q-17-3-18-19 7 9 20 10z" fill="#fef3c7" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/><path d="M84 28q17-3 18-19-7 9-20 10z" fill="#fef3c7" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+  <ellipse cx="31" cy="40" rx="9" ry="5" transform="rotate(-25 31 40)" fill="#a35f2c" stroke="#451a03" stroke-width="2.2"/><ellipse cx="89" cy="40" rx="9" ry="5" transform="rotate(25 89 40)" fill="#a35f2c" stroke="#451a03" stroke-width="2.2"/>
+  <ellipse cx="60" cy="43" rx="26" ry="25" fill="#c2773a" stroke="#451a03" stroke-width="3"/>
+  <path d="M52 20q4 6 8 1q4 5 8-1" fill="#7c3a12" stroke="#451a03" stroke-width="1.6" stroke-linejoin="round"/>
+  <ellipse cx="48" cy="28" rx="7" ry="4" fill="#fff" opacity=".3" transform="rotate(-25 48 28)"/>
+  <g class="blink">${eyesSvg(mood,38,49,71)}</g>
+  <ellipse cx="60" cy="56" rx="15" ry="10" fill="#fde7c7" stroke="#451a03" stroke-width="2"/>
+  <ellipse cx="54" cy="54" rx="2.2" ry="3" fill="#451a03"/><ellipse cx="66" cy="54" rx="2.2" ry="3" fill="#451a03"/>
+  <ellipse cx="40" cy="50" rx="5" ry="3" fill="#fb7185" opacity=".55"/><ellipse cx="80" cy="50" rx="5" ry="3" fill="#fb7185" opacity=".55"/>
+  ${mouth}${extra}</svg>`;
+}
+const say = (who,mood,size,title,text) => `<div class="say">${(who==="aom"?aom:who==="bull"?bull:wawa)(mood,size)}<div class="bub">${title?`<b>${title}</b>`:""}${text}</div></div>`;
 
 /* ================== QUESTION BANK ==================
    [category, question, options, index of the right option, why]. Append only: ids are level-index. */
@@ -3319,12 +3394,16 @@ function pickEndless(R){
   const q=any[Math.random()*any.length|0]; R.used.add(q.id); return q;
 }
 /* ranked: hard questions only, mostly level 3 and freshly made ones, so nobody can learn the bank by heart */
+/* ranked questions: mostly fresh multi-step problems with new numbers; a bank question never comes back on this device */
 function pickRank(R){
-  const lv=R.answered<3?(Math.random()<.5?2:3):(Math.random()<.85?3:2);
-  if(Math.random()<.45) for(let t=0;t<12;t++){ const q=genQ(lv); if(!R.used.has(q.id)){ R.used.add(q.id); return q; } }
-  const pool=QB.filter(q=>q.l===lv&&!R.used.has(q.id)), any=pool.length?pool:QB.filter(q=>q.l>=2&&!R.used.has(q.id));
-  if(!any.length){ const q=genQ(3); R.used.add(q.id); return q; }
-  const q=any[Math.random()*any.length|0]; R.used.add(q.id); return q;
+  let seen=lsGet("aomt:rkq"); if(!Array.isArray(seen)) seen=[];
+  const mark=q=>{ R.used.add(q.id); seen.push(q.id); if(seen.length>3000) seen=seen.slice(-3000); lsSet("aomt:rkq",seen); return q; }, S0=new Set(seen);
+  const lv=R.answered<2?(Math.random()<.5?2:3):(Math.random()<.9?3:2), hard=R.answered>=2&&Math.random()<.5;
+  if(Math.random()<.6) for(let t=0;t<15;t++){ const q=genQ(hard?4:lv); if(!R.used.has(q.id)&&!S0.has(q.id)) return mark(q); }
+  const pool=QB.filter(q=>q.l===lv&&!R.used.has(q.id)&&!S0.has(q.id)), any=pool.length?pool:QB.filter(q=>q.l>=2&&!R.used.has(q.id)&&!S0.has(q.id));
+  if(!any.length){ for(let t=0;t<30;t++){ const q=genQ(Math.random()<.5?4:3); if(!R.used.has(q.id)&&!S0.has(q.id)) return mark(q); } }
+  if(!any.length){ const q=genQ(4); return mark(q); }
+  return mark(any[Math.random()*any.length|0]);
 }
 const RKT=15; /* seconds for each ranked question */
 const RTIER=[[0,"บรอนซ์","#b07a4a"],[150,"ซิลเวอร์","#8e9aa8"],[350,"โกลด์","#d4a20b"],[650,"แพลทินัม","#2bb5a8"],[1000,"ไดมอนด์","#4f8df5"],[1600,"มาสเตอร์","#a35cf0"],[2500,"แกรนด์มาสเตอร์","#ef4444"]];
@@ -3816,7 +3895,7 @@ function renderLearn(){
     <div class="minis"><span>สถิติ <b>${fmt(L.best)}</b></span><span>อายุสูงสุด <b>${Math.floor(L.maxAge)||"–"}</b></span><span>เล่น <b>${L.plays}</b> ชีวิต</span></div>
     </div></div>
     ${lr?`<div class="acts"><button class="btn soft" id="lpNewB">ชีวิตใหม่</button><button class="btn acc" id="lpGoB">${lr.over?"ดูสรุปชีวิต":"เล่นต่อ"}</button></div>`:`<button class="btn w acc" id="lpGoB" style="margin-top:12px">${ic("flame")} เริ่มชีวิตใหม่</button>`}`;
-  renderMkCard(); mkLoad(); renderStkCard(); stkLoad();
+  mkLoad();
   $("lpGoB").onclick=()=>lr?(lpFresh(lr)?lpIntro(lr):lpTurn()):lpStart();
   if(lr) twoTap($("lpNewB"),lr.over?"แตะอีกครั้ง":"แตะอีกครั้ง ชีวิตนี้จะจบ",()=>{ if(!lr.over) lr.over={k:"quit",t:"เลือกเริ่มชีวิตใหม่",d:""}; lpCount(lr); S.life.run=null; saveState(); lbSoon(); lpStart(); });
   renderLB();
@@ -4015,6 +4094,30 @@ const GQ=[
  {l:3,c:"debt",f:()=>{ const P=gR(10000,100000,5000), m=gR(6,24,6), rate=gR(10,30,1);
    return {k:"fl"+P+m+rate,q:`ผ่อนสินค้า ${gB(P)} ดอกเบี้ยแบบคงที่ (flat rate) ${rate}% ต่อปี นาน ${m} เดือน ต้องจ่ายดอกเบี้ยรวมเท่าไร`,a:P*rate/100*m/12,w:[P*rate/100,P*rate/100*m,P*rate/1200],e:`${fmt(P)} × ${rate}% × ${m}/12 ปี = ${fmt(P*rate/100*m/12)} บาท ดอกเบี้ยแบบ flat จริง ๆ แพงกว่าที่เห็น`}; }}
 ];
+/* level 4: only in ranked. Several steps, real Thai rules, numbers new every time */
+const gP=(x,d)=>(Math.round(x*Math.pow(10,d||1))/Math.pow(10,d||1)).toLocaleString("th-TH")+"%";
+GQ.push(
+ {l:4,c:"tax",f:()=>{ const s=gR(25000,120000,1000), y=s*12, ex=Math.min(100000,y*.5), sso=9000, n=Math.max(0,y-ex-60000-sso), tx=taxOf(n).t;
+   return {k:"t4"+s,q:`เงินเดือน ${gB(s)} ทั้งปี หักค่าใช้จ่าย 50% (ไม่เกิน 100,000) ลดหย่อนส่วนตัว 60,000 และประกันสังคม 9,000 ต้องเสียภาษีเท่าไร`,a:tx,w:[taxOf(y-60000).t,Math.round(n*.1),taxOf(Math.max(0,n-40000)).t+200],e:`เงินได้ ${fmt(y)} − ${fmt(ex)} − 60,000 − 9,000 = ${fmt(n)} คิดขั้นบันไดได้ ${fmt(tx)} บาท`}; }},
+ {l:4,c:"invest",f:()=>{ const b=gR(9000,30000,3000), p=gR(20,80,2), s=[5,6,8,10][Math.random()*4|0], L=[p,p*(1-s/100),p*(1-2*s/100)], W=[.2,.3,.5], sh=L.map((v,i)=>b*W[i]/v), avg=b/sh.reduce((a,c)=>a+c,0);
+   return {k:"lad"+b+p+s,q:`งบ ${gB(b)} แบ่งไม้ช้อน 20% / 30% / 50% ซื้อที่ราคา ${L.map(v=>v.toFixed(2)).join(" / ")} บาท ต้นทุนเฉลี่ยต่อหุ้นเท่าไร`,a:avg.toFixed(2)+" บาท",w:[(L.reduce((a,c)=>a+c,0)/3).toFixed(2)+" บาท",L[1].toFixed(2)+" บาท",(L[0]*.2+L[1]*.3+L[2]*.5+.4).toFixed(2)+" บาท"],e:`ได้หุ้น ${sh.map(x=>x.toFixed(1)).join(" + ")} หุ้น เอางบหารจำนวนหุ้นรวม = ${avg.toFixed(2)} บาท ไม้ล่างเงินมากจึงดึงต้นทุนลง`}; }},
+ {l:4,c:"invest",f:()=>{ const fx0=gR(31,37,1), fx1=fx0+[-3,-2,-1,1,2][Math.random()*5|0], g=gR(-10,30,5), net=((1+g/100)*fx1/fx0-1)*100;
+   return {k:"fx"+fx0+fx1+g,q:`ซื้อหุ้นอเมริกาตอน 1 ดอลลาร์ = ${fx0} บาท ราคาหุ้น${g>=0?"ขึ้น":"ลง"} ${Math.abs(g)}% แล้วขายตอน 1 ดอลลาร์ = ${fx1} บาท กำไร/ขาดทุนเป็นเงินบาทกี่ %`,a:gP(net),w:[gP(g),gP(g+(fx1-fx0)),gP(net+(fx1>fx0?-4:4))],e:`(1 ${g>=0?"+":"−"} ${Math.abs(g)}%) × ${fx1}/${fx0} − 1 = ${gP(net)} ค่าเงินทำให้ผลเปลี่ยนได้มาก`}; }},
+ {l:4,c:"manage",f:()=>{ const d1=gR(10,50,5), d2=gR(5,30,5), tot=100-(100-d1)*(100-d2)/100;
+   return {k:"dd2"+d1+d2,q:`ลดราคา ${d1}% แล้วใช้คูปองลดเพิ่มอีก ${d2}% จากราคาที่ลดแล้ว รวมแล้วลดไปกี่ %`,a:gP(tot),w:[gP(d1+d2,0),gP(Math.max(d1,d2),0),gP(tot-3)],e:`จ่ายจริง ${100-d1}% × ${100-d2}% = ${gP(100-tot)} ของราคาเต็ม จึงลดไป ${gP(tot)} ไม่ใช่ ${d1+d2}%`}; }},
+ {l:4,c:"debt",f:()=>{ const D=gR(20000,200000,5000), r=[16,18,25][Math.random()*3|0], P=Math.round(D*gR(3,6,1)/100), bal=D*(1+r/1200)-P;
+   return {k:"cc2"+D+r+P,q:`หนี้ ${gB(D)} ดอกเบี้ย ${r}% ต่อปี เดือนนี้จ่าย ${gB(P)} สิ้นเดือนเหลือหนี้ประมาณเท่าไร`,a:Math.round(bal),w:[D-P,Math.round(D*(1+r/100)-P),Math.round(bal-D*r/1200*2)],e:`ดอกเดือนนี้ ${fmt(D*r/1200)} บาท จ่าย ${fmt(P)} จึงตัดเงินต้นแค่ ${fmt(P-D*r/1200)} บาท เหลือ ${fmt(bal)} บาท`}; }},
+ {l:4,c:"invest",f:()=>{ const r=gR(3,9,1), i=[1,2,3,4][Math.random()*4|0];
+   return {k:"real"+r+i,q:`ลงทุนได้ผลตอบแทน ${r}% ต่อปี เงินเฟ้อ ${i}% ต่อปี ผลตอบแทนที่แท้จริง (ซื้อของได้มากขึ้นจริง) ประมาณกี่ %`,a:gP(r-i,0),w:[gP(r,0),gP(r+i,0),gP(r*i/10)],e:`ผลตอบแทนแท้จริง ≈ ${r}% − ${i}% = ${r-i}% เงินเฟ้อกินผลตอบแทนทุกปี`}; }},
+ {l:4,c:"debt",f:()=>{ const D=[["บัตรเครดิต",16],["สินเชื่อส่วนบุคคล",25],["ผ่อนรถ",4],["กยศ.",1],["ผ่อนบ้าน",5]], a=D.sort(()=>Math.random()-.5).slice(0,3), hi=a.slice().sort((x,y)=>y[1]-x[1])[0];
+   return {k:"av"+a.map(x=>x[0]).join(""),q:`มีหนี้ ${a.map(x=>x[0]+" ดอก "+x[1]+"%").join(", ")} มีเงินโปะก้อนเดียว ควรโปะอะไรก่อนเพื่อเสียดอกรวมน้อยที่สุด`,a:hi[0],w:a.filter(x=>x!==hi).map(x=>x[0]).concat(["แบ่งเท่า ๆ กันทุกก้อน"]),e:`โปะหนี้ดอกสูงสุดก่อน (${hi[0]} ${hi[1]}%) เรียกว่าวิธีหิมะถล่ม เสียดอกรวมน้อยที่สุด`}; }},
+ {l:4,c:"invest",f:()=>{ const X=gR(50000,500000,10000), y=[3,4,5,6][Math.random()*4|0], us=Math.random()<.5, net=X*y/100*(us?.85:.9);
+   return {k:"dv"+X+y+us,q:`ลงทุน ${gB(X)} ใน${us?"หุ้นอเมริกา (หักภาษีปันผล 15%)":"หุ้นไทย (หักภาษีปันผล 10%)"} ปันผล ${y}% ต่อปี ได้ปันผลสุทธิต่อปีเท่าไร`,a:Math.round(net),w:[Math.round(X*y/100),Math.round(X*y/100*(us?.9:.85)),Math.round(net/12)],e:`${fmt(X)} × ${y}% = ${fmt(X*y/100)} หักภาษี ${us?15:10}% เหลือ ${fmt(net)} บาท`}; }},
+ {l:4,c:"manage",f:()=>{ const a=gR(20000,300000,10000), s=gR(10000,200000,10000), v=gR(10000,400000,10000), d=gR(10000,300000,10000), c=gR(0,80000,5000), nw=a+s+v-d-c;
+   return {k:"nw"+a+s+v+d+c,q:`เงินฝาก ${gB(a)} กองทุน ${gB(s)} รถ (ขายได้) ${gB(v)} หนี้รถ ${gB(d)} หนี้บัตร ${gB(c)} ความมั่งคั่งสุทธิเท่าไร`,a:nw,w:[a+s+v,a+s-d-c,nw+c*2],e:`ทรัพย์สิน ${fmt(a+s+v)} − หนี้สิน ${fmt(d+c)} = ${fmt(nw)} บาท`}; }},
+ {l:4,c:"invest",f:()=>{ const d=gR(20,70,5), need=100/(1-d/100)-100;
+   return {k:"rec"+d,q:`หุ้นลดลง ${d}% ต้องขึ้นกี่ % ถึงจะกลับมาที่ราคาเดิม`,a:gP(need,0),w:[gP(d,0),gP(d*1.5,0),gP(need+15,0)],e:`เหลือ ${100-d}% ต้องคูณ ${(100/(100-d)).toFixed(2)} เท่า = ขึ้น ${gP(need,0)} ขาดทุนหนักฟื้นยากกว่าที่คิด`}; }}
+);
 let QCUR=null;
 function genQ(l){
   const T=GQ.filter(g=>g.l===l), g=T[Math.random()*T.length|0], x=g.f(), u=x.u;
@@ -4136,7 +4239,7 @@ function lpNew(age,dreamI,jar,ai,heir,real){
 function lpRankify(r){ r.ranked=1; r.jar=false; r.ai=false; r.exp=Math.round(r.exp*1.12/50)*50; r.prevBest=(S.life&&S.life.rbest)||0; return r; }
 /* ranked starts the same hard way for everyone: age 20, skill 15, no money, nothing invested. It cannot be edited. */
 const LP_RK_AGE=20;
-function lpRankStart(r){ r.sk=15; r.cash=0; r.save=0; r.inv=0; r.inh=0; r.mix={fund:1}; r.hist=[lpSnap(r)]; r.title=lpTitle(r); return r; }
+function lpRankStart(r){ r.sk=15; r.exp=Math.min(r.exp,Math.round(r.inc*.9)); r.cash=0; r.save=0; r.inv=0; r.inh=0; r.debt=0; r.dr=.16; r.flags.debt0=0; r.mix={fund:1}; r.hist=[lpSnap(r)]; r.title=lpTitle(r); return r; }
 function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 สุขภาพ ความสุข หรือครอบครัว/เพื่อน ตัวไหนหมดเป็น 0 = แพ้ทันที ดูแลให้ครบทั้ง 3 อย่าง"); S.life.run=r; saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
 function lpClamp(r){
   ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100));
@@ -4148,11 +4251,12 @@ function lpCover(r){
   if(r.cash>=0) return; let x=-r.cash; r.cash=0;
   const a=Math.min(x,r.save); r.save-=a; x-=a;
   if(x>0&&r.inv>0){ const b=Math.min(x,r.inv*.95); r.inv-=b/.95; x-=b; }
-  if(x>0){ r.debt+=x; r.flags.borrow=1; r.flags.debt0=1; }
+  if(x>0){ r.debt+=x; r.flags.borrow=1; r.flags.debt0=1;
+    if(r.ranked&&r.ncb&&!r.bkr){ r.dr=lpC((r.dr*(r.debt-x)+.36*x)/r.debt,0,.36); if(r.sharkT!==r.turn){ r.sharkT=r.turn; r.joy-=3; r.hp-=2; } r.flags.shark=1; } }
 }
 
 /* pay debt with cash first, then savings (investments stay invested) */
-function lpPayDebt(r){ const p=Math.min(r.debt,Math.max(0,r.cash)+r.save); const a=Math.min(p,Math.max(0,r.cash)); r.cash-=a; r.save-=p-a; r.debt-=p; if(r.debt<1){ r.debt=0; r.dr=.16; } lpClamp(r); return Math.round(p); }
+function lpPayDebt(r){ const p=Math.min(r.debt,Math.max(0,r.cash)+r.save); const a=Math.min(p,Math.max(0,r.cash)); r.cash-=a; r.save-=p-a; r.debt-=p; if(r.debt<1){ r.debt=0; r.dr=.16; r.judg=0; r.med=0; } lpClamp(r); return Math.round(p); }
 
 /* ---------- the character: who you are becoming ---------- */
 const LTN={kid:"ตัวจิ๋ว",teen:"วัยใส",uni:"รั้วมหาลัย",work:"มือใหม่",family:"มืออาชีพ",pre:"รุ่นใหญ่",old:"วัยเก๋า"};
@@ -4293,6 +4397,49 @@ function lpCause(r){
   return {c:k,t:"ร่างกายไม่ไหวแล้ว · จากไปด้วย"+x[0],d:x[1]+" ชีวิตนี้จบลงในวัย "+Math.floor(r.age)+" ปี ชีวิตหน้าลองดูแลร่างกายให้ดีขึ้นนะ"};
 }
 
+/* ranked: a life can also end from a worn-out heart or from being alone. How it ends follows how it was lived */
+function lpCauseJoy(r){
+  const H=r.hab||{}, a=Math.floor(r.age), hot="ในชีวิตจริงถ้ารู้สึกหนักแบบนี้ อย่าสู้คนเดียว คุยกับคนที่ไว้ใจ หรือโทรสายด่วนสุขภาพจิต 1323 ฟรี 24 ชม.";
+  if(r.judg||r.miss>=3||r.debt>Math.max(r.inc,5000)*24) return {c:"debt",t:"หัวใจวายจากความเครียดเรื่องหนี้ · จากไปในวัย "+a+" ปี",d:"หนี้ หมายศาล และเจ้าหนี้ทวงทุกวัน ทำให้นอนไม่หลับมาหลายปีจนหัวใจรับไม่ไหว หนี้แก้ได้ถ้าเริ่มเจรจาเร็ว "+hot};
+  if((H.stress|0)>=2||r.flags.overwork) return {c:"work",t:"ทำงานหนักจนร่างกายล้ม · จากไปในวัย "+a+" ปี",d:"ทำงานไม่หยุด พักน้อย ไม่เคยให้รางวัลตัวเอง ความเครียดสะสมจนหัวใจหยุดทำงาน งานสำคัญ แต่ชีวิตสำคัญกว่า "+hot};
+  if(r.rel<25) return {c:"lone",t:"ความเหงาเรื้อรังกัดกินร่างกาย · จากไปในวัย "+a+" ปี",d:"อยู่คนเดียว ไม่มีใครให้คุยมานาน ความเหงาเรื้อรังอันตรายต่อร่างกายพอ ๆ กับบุหรี่ "+hot};
+  return {c:"stress",t:"ความเครียดสะสมจนร่างกายไปต่อไม่ไหว · จากไปในวัย "+a+" ปี",d:"ไม่เคยพักใจ ไม่เคยทำสิ่งที่ชอบ ความสุขค่อย ๆ หมดไปจนร่างกายทรุด "+hot};
+}
+function lpCauseRel(r){
+  const H=r.hab||{}, a=Math.floor(r.age);
+  if((H.drink|0)>=2) return {c:"drink",t:"ล้มหมดสติในห้องคนเดียวหลังดื่มหนัก · จากไปในวัย "+a+" ปี",d:"ไม่มีใครแวะมาหา ไม่มีใครโทรตาม กว่าจะมีคนรู้ก็สายเกินไป เพื่อนและครอบครัวคือคนที่ช่วยชีวิตเราได้ยามฉุกเฉิน"};
+  if(r.age>=60) return {c:"old",t:"ป่วยหนักยามแก่ ไม่มีใครดูแล · จากไปในวัย "+a+" ปี",d:"ไม่มีลูกหลานหรือเพื่อนพาไปหาหมอ อาการทรุดลงทีละวัน ความสัมพันธ์ที่ดีคือประกันชีวิตที่ซื้อด้วยเวลา"};
+  if(r.hp<50) return {c:"sick",t:"ป่วยหนักโดยไม่มีใครพาไปโรงพยาบาล · จากไปในวัย "+a+" ปี",d:"ตอนอาการแย่ ไม่มีใครให้โทรหา ไม่มีใครรู้ว่าป่วย ให้เวลากับคนที่รักเสมอ วันหนึ่งเราต้องพึ่งกัน"};
+  return {c:"alone",t:"ใช้ชีวิตลำพังจนวันสุดท้าย · จากไปในวัย "+a+" ปี",d:"ห่างเหินครอบครัวและเพื่อนจนไม่เหลือใคร เงินซื้อคนที่รักเราจริงไม่ได้ แบ่งเวลาให้พวกเขาเสมอ"};
+}
+/* ---------- ranked debt law: missed payments, collection fees, credit bureau, court, garnished pay, bankruptcy ----------
+   Thai rules in short: a lender may sue after repeated missed payments; at court there is mediation; a judgment lets the
+   lender seize savings and investments and part of a salary above 20,000 baht a month (up to about 30%); debts of
+   1,000,000 baht or more can end in bankruptcy, which usually lasts 3 years; the credit bureau keeps the record 3 years. */
+function lpLaw(r,k,N){
+  N=N||[]; const liq=Math.max(0,r.cash)+r.save+r.inv;
+  if(k==="mediate"){ const p=Math.min(r.debt*.1,Math.max(0,r.cash)+r.save), a=Math.min(p,Math.max(0,r.cash)); r.cash-=a; r.save-=p-a; r.debt-=p;
+    r.dr=Math.min(r.dr,.05); r.miss=0; r.court=0; r.med=1; r.joy-=4; r.sk+=2; }
+  if(k==="sell"){ const v=Math.round(r.inv*.99)+r.save+Math.max(0,r.cash), p=Math.min(r.debt,v); r.inv=0; r.mix={fund:1}; r.save=0; r.cash=v-p; r.debt-=p; r.miss=0; r.court=0; r.joy-=3; }
+  if(k==="family"){ const p=Math.min(r.debt,lpN(r.debt*.4)); r.debt-=p; r.rel-=15; r.joy-=3; r.miss=0; r.court=0; }
+  if(k==="ignore"){ const fee=lpN(r.debt*.03), seize=r.save+Math.round(r.inv*.85); r.debt+=fee; const p=Math.min(r.debt,seize); r.debt-=p; r.cash+=seize-p; r.save=0; r.inv=0; r.mix={fund:1};
+    r.judg=1; r.judgM=r.m; r.ncb=1; r.court=0; r.miss=0; r.med=0; r.joy-=15; r.rel-=6; r.hp-=5;
+    N.push("⚖️ ศาลพิพากษาให้ชำระหนี้ เจ้าหนี้ยึดเงินออมและเงินลงทุน "+fmt(seize)+" บาท"+(r.inc>20000?" และอายัดเงินเดือนส่วนที่เกิน 20,000 บาททุกเดือน":"")+" ติดเครดิตบูโรแล้ว"); }
+  if(r.debt<1){ r.debt=0; r.dr=.16; r.judg=0; r.med=0; }
+  lpClamp(r); return N;
+}
+function lpDebtLaw(r,N,p,mo){
+  const can=Math.max(0,r.cash)+r.save;
+  /* paying at least half the instalment counts as paying; the rest stays on the balance */
+  if(!r.skip&&can<p&&can>=p*.5){ const a=Math.min(can,Math.max(0,r.cash)); r.cash-=a; r.save-=can-a; r.debt-=can; if(r.miss) N.push("✅ จ่ายหนี้ได้บางส่วน ยังไม่นับว่าค้าง"); r.miss=0; r.skip=0; return; }
+  if(r.skip||can<p){ r.miss=(r.miss|0)+1; const fee=100*Math.ceil(mo); r.debt+=fee; r.joy-=1+Math.min(3,r.miss); r.rel-=1;
+    N.push("📵 ไม่ได้จ่ายหนี้งวดนี้ (ค้าง "+r.miss+" งวด) โดนค่าทวงถาม "+fmt(fee)+" บาท ดอกเบี้ยยังเดินและทบเข้าเงินต้น"+(r.miss===2?" ⚠️ ค้างอีกงวดเดียว เจ้าหนี้ฟ้องศาลได้":""));
+    if(r.miss>=3&&!r.ncb){ r.ncb=1; N.push("🚫 ค้างเกิน 90 วัน ติดเครดิตบูโรแล้ว ธนาคารไม่ให้กู้ ถ้าเงินขาดต้องพึ่งเงินกู้นอกระบบดอกโหด"); }
+    if(r.med&&r.miss>=2){ N.push("⚖️ ผิดสัญญาไกล่เกลี่ยที่ศาล เจ้าหนี้บังคับคดีได้ทันที"); lpLaw(r,"ignore",N); }
+    else if(r.miss>=3&&!r.judg&&!r.court&&(r.debt>=5e5||r.debt>Math.max(r.inc,5000)*6)){ r.court=1; r.fev="court"; } }
+  else { r.cash-=p; r.debt-=p; if(r.miss) N.push("✅ กลับมาจ่ายหนี้ตรงงวดแล้ว ค่าทวงถามหยุด"); r.miss=0; }
+  r.skip=0;
+}
 /* ---------- prices rise every year (Thai inflation), so money sitting still buys less ----------
    Thai headline CPI: 2022 6.1%, 2023 1.2%, 2024 0.4%, 2025 about 0%, 2026 rising on fuel (Oct 2026 3.9% y/y, above the
    Bank of Thailand's 1-3% target; BOT expects about 2.1% for 2026 and 1.3% for 2027). Policy rate 1.00% (2026),
@@ -4619,9 +4766,18 @@ function lpTick(r){
   lpMkt(r,mo,N); /* SET, world stocks, gold and Bitcoin move from today's real prices */
   if(r.debt>0){ if(r.age<20) r.dr=0; /* children and teens borrow from family, no interest, pay back faster */
     const it=r.debt*r.dr*mo/12; r.debt+=it; /* the minimum payment always covers the interest, so debt only grows by new borrowing */
-    const p=Math.min(r.debt,Math.max(incM*(r.age<20?.2:.08),it+r.debt*(r.age<20?.3:.2)*f)); r.cash-=p; r.debt-=p; if(r.debt<100) r.debt=0;
+    const p=Math.min(r.debt,Math.max(incM*(r.age<20?.2:.08),it+r.debt*(r.age<20?.3:.2)*f));
+    if(r.ranked&&r.age>=20&&!r.bkr) lpDebtLaw(r,N,p,mo); else { r.cash-=p; r.debt-=p; } if(r.debt<100) r.debt=0;
     if(r.debt>r.inc*12) r.joy-=2*f; }
   if(r.debt===0) r.dr=.16;
+  if(r.ranked){ /* a judgment takes part of the pay above 20,000 a month; bankruptcy after a year when 1 million or more is still owed */
+    if(r.judg&&r.debt>0&&r.inc>20000){ const g=Math.min(r.debt,Math.min(r.inc*.3,r.inc-20000)*mo,Math.max(0,r.cash)); r.cash-=g; r.debt-=g; if(g>0) lpWarn(r,N,"garn","💼 ถูกอายัดเงินเดือนส่วนที่เกิน 20,000 บาท ส่งให้เจ้าหนี้ "+fmt(g)+" บาทในช่วงนี้ จนกว่าจะชำระครบ"); }
+    if(r.judg&&!r.bkr&&r.debt>=1e6&&r.m-(r.judgM||r.m)>=12){ r.bkr=r.m; r.flags.bk=1; r.save=0; r.inv=0; r.mix={fund:1}; r.cash=Math.min(r.cash,r.exp); r.dr=0; r.inc*=.9; r.exp*=.85; r.joy-=20; r.rel-=8; r.score=Math.max(0,r.score-50);
+      N.push("⚖️ ถูกฟ้องล้มละลาย (หนี้เกิน 1 ล้านบาท) ทรัพย์สินถูกยึดหมด เงินเดือนถูกอายัด ห้ามเดินทางต่างประเทศและทำบางอาชีพ ต้องรอ 3 ปีกว่าจะพ้นสภาพ"); }
+    if(r.bkr&&r.m-r.bkr>=36){ r.bkr=0; r.debt=0; r.judg=0; r.dr=.16; N.push("🕊️ พ้นสภาพบุคคลล้มละลายแล้ว หนี้ที่เหลือถูกปลด เริ่มชีวิตใหม่ด้วยบทเรียนราคาแพง"); }
+    if(r.debt===0&&r.judg){ r.judg=0; N.push("✅ ชำระหนี้ตามคำพิพากษาครบแล้ว ไม่โดนอายัดเงินเดือนอีก"); }
+    if(r.ncb&&r.debt===0){ r.ncbM=r.ncbM||r.m; if(r.m-r.ncbM>=36){ r.ncb=0; r.ncbM=0; N.push("✅ ประวัติค้างชำระหายจากเครดิตบูโรแล้ว (เก็บไว้ 3 ปี) กู้ในระบบได้อีกครั้ง"); } }
+    if(r.debt>0&&r.miss===0&&!r.judg) r.ncbM=0; }
   if(r.sl>0){ const due=(r.slAge||(r.path==="uni"?24:20)); /* กยศ.: repay from 2 years after school, 1% a year, over 15 years */
     if(r.age>=due){ if(!r.slp){ r.slp=Math.max(300,Math.round(r.sl/180)); N.push("เริ่มผ่อนคืน กยศ. เดือนละ "+fmt(r.slp)+" บาท ดอกเบี้ยแค่ 1% ต่อปี จ่ายตรงเวลาเพื่อน้องรุ่นต่อไปนะ"); }
       r.sl*=1+.01*mo/12; const p=Math.min(r.sl,r.slp*mo); r.cash-=p; r.sl-=p; if(r.sl<50){ r.sl=0; r.slp=0; N.push("คืน กยศ. ครบแล้ว! เก่งมาก"); } } }
@@ -4637,7 +4793,7 @@ function lpTick(r){
   const F=r.flags, alone=F.alone&&r.rel<30; r.joy+=((alone?40:55)-r.joy)*.08*f+lpR(-2,2)*Math.sqrt(f);
   r.sk+=(sb-r.sk)*.03*f; r.rel+=(60-r.rel)*.04*f;
   /* ranked: life wears you down. Money trouble makes it worse; only good choices keep the three bars up */
-  if(r.ranked){ const tough=(r.debt>r.inc*2||r.cash<0)?1.5:1; r.hp-=.75*f*tough+lpR(0,.8)*Math.sqrt(f); r.joy-=1.1*f*tough+lpR(0,1)*Math.sqrt(f); r.rel-=.9*f+lpR(0,.8)*Math.sqrt(f); r.sk-=.4*f; }
+  if(r.ranked){ const tough=(r.debt>r.inc*6||r.cash<0||r.miss)?1.5:1; r.hp-=.6*f*tough+lpR(0,.7)*Math.sqrt(f); r.joy-=.6*f*tough+lpR(0,.8)*Math.sqrt(f); r.rel-=.6*f+lpR(0,.7)*Math.sqrt(f); r.sk-=.4*f; }
   /* income follows the career curve: raises come with age and skill; events move it, inside a believable band */
   const w=lpWage(r);
   if(w>0){ r.inc+=(w-r.inc)*.05*f; const lo=w*.5, hi=w*(st.k==="kid"||st.k==="teen"?2:2.2);
@@ -4707,17 +4863,17 @@ function lpMilestones(r){
 function lpRescue(r){
   const N=[], F=r.flags;
   /* health at zero: children are always nursed back by their family; an adult has one slim chance, then life ends */
-  if(r.hp<=0&&r.age<75&&(r.age<18||!(F.rv|0)&&Math.random()<(r.ins?.65:.45))){ F.rv=(F.rv|0)+1; const bill=lpN(r.exp*(r.ins?1:r.age<18?.3:4));
+  if(!r.ranked&&r.hp<=0&&r.age<75&&(r.age<18||!(F.rv|0)&&Math.random()<(r.ins?.65:.45))){ F.rv=(F.rv|0)+1; const bill=lpN(r.exp*(r.ins?1:r.age<18?.3:4));
     r.hp=30; r.joy-=8; r.cash-=bill; lpCover(r); lpClamp(r);
     N.push("🏥 ป่วยหนักจนต้องนอนโรงพยาบาล แต่รอดมาได้! ค่ารักษา "+fmt(bill)+" บาท"+(r.ins?" (ประกันช่วยจ่าย)":"")+(r.age<18?" ครอบครัวดูแลจนหายดี":" ร่างกายเตือนแล้ว ครั้งหน้าถ้าหลอดสุขภาพหมดอีก ชีวิตอาจจบลง")); }
   /* happiness at zero: a hard, low time with real costs, and a way back by reaching out (never the end of a life) */
-  if(r.joy<=0){ F.burn=(F.burn|0)+1; F.blue=1; r.fev="blue"; r.joy=12; r.hp-=3; if(lpWage(r)>0) r.inc*=.92; lpClamp(r);
+  if(r.joy<=0&&!r.ranked){ F.burn=(F.burn|0)+1; F.blue=1; r.fev="blue"; r.joy=12; r.hp-=3; if(lpWage(r)>0) r.inc*=.92; lpClamp(r);
     N.push("🌧️ ช่วงนี้ใจไม่ไหว ไม่อยากทำอะไรเลย งานและการเรียนเลยแย่ลง ความรู้สึกแบบนี้เกิดได้กับทุกคน และไม่ต้องผ่านมันคนเดียว"+(r.age<18?" (สายเด็ก 1387 โทรฟรี)":" (สายด่วนสุขภาพจิต 1323 โทรฟรี 24 ชม.)")); }
   /* relationships at zero: nobody to turn to, until bridges are rebuilt */
-  if(r.rel<=0&&!F.alone){ F.alone=1; F.lone=(F.lone|0)+1; r.fev=r.fev||"alone"; r.joy-=5; lpClamp(r);
+  if(r.rel<=0&&!F.alone&&!r.ranked){ F.alone=1; F.lone=(F.lone|0)+1; r.fev=r.fev||"alone"; r.joy-=5; lpClamp(r);
     N.push("🥀 ตอนนี้ไม่มีใครคบเลย เพื่อนหาย ครอบครัวก็ห่างเหิน ไม่มีใครให้ปรึกษาหรือช่วยเหลือยามลำบาก แต่สะพานที่พังยังสร้างใหม่ได้"); }
   const liq=r.cash+r.save+r.inv;
-  if(r.debt>Math.max(r.inc*36,300000)&&liq<r.debt*.1){ F.bk=(F.bk|0)+1;
+  if(!r.ranked&&r.debt>Math.max(r.inc*36,300000)&&liq<r.debt*.1){ F.bk=(F.bk|0)+1;
     r.debt-=Math.max(0,liq); r.cash=0; r.save=0; r.inv=0;
     if(r.age>=61){ r.debt*=.2; r.dr=.03; r.exp=Math.max(r.inc*.8,4000); r.rel-=5;
       N.push("🏠 เงินเกษียณหมด ต้องย้ายไปอยู่กับลูกหลาน ลดค่าใช้จ่ายลงมาก และเจรจาหนี้ที่เหลือ บทเรียน: เริ่มเก็บเงินเกษียณตั้งแต่ยังทำงาน"); }
@@ -4730,8 +4886,8 @@ function lpRescue(r){
 }
 function lpOver(r){
   if(r.hp<=0){ const c=lpCause(r); return {k:"hp",c:c.c,t:c.t,d:c.d}; }
-  if(r.ranked&&r.joy<=0) return {k:"joy",t:"ใจหมดแรง ไปต่อไม่ไหวแล้ว · แพ้",d:"ความเครียดสะสมจนหมดกำลังใจในวัย "+Math.floor(r.age)+" ปี ในชีวิตจริงถ้ารู้สึกหนักแบบนี้ อย่าสู้คนเดียว คุยกับคนที่ไว้ใจ หรือโทรสายด่วนสุขภาพจิต 1323 ได้ตลอด 24 ชม."};
-  if(r.ranked&&r.rel<=0) return {k:"rel",t:"เหลือตัวคนเดียว ไม่มีใครข้างกาย · แพ้",d:"ห่างเหินครอบครัวและเพื่อนจนไม่เหลือใครในวัย "+Math.floor(r.age)+" ปี เงินซื้อคนที่รักเราจริงไม่ได้ แบ่งเวลาให้พวกเขาเสมอ"};
+  if(r.ranked&&r.joy<=0){ const c=lpCauseJoy(r); return {k:"joy",c:c.c,t:c.t,d:c.d}; }
+  if(r.ranked&&r.rel<=0){ const c=lpCauseRel(r); return {k:"rel",c:c.c,t:c.t,d:c.d}; }
   if(r.age>=100) return {k:"100",t:"ครบ 100 ปีอย่างสง่างาม",d:"ใช้ชีวิตยาวนานและมั่นคง สุดยอดมาก!"};
   return null;
 }
@@ -5115,6 +5271,12 @@ const LPT=[
 
 /* a few turning points every life meets, whatever the source of events */
 function lpForced(r){
+  if(r.fev==="court"){ r.fev=""; const liq=Math.max(0,r.cash)+r.save+r.inv;
+    const e={v:0,k:"court:"+r.m,src:"gen",sc:{bg:"office",pr:["📜","⚖️"]},t:"หมายศาลมาถึงบ้าน",d:"เจ้าหนี้ฟ้องเรียกหนี้ "+fmt(r.debt)+" บาท เพราะค้างจ่ายมา "+r.miss+" งวด ศาลนัดไกล่เกลี่ย ถ้าไม่ไปตามนัด ศาลพิพากษาฝ่ายเดียวได้ แล้วเจ้าหนี้ยึดทรัพย์และอายัดเงินเดือนได้",ch:[
+      lpCh("ไปศาลตามนัด ขอไกล่เกลี่ยปรับโครงสร้างหนี้","ศาลช่วยเจรจา ลดดอกเหลือราว 5% ผ่อนยาว ต้องโปะก่อน 10% และห้ามผิดนัดอีก ไม่งั้นโดนบังคับคดีทันที",3,{law:"mediate"}),
+      lpCh("ขายเงินลงทุนและถอนเงินออมทั้งหมดมาปิดหนี้","ขายตอนจำเป็นอาจได้ราคาไม่ดี แต่หนี้ลดลงทันที "+(liq>=r.debt?"ปิดหนี้ได้หมด":"ยังเหลือหนี้อยู่"),2,{law:"sell"})].concat(r.rel>=45?[lpCh("ขอให้ครอบครัวช่วยจ่ายบางส่วน","ครอบครัวช่วยโปะได้ราว 40% แต่ความสัมพันธ์ตึงเครียด และเป็นบุญคุณที่ต้องคืน",1,{law:"family"})]:[]).concat([
+      lpCh("ไม่ไปศาล ทำเป็นไม่รู้","ศาลพิพากษาฝ่ายเดียว เสียค่าฤชาธรรมเนียม ถูกยึดเงินออมและเงินลงทุน อายัดเงินเดือน และติดเครดิตบูโร",-3,{law:"ignore"})])};
+    return e; }
   if(r.fev==="blue"){ r.fev=""; const kid=r.age<18; return {v:0,k:"blue:"+r.m,src:"gen",sc:{bg:"night",pr:["🌧️"]},t:"ช่วงนี้ใจไม่ไหวเลย",d:kid?"ไม่อยากไปโรงเรียน ไม่อยากเล่นกับใคร รู้สึกเหนื่อยทั้งที่ไม่ได้ทำอะไร จะทำอย่างไรดี":"ตื่นมาไม่อยากทำอะไร งานก็ไม่มีแรงทำ นอนก็ไม่หลับ รู้สึกเหนื่อยใจมานาน จะทำอย่างไรดี",ch:[
     lpCh(kid?"บอกพ่อแม่หรือคุณครูที่ไว้ใจ":"เล่าให้คนที่ไว้ใจฟัง","ได้ระบายออกมา มีคนกอดและอยู่ข้าง ๆ ใจเบาลงเยอะเลย",3,{joy:22,rel:8}),
     lpCh(kid?"ไปคุยกับครูแนะแนว":"ไปพบหมอหรือนักจิตวิทยา (ใช้สิทธิ์รักษาได้)",kid?"ครูแนะแนวช่วยฟังและหาทางออก ค่อย ๆ ดีขึ้นทีละวัน":"หมอช่วยฟังและวางแผนดูแลใจ ใช้สิทธิบัตรทองหรือประกันสังคมได้ ค่อย ๆ กลับมามีแรง",3,{joy:26,hp:4,m:kid?0:-lpN(Math.max(30,r.inc*.02))}),
@@ -5134,6 +5296,94 @@ function lpForced(r){
     return e; }
   return null;
 }
+/* ranked: brand-new dilemmas built from random people, amounts and twists, so no two are ever the same.
+   None has a free right answer: each way costs something, and some risks only show after choosing. */
+const LPNM=["ต้น","เมย์","บอส","ฝน","กอล์ฟ","มิ้นท์","เจ","ปอ","นุ่น","บีม","แบงค์","ข้าวหอม","ฟ้า","โอ๊ต","แพร","ภูมิ","ใบเตย","กัปตัน","น้ำหวาน","ไผ่"];
+function lpProc(r){
+  const inc=Math.max(r.inc,4000), liq=Math.max(0,r.cash+r.save), nm=lpP(LPNM), N=x=>lpN(x), mk=(t,d,ch,sc)=>({t,d,ch,sc});
+  const F=[
+   ()=>{ const [who,pn]=lpP([["เพื่อนสนิท",.3],["ลูกพี่ลูกน้อง",.45],["เพื่อนร่วมงาน",.45],["แฟนเก่า",.7],["เพื่อนที่รู้จักในเกมออนไลน์",.85],["รุ่นพี่ที่เคยช่วยเรา",.25]]), why=lpP(["ค่าผ่าตัดแม่","ค่าเช่าค้าง 3 เดือน","ทุนเปิดร้านกาแฟ","ใช้หนี้นอกระบบ","ค่าเทอมลูก","ซ่อมรถที่ใช้ทำงาน"]), A=N(inc*lpR(.6,4));
+     return mk(nm+" ("+who+") ขอยืมเงิน "+fmt(A)+" บาท","บอกว่าต้องใช้เป็น"+why+" สัญญาว่าจะคืนภายใน "+lpI(2,8)+" เดือน",[
+      lpCh("ให้ยืมเต็มจำนวน","ช่วยเต็มที่ ความสัมพันธ์ดีขึ้น และได้เงินคืนตามสัญญา",A>liq*.5?-2:0,{m:-A,rel:5},{p:pn,r:"ถึงกำหนดแล้วไม่คืน ทักไปก็อ่านไม่ตอบ เสียทั้งเงินและเพื่อน",fx:{rel:-10,joy:-8},back:A}),
+      lpCh("ให้เปล่าเท่าที่เสียได้ ("+fmt(N(A/5))+" บาท) ไม่ต้องคืน","ช่วยแบบไม่เดือดร้อนตัวเอง และไม่มีหนี้มาค้างระหว่างกัน",2,{m:-N(A/5),rel:3,joy:1}),
+      lpCh("ปฏิเสธตรง ๆ แต่สุภาพ","รักษาเงินไว้ได้ แต่"+nm+"น้อยใจ ห่างกันไปพักหนึ่ง",1,{rel:who==="เพื่อนสนิท"||who==="รุ่นพี่ที่เคยช่วยเรา"?-8:-3}),
+      lpCh("ช่วยหาทางอื่น เช่น สินเชื่อในระบบ งานเสริม","ใช้เวลาช่วยคิดหลายวัน "+nm+"ได้ทางออกที่ยั่งยืนกว่า แต่เราเหนื่อยไม่น้อย",2,{sk:2,rel:2,hp:-2})],{bg:"phone",pr:["📱","💸"]}); },
+   ()=>{ const G=N(inc*lpR(10,45)), what=lpP(["รถกระบะ","คอนโด","สินเชื่อธุรกิจ","รถมอเตอร์ไซค์ส่งของ","บ้านหลังแรก"]);
+     return mk("ญาติขอให้ค้ำประกัน"+what,"ยอดกู้ "+fmt(G)+" บาท ถ้าผู้กู้ไม่ผ่อน ธนาคารเรียกเก็บจากผู้ค้ำได้ตามสัญญา",[
+      lpCh("เซ็นค้ำให้ ญาติกันต้องช่วย","ญาติซึ้งใจมาก",-1,{rel:6},{p:.3,r:"สองปีต่อมาผู้กู้หยุดผ่อน ธนาคารส่งหนังสือทวงมาที่เรา ต้องรับหนี้ส่วนที่เหลือ",fx:{rel:-8,joy:-12,debt:N(G*.45),dr:.15}}),
+      lpCh("ปฏิเสธ อธิบายว่าเป็นกฎที่ตั้งไว้กับตัวเอง","ไม่เสี่ยงหนี้ที่ไม่ได้ก่อ แต่ญาติบางคนพูดถึงเราไม่ดี",2,{rel:-6,joy:-2}),
+      lpCh("ค้ำได้ ถ้าผู้กู้ทำประกันสินเชื่อและให้ดูสลิปผ่อนทุกเดือน","ต่อรองให้ความเสี่ยงลดลง แต่ต้องคอยตามเช็กอยู่เรื่อย ๆ",1,{rel:2,hp:-1},{p:.12,r:"ถึงจะระวังแล้ว ผู้กู้ก็ยังหยุดผ่อน แต่ประกันช่วยปิดได้ส่วนใหญ่",fx:{debt:N(G*.12),dr:.15,joy:-6}})],{bg:"bank",pr:["✍️","🏦"]}); },
+   ()=>{ const scam=Math.random()<.7, R=scam?lpP([3,5,8,10,15]):lpP([4,5,6,7]), X=N(Math.max(2000,Math.min(liq*lpR(.3,.7),inc*3)));
+     return mk(scam?nm+"ชวนลงทุน การันตีกำไร "+R+"% ทุกเดือน":nm+"แนะนำกองทุนดัชนีผลตอบแทนเฉลี่ย "+R+"% ต่อปี",scam?"มีภาพสลิปโอนกำไรให้ดู คนในกลุ่มได้จริงทุกคน ปิดรับรอบนี้คืนนี้":"กองทุนจดทะเบียนกับ ก.ล.ต. ค่าธรรมเนียมต่ำ แต่ไม่มีอะไรการันตี ปีไหนติดลบก็มี",scam?[
+      lpCh("ลงเงิน "+fmt(X)+" บาท ไม่อยากตกรถ","ได้ปันผลเดือนแรกจริง ดีใจมาก",-3,{m:-X},{p:.88,r:"เดือนที่สามระบบปิดหนี เงินหายหมด นี่คือแชร์ลูกโซ่ เอาเงินคนใหม่จ่ายคนเก่า",fx:{joy:-12,fl:"scam"},back:N(X*1.3)}),
+      lpCh("เช็กชื่อในแอป SEC Check First ของ ก.ล.ต. ก่อน","ไม่พบชื่อผู้ได้รับอนุญาต รอดจากการถูกโกงหวุดหวิด",3,{sk:3}),
+      lpCh("ลงนิดเดียวแล้วชวนคนอื่นต่อ เอาค่าคอม","ได้ค่าคอมไม่กี่วัน แล้วระบบล่ม คนที่เราชวนโกรธมาก บางคนแจ้งความ",-3,{m:-N(X/4),rel:-12,joy:-6},{p:.4,r:"ตำรวจเรียกไปให้ปากคำในฐานะผู้ชักชวน ต้องจ้างทนาย",fx:{m:-N(X/2),joy:-10,hp:-3}}),
+      lpCh("เตือนเพื่อนว่าน่าจะเป็นแชร์ลูกโซ่","บางคนเชื่อ บางคนหาว่าเราอิจฉา แต่เราสบายใจที่ได้เตือน",2,{rel:-2,sk:2})]:[
+      lpCh("ทยอยลงทุน "+fmt(N(X/3))+" บาททุกไตรมาส","ทยอยซื้อแบบไม่รีบ ปลอดภัยกว่าทุ่มทีเดียว",2,{buy:{k:"world",a:N(X/3)}}),
+      lpCh("ลงก้อนเดียว "+fmt(X)+" บาท","ได้หน่วยลงทุนเยอะ แต่ถ้าตลาดตกช่วงนี้จะเจ็บหนัก",liq>r.exp*6?1:-2,{buy:{k:"world",a:X}}),
+      lpCh("ยังไม่ลง ขอเก็บเงินฉุกเฉินให้ครบก่อน",liq<r.exp*6?"ถูกต้อง เงินฉุกเฉินมาก่อนการลงทุน":"ระวังเกินไปหน่อย เงินที่ไม่ได้ทำงานโดนเงินเฟ้อกินทุกปี",liq<r.exp*6?2:0,{})],{bg:"phone",pr:scam?["🤑","⚠️"]:["📈"]}); },
+   ()=>{ const P=lpI(15,60), cost=lpP([["ต้องทำงานวันละ 12 ชั่วโมง",{hp:-8,joy:-6,fl:"overwork"}],["ต้องย้ายไปต่างจังหวัด ห่างครอบครัว",{rel:-12,exp:12}],["ต้องเดินทางไปกลับวันละ 4 ชั่วโมง",{hp:-5,joy:-5,exp:6}],["เป็นสัญญาจ้างปีต่อปี ไม่มีประกันสังคม",{ins:0,joy:-3}]]);
+     return mk("ได้ข้อเสนองานใหม่ เงินเดือนเพิ่ม "+P+"%","แต่"+cost[0]+" ต้องตอบภายในสัปดาห์นี้",[
+      lpCh("รับเลย เงินมาก่อน","รายได้เพิ่ม แต่ชีวิตเปลี่ยนไปมาก",0,Object.assign({inc:P,job:null},cost[1])),
+      lpCh("ต่อรองขอทำงานแบบผสม (บางวันทำที่บ้าน)","บริษัทยอมบางส่วน ได้เงินเพิ่มและเหนื่อยน้อยลง",2,{inc:Math.round(P*.7),hp:-2},{p:.45,r:"บริษัทไม่ยอมและถอนข้อเสนอ ต้องอยู่ที่เดิมต่อ",fx:{inc:0,hp:0,joy:-3}}),
+      lpCh("ปฏิเสธ อยู่ที่เดิม","ชีวิตเหมือนเดิม แต่รู้ตัวว่าราคาตลาดของเราสูงกว่านี้ ปีหน้าลองขอขึ้นเงินเดือน",1,{sk:1}),
+      lpCh("ใช้ข้อเสนอนี้ไปขอขึ้นเงินเดือนที่เดิม","หัวหน้าเห็นค่า ขึ้นเงินเดือนให้บ้าง",1,{inc:Math.round(P/3)},{p:.35,r:"หัวหน้าไม่พอใจที่โดนกดดัน บรรยากาศที่ทำงานแย่ลง",fx:{inc:0,joy:-6,rel:-3}})],{bg:"office",pr:["💼"]}); },
+   ()=>{ const sy=lpP(["เจ็บแน่นหน้าอกเวลาขึ้นบันได","ปวดหัวบ่อยตอนบ่าย","ไอเรื้อรังมา 3 สัปดาห์","คลำเจอก้อนที่คอ","น้ำหนักลดโดยไม่ได้ตั้งใจ","ปวดท้องหลังกินข้าวทุกมื้อ"]), C=N(r.exp*lpR(.15,.7)*(r.ins?.3:1));
+     return mk("ร่างกายส่งสัญญาณ: "+sy,"ตรวจละเอียดที่โรงพยาบาลราว "+fmt(C)+" บาท"+(r.ins?" (ประกันช่วยแล้ว)":"")+" แต่งานก็ยุ่งมาก",[
+      lpCh("ลางานไปตรวจละเอียดเลย","เจอต้นเหตุเร็ว ดูแลได้ทัน",2,{m:-C,hp:6},{p:.25,r:"เจอโรคระยะแรก ต้องรักษาต่อหลายเดือน แต่หมอบอกว่ามาทันเวลาพอดี",fx:{m:-C*3,hp:4,joy:-4}}),
+      lpCh("ใช้สิทธิบัตรทอง/ประกันสังคม รอคิวโรงพยาบาลรัฐ","ประหยัดเงินมาก แต่รอนานหลายสัปดาห์และเสียวันลาหลายวัน",1,{m:-N(C/8),hp:3,joy:-2},{p:.2,r:"ระหว่างรอคิวอาการแย่ลง ต้องเข้าห้องฉุกเฉิน",fx:{m:-C,hp:-10}}),
+      lpCh("ซื้อยากินเอง เดี๋ยวก็หาย","ประหยัดเวลา อาการดีขึ้นช่วงหนึ่ง",-2,{m:-N(C/10)},{p:.45,r:"อาการกลับมาหนักกว่าเดิม ต้องนอนโรงพยาบาล ค่ารักษาแพงกว่าตรวจแต่แรกหลายเท่า",fx:{hp:-20,m:-C*5,joy:-6}}),
+      lpCh("ไม่สนใจ งานต้องมาก่อน","งานเสร็จทัน แต่ร่างกายสะสมปัญหา",-3,{sk:1,fl:"overwork"},{p:.55,r:"ล้มลงที่ทำงาน หมอบอกว่าถ้ามาเร็วกว่านี้จะรักษาง่ายกว่ามาก",fx:{hp:-25,m:-C*6,joy:-8}})],{bg:"hospital",pr:["🩺"]}); },
+   ()=>{ const up=lpI(10,35);
+     return mk("เจ้าของที่พักขึ้นค่าเช่า "+up+"%","ต้องตัดสินใจภายในเดือนนี้ ที่พักใหม่ใกล้ ๆ ก็แพงขึ้นเหมือนกัน",[
+      lpCh("จ่ายเพิ่ม อยู่ที่เดิม","สะดวกเหมือนเดิม แต่ค่าใช้จ่ายทุกเดือนสูงขึ้นถาวร",0,{exp:Math.round(up*.35)}),
+      lpCh("ย้ายไปไกลขึ้น ค่าเช่าถูกกว่าเดิม","ประหยัดได้ แต่เดินทางนานขึ้น เหนื่อยขึ้น และมีค่าขนย้าย",1,{exp:-6,m:-N(r.exp*.5),hp:-3,joy:-3}),
+      lpCh("หาเพื่อนร่วมห้อง หารค่าเช่า","ค่าใช้จ่ายลดลงมาก แต่ความเป็นส่วนตัวหายไป",2,{exp:-10,joy:-4},{p:.3,r:"เพื่อนร่วมห้องจ่ายไม่ตรงเวลาแล้วหายไป ต้องจ่ายแทน",fx:{m:-N(r.exp*.6),joy:-8,exp:0}}),
+      lpCh("ย้ายกลับไปอยู่บ้านพ่อแม่","ประหยัดที่สุด ได้ดูแลพ่อแม่ แต่ไกลที่ทำงานและอิสระน้อยลง",r.rel>40?2:0,{exp:-18,rel:r.rel>40?4:-6,joy:-2,hp:-2})],{bg:"home",pr:["🏠","📈"]}); },
+   ()=>{ const C=N(inc*lpR(.8,4)), biz=lpP(["ขายขนมออนไลน์","รับทำกราฟิก","ขายของมือสองไลฟ์สด","เปิดท้ายขายของ","สอนพิเศษออนไลน์","รับซ่อมมือถือ"]);
+     return mk("มีโอกาสเริ่มงานเสริม: "+biz,"ต้องลงทุนก่อนราว "+fmt(C)+" บาท และใช้เวลาหลังเลิกงาน",[
+      lpCh("ลงเต็ม ทุ่มเวลาทุกเย็นและเสาร์อาทิตย์","ถ้าไปได้ดี รายได้เพิ่มทุกเดือน",0,{m:-C,incAdd:N(inc*.15),hp:-5,rel:-4,sk:4},{p:.5,r:"ขายไม่ออก ของค้างสต็อก เสียทั้งเงินและเวลา",fx:{incAdd:0,joy:-8}}),
+      lpCh("ลองเล็ก ๆ ก่อน ใช้เงินแค่ 20%","เสี่ยงน้อย เรียนรู้ตลาดก่อน",2,{m:-N(C/5),incAdd:N(inc*.05),sk:3,hp:-1},{p:.35,r:"ลองแล้วไม่เวิร์ก แต่เสียเงินไม่มาก ได้บทเรียน",fx:{incAdd:0,sk:2}}),
+      lpCh("กู้เงินมาลงทุนให้ใหญ่ไปเลย","ถ้ารุ่งคือรุ่งมาก",-2,{debt:C*2,dr:.22,incAdd:N(inc*.3),hp:-6,joy:2},{p:.6,r:"ธุรกิจเจ๊ง เหลือแต่หนี้ดอกแพงที่ต้องผ่อน",fx:{incAdd:0,joy:-12}}),
+      lpCh("ไม่ทำ เอาเวลาไปพักผ่อนกับครอบครัว","ร่างกายและครอบครัวได้พัก แต่รายได้ไม่เพิ่ม",1,{rel:4,hp:3,joy:2})],{bg:"market",pr:["🛍️"]}); },
+   ()=>{ const B=N(Math.max(r.exp*lpR(2,8),inc*lpR(1,5)));
+     return mk("พ่อหรือแม่เข้าโรงพยาบาลกะทันหัน","ค่ารักษาส่วนที่สิทธิ์ไม่ครอบคลุมราว "+fmt(B)+" บาท พี่น้องคนอื่นก็ลำบาก",[
+      lpCh("จ่ายเองทั้งหมดจากเงินที่มี",B>liq?"เงินไม่พอ ต้องกู้เพิ่ม แต่พ่อแม่ได้รักษาเต็มที่":"เงินเก็บลดลงมาก แต่พ่อแม่ได้รักษาเต็มที่",B>liq?0:2,{m:-B,rel:8,joy:-2}),
+      lpCh("เรียกพี่น้องมาหารกัน","แบ่งภาระกันคนละส่วน แต่ทะเลาะกันเรื่องใครควรจ่ายเท่าไร",1,{m:-N(B/3),rel:-2}),
+      lpCh("ย้ายไปใช้สิทธิ์โรงพยาบาลรัฐ","ประหยัดมาก แต่รอนาน พ่อแม่ไม่สบายใจ",1,{m:-N(B/8),rel:-3},{p:.25,r:"อาการทรุดระหว่างรอ ต้องย้ายกลับมาโรงพยาบาลเอกชนแบบฉุกเฉิน",fx:{m:-B,rel:2,joy:-6}}),
+      lpCh("กู้เงินด่วนออนไลน์มาจ่าย","ได้เงินเร็ว แต่ดอกเบี้ยแพงมาก",-2,{debt:B,dr:.33,rel:6})],{bg:"hospital",pr:["🏥","👵"]}); },
+   ()=>{ const what=lpP(["น้ำท่วมบ้าน","ไฟไหม้ห้องข้าง ๆ ลามมา","รถโดนชนท้ายแล้วอีกฝ่ายหนี","โจรงัดห้อง","พายุพัดหลังคาพัง"]), D=N(Math.max(r.exp*lpR(1,5),inc*lpR(.8,3)));
+     return mk(what,"ความเสียหายราว "+fmt(D)+" บาท"+(r.ins?" ประกันอาจช่วยได้บางส่วน":" ไม่มีประกันคุ้มครอง"),[
+      lpCh("ซ่อมหรือซื้อใหม่ทันที","ชีวิตกลับมาปกติเร็ว แต่เงินหายก้อนใหญ่",0,{m:-N(D*(r.ins?.4:1)),joy:-3}),
+      lpCh("ซ่อมเท่าที่จำเป็น ใช้ของเก่าไปก่อน","ประหยัดได้มาก แต่ชีวิตลำบากขึ้นพักหนึ่ง",2,{m:-N(D*.3),joy:-6,hp:-2}),
+      lpCh("ยื่นขอเงินเยียวยาจากรัฐ/เขต แล้วค่อยซ่อม","เอกสารเยอะ ได้เงินช่วยบางส่วน",1,{m:-N(D*.6),sk:2,joy:-4}),
+      lpCh("ยืมเงินนอกระบบมาซ่อมก่อน","ได้เงินทันใจ แต่ดอกร้อยละ 5 ต่อเดือน",-3,{debt:D,dr:.6,joy:-2})],{bg:what.includes("รถ")?"road":"home",pr:["🌧️","🔧"]}); },
+   ()=>{ const F=N(lpR(200,2000)*(r.inc>20000?3:1));
+     return mk("จดหมายจากสรรพากร: ยื่นภาษีไม่ครบ","ลืมยื่นรายได้จากงานเสริม มีเบี้ยปรับและเงินเพิ่มราว "+fmt(F)+" บาท ถ้าปล่อยไว้เงินเพิ่มจะเดินทุกเดือน",[
+      lpCh("ยื่นเพิ่มและจ่ายทันที","จบเร็ว ไม่มีอะไรค้างคาใจ ปีหน้าจดรายได้ให้ครบ",2,{m:-F,sk:2}),
+      lpCh("ขอผ่อนชำระภาษี","จ่ายเป็นงวด ไม่กระทบเงินหมุน แต่ต้องจำวันจ่ายให้ดี",1,{m:-N(F/3)}),
+      lpCh("เงียบไว้ คงไม่ตามมาหรอก","ช่วงแรกไม่มีอะไร",-3,{},{p:.65,r:"สรรพากรตามมา เงินเพิ่มพอกเป็นหลายเท่า และถูกอายัดบัญชีชั่วคราว",fx:{m:-F*4,joy:-8}})],{bg:"office",pr:["📮","🧾"]}); },
+   ()=>{ const d=lpI(20,45);
+     return r.inv>1000?mk("ตลาดหุ้นทั่วโลกร่วง "+d+"% ในไม่กี่สัปดาห์","พอร์ตของคุณลดลงตามไปด้วย ข่าวทุกช่องบอกว่าจะลงอีก",[
+      lpCh("ขายทิ้งทั้งหมด กลัวหมดตัว","ใจสงบขึ้นทันที แต่ขาดทุนกลายเป็นเรื่องจริง",-2,{invPct:-d,sellAll:1,joy:2}),
+      lpCh("ถือตามแผน ปิดแอปไม่ดูพอร์ต","ทรมานใจช่วงหนึ่ง แต่ไม่ได้ขายตอนต่ำสุด",2,{invPct:-d,joy:-5,rebound:Math.round(d*.6)}),
+      lpCh("ใช้เงินเย็นซื้อเพิ่มตอนถูก",liq>r.exp*6?"ซื้อของดีราคาลด ถ้าตลาดฟื้นจะได้ประโยชน์มาก":"เงินฉุกเฉินไม่พอ ถ้ามีเหตุจำเป็นต้องขายขาดทุน",liq>r.exp*6?2:-2,{invPct:-d,buy:{k:"world",a:N(Math.max(500,liq*.2))},joy:-3,rebound:Math.round(d*.6)}),
+      lpCh("กู้เงินมาช้อนหนัก ๆ","ถ้าตลาดลงต่อจะเจ็บสองต่อ",-3,{invPct:-d,debt:N(inc*3),dr:.2,buy:{k:"world",a:N(inc*3),free:1},joy:-4},{p:.4,r:"ตลาดลงต่ออีกรอบ ทั้งขาดทุนและต้องจ่ายดอกเบี้ย",fx:{invPct:-d-15,joy:-10}})],{bg:"city",pr:["📉"]})
+      :mk("บริษัทประกาศลดพนักงาน "+d+"%","ชื่อคุณอยู่ในรายชื่อที่อาจถูกเลิกจ้าง ได้เงินชดเชยตามกฎหมายถ้าโดนจริง",[
+      lpCh("รีบอัปสกิลและสมัครงานที่อื่นไว้ก่อน","เหนื่อยหลายเดือน แต่ได้งานใหม่ที่มั่นคงกว่า",2,{sk:5,hp:-3,joy:-2,m:-N(inc*.2)}),
+      lpCh("ทำงานหนักขึ้นให้หัวหน้าเห็น","รอดรอบนี้ แต่หมดแรง",0,{hp:-6,joy:-4,fl:"overwork"},{p:.4,r:"สุดท้ายก็โดนเลิกจ้างอยู่ดี ได้เงินชดเชยแต่ต้องหางานใหม่",fx:{m:N(inc*3),inc:-35,joy:-10}}),
+      lpCh("ขอสมัครใจลาออกรับเงินก้อน","ได้เงินชดเชยก้อนใหญ่ แต่ต้องหางานใหม่ รายได้ช่วงแรกลดลง",0,{m:N(inc*4),inc:-25,joy:-4}),
+      lpCh("ทำเป็นไม่รู้ ไม่เตรียมอะไร","ลุ้นทุกวัน",-2,{joy:-3},{p:.5,r:"โดนเลิกจ้างจริง ไม่มีงานรองรับ ต้องใช้เงินเก็บประทังชีวิต",fx:{m:N(inc*2),inc:-50,joy:-12}})],{bg:"office",pr:["📦","😰"]}); }];
+  let ev=null, seen=lsGet("aomt:lptxt"); if(!Array.isArray(seen)) seen=[];
+  const rec=(r.pfam=Array.isArray(r.pfam)?r.pfam:[]), idx=F.map((_,i)=>i).filter(i=>!rec.includes(i)); let fi=0;
+  for(let i=0;i<25;i++){ fi=lpP(idx.length?idx:F.map((_,i)=>i)); ev=F[fi](); if(!seen.includes(ev.t+"|"+ev.d)) break; }
+  rec.push(fi); if(rec.length>7) rec.shift();
+  seen.push(ev.t+"|"+ev.d); if(seen.length>3000) seen=seen.slice(-3000); lsSet("aomt:lptxt",seen);
+  const ch=ev.ch; for(let i=ch.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [ch[i],ch[j]]=[ch[j],ch[i]]; }
+  ev.v=Math.random().toString(36).slice(2,9); ev.k="px:"+ev.v; ev.src="gen"; return ev;
+}
+/* ranked lives remember every situation across lives on this device, so none comes back */
+const LPS={k:"aomt:lpseen",has(k){ return (lsGet(this.k)||[]).includes(k); },add(k){ let a=lsGet(this.k); if(!Array.isArray(a)) a=[]; if(!a.includes(k)){ a.push(k); if(a.length>4000) a=a.slice(-4000); lsSet(this.k,a); } }};
 function lpGen(r){
   const fo=lpForced(r); if(fo) return fo;
   const st=lpSt(r).k, recent=new Set(r.used.slice(-10).map(x=>x.split(":")[0]));
@@ -5145,8 +5395,10 @@ function lpGen(r){
   /* prefer templates with a variant this life has not seen */
   const fresh=T.filter(t=>t.wt>1||!r.used.some(x=>x.split(":")[0]===t.k)); /* weighted ones (quizzes) have new questions each time */ if(fresh.length&&Math.random()<.7) T=fresh;
   T=T.flatMap(t=>Array(t.wt||1).fill(t)); /* some templates come up more often */
-  let ev=null;
-  for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)) break; }
+  if(r.ranked&&r.age>=18&&Math.random()<.55) return lpProc(r);
+  let ev=null, ok=false;
+  for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)&&!(r.ranked&&LPS.has(ev.k))){ ok=true; break; } }
+  if(!ok&&r.ranked&&r.age>=18) return lpProc(r);
   return ev;
 }
 
@@ -5273,6 +5525,7 @@ async function lpGetEvent(r){
     if(!ev&&r.ai&&SAMPLE&&Date.now()>=lpCool){ const p=lpFill(r); if(p){ await Promise.race([p,new Promise(z=>setTimeout(z,6500))]); if(S.life.run!==r) return null; ev=lpTake(r); } }
   }
   if(!ev) ev=lpGen(r);
+  if(r.ranked){ LPS.add(ev.k); if(!/^(court|path|blue|alone):/.test(ev.k)){ const ch=ev.ch; for(let i=ch.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [ch[i],ch[j]]=[ch[j],ch[i]]; } } }
   r.used.push(ev.k); if(r.used.length>400) r.used=r.used.slice(-400);
   r.titles.push(ev.t); if(r.titles.length>60) r.titles=r.titles.slice(-60);
   lpFill(r);
@@ -5340,6 +5593,10 @@ function lpApply(r,c){
   let fx=c.fx||{}, txt=c.r, luck=null;
   if(c.risk&&Math.random()<c.risk.p){ fx=Object.assign({},fx,c.risk.fx); txt=c.risk.r||txt; luck=c.risk.back?"bad":"twist"; }
   else if(c.risk&&c.risk.back){ fx=Object.assign({},fx,{m:(fx.m||0)+c.risk.back}); }
+  /* ranked: the bank checks before lending. Instalment over 40% of income, no down payment, or a credit-bureau record = refused */
+  if(r.ranked&&fx.loan){ const i=.05/12, n=fx.loan.y*12, ins=fx.loan.a*i/(1-Math.pow(1+i,-n)), down=-(+fx.m||0);
+    const why=r.ncb?"ติดเครดิตบูโรอยู่":ins+(r.mpay||0)/6>r.inc*.4?"ค่างวด "+fmt(ins)+" บาท เกิน 40% ของรายได้":down>Math.max(0,r.cash)+r.save?"มีเงินดาวน์ไม่พอ ("+fmt(down)+" บาท)":"";
+    if(why){ fx={joy:-3}; txt="🏦 ธนาคารไม่อนุมัติสินเชื่อ เพราะ"+why+" เก็บเงินและสร้างรายได้ก่อน แล้วค่อยลองใหม่"; luck="bad"; } }
   const m=+fx.m||0; r.cash+=m;
   if(fx.invPct) r.inv*=1+fx.invPct/100;
   if(fx.sellAll){ r.cash+=r.inv; r.inv=0; r.flags.panic=1; }
@@ -5348,6 +5605,7 @@ function lpApply(r,c){
   if(fx.buy&&typeof fx.buy==="object") lpBuy(r,fx.buy.k,+fx.buy.a,+fx.buy.fee||0,!!fx.buy.free);
   if(fx.sellK){ const v=lpSellK(r,fx.sellK); if(fx.rebuy&&v>0) lpBuy(r,fx.rebuy,v); }
   if(fx.plan) lpPlan(r,fx.plan);
+  if(fx.law) lpLaw(r,fx.law);
   if(fx.rebound) r.rebound=fx.rebound;
   if(fx.payDebt){ const p=Math.min(fx.payDebt,r.debt); r.cash-=p; r.debt-=p; }
   if(fx.loan){ const L=fx.loan.a, n=fx.loan.y*12, i=.05/12; r.mort+=L; r.mpay+=Math.round(L*i/(1-Math.pow(1+i,-n))*6); } /* a real monthly instalment at 5% a year, kept per 6 months */
@@ -5356,7 +5614,7 @@ function lpApply(r,c){
   if(fx.drSet&&r.debt>0) r.dr=fx.drSet;
   if(fx.inc) r.inc*=1+fx.inc/100;
   if(fx.exp) r.exp*=1+fx.exp/100;
-  ["hp","joy","sk","rel"].forEach(k=>{ const d=+fx[k]||0; if(d) r[k]+=d>0?d*lpC((100-r[k])/40,.12,1)*(r.ranked?.8:1):d*(r.ranked?1.6:1); });
+  ["hp","joy","sk","rel"].forEach(k=>{ const d=+fx[k]||0; if(d) r[k]+=d>0?d*lpC((100-r[k])/40,.12,1):d*(r.ranked?1.3:1); });
   if(fx.incAdd) r.inc+=fx.incAdd; if(fx.expAdd) r.exp+=fx.expAdd;
   if(fx.path&&LPATH[fx.path]&&!r.path){ r.path=fx.path; r.job=fx.path==="uni"?"นักเรียน ม.6 เตรียมเข้ามหาลัย":r.job; }
   if(fx.sl>0) r.sl=(r.sl||0)+fx.sl;
@@ -5402,6 +5660,7 @@ function lpCost(c,r){
   return o.length?`<span class="lpcost">${o.map(([k,t])=>`<i class="${k}">${t}</i>`).join("")}</span>`:"";
 }
 const lpStat=r=>{ const o=[]; if(r.hp<50) o.push(r.sick?"🤒 ป่วยเป็น"+r.sick.n:"🤒 สุขภาพไม่ดี ป่วยง่าย"); if(r.flags.blue&&r.joy<35) o.push("🌧️ ช่วงใจไม่ไหว"); if(r.flags.alone&&r.rel<30) o.push("🥀 ไม่มีใครคบ");
+  if(r.miss) o.push("📵 ค้างหนี้ "+r.miss+" งวด"); if(r.court) o.push("📜 มีหมายศาล"); if(r.judg) o.push("⚖️ ถูกบังคับคดี"); if(r.bkr) o.push("🏚️ บุคคลล้มละลาย"); if(r.ncb) o.push("🚫 ติดเครดิตบูโร");
   return o.length?`<p class="lpstat">${o.map(x=>`<i>${esc(x)}</i>`).join("")}</p>`:""; };
 const lpHero=r=>`<div class="lphero">${lpAvatar(r,70)}<div class="mid"><b>${esc(r.title||lpTitle(r))}</b><p class="xs mute">${esc(r.job)} · ${esc(LTIER[lpTier(r)][2])}</p>${lpStat(r)}</div><button class="btn soft sm" id="lpGrow" type="button">📈 พัฒนาการ</button></div>`;
 let lpTok=0;
@@ -5427,6 +5686,35 @@ async function lpTurn(){
     if(tok!==lpTok||!$("modal").classList.contains("on")) return;
   }
   lpShow(r);
+}
+/* looking after yourself costs money and time: each one once between events */
+const LCARE={fun:{e:"🏖️",n:"พักผ่อน เที่ยว ให้รางวัลตัวเอง",c:.3,fx:{joy:8,hp:1}},fam:{e:"👨‍👩‍👧",n:"พาครอบครัว/เพื่อนไปกินข้าว",c:.1,fx:{rel:7,joy:2}},fit:{e:"🏃",n:"ออกกำลังกาย ตรวจสุขภาพ",c:.05,fx:{hp:5,joy:1}}};
+const lpCareCost=(r,k)=>lpN(Math.max(100,r.exp*LCARE[k].c));
+function lpCare(r,k){ const x=LCARE[k]; if(!x||(r.care||{})[k]===r.turn) return false; r.care=r.care||{}; r.care[k]=r.turn;
+  r.cash-=lpCareCost(r,k); Object.entries(x.fx).forEach(([s,d])=>{ r[s]+=d*lpC((100-r[s])/40,.12,1); }); if(k==="fit") r.hab.move=(r.hab.move|0)+1; lpCover(r); lpClamp(r); return true; }
+/* the bank: money can be moved any time, between events */
+function lpBank(r,back){
+  const row=(lab,sub,key,on)=>`<div class="card" style="margin-top:10px"><b>${lab}</b><p class="xs mute">${sub}</p><div class="chips">${[25,50,100].map(p=>`<button class="chip" data-bk="${key}" data-p="${p}" ${on?"":"disabled"}>${p===100?"ทั้งหมด":p+"%"}</button>`).join("")}</div></div>`;
+  const draw=()=>{ const b=$("lpBk"); if(!b) return; const pay=Math.min(r.debt,Math.max(0,r.cash)+r.save);
+    b.innerHTML=lpStats(r)+`<p class="xs lpmoney" style="margin-top:6px">${lpMoney(r)}</p>`
+      +row("💵 ถอนเงินออมเป็นเงินสด","ถอนได้ทุกเมื่อ ไม่มีค่าธรรมเนียม · เงินออม "+fmt(r.save)+" บาท","w",r.save>0)
+      +row("🏦 ฝากเงินสดเข้าเงินออม","เงินสดที่วางไว้เฉย ๆ ไม่ได้ดอกเบี้ย · เงินสด "+fmt(Math.max(0,r.cash))+" บาท","d",r.cash>0)
+      +row("📉 ขายเงินลงทุนเป็นเงินสด","ขายได้ทุกเมื่อ ค่าธรรมเนียม 0.5% ขายตอนตลาดตกคือขาดทุนจริง · ลงทุนอยู่ "+fmt(r.inv)+" บาท","s",r.inv>0)
+      +row("💳 โปะหนี้ด้วยเงินสดและเงินออม","หนี้ "+fmt(r.debt)+" บาท ดอกเบี้ย "+Math.round(r.dr*100)+"% ต่อปี · โปะได้สูงสุด "+fmt(pay)+" บาท","p",r.debt>0&&pay>0)
+      +`<div class="card" style="margin-top:10px"><b>💚 ดูแลตัวเอง</b><p class="xs mute">ใช้เงินดูแลสุขภาพ ความสุข และคนที่รัก ทำได้อย่างละครั้งระหว่างเหตุการณ์${r.ranked?" · โหมดแรงค์ หลอดไหนเหลือ 0 คือจบชีวิต":""}</p><div class="chips">${Object.entries(LCARE).map(([k,x])=>`<button class="chip" data-bk="c" data-c="${k}" ${(r.care||{})[k]===r.turn?"disabled":""}>${x.e} ${x.n} · ${fmt(lpCareCost(r,k))} บาท</button>`).join("")}</div></div>`
+      +(r.ranked&&r.debt>0?`<div class="card" style="margin-top:10px"><b>⏸️ งดจ่ายหนี้งวดหน้า</b><p class="xs mute">เก็บเงินสดไว้ใช้ก่อน แต่โดนค่าทวงถาม ดอกเบี้ยทบ ค้าง 3 งวดติดเครดิตบูโร และหนี้ก้อนใหญ่จะโดนฟ้องศาล · ค้างอยู่ ${r.miss|0} งวด</p><div class="chips"><button class="chip${r.skip?" on":""}" data-bk="k">${r.skip?"✓ งวดหน้างดจ่าย (แตะเพื่อยกเลิก)":"งดจ่ายงวดหน้า"}</button></div></div>`:"")
+      +`<p class="xs mute" style="margin-top:10px">${r.judg?"⚖️ ถูกบังคับคดี: เงินเดือนส่วนเกิน 20,000 ถูกอายัดจ่ายหนี้ทุกเดือน · ":""}${r.ncb?"🚫 ติดเครดิตบูโร: ถ้าเงินขาด ต้องยืมนอกระบบดอกราว 60% ต่อปี · ":""}ย้ายเงินได้ทุกเมื่อระหว่างเหตุการณ์</p>`; };
+  sheet(`<h2>🏦 จัดการเงิน</h2>`,`<div id="lpBk"></div><button class="btn w acc" id="lpBkX" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{
+    $("lpBkX").onclick=()=>back&&back();
+    $("lpBk").onclick=e=>{ const b=e.target.closest("[data-bk]"); if(!b||b.disabled) return; const k=b.dataset.bk, p=(+b.dataset.p||0)/100; let msg="";
+      if(k==="w"){ const a=Math.round(r.save*p); r.save-=a; r.cash+=a; msg="ถอนเงินออม "+fmt(a)+" บาท"; }
+      if(k==="d"){ const a=Math.round(Math.max(0,r.cash)*p); r.cash-=a; r.save+=a; msg="ฝากเข้าเงินออม "+fmt(a)+" บาท"; }
+      if(k==="s"){ const a=Math.round(r.inv*p); r.inv-=a; r.cash+=Math.round(a*.995); if(r.inv<1){ r.inv=0; r.mix={fund:1}; } msg="ขายเงินลงทุน "+fmt(a)+" บาท ได้เงินสด "+fmt(a*.995)+" บาท"; }
+      if(k==="p"){ const a=Math.round(Math.min(r.debt,Math.max(0,r.cash)+r.save)*p), c=Math.min(a,Math.max(0,r.cash)); r.cash-=c; r.save-=a-c; r.debt-=a; if(r.debt<1){ r.debt=0; r.dr=.16; r.judg=0; r.med=0; } msg=r.debt?"โปะหนี้ "+fmt(a)+" บาท เหลือ "+fmt(r.debt):"ปลดหนี้หมดแล้ว!"; const N=lpMilestones(r); if(N.length) r.notes=(r.notes||[]).concat(N); }
+      if(k==="c"){ const c=b.dataset.c; if(!lpCare(r,c)) return; msg=LCARE[c].e+" "+LCARE[c].n+" แล้ว"; }
+      if(k==="k"){ r.skip=r.skip?0:1; msg=r.skip?"งวดหน้าจะไม่จ่ายหนี้ ระวังผลทางกฎหมายนะ":"ยกเลิกแล้ว งวดหน้าจ่ายตามปกติ"; }
+      lpClamp(r); saveState(); buzz(); toast(msg); draw(); };
+    draw(); });
 }
 /* a birthday: how this person changed over the year */
 function lpBirthday(r){
@@ -5481,7 +5769,7 @@ const lpMoney=r=>`💰 ใช้ได้ตอนนี้ ${fmt(Math.max(0,r.c
 function lpShow(r){
   const ev=r.ev, notes=r.notes||[], sc=ev.sc||(ev.sc=lpSceneOf(ev));
   sheet(lpHead(r),`${lpHero(r)}${notes.length?`<div class="lpnotes">${notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div>`:""}
-    ${lpStats(r)}<button class="btn soft w sm" id="lpMk" style="margin-top:8px">📊 ตลาด · พอร์ตลงทุน${r.inv>0?" "+esc(lpMixT(r)):""}</button>${r.debt>0&&r.cash+r.save>0?`<button class="btn soft w sm" id="lpPay" style="margin-top:8px">💳 ใช้เงินสด/เงินออมโปะหนี้ ${fmt(Math.min(r.debt,Math.max(0,r.cash)+r.save))} บาท</button>`:""}
+    ${lpStats(r)}<button class="btn soft w sm" id="lpMk" style="margin-top:8px">📊 ตลาด · พอร์ตลงทุน${r.inv>0?" "+esc(lpMixT(r)):""}</button>${r.debt>0&&r.cash+r.save>0?`<button class="btn soft w sm" id="lpPay" style="margin-top:8px">💳 ใช้เงินสด/เงินออมโปะหนี้ ${fmt(Math.min(r.debt,Math.max(0,r.cash)+r.save))} บาท</button>`:""}<button class="btn soft w sm" id="lpBankB" style="margin-top:8px">🏦 จัดการเงิน · ดูแลตัวเอง: ถอนเงินออม · ขายลงทุน · โปะหนี้ · พักผ่อน${r.ranked&&r.debt>0?" · งดจ่าย":""}</button>
     ${lpScene(r,sc,[],{label:lpClean(ev.t)})}
     <div class="card evc"><div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${lpT(ev.t,r)}</b><p class="sm mute">${lpT(ev.d,r)}</p>
       <p class="xs lpmoney">${lpMoney(r)}</p></div></div>
@@ -5496,6 +5784,7 @@ function lpShow(r){
     if($("lpPay")) $("lpPay").onclick=()=>{ if(done) return; const p=lpPayDebt(r); saveState(); toast(r.debt>0?"โปะหนี้ "+fmt(p)+" บาท เหลือหนี้ "+fmt(r.debt)+" บาท":"ปลดหนี้หมดแล้ว! ไม่ต้องเสียดอกเบี้ยอีก"); r.notes=lpMilestones(r); lpShow(r); };
     $("lpGrow").onclick=()=>{ if(!done) lpGrowth(r,()=>lpShow(r)); };
     $("lpMk").onclick=()=>{ if(!done) lpMarket(r,()=>lpShow(r)); };
+    $("lpBankB").onclick=()=>{ if(!done) lpBank(r,()=>lpShow(r)); };
     let done=false, busy=false;
     const pick=(c,b)=>{ if(done) return; done=true;
       const before=Object.assign({},r), job0=r.job, res=lpApply(r,c);
@@ -5570,7 +5859,7 @@ function lpEnd(r){
   lpCount(r);
   const L=S.life, t=r.total+r.score, nw=lpNW(r), leave=Math.max(0,Math.round(nw*.5/1000)*1000);
   const o=r.over, good=o.k==="100";
-  sheet(`<div></div>`,`${o.k==="hp"?lpScene(r,{bg:"heaven",pr:["🪷","🕊️"]},["peace"],{size:96,halo:1,calm:1,label:"ชีวิตนี้จบลงอย่างสงบ"}):o.k==="joy"||o.k==="rel"?lpScene(r,{bg:"night",pr:[o.k==="joy"?"🌧️":"🪑"]},["rain"],{size:96,calm:1,label:o.k==="joy"?"ใจหมดแรง":"เหลือตัวคนเดียว"}):lpScene(r,{bg:"party",pr:["🏆","🎉"]},["party","star"],{size:96,label:"ชีวิตที่ยืนยาว"})}<div style="text-align:center"><p class="b">${esc(r.title||lpTitle(r))}</p>
+  sheet(`<div></div>`,`${o.k==="hp"||r.ranked&&(o.k==="joy"||o.k==="rel")?lpScene(r,{bg:"heaven",pr:["🪷","🕊️"]},["peace"],{size:96,halo:1,calm:1,label:"ชีวิตนี้จบลงอย่างสงบ"}):o.k==="joy"||o.k==="rel"?lpScene(r,{bg:"night",pr:[o.k==="joy"?"🌧️":"🪑"]},["rain"],{size:96,calm:1,label:o.k==="joy"?"ใจหมดแรง":"เหลือตัวคนเดียว"}):lpScene(r,{bg:"party",pr:["🏆","🎉"]},["party","star"],{size:96,label:"ชีวิตที่ยืนยาว"})}<div style="text-align:center"><p class="b">${esc(r.title||lpTitle(r))}</p>
     <p class="xs b mute">ชีวิตหมายเลข #${esc(r.id)}${r.gen>1?" · รุ่นที่ "+r.gen:""}</p><h2 style="margin-top:4px">${esc(o.t)}</h2><p class="sm mute" style="margin-top:4px">${esc(o.d)}</p>
     <p style="font-size:46px;font-weight:700;line-height:1.1;margin-top:10px">${fmt(r.total+r.score)}</p>${r.custom?`<span class="tag lpcus" style="font-size:13px">ชีวิตที่ปรับเอง · ไม่นับอันดับ</span>`:t>(r.prevBest||0)?`<span class="tag good" style="font-size:13px">สถิติใหม่!</span>`:""}<p class="xs mute">${r.ranked?"⚔️ แรงค์ · ":""}คะแนนรวม${r.gen>1?"ทั้งตระกูล":""} · สถิติดีสุด${r.ranked?"แรงค์":""} ${fmt(r.ranked?L.rbest:L.best)}</p></div>
     <div class="card" style="margin-top:14px">
@@ -5842,7 +6131,7 @@ async function shareCard(o){
   });
 }
 
-function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderGoals(); if(tab==="hist") renderHist(); if(tab==="learn") renderLearn(); if(tab==="me") renderMe(); }
+function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderGoals(); if(tab==="hist") renderHist(); if(tab==="learn") renderLearn(); if(tab==="stk") renderStk(); if(tab==="me") renderMe(); }
 window.addEventListener("pageshow",()=>{ if(store) renderAll(); });
 $("loadPal").innerHTML=wawa("happy",90); $("authPal").innerHTML=wawa("happy",84);
 if(!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){ this.rect(x,y,w,h); };
@@ -5986,7 +6275,7 @@ function stkMine(){
   if(!Array.isArray(S.stk.my)) S.stk.my=[]; if(!S.stk.al||typeof S.stk.al!=="object"||Array.isArray(S.stk.al)) S.stk.al={};
   const seen=new Set();
   S.stk.my=S.stk.my.filter(x=>x&&typeof x==="object").map(x=>({s:stkSym(x.s),b:Math.min(1e9,Math.max(0,+x.b||0)),n:[3,4,5].includes(+x.n)?+x.n:0,g:Array.isArray(x.g)?x.g.slice(0,5).map(Boolean):[],a:typeof x.a==="string"?x.a.slice(0,10):"",
-      L:Array.isArray(x.L)?x.L.slice(0,5).map(l=>({v:stkN(l&&l.v,1e-4,1e7),why:mkClean(l&&l.why,90)})):null,st:stkN(x.st,.01,.5),hot:!!x.hot,pa:typeof x.pa==="string"?x.pa.slice(0,10):""}))
+      L:Array.isArray(x.L)?x.L.slice(0,5).map(l=>({v:stkN(l&&l.v,1e-4,1e7),why:mkClean(l&&l.why,90)})):null,st:stkN(x.st,.01,.5),hot:!!x.hot,pa:typeof x.pa==="string"?x.pa.slice(0,10):"",px:Array.isArray(x.px)?x.px.slice(0,5).map(v=>stkN(v,1e-4,1e7)):[]}))
     .filter(x=>x.s&&!seen.has(x.s)&&seen.add(x.s)).slice(0,30);
   return S.stk.my;
 }
@@ -6022,7 +6311,7 @@ function stkLevels(x,n){
   const p=x.p, us=!!x.us, V=stkVol(x), step=Math.min(.12,Math.max(.03,V.sw*1.3));
   n=[3,4,5].includes(+n)?+n:(V.sw<.03?3:V.sw<.05?4:5);
   const sup=stkSup(x,p), hot=!!(x.ma50&&p>x.ma50*1.08), L=[];
-  L.push(hot?{v:stkRnd(p*(1-step*.6),1,us),why:"ราคาวิ่งขึ้นเร็วกว่าปกติ รอย่อลงนิดก่อนค่อยเริ่ม"}:{v:p,why:"ราคาตอนวางแผน เริ่มไม้แรกได้"});
+  L.push(hot?{v:stkRnd(p*(1-step*.6),1,us),why:"ราคาวิ่งขึ้นเร็วกว่าปกติ รอย่อลงนิดก่อนค่อยเริ่ม"}:{v:p,why:"ราคาล่าสุด เริ่มไม้แรกได้"});
   for(let k=1;k<n;k++){
     const prev=L[k-1].v, tg=prev*(1-step);
     const near=sup.filter(s=>s.v<prev*(1-step*.55)&&Math.abs(s.v-tg)<=tg*step*.45).sort((a,c)=>Math.abs(a.v-tg)-Math.abs(c.v-tg))[0];
@@ -6045,12 +6334,21 @@ function stkPlan(x,b,n,lock){
   const step=lv.step||Math.min(.12,Math.max(.03,V.sw*1.3));
   return {n:N,step,hot:!!lv.hot,rows,sh,cost,avg:sh?val/sh:0,review:stkRnd(L[N-1].v*(1-step),1,us),V,fx,us};
 }
-/* my stock's ladder stays put once planned, so I can follow it while the price moves */
+/* before the first buy, the ladder follows the latest price up and down ("if I start now");
+   the first ✓ locks it where I really bought, so the lower steps stay put and the price can come down to them */
 function stkPlanM(m){
   const x=stkX(m.s); if(!x||!(m.b>0)) return null;
-  if(!stkLOK(m.L)||(m.n&&m.L.length!==m.n)){ const lv=stkLevels(x,m.n), L=lv.L.map(l=>({v:l.v,why:l.why}));
-    if(JSON.stringify(L)!==JSON.stringify(m.L)){ m.L=L; m.st=lv.step; m.hot=lv.hot; m.pa=today(); saveState(); } }   /* a very cheap stock may fit fewer steps than asked: do not save again and again */
+  if(!m.g.some(Boolean)) return stkPlan(x,m.b,m.n);
+  if(!stkLOK(m.L)){ const lv=stkLevels(x,m.n); m.L=lv.L.map(l=>({v:l.v,why:l.why})); m.st=lv.step; m.hot=lv.hot; m.pa=today(); saveState(); }
   return stkPlan(x,m.b,m.n,{L:m.L,step:m.st,hot:m.hot});
+}
+/* ✓ on a step: the first one locks the ladder at the price I bought; clearing every ✓ lets it follow the price again */
+function stkMark(m,i){
+  const x=stkX(m.s); if(!Array.isArray(m.px)) m.px=[];
+  if(!m.g.some(Boolean)&&x&&m.b>0){ const P=stkPlan(x,m.b,m.n); m.L=P.rows.map(r=>({v:r.v,why:r.why})); m.st=P.step; m.hot=P.hot; m.pa=today();
+    if(i===0&&x.p>m.L[0].v){ m.L[0]={v:x.p,why:"ซื้อไม้แรกที่ราคานี้"}; } }
+  m.g[i]=!m.g[i]; m.px[i]=m.g[i]&&x?x.p:null;
+  if(!m.g.some(Boolean)){ m.L=null; m.px=[]; }
 }
 /* financial health in plain words: g good, o okay, b careful */
 function stkHealth(x){
@@ -6100,14 +6398,13 @@ function stkIdxLoad(){
 /* website: fetch just the price file and the chart file each stock lives in */
 async function stkNeed(keys,deep){
   if(!WEB||!navigator.onLine||!keys.length) return false; let ok=false;
-  const qb=[...new Set(keys.map(k=>stkH(k)%32))].filter(b=>Date.now()-(STKF.q[b]||0)>4*60e3);
+  const qb=[...new Set(keys.map(k=>stkH(k)%32))].filter(b=>Date.now()-(STKF.q[b]||0)>2*60e3);
   const db=deep?[...new Set(keys.map(k=>stkH(k)%256))].filter(b=>Date.now()-(STKF.d[b]||0)>30*60e3):[];
   await Promise.all(qb.map(async b=>{ try{ const d=await sxJ("q/"+String(b).padStart(2,"0")+".json"); if(stkQrows(d)) ok=true; STKF.q[b]=Date.now(); }catch(e){} })
     .concat(db.map(async b=>{ try{ const d=await sxJ("d/"+b.toString(16).padStart(2,"0")+".json"); if(d&&d.s&&stkApply({at:d.at,s:d.s,shard:1})) ok=true; STKF.d[b]=Date.now(); }catch(e){} })));
   return ok;
 }
 async function stkLive(syms,hist){
-  syms=syms.filter(s=>!stkUS(s));
   if(!WEB||!webSt()||!STKL.rpc||!syms.length||!navigator.onLine) return false;
   try{ const a=await webRpc("aomt_quote",{p_syms:syms.slice(0,12),p_hist:!!hist}); if(!Array.isArray(a)) return false; let n=0;
     a.forEach(r=>{ const s=stkSym(r&&r.s); if(!s) return; const x=stkX(s), p=stkN(r.p,1e-4,1e7), t=stkN(r.t,1e9,4e9); if(!x||p===null||t===null||(x.t&&t<x.t)||Math.abs(p/x.p-1)>.6) return;
@@ -6145,16 +6442,151 @@ async function stkLoad(force){
   if(ok){ stkRefresh(); stkAlerts(); }
   return ok;
 }
-function stkRefresh(){ if($("lStk")&&tab==="learn") renderStkCard(); if(STKO.s&&$("stkBody")) stkBody(); }
+function stkRefresh(){ if(tab==="stk"){ renderStkCard(); stkHero(); } if(STKO.s&&$("stkBody")) stkBody(true); }
 /* tell once when a price reaches one of my ladder steps */
 function stkAlerts(){
   if(!store) return; let said=false;
   stkMine().forEach(m=>{ const x=stkX(m.s); if(!x||!(m.b>0)) return; const P=stkPlanM(m); if(!P) return;
     let k=-1; P.rows.forEach((r,i)=>{ if(i>0&&!m.g[i]&&x.p<=r.v*1.002) k=i; });
     const key=k+"@"+P.rows.map(r=>r.v).join(",");
-    if(k>0&&S.stk.al[m.s]!==key){ S.stk.al[m.s]=key; if(!said){ said=true; toast("🐣 "+stkD(m.s)+" ลงมาถึงไม้ที่ "+(k+1)+" ("+stkPx(P.rows[k].v)+" "+stkU(m.s)+") แล้ว อ่านข่าวกับงบก่อนตัดสินใจนะ"); } } });
+    if(k>0&&S.stk.al[m.s]!==key){ S.stk.al[m.s]=key; if(!said){ said=true; toast("🐂 "+stkD(m.s)+" ลงมาถึงไม้ที่ "+(k+1)+" ("+stkPx(P.rows[k].v)+" "+stkU(m.s)+") แล้ว อ่านข่าวกับงบก่อนตัดสินใจนะ"); } } });
   if(said) saveState();
 }
+/* ---------- the stock page ---------- */
+function tzNow(tz){ const p={}; try{ new Intl.DateTimeFormat("en-US",{timeZone:tz,hour12:false,weekday:"short",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).forEach(x=>{ p[x.type]=x.value; }); }catch(e){ return null; }
+  return {wd:p.weekday,m:((+p.hour)%24)*60+(+p.minute)}; }
+/* trading hours on weekdays (public holidays not counted) */
+function mktOpen(us){ const n=tzNow(us?"America/New_York":"Asia/Bangkok"); if(!n||n.wd==="Sat"||n.wd==="Sun") return false;
+  return us?n.m>=570&&n.m<960:(n.m>=600&&n.m<750)||(n.m>=870&&n.m<990); }
+function stkSum(){
+  const o={n:0,bud:0,got:0,ready:[],low:[],live:0};
+  stkMine().forEach(m=>{ o.n++; o.bud+=m.b||0; const x=stkX(m.s); if(!x||!(m.b>0)) return; const P=stkPlanM(m); if(!P) return;
+    P.rows.forEach((r,i)=>{ if(m.g[i]) o.got+=r.m; else if(r.at&&m.g.some(Boolean)) o.ready.push([m.s,i]); });
+    if(!m.g.some(Boolean)) o.live++;
+    if(m.g.some(Boolean)&&x.p<P.review) o.low.push(m.s); });
+  return o;
+}
+function stkMood(o){ o=o||stkSum(); return o.low.length?"think":o.ready.length?"cheer":"happy"; }
+function stkHero(){
+  const el=$("sHero"); if(!el) return; const o=stkSum(), th=mktOpen(false), us=mktOpen(true);
+  const msg=!o.n?"เริ่มจากค้นหาหุ้นบริษัทที่รู้จักดี กด ＋ ใส่หุ้นของฉัน แล้วใส่งบ พี่จะแบ่งไม้ช้อนให้ครับ"
+    :o.low.length?"🚩 "+o.low.map(stkD).join(", ")+" หลุดจุดทบทวนแล้ว หยุดช้อนก่อน อ่านข่าวกับงบให้ดีครับ"
+    :o.ready.length?"🥄 มี "+o.ready.length+" ไม้ที่ราคาลงมาถึงแล้ว ("+[...new Set(o.ready.map(z=>stkD(z[0])))].join(", ")+") แตะหุ้นดูได้เลย"
+    :o.live?"🔄 ไม้ช้อนของหุ้นที่ยังไม่ได้ซื้อเลื่อนตามราคาให้ทุกครั้งที่ราคาขยับ":"ใจเย็น ๆ รอราคาลงมาถึงไม้ถัดไป ไม่ต้องเฝ้าจอทั้งวันครับ";
+  el.innerHTML=`<div class="card shero">${say("bull",stkMood(o),64,"พี่บูลสรุปให้",esc(msg))}
+    <div class="shst"><div><span class="xs mute">หุ้นในรายการ</span><b>${o.n}</b></div><div><span class="xs mute">งบที่วางไว้</span><b>${fmt(o.bud)}</b></div><div><span class="xs mute">ซื้อตามไม้แล้ว</span><b>${fmt(o.got)}</b></div></div>
+    <div class="mkst"><span class="${th?"op":""}">🇹🇭 ตลาดไทย ${th?"เปิดอยู่":"ปิด"}</span><span class="${us?"op":""}">🇺🇸 ตลาดอเมริกา ${us?"เปิดอยู่":"ปิด"}</span><span>${STK.live&&Date.now()-STK.live<5*60e3?"🟢 ราคาสด":"ราคาล่าช้าราว 15–30 นาที"}</span></div>
+    <p class="xs mute" style="margin-top:6px">ไทย จ–ศ 10:00–12:30 และ 14:30–16:30 · อเมริกา 21:30–04:00 น. (ฤดูร้อน 20:30–03:00) · ไม่นับวันหยุด</p></div>`;
+  const p=$("stkPal"); if(p) p.innerHTML=bull(stkMood(o),62);
+}
+function renderStk(){
+  renderStkCard(); stkHero(); renderMkCard(); mkLoad(); stkLoad();
+  if(lsGet("bull:sayHi")!==today()) setTimeout(()=>{ const el=$("stkPal"); if(tab!=="stk"||!el||!el.offsetWidth||$("modal").classList.contains("on")||!$("palSay").hidden) return; lsSet("bull:sayHi",today()); palSay(el,true); },1200);
+}
+/* พี่บูล's investing knowledge: a shuffled list, sums with fresh numbers, and notes from my own stocks */
+const BTIPS=[
+ ["ชื่อพี่","บูล (Bull) คือตลาดขาขึ้น เพราะกระทิงขวิดเขาขึ้น ส่วนหมี (Bear) คือขาลง เพราะหมีตะปบลง ตลาดสลับกันขึ้นลงเป็นเรื่องปกติ"],
+ ["ไม้ช้อน","ช้อนซื้อเป็นไม้ ๆ ดีกว่าทุ่มก้อนเดียว ถ้าราคาลงต่อ ไม้ล่างจะช่วยดึงต้นทุนเฉลี่ยลง"],
+ ["ไม้ช้อน","ไม้ช้อนเลื่อนตามราคาจนกว่าจะซื้อไม้แรก พอกด ✓ แล้ว ไม้ที่เหลือจะล็อกไว้ ไม่วิ่งหนีเวลาราคาลง"],
+ ["ไม้ช้อน","ช้อนได้เฉพาะหุ้นบริษัทที่ยังดีอยู่ ถ้าราคาลงเพราะธุรกิจแย่จริง การช้อนเพิ่มคือการเติมเงินใส่ปัญหา"],
+ ["จุดทบทวน","ราคาหลุดจุดทบทวน = หยุดช้อน แล้วอ่านข่าวกับงบก่อน ไม่ใช่รีบขายหรือรีบเติมเงิน"],
+ ["DCA","DCA คือซื้อเท่า ๆ กันทุกเดือน ไม่ต้องเดาจังหวะ ราคาแพงได้น้อยหุ้น ราคาถูกได้มากหุ้น เหมาะกับมือใหม่"],
+ ["เริ่มก่อน","มีเงินฉุกเฉิน 3–6 เดือนก่อน แล้วค่อยลงทุน จะได้ไม่ต้องขายหุ้นตอนราคาตกเพราะต้องใช้เงิน"],
+ ["เริ่มก่อน","ลงทุนด้วยเงินที่ไม่ต้องใช้ 5 ปีขึ้นไป หุ้นขึ้นลงแรงในระยะสั้น แต่มีเวลาฟื้นในระยะยาว"],
+ ["ห้ามทำ","อย่ากู้เงินมาเล่นหุ้น ถ้าราคาตก ต้องจ่ายทั้งดอกเบี้ยและขาดทุน"],
+ ["ภัยการเงิน","ใครการันตีกำไรสูง ๆ ทุกเดือน คือมิจฉาชีพ เช็กรายชื่อผู้ได้รับอนุญาตที่แอป SEC Check First ของ ก.ล.ต. ก่อนโอนเงิน"],
+ ["ภัยการเงิน","กลุ่มไลน์ปั่นหุ้น ชวนซื้อพร้อมกัน แล้วคนปล่อยข่าวขายทิ้งก่อน คนตามซื้อทีหลังติดดอย"],
+ ["ตลาดไทย","ตลาดหุ้นไทยเปิดวันทำการ ช่วงเช้า 10:00–12:30 ช่วงบ่าย 14:30–16:30 โดยประมาณ"],
+ ["ตลาดอเมริกา","ตลาดอเมริกาเปิด 9:30–16:00 เวลานิวยอร์ก ตรงกับ 21:30–04:00 น. เวลาไทย ช่วงฤดูร้อนเร็วขึ้น 1 ชั่วโมง"],
+ ["ตลาดไทย","หุ้นไทยส่วนใหญ่ซื้อขั้นต่ำ 100 หุ้น (1 ล็อต) ถ้าน้อยกว่านั้นต้องซื้อในกระดานเศษหุ้น"],
+ ["ตลาดไทย","หุ้นไทยขึ้นหรือลงได้ไม่เกิน 30% ต่อวัน เรียกว่าเพดาน (Ceiling) และพื้น (Floor)"],
+ ["ตลาดไทย","ซื้อหุ้นไทยวันนี้ เงินตัดบัญชีอีก 2 วันทำการ (T+2) ส่วนหุ้นอเมริกาใช้ T+1"],
+ ["ตลาดอเมริกา","หุ้นอเมริกาซื้อเป็นเศษหุ้นได้ในหลายแอป เช่น 0.1 หุ้น เงินน้อยก็เริ่มได้"],
+ ["DR","DR คือใบแทนหุ้นต่างประเทศ ซื้อด้วยเงินบาทในตลาดไทยเวลาไทย แต่ราคายังขึ้นกับหุ้นแม่และค่าเงิน"],
+ ["ค่าเงิน","ซื้อหุ้นอเมริกา ถ้าเงินบาทแข็งขึ้น กำไรเป็นบาทจะลดลง แม้ราคาหุ้นเป็นดอลลาร์เท่าเดิม"],
+ ["ปันผล","ปันผลหุ้นไทยถูกหักภาษี ณ ที่จ่าย 10% ก่อนเข้าบัญชี"],
+ ["ปันผล","ปันผลหุ้นอเมริกาสำหรับคนไทยมักถูกหักภาษีราว 15% เมื่อกรอกแบบฟอร์ม W-8BEN กับแอปโบรกเกอร์"],
+ ["ปันผล","XD คือวันที่ซื้อแล้วไม่ได้ปันผลรอบนั้น ราคามักลดลงพอ ๆ กับปันผลในวันนั้น ซื้อเพื่อเอาปันผลอย่างเดียวไม่ได้เปรียบ"],
+ ["ภาษี","กำไรจากขายหุ้นไทยในตลาด บุคคลธรรมดาไม่ต้องเสียภาษี แต่เงินได้จากต่างประเทศที่นำเข้าไทยอาจต้องเสีย ศึกษากติกาล่าสุดก่อน"],
+ ["ลดหย่อน","กองทุน RMF และ ThaiESG ช่วยลดหย่อนภาษีได้ แต่ต้องถือตามเงื่อนไข เช็กเงื่อนไขปีล่าสุดก่อนซื้อ"],
+ ["อ่านตัวเลข","P/E คือราคาหุ้นหารกำไรต่อหุ้น บอกว่าจ่ายกี่ปีของกำไร เทียบกับหุ้นอุตสาหกรรมเดียวกันจะดีกว่าเทียบข้ามกลุ่ม"],
+ ["อ่านตัวเลข","ROE สูงและสม่ำเสมอ แปลว่าบริษัทใช้เงินผู้ถือหุ้นทำกำไรได้เก่ง"],
+ ["อ่านตัวเลข","หนี้สินต่อทุน (D/E) สูงมาก บริษัทจะลำบากตอนดอกเบี้ยขึ้นหรือเศรษฐกิจแย่"],
+ ["อ่านตัวเลข","รายได้โต แต่กำไรไม่โต ให้ดูว่าต้นทุนพุ่งหรือเปล่า"],
+ ["อ่านตัวเลข","กระแสเงินสดจากการดำเนินงานเป็นบวกต่อเนื่อง ดีกว่ากำไรบนกระดาษอย่างเดียว"],
+ ["อ่านตัวเลข","ปันผลสูงผิดปกติอาจเป็นเพราะราคาหุ้นร่วงหนัก ตรวจว่ากำไรยังจ่ายปันผลไหวไหม"],
+ ["กระจายความเสี่ยง","ถือหุ้นหลายกลุ่มอุตสาหกรรม ถ้าตัวหนึ่งพัง พอร์ตทั้งหมดไม่พังตาม"],
+ ["กระจายความเสี่ยง","กองทุนดัชนีหรือ ETF คือซื้อหุ้นทีละหลายร้อยตัวในครั้งเดียว ค่าธรรมเนียมต่ำ เหมาะเป็นแกนของพอร์ต"],
+ ["ค่าธรรมเนียม","ค่าธรรมเนียมกองทุน 1.5% กับ 0.2% ต่อปีดูต่างนิดเดียว แต่ 30 ปีต่างกันเป็นแสน"],
+ ["ใจนิ่ง","ตลาดลดลง 10% เกิดขึ้นบ่อยแทบทุก 1–2 ปี เป็นเรื่องปกติของตลาดหุ้น ไม่ใช่สัญญาณให้ขายทิ้งเสมอไป"],
+ ["ใจนิ่ง","อย่าเปิดดูราคาทุกนาที ยิ่งดูบ่อยยิ่งอยากซื้อขายตามอารมณ์ ตั้งไม้ช้อนไว้ แล้วให้พี่เตือนแทน"],
+ ["ใจนิ่ง","กลัวตกรถ (FOMO) ทำให้ซื้อตอนแพง กลัวขาดทุนทำให้ขายตอนถูก มีแผนไว้ก่อนช่วยได้มาก"],
+ ["นิสัยดี","จดเหตุผลที่ซื้อหุ้นแต่ละตัวไว้ ถ้าเหตุผลนั้นหายไป ค่อยคิดเรื่องขาย"],
+ ["นิสัยดี","ทบทวนพอร์ตปีละ 1–2 ครั้ง ปรับสัดส่วนกลับตามแผน (Rebalance) ไม่ต้องทำทุกวัน"],
+ ["นิสัยดี","อ่านรายงานประจำปี (แบบ 56-1 One Report) ของบริษัทไทย จะรู้ว่าเขาหาเงินจากอะไร"],
+ ["นิสัยดี","ลงทุนในธุรกิจที่อธิบายให้เพื่อนฟังได้ใน 1 นาที ถ้าอธิบายไม่ได้ อาจยังไม่เข้าใจพอ"],
+ ["ข่าว","ข่าว \"โบรกแนะนำ\" คือความเห็น ไม่ใช่คำสัญญา เช็กงบและราคาเองก่อนตัดสินใจ"],
+ ["ข่าว","ประกาศงบไตรมาสมักทำให้ราคาเหวี่ยงแรง ช่วงนั้นช้อนไม้เล็ก ๆ ปลอดภัยกว่า"],
+ ["ข่าว","หุ้นที่ขึ้นป้าย SP คือถูกพักการซื้อขาย มักมีเรื่องสำคัญ ตามอ่านประกาศของบริษัทก่อน"],
+ ["ทบต้น","ปันผลที่ได้ เอาไปลงทุนต่อ เงินจะทบต้นเร็วขึ้นมาก นี่คือพลังของดอกเบี้ยทบต้น"],
+ ["ความจริง","ผลตอบแทนในอดีตไม่ได้รับประกันอนาคต ทุกการลงทุนมีความเสี่ยง"],
+ ["ความจริง","หุ้นราคาต่ำมาก (หุ้นปลาซิว) ไม่ได้แปลว่าถูก มักขึ้นลงแรงและถูกปั่นง่าย"],
+ ["ความจริง","หุ้นที่ลง 50% ต้องขึ้น 100% ถึงจะกลับมาที่เดิม การไม่ขาดทุนหนักสำคัญกว่าการได้กำไรเยอะ"],
+ ["กราฟ","กราฟบอกอดีต ไม่ได้บอกอนาคต ใช้กราฟดูจังหวะ ใช้งบการเงินดูคุณภาพบริษัท"],
+ ["กราฟ","เส้นค่าเฉลี่ย 200 วันช่วยดูแนวโน้มใหญ่ ราคาอยู่เหนือเส้นมักเป็นขาขึ้น อยู่ใต้มักเป็นขาลง"],
+ ["กราฟ","กราฟสดในแอปมาจาก TradingView ราคาหุ้นไทยในกราฟอาจล่าช้าราว 15 นาที"],
+ ["เด็กก็ลงทุนได้","เด็กเปิดบัญชีกองทุนหรือหุ้นได้โดยมีผู้ปกครองดูแล เริ่มจากเงินค่าขนมที่เก็บได้ก็ได้"],
+ ["แบ่งปัน","ลงทุนเก่งแล้วอย่าลืมแบ่งปัน ช่วยคนอื่นทำให้ความสุขทบต้นเหมือนเงินเลย"]];
+function bGen(){
+  const G=[
+    ()=>{ const m=rPick([500,1000,2000,5000]), y=rPick([5,10,20,30]), r=rPick([4,6,8]); return ["DCA คิดให้","ลงทุนเดือนละ "+fmt(m)+" บาท "+y+" ปี ถ้าได้ผลตอบแทนเฉลี่ย "+r+"% ต่อปี จะมีราว "+fmt(fvM(m,y,r))+" บาท (ใส่เงินจริง "+fmt(m*12*y)+") ตัวเลขสมมุติ ไม่รับประกัน"]; },
+    ()=>{ const r=rPick([2,3,4,6,8,9,12]); return ["กฎ 72","ผลตอบแทน "+r+"% ต่อปี เงินจะเพิ่มเป็น 2 เท่าในราว "+(72/r).toFixed(1)+" ปี (เอา 72 หารด้วยเปอร์เซ็นต์)"]; },
+    ()=>{ const p=rPick([12,25,48,80,150]), s=rPick([4,5,7]); const L=[p,p*(1-s/100),p*(1-2*s/100)], w=[.2,.3,.5], sh=L.map((v,i)=>w[i]*10000/v), avg=10000/sh.reduce((a,b)=>a+b,0);
+      return ["ไม้ช้อนคิดให้","งบ 10,000 แบ่ง 3 ไม้ 20/30/50% ที่ราคา "+L.map(v=>v.toFixed(2)).join(" / ")+" ต้นทุนเฉลี่ยจะเป็น "+avg.toFixed(2)+" ต่ำกว่าไม้แรก "+((1-avg/p)*100).toFixed(1)+"%"]; },
+    ()=>{ const d=rPick([10,20,30,40,50,60]); return ["ฟื้นตัว","หุ้นลง "+d+"% ต้องขึ้น "+(100/(1-d/100)-100).toFixed(0)+"% ถึงจะกลับมาเท่าเดิม ยิ่งลงลึกยิ่งฟื้นยาก กระจายความเสี่ยงไว้นะ"]; },
+    ()=>{ const a=rPick([10000,50000,100000]), y=rPick([2,3,4,5]); const th=a*y/100*.9, us=a*y/100*.85; return ["ปันผลคิดให้","ลงทุน "+fmt(a)+" บาท ปันผล "+y+"% ต่อปี หุ้นไทยได้สุทธิราว "+fmt(th)+" บาท (หัก 10%) หุ้นอเมริการาว "+fmt(us)+" บาท (หัก 15%)"]; },
+    ()=>{ const a=rPick([100000,500000,1000000]), y=30, hi=1.5, lo=.2, r=7; const f=x=>a*Math.pow(1+(r-x)/100,y); return ["ค่าธรรมเนียม",fmt(a)+" บาท "+y+" ปี ผลตอบแทน "+r+"% ค่าธรรมเนียม "+hi+"% เหลือ "+fmt(f(hi))+" แต่ถ้า "+lo+"% เหลือ "+fmt(f(lo))+" ต่างกัน "+fmt(f(lo)-f(hi))+" บาท"]; },
+    ()=>{ const fx0=rPick([33,34,35,36]), fx1=fx0+rPick([-3,-2,2,3]), g=rPick([5,10,15]); const net=((1+g/100)*fx1/fx0-1)*100; return ["ค่าเงิน","ซื้อหุ้นอเมริกาตอน "+fx0+" บาท/ดอลลาร์ หุ้นขึ้น "+g+"% แต่ขายตอน "+fx1+" บาท กำไรเป็นเงินบาทจริง ๆ "+net.toFixed(1)+"%"]; },
+    ()=>{ const p=rPick([20,36,50,120]), e=rPick([1.5,2,3,4]); return ["P/E คิดให้","หุ้นราคา "+p+" บาท กำไรต่อหุ้น "+e+" บาท P/E = "+(p/e).toFixed(1)+" เท่า เหมือนจ่ายเงินซื้อกำไร "+(p/e).toFixed(1)+" ปี (ถ้ากำไรเท่าเดิม)"]; },
+    ()=>{ const n=rPick([5,10,20]), d=rPick([30,50,80]); return ["กระจายความเสี่ยง","ถือหุ้น "+n+" ตัวเท่า ๆ กัน ถ้าตัวหนึ่งลง "+d+"% พอร์ตลดแค่ "+(d/n).toFixed(1)+"% ถ้ามีตัวเดียว พอร์ตลด "+d+"% เต็ม ๆ"]; },
+    ()=>{ const m=rPick([1000,2000,3000]), r=7, a=rPick([20,25]), b=a+10; return ["เริ่มเร็ว","ลงทุนเดือนละ "+fmt(m)+" ที่ "+r+"% เริ่มอายุ "+a+" ถึง 60 ได้ราว "+fmt(fvM(m,60-a,r))+" แต่เริ่มอายุ "+b+" ได้ราว "+fmt(fvM(m,60-b,r))+" เวลาคือพลังที่สุด"]; }];
+  return rPick(G)();
+}
+let bTipCur=-1;
+function bTipNext(){
+  let seen=lsGet("bull:tips"); if(!Array.isArray(seen)) seen=[];
+  let left=BTIPS.map((_,i)=>i).filter(i=>!seen.includes(i)&&i!==bTipCur);
+  if(!left.length){ seen=[]; left=BTIPS.map((_,i)=>i).filter(i=>i!==bTipCur); }
+  bTipCur=left[Math.random()*left.length|0]; seen.push(bTipCur); lsSet("bull:tips",seen); return BTIPS[bTipCur];
+}
+let bMineI=0, bLastLive="";
+function stkLiveTips(){
+  const L=[];
+  try{
+    const o=stkSum();
+    o.ready.forEach(([s,i])=>L.push(["หุ้นของคุณ",stkD(s)+" ราคาลงมาถึงไม้ที่ "+(i+1)+" แล้ว อ่านข่าวกับงบก่อนกดซื้อ แล้วกด ✓ ในแอปด้วยนะ"]));
+    o.low.forEach(s=>L.push(["หุ้นของคุณ",stkD(s)+" หลุดจุดทบทวน หยุดช้อนก่อน ดูว่ามีข่าวร้ายหรือกำไรลดลงไหม"]));
+    stkMine().forEach(m=>{ const x=stkX(m.s); if(!x) return;
+      if(!(m.b>0)) L.push(["หุ้นของคุณ",stkD(m.s)+" ยังไม่ได้ใส่งบ แตะหุ้นแล้วใส่งบ พี่จะแบ่งไม้ช้อนให้"]);
+      else if(!m.g.some(Boolean)){ const P=stkPlanM(m); if(P) L.push(["หุ้นของคุณ",stkD(m.s)+" ไม้แรกตอนนี้ "+stkPx(P.rows[0].v)+" "+stkU(m.s)+" ไม้เลื่อนตามราคาอยู่ ซื้อไม้แรกแล้วอย่าลืมกด ✓ ไม้จะล็อกให้"]); }
+      if(x.pc&&Math.abs(x.p/x.pc-1)>=.05) L.push(["หุ้นของคุณ",stkD(m.s)+" วันนี้"+(x.p>x.pc?"ขึ้น":"ลง")+"แรง "+Math.abs((x.p/x.pc-1)*100).toFixed(1)+"% ข่าวช่วงนี้อาจสำคัญ แตะดูหัวข้อข่าวในแอปได้"]); });
+    const th=mktOpen(false), us=mktOpen(true);
+    L.push(["ตอนนี้",th?"ตลาดหุ้นไทยเปิดอยู่ ราคาในแอปอัปเดตเองเรื่อย ๆ":us?"ตลาดอเมริกาเปิดอยู่ หุ้นอเมริกาในรายการขยับได้ตลอดคืนนี้":"ตลาดปิดอยู่ เวลาดีที่จะอ่านงบและข่าว แทนการเฝ้าราคา"]);
+  }catch(e){}
+  if(!L.length) return null; const z=L[(bMineI++)%L.length]; if(z[1]===bLastLive) return null; bLastLive=z[1]; return z;
+}
+function stkTipNext(){
+  const n=(lsGet("bull:tapN")|0)+1; lsSet("bull:tapN",n); let t=null;
+  if(n%3===0) t=stkLiveTips();
+  if(!t&&n%2===0) t=bGen();
+  if(!t) t=bTipNext();
+  return [t[0],t[1],n];
+}
+/* live chart from TradingView on the website; my ladder chart everywhere */
+const stkDark=()=>{ const t=document.documentElement.dataset.theme; return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; };
+const stkTv=s=>{ const d=stkD(s), mk=stkMk(s); return mk==="U"||mk==="E"?d.replace(/-/g,"."):"SET:"+d; };
+const stkTvUrl=s=>"https://s.tradingview.com/widgetembed/?frameElementId=tvch&symbol="+encodeURIComponent(stkTv(s))+"&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&studies=%5B%5D&theme="+(stkDark()?"dark":"light")+"&style=1&timezone=Asia%2FBangkok&withdateranges=1&range=12M&locale=th_TH";
+const stkCm=()=>{ const v=lsGet("aomt:chart"); return WEB?(v==="mine"?"mine":"live"):(v==="live"?"live":"mine"); };
 /* ---------- learn page card ---------- */
 const stkChg=x=>{ if(!x||!x.pc) return ""; const c=(x.p/x.pc-1)*100; return `<span class="lpdl ${c>0?"up":c<0?"dn":""}">${c>0?"▲":c<0?"▼":"="} ${Math.abs(c).toFixed(2)}%</span>`; };
 const stkWhen=x=>x&&x.t?mkThDate(x.t*1000):"";
@@ -6173,20 +6605,20 @@ function stkRow(s,mine){
   const x=stkX(s);
   let nx="";
   if(mine&&mine.b>0&&x){ const P=stkPlanM(mine), i=P.rows.findIndex((r,j)=>!mine.g[j]);
-    nx=i<0?`<p class="xs">✓ ซื้อครบ ${P.n} ไม้แล้ว</p>`:`<p class="xs">ไม้ที่ ${i+1}: <b>${stkPx(P.rows[i].v)}</b> ${P.rows[i].at?"<b class=\"acc\">ถึงแล้ว</b>":"("+P.rows[i].dist.toFixed(1)+"%)"} · ซื้อแล้ว ${mine.g.filter(Boolean).length}/${P.n} ไม้</p>`; }
-  else if(mine) nx=`<p class="xs mute">แตะเพื่อใส่งบ แล้ววาวาจะแบ่งไม้ช้อนให้</p>`;
+    nx=i<0?`<p class="xs">✓ ซื้อครบ ${P.n} ไม้แล้ว</p>`:!mine.g.some(Boolean)?`<p class="xs">🔄 ไม้แรก <b>${stkPx(P.rows[0].v)}</b> ${P.rows[0].at?"<b class=\"acc\">เริ่มได้เลย</b>":"(รอย่อ "+P.rows[0].dist.toFixed(1)+"%)"} · ไม้เลื่อนตามราคาจนกว่าจะซื้อ</p>`:`<p class="xs">ไม้ที่ ${i+1}: <b>${stkPx(P.rows[i].v)}</b> ${P.rows[i].at?"<b class=\"acc\">ถึงแล้ว</b>":"("+P.rows[i].dist.toFixed(1)+"%)"} · ซื้อแล้ว ${mine.g.filter(Boolean).length}/${P.n} ไม้</p>`; }
+  else if(mine) nx=`<p class="xs mute">แตะเพื่อใส่งบ แล้วพี่บูลจะแบ่งไม้ช้อนให้</p>`;
   return `<button class="li" data-stk="${esc(s)}"><span class="jic stkic">${esc(stkD(s).slice(0,4))}</span><span class="mid"><b>${esc(stkD(s))}</b> <span class="xs mute">${stkFlag(s)} ${esc(stkName(s))}</span>${nx}</span><span class="stkp">${x?`<b>${stkPx(x.p)}</b>${stkChg(x)}`:`<span class="xs mute">แตะดู</span>`}</span></button>`;
 }
 function renderStkCard(){
   const el=$("lStk"); if(!el) return; const my=stkMine();
   const oq=$("stkQ"), qv=oq?oq.value:"", qf=oq&&document.activeElement===oq;   /* a refresh must not wipe what I am typing */
   const ex=["PTT","CPALL","KBANK","NVDA.US","AAPL.US","VOO.US"].filter(s=>!my.some(m=>m.s===s));
-  if(!STKI.x.length&&!STKI.p&&navigator.onLine) stkIdxLoad().then(ok=>{ if(ok&&$("lStk")&&tab==="learn") renderStkCard(); });
+  if(!STKI.x.length&&!STKI.p&&navigator.onLine) stkIdxLoad().then(ok=>{ if(ok&&$("lStk")&&tab==="stk") renderStkCard(); });
   const all=STKI.x.length, wait=!all&&!!STKI.p;
   el.innerHTML=`<p class="xs mute" style="margin-bottom:8px">${stkStamp()}</p>
     <div class="stkq"><input class="in" id="stkQ" placeholder="ค้นหาหุ้นไทยหรืออเมริกา เช่น PTT, NVDA, เซเว่น, Apple" autocomplete="off" maxlength="30" aria-label="ค้นหาหุ้นไทยหรือหุ้นอเมริกา"><div id="stkR" class="list"></div></div>
     <p class="xs mute" style="margin-top:4px">${all?"ค้นหาได้ทุกตัว: หุ้นไทย DR และหุ้นอเมริกา "+fmt(all)+" ตัว":wait?"กำลังโหลดรายชื่อหุ้นทั้งหมด…":navigator.onLine?"ตอนนี้ค้นหาได้เฉพาะหุ้นยอดนิยม รายชื่อทั้งหมดยังโหลดไม่ได้":"ออฟไลน์อยู่ ค้นหาได้เฉพาะหุ้นยอดนิยม"}</p>
-    ${my.length?`<div class="list" id="stkMy" style="margin-top:10px">${my.map(m=>stkRow(m.s,m)).join("")}</div>`:`<p class="sm" style="margin:10px 0 4px">ยังไม่มีหุ้นในรายการ ค้นหาแล้วกด <b>＋ ใส่หุ้นของฉัน</b> วาวาจะคำนวณไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้</p>
+    ${my.length?`<div class="list" id="stkMy" style="margin-top:10px">${my.map(m=>stkRow(m.s,m)).join("")}</div>`:`<p class="sm" style="margin:10px 0 4px">ยังไม่มีหุ้นในรายการ ค้นหาแล้วกด <b>＋ ใส่หุ้นของฉัน</b> พี่บูลจะคำนวณไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้</p>
       <p class="xs mute">ลองดูหุ้นใหญ่เป็นตัวอย่าง (ไม่ใช่คำแนะนำให้ซื้อ):</p><div class="chips" style="margin-top:6px">${ex.map(s=>`<button class="chip" data-stk="${esc(s)}">${stkFlag(s)} ${esc(stkD(s))}</button>`).join("")}</div>`}
     <p class="xs mute" style="margin-top:10px">ใช้เงินจากกระปุกลงทุนที่ไม่ต้องใช้ 5 ปีขึ้นไป · ทยอยซื้อดีกว่าทุ่มก้อนเดียว · เป็นเครื่องมือช่วยคิด ไม่ใช่คำแนะนำซื้อขาย</p>`;
   const Q=$("stkQ"), R=$("stkR");
@@ -6212,18 +6644,19 @@ function stkOpen(s){
   if(!x&&!STKI.m[s]&&!stkUS(s)){ toast("ยังไม่มีข้อมูลหุ้น "+stkD(s)); return; }
   STKO.s=s; act&&act("ดูหุ้น "+stkD(s));
   sheet(`<h2>📈 ${esc(stkD(s))} <span class="sm mute">${stkFlag(s)} ${esc(stkName(s))}</span></h2>`,`<div id="stkBody"></div>`,sh=>{
-    sh.onclick=e=>{ const b=e.target.closest("[data-sn],[data-sg],[data-sadd],[data-sdel],[data-sbuy],[data-sbud],[data-sre],[data-sgo]"); if(!b) return;
+    sh.onclick=e=>{ const b=e.target.closest("[data-sn],[data-sg],[data-sadd],[data-sdel],[data-sbuy],[data-sbud],[data-sre],[data-sgo],[data-cm]"); if(!b) return;
       if(b.dataset.sgo) return stkOpen(b.dataset.sgo);
+      if(b.dataset.cm){ lsSet("aomt:chart",b.dataset.cm); chirp("tap"); stkBody(); return; }
       const m=stkMy(STKO.s);
-      if(b.dataset.sadd!=null){ stkMine().push({s:STKO.s,b:0,n:0,g:[],a:today()}); saveState(); chirp("up"); toast("ใส่ "+stkD(STKO.s)+" ในหุ้นของฉันแล้ว"); stkWant(); stkBody(); if(tab==="learn") renderStkCard(); return; }
-      if(b.dataset.sdel!=null){ S.stk.my=stkMine().filter(z=>z.s!==STKO.s); delete S.stk.al[STKO.s]; saveState(); toast("เอา "+stkD(STKO.s)+" ออกแล้ว"); stkWant(); stkBody(); if(tab==="learn") renderStkCard(); return; }
+      if(b.dataset.sadd!=null){ stkMine().push({s:STKO.s,b:0,n:0,g:[],a:today()}); saveState(); chirp("up"); toast("ใส่ "+stkD(STKO.s)+" ในหุ้นของฉันแล้ว"); stkWant(); stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } return; }
+      if(b.dataset.sdel!=null){ S.stk.my=stkMine().filter(z=>z.s!==STKO.s); delete S.stk.al[STKO.s]; saveState(); toast("เอา "+stkD(STKO.s)+" ออกแล้ว"); stkWant(); stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } return; }
       if(!m) return;
-      if(b.dataset.sn){ m.n=+b.dataset.sn; m.g=[]; m.L=null; saveState(); stkBody(); return; }
-      if(b.dataset.sbud){ m.b=+b.dataset.sbud; m.g=[]; m.L=null; saveState(); stkBody(); return; }
-      if(b.dataset.sre){ m.L=null; m.g=[]; delete S.stk.al[m.s]; saveState(); toast("คำนวณไม้ช้อนใหม่ตามราคาตอนนี้แล้ว"); stkBody(); if(tab==="learn") renderStkCard(); return; }
-      if(b.dataset.sg){ const i=+b.dataset.sg; m.g[i]=!m.g[i]; saveState(); if(m.g[i]){ chirp("tap"); buzz&&buzz(8); } stkBody(); if(tab==="learn") renderStkCard(); return; }
+      if(b.dataset.sn){ m.n=+b.dataset.sn; m.g=[]; m.L=null; m.px=[]; saveState(); stkBody(); return; }
+      if(b.dataset.sbud){ m.b=+b.dataset.sbud; m.g=[]; m.L=null; m.px=[]; saveState(); stkBody(); return; }
+      if(b.dataset.sre){ m.L=null; m.g=[]; m.px=[]; delete S.stk.al[m.s]; saveState(); toast("เริ่มแผนใหม่แล้ว ไม้เลื่อนตามราคาจนกว่าจะซื้อไม้แรก"); stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } return; }
+      if(b.dataset.sg){ const i=+b.dataset.sg; stkMark(m,i); saveState(); if(m.g[i]){ chirp("tap"); buzz&&buzz(8); } stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } return; }
     };
-    sh.onchange=e=>{ if(e.target.id!=="stkBud") return; const m=stkMy(STKO.s); if(!m) return; m.b=Math.min(1e9,num(e.target.value)); m.g=[]; m.L=null; saveState(); stkBody(); if(tab==="learn") renderStkCard(); };
+    sh.onchange=e=>{ if(e.target.id!=="stkBud") return; const m=stkMy(STKO.s); if(!m) return; m.b=Math.min(1e9,num(e.target.value)); m.g=[]; m.L=null; m.px=[]; saveState(); stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } };
     stkBody(); stkLoad(true).then(()=>{ if(STKO.s===s&&$("stkBody")) stkBody(); });
   });
 }
@@ -6254,7 +6687,7 @@ function stkKin(s){
     return `<p class="xs" style="margin-top:8px">DR คือใบแทนหุ้นต่างประเทศ ซื้อขายเป็นเงินบาทในตลาดไทยเวลาไทย ราคา DR 1 หน่วยไม่เท่ากับหุ้นจริง 1 หุ้น${us?` · ดูหุ้นแม่ในอเมริกา <button class="chip" data-sgo="${esc(us)}">🇺🇸 ${esc(stkD(us))}</button>`:""}</p>`; }
   return "";
 }
-function stkBody(){
+function stkBody(soft){
   const box=$("stkBody"), s=STKO.s; if(!box) return; const x=stkX(s), m=stkMy(s);
   if(!x){ box.innerHTML=`<p class="sm" style="padding:8px 2px">${navigator.onLine?"⏳ กำลังโหลดราคาและข้อมูล "+esc(stkD(s))+"…":"📴 ต้องต่อเน็ตก่อน ถึงจะโหลดข้อมูลหุ้น "+esc(stkD(s))+" ได้"}</p>
       ${m?`<button class="btn sm soft" data-sdel="1">เอาออกจากหุ้นของฉัน</button>`:`<button class="btn sm acc" data-sadd="1">＋ ใส่หุ้นของฉัน</button>`}`; return; }
@@ -6262,25 +6695,30 @@ function stkBody(){
   const P=m&&m.b>0?stkPlanM(m):null;
   const news=(x.th&&x.th.n||[]), en=x.news||[];
   const lite=x.lite?`<div class="card" style="margin-top:12px"><p class="sm">📦 กราฟย้อนหลัง งบการเงิน และข่าวของ ${esc(stkD(s))} ${WEB?"กำลังทยอยเก็บ ระบบเก็บครบทุกตัววนรอบภายในราว 1 วัน":m?"จะตามมาในรอบอัปเดตถัดไป (ไม่กี่ชั่วโมง) เพราะใส่ในหุ้นของฉันแล้ว":"จะตามมาหลังกด ＋ ใส่หุ้นของฉัน ในรอบอัปเดตถัดไป"}</p><p class="xs mute">ตอนนี้วิเคราะห์ไม้ช้อนจากราคา จุดสูง-ต่ำรอบปี และเส้นค่าเฉลี่ยไปก่อน</p></div>`:"";
-  box.innerHTML=`<div class="stkhd"><div><b class="stkbig">${stkPx(x.p)}</b> <span class="sm">${u}</span> ${stkChg(x)}${x.us&&STK.fx?`<p class="xs mute">≈ ${stkPx(x.p*STK.fx)} บาท (1 ดอลลาร์ ≈ ${STK.fx.toFixed(2)} บาท)</p>`:""}<p class="xs mute">${x.t?"ราคา ณ "+esc(stkWhen(x))+" · ":""}${esc(SSEC[x.sec]||x.ind||"")}${x.mcap?" · มูลค่าบริษัท "+(x.mcap<10?x.mcap.toFixed(1):fmt(x.mcap))+" พันล้าน"+u:""}</p></div>
+  const top=`<div class="stkhd"><div><b class="stkbig">${stkPx(x.p)}</b> <span class="sm">${u}</span> ${stkChg(x)}${x.us&&STK.fx?`<p class="xs mute">≈ ${stkPx(x.p*STK.fx)} บาท (1 ดอลลาร์ ≈ ${STK.fx.toFixed(2)} บาท)</p>`:""}<p class="xs mute">${x.t?"ราคา ณ "+esc(stkWhen(x))+" · ":""}${esc(SSEC[x.sec]||x.ind||"")}${x.mcap?" · มูลค่าบริษัท "+(x.mcap<10?x.mcap.toFixed(1):fmt(x.mcap))+" พันล้าน"+u:""}</p></div>
       ${m?`<button class="btn sm soft" data-sdel="1">เอาออก</button>`:`<button class="btn sm acc" data-sadd="1">＋ ใส่หุ้นของฉัน</button>`}</div>
     <p class="xs mute">${stkStamp()}${x.us?" · ตลาดอเมริกาเปิด 21:30–04:00 น. เวลาไทย (ฤดูร้อน 20:30–03:00)":""}</p>
-    ${stkKin(s)}
-    ${stkChart(x,P)}${lite}
-    <div class="card" style="margin-top:12px"><h3>🥄 ไม้ช้อน (ทยอยซื้อเป็นขั้น)</h3>
-    ${!m?`<p class="sm">กด <b>＋ ใส่หุ้นของฉัน</b> แล้วใส่งบ วาวาจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของหุ้นตัวนี้</p>`:`
+    ${stkKin(s)}`;
+  const cm=stkCm(), ck=cm==="live"?"live|"+s+"|"+stkDark():"mine";
+  const chart=`<div class="seg stkseg" role="tablist" aria-label="เลือกกราฟ"><button role="tab" data-cm="mine" class="${cm==="mine"?"on":""}" aria-selected="${cm==="mine"}">📉 กราฟไม้ช้อน</button><button role="tab" data-cm="live" class="${cm==="live"?"on":""}" aria-selected="${cm==="live"}">📡 กราฟสด</button></div>`
+    +(cm==="mine"?stkChart(x,P)||`<p class="xs mute">ยังไม่มีกราฟย้อนหลังของหุ้นตัวนี้ ลองกด 📡 กราฟสด</p>`
+      :WEB?`<div class="tvbox"><iframe src="${esc(stkTvUrl(s))}" title="กราฟสด ${esc(stkD(s))} จาก TradingView" loading="lazy" allow="fullscreen" referrerpolicy="origin-when-cross-origin"></iframe></div><p class="xs mute" style="margin-top:4px">กราฟสดจาก TradingView ลากซูม เลือกช่วงเวลาได้ · หุ้นอเมริกาเกือบเรียลไทม์ หุ้นไทยล่าช้าราว 15 นาที · เส้นไม้ช้อนดูได้ที่ 📉 กราฟไม้ช้อน</p>`
+      :`<div class="stkbuy"><a class="btn soft" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stkTv(s))}" target="_blank" rel="noopener noreferrer">📡 เปิดกราฟสด ${esc(stkD(s))} ใน TradingView</a></div><p class="xs mute" style="margin-top:4px">ในลิงก์ Claude เปิดกราฟสดเป็นหน้าใหม่ · บนเว็บ aom-t.github.io กราฟสดอยู่ในแอปเลย</p>`);
+  const rest=`${lite}<div class="card" style="margin-top:12px"><h3>🥄 ไม้ช้อน (ทยอยซื้อเป็นขั้น)</h3>
+    ${!m?`<p class="sm">กด <b>＋ ใส่หุ้นของฉัน</b> แล้วใส่งบ พี่บูลจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของหุ้นตัวนี้</p>`:`
       <label class="f" for="stkBud">งบสำหรับหุ้นตัวนี้</label><div class="unit"><input class="in" id="stkBud" inputmode="decimal" value="${m.b||""}" placeholder="เช่น 10000"><span>บาท</span></div>
       ${sug>0&&m.b!==sug?`<div class="chips" style="margin-top:6px"><button class="chip" data-sbud="${sug}">ใช้เงินกระปุกลงทุนเดือนนี้ ${fmt(sug)} บาท</button></div>`:""}
       <div class="chips" style="margin-top:8px"><span class="xs mute" style="align-self:center">จำนวนไม้</span>${[0,3,4,5].map(n=>`<button class="chip${(m.n||0)===n?" on":""}" data-sn="${n}">${n?n+" ไม้":"อัตโนมัติ"}</button>`).join("")}</div>
       ${P?`<div class="stkld">${P.rows.map((r,i)=>`<div class="stkr${m.g[i]?" got":""}"><button class="stkck" data-sg="${i}" aria-label="ทำเครื่องหมายว่าซื้อไม้ที่ ${i+1} แล้ว">${m.g[i]?"✓":i+1}</button>
-          <div class="mid"><b>${stkPx(r.v)}</b> <span class="xs ${r.at?"acc":r.dist<-.05?"dn":""}">${r.at?"ถึงแล้ว":r.dist.toFixed(1)+"%"}</span><p class="xs mute">${esc(r.why)}</p><p class="xs">${r.at?"✅ ซื้อได้ตามแผน":"โอกาสราคาลงมาถึงใน 3 เดือน ~"+r.ch+"%"}</p></div>
+          <div class="mid"><b>${stkPx(r.v)}</b> <span class="xs ${r.at?"acc":r.dist<-.05?"dn":""}">${r.at?"ถึงแล้ว":r.dist.toFixed(1)+"%"}</span><p class="xs mute">${esc(r.why)}</p><p class="xs">${m.g[i]?"✅ ซื้อแล้ว"+(m.px&&m.px[i]?" ที่ "+stkPx(m.px[i])+" "+u:""):r.at?"✅ ราคาถึงแล้ว ซื้อได้ตามแผน":"โอกาสราคาลงมาถึงใน 3 เดือน ~"+r.ch+"%"}</p></div>
           <div class="stkm"><b>${fmt(r.m)}</b><span class="xs">บาท</span><span class="xs">${r.q?stkSh(r.q)+" หุ้น":"ไม่พอ 1 หุ้น"}</span></div></div>`).join("")}</div>
         <p class="sm" style="margin-top:8px">ถ้าซื้อครบทุกไม้: <b>${stkSh(P.sh)}</b> หุ้น ใช้เงิน <b>${fmt(P.cost)}</b> บาท ต้นทุนเฉลี่ย <b>${stkPx(P.avg)}</b> ${u}${P.avg?" (ต่ำกว่าตอนนี้ "+Math.max(0,(1-P.avg/x.p)*100).toFixed(1)+"%)":""}</p>
         ${P.us?`<p class="xs mute" style="margin-top:4px">ราคาไม้เป็นดอลลาร์ งบเป็นบาท คิดที่ 1 ดอลลาร์ ≈ ${P.fx.toFixed(2)} บาท · หุ้นอเมริกาซื้อเป็นเศษหุ้นได้ (เช่น 0.25 หุ้น) ในแอปที่รองรับ · ค่าเงินบาทขึ้นลงก็ทำให้กำไรขาดทุนเปลี่ยนได้</p>`:""}
         <p class="xs" style="margin-top:4px">🚩 จุดทบทวน <b>${stkPx(P.review)}</b> ${u}: ถ้าหลุดต่ำกว่านี้ หยุดช้อน แล้วกลับมาเช็กข่าวกับงบก่อน ไม่ต้องรีบเติมเงิน</p>
-        <p class="xs mute" style="margin-top:4px">วางแผนไว้เมื่อ ${esc(m.pa?mkThDate(m.pa+"T12:00:00+07:00").replace(/ \d\d:\d\d น\./,""):"วันนี้")} ไม้จะอยู่ที่เดิมแม้ราคาขยับ <button class="link" data-sre="1">↻ คำนวณใหม่ตามราคาตอนนี้</button></p>
+        ${m.g.some(Boolean)?`<p class="xs" style="margin-top:4px">🔒 ล็อกไม้ไว้ตั้งแต่ซื้อไม้แรก ${esc(m.pa?mkThDate(m.pa+"T12:00:00+07:00").replace(/ \d\d:\d\d น\./,""):"")} ไม้ที่เหลือรอราคาลงมาถึง ราคาขึ้นลงแค่ไหนก็ช้อนตามแผนได้ <button class="link" data-sre="1">↻ เริ่มแผนใหม่ตามราคาตอนนี้</button></p>`
+          :`<p class="xs" style="margin-top:4px">🔄 ไม้เลื่อนตามราคาล่าสุดอัตโนมัติ ทั้งขาขึ้นและขาลง จนกว่าจะกด ✓ ซื้อไม้แรก แล้วไม้ที่เหลือจะล็อกไว้ให้ช้อนได้จริง</p>`}
         ${P.n<3||m.n&&P.n<m.n?`<p class="xs bad" style="margin-top:4px">ราคาหุ้นนี้ต่ำมาก ช่วงราคาขยับทีละ ${stkPx(stkTick(x.p,x.us))} ${u} จึงแบ่งได้แค่ ${P.n} ไม้ หุ้นราคาต่ำมากมักขึ้นลงแรง ระวังเป็นพิเศษ</p>`:""}
-        <p class="xs mute" style="margin-top:4px">ไม้ล่างเงินมากกว่าไม้บน (${STW[P.n].join("/")}%) ต้นทุนจึงเฉลี่ยลงได้ดี · ห่างกันไม้ละราว ${(P.step*100).toFixed(1)}% ตามความผันผวน · กด ✓ เมื่อซื้อแล้ว · ถึงไม้ไหนวาวาจะเตือน</p>`
+        <p class="xs mute" style="margin-top:4px">ไม้ล่างเงินมากกว่าไม้บน (${STW[P.n].join("/")}%) ต้นทุนจึงเฉลี่ยลงได้ดี · ห่างกันไม้ละราว ${(P.step*100).toFixed(1)}% ตามความผันผวน · กด ✓ เมื่อซื้อแล้ว · ถึงไม้ไหนพี่บูลจะเตือน</p>`
       :`<p class="xs mute" style="margin-top:8px">ใส่งบก่อน แล้วไม้ช้อนจะขึ้นตรงนี้ทันที</p>`}`}
     </div>
     <div class="card" style="margin-top:12px"><h3>${H.e} สุขภาพบริษัท: ${H.lab} <span class="tag ${H.sc>=70?"acc":H.sc>=50?"":"bad"}">${H.sc}/100</span></h3>
@@ -6297,6 +6735,9 @@ function stkBody(){
       <p class="xs mute" style="margin-bottom:8px">แตะแล้วแอปจะคัดลอก "${esc(stkD(s))}" ให้ เปิดแอปแล้ววางในช่องค้นหาได้เลย (ต้องมีบัญชีกับแอปนั้นก่อน${x.us?" และเปิดบัญชีหุ้นต่างประเทศ":""})</p>
       <div class="stkbuy">${stkBrok(s).map(b=>`<a class="btn ${b.k==="set"||b.k==="yf"?"soft":"acc"}" href="${esc(b.u(stkD(s)))}" target="_blank" rel="noopener noreferrer" data-sbuy="${b.k}">${b.e} ${esc(b.n)}</a>`).join("")}</div></div>
     <p class="xs mute" style="margin:12px 2px 0">ข้อมูลจาก Yahoo Finance อาจคลาดเคลื่อนหรือล่าช้า · ไม้ช้อนคำนวณจากสถิติราคาในอดีต ไม่ได้รับประกันว่าราคาจะลงมาถึงหรือจะเด้งกลับ · ทุกการลงทุนมีความเสี่ยง ศึกษาข้อมูลก่อนตัดสินใจ</p>`;
+  const cw=$("stkChW");
+  if(cw&&ck!=="mine"&&cw.dataset.k===ck&&$("stkTop")&&$("stkRest")){ $("stkTop").innerHTML=top; if(!(soft&&document.activeElement&&document.activeElement.id==="stkBud")) $("stkRest").innerHTML=rest; }   /* keep the live chart running */
+  else box.innerHTML=`<div id="stkTop">${top}</div><div id="stkChW" data-k="${esc(ck)}">${chart}</div><div id="stkRest">${rest}</div>`;
   box.querySelectorAll("[data-sbuy]").forEach(a=>a.addEventListener("click",()=>{ stkCopy(stkD(s)); if(a.dataset.sbuy!=="set"&&a.dataset.sbuy!=="yf") act&&act("เปิดแอปหุ้นเพื่อซื้อ "+stkD(s)); }));
 }
 function stkCopy(s){
@@ -6305,12 +6746,12 @@ function stkCopy(s){
   toast("ค้นหา "+s+" ในแอปได้เลย");
 }
 /* live prices while a stock screen or the stock card is on screen */
-setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; if(!(STKO.s&&$("stkBody"))&&!(tab==="learn"&&$("lStk"))) return; stkLoad(); },30e3);
+setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; if(!(STKO.s&&$("stkBody"))&&tab!=="stk") return; stkLoad(); },30e3);
 
-setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
+setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่บูลใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
