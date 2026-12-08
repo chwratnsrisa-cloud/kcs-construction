@@ -1,0 +1,82 @@
+# Ladder alerts for phones with the app closed: run by the stock data job right after new prices are written.
+#   python3 tools/push.py data
+# Needs two GitHub secrets: VAPID_PRIVATE (the private push key made in the app's developer page) and
+# AOMT_DEV (the developer code). Without them it does nothing. The site address, public key and the
+# public database key come from tools/push.json, written by build.py.
+import json, os, sys, glob, urllib.request
+
+def rpc(cf, fn, body):
+    req = urllib.request.Request(cf["url"].rstrip("/") + "/rest/v1/rpc/" + fn, data=json.dumps(body).encode(), method="POST",
+        headers={"content-type": "application/json", "apikey": cf["key"], **({"authorization": "Bearer " + cf["key"]} if cf["key"].startswith("eyJ") else {})})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        t = r.read().decode() or "null"
+    return json.loads(t)
+
+def px(v):
+    v = float(v); return f"{v:,.4f}" if v < 1 else f"{v:,.2f}"
+
+def hit(x, p):
+    k = 0
+    for z in x.get("lv") or []:
+        if isinstance(z, list) and len(z) == 2 and z[0] > 0 and p <= float(z[1]) * 1.002 and z[0] > k: k = z[0]
+    return k
+
+def plan(rows, Q):
+    """-> [(th, sub, [(stock, key, message)])] for every phone with something new to hear"""
+    out = []
+    for r in rows:
+        if not isinstance(r, dict) or not isinstance(r.get("sub"), dict): continue
+        al = r.get("al") if isinstance(r.get("al"), dict) else {}
+        said = []
+        for x in r.get("lad") or []:
+            if not isinstance(x, dict): continue
+            s = str(x.get("s") or ""); q = Q.get(s)
+            if not s or not isinstance(q, list) or not q: continue
+            try: p = float(q[0])
+            except Exception: continue
+            if not p > 0: continue
+            k = hit(x, p)
+            if not k: continue
+            key = f"{k}@{x.get('k','')}"
+            if al.get(s) == key or x.get("al") == key: continue
+            st = next((z[1] for z in x["lv"] if z[0] == k), 0)
+            d, u = str(x.get("d") or s)[:12], str(x.get("u") or "")[:10]
+            said.append((s, key, {"t": f"🥄 {d} ลงมาถึงไม้ที่ {k+1} แล้ว",
+                "b": f"ราคา {px(p)} {u} (ไม้ที่ {k+1} ตั้งไว้ {px(st)}) อ่านข่าวกับงบก่อนตัดสินใจ ซื้อแล้วกด ✓ ในแอป", "s": s, "key": key}))
+        if said: out.append((r.get("th"), r["sub"], said))
+    return out
+
+def main():
+    D = sys.argv[1] if len(sys.argv) > 1 else "data"
+    priv, dev = os.environ.get("VAPID_PRIVATE", "").strip(), os.environ.get("AOMT_DEV", "").strip()
+    cfp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "push.json")
+    if not priv or not dev or not os.path.exists(cfp):
+        print("push: not set up, skipped"); return
+    cf = json.load(open(cfp))
+    if not cf.get("url") or not cf.get("key"): print("push: no site database, skipped"); return
+    from pywebpush import webpush, WebPushException
+    Q = {}
+    for f in glob.glob(os.path.join(D, "q", "*.json")):
+        try: Q.update((json.load(open(f)) or {}).get("q") or {})
+        except Exception: pass
+    rows = rpc(cf, "aomt_push_all", {"p_key": dev}) or []
+    sent = gone = bad = 0
+    for th, sub, said in plan(rows, Q):
+        al = {}
+        for s, key, msg in said:
+            try:
+                webpush(subscription_info=sub, data=json.dumps(msg, ensure_ascii=False), vapid_private_key=priv,
+                        vapid_claims={"sub": cf.get("site") or "https://aom-t.github.io"}, ttl=3 * 3600, timeout=15)
+                al[s] = key; sent += 1
+            except WebPushException as e:
+                code = getattr(getattr(e, "response", None), "status_code", 0)
+                if code in (404, 410):
+                    rpc(cf, "aomt_push_mark", {"p_key": dev, "p_th": th, "p_al": None, "p_drop": True}); gone += 1; al = {}; break
+                bad += 1; print("push failed", code, str(e)[:160])
+            except Exception as e:
+                bad += 1; print("push failed", type(e).__name__, str(e)[:160])
+        if al: rpc(cf, "aomt_push_mark", {"p_key": dev, "p_th": th, "p_al": al, "p_drop": False})
+    print(f"push: {len(rows)} phones, sent {sent}, gone {gone}, failed {bad}")
+
+if __name__ == "__main__":
+    main()
