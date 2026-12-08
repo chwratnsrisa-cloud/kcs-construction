@@ -38,7 +38,7 @@ RISK = ("ขาดทุน", "กำไรลด", "กำไรหด", "ก�
         "ฟ้อง", "คดี", "ผิดนัด", "หนี้เสีย", "NPL", "ล้มละลาย", "ฟื้นฟูกิจการ", "ทุจริต", "กล่าวโทษ", "ลดปันผล", "งดจ่ายปันผล", "งดปันผล",
         "เพิ่มทุน", "ขึ้นเครื่องหมาย", "ห้ามซื้อขาย", "ถูกลดอันดับ", "ลดอันดับเครดิต", "ปิดโรงงาน", "เลิกจ้าง", "ขาดสภาพคล่อง")
 
-def thai_news(sym):
+def thai_news(sym, n=5):
     """newest Thai headlines that name the stock (Google News), with a red flag for words that usually mean risk"""
     import re, html, email.utils
     q = urllib.parse.quote(f'"{sym}" หุ้น when:30d')
@@ -65,7 +65,7 @@ def thai_news(sym):
         link = html.unescape(l.group(1)).strip()
         out.append({"t": title[:200], "s": sname[:40], "at": at, "u": link if link.startswith("https://") else "", "r": 1 if any(w in title for w in RISK) else 0})
     out.sort(key=lambda n: -n["at"])
-    return out[:5]
+    return out[:n]
 
 def one(sym, cr, old=None):
     y = sym + ".BK"
