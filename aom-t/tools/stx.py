@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Aom-T: every Thai stock (SET, mai, DRs) and every US stock, for "หุ้นของฉัน".
+
+Writes into DATA_DIR (and reads what an earlier run left there):
+  i.json            search list  {"x": [[key, name, market], ...]}   market: T Thai, D Thai DR, U US stock, E US ETF
+  q/NN.json         prices and quick numbers for every stock, 32 files by hash(key)
+  d/XX.json         chart, financials and news, 256 files by hash(key); refreshed a slice per run
+  claude/*.json     the same packed into a few documents for the Claude link
+Keys: Thai stocks as on SET ("PTT", "NVDA80"); US stocks with ".US" ("NVDA.US").
+Usage: python3 tools/stx.py DATA_DIR [--deep N]
+"""
+import json, os, sys, re, time, math, datetime, urllib.request, urllib.parse, html, email.utils
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stocks as Y   # Yahoo helpers, Thai news, the popular Thai list
+
+NQ, ND = 32, 256
+ETF = ("SPY VOO IVV VTI QQQ QQQM VT VEA VWO VXUS SCHD VIG VYM DGRO JEPI JEPQ SCHG VUG IWM DIA XLK XLF XLE XLV SMH SOXX "
+       "ARKK GLD IAU SLV TLT BND AGG IBIT VNQ EEM EFA IEMG ITOT SPLG RSP MGK VGT XLY XLP XLI XLU COWZ").split()
+US_CORE = ("NVDA AAPL MSFT GOOGL AMZN META TSLA AVGO BRK-B TSM LLY JPM V MA NFLX COST WMT KO PEP MCD DIS NKE SBUX "
+           "AMD INTC QCOM ORCL CRM ADBE PLTR UBER ABNB SHOP PYPL JNJ PG XOM UNH BAC HD").split()
+CORE = Y.UNI + [s + ".US" for s in US_CORE + ETF[:12]]
+GENERIC = {"the", "first", "american", "united", "general", "international", "national", "global", "new", "bank", "great",
+           "western", "southern", "northern", "eastern", "royal", "capital", "group", "trust", "invesco", "ishares", "vanguard", "spdr"}
+EN_RISK = ("lawsuit", "sues ", "sued", "probe", "investigation", "fraud", "downgrade", "bankrupt", "chapter 11", "recall", "layoff",
+           "job cuts", "cuts forecast", "cuts outlook", "lowers guidance", "cuts guidance", "slashes", "misses", "sec charges", "delist",
+           "default", "short seller", "dilution", "share offering", "accounting", "antitrust", "fined", "penalty", "warning")
+
+def hb(k):
+    h = 5381
+    for c in k: h = (h * 33 + ord(c)) & 0xffffffff
+    return h
+
+def ysym(k): return k[:-3] if k.endswith(".US") else k + ".BK"
+def now(): return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def jload(p, d=None):
+    try: return json.load(open(p))
+    except Exception: return d
+def jsave(p, o):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".tmp", "w") as f: json.dump(o, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(p + ".tmp", p)
+
+def nm(n, s):
+    n = html.unescape(str(n or s)).strip()
+    n = re.sub(r"\s+(Common Stock|Ordinary Shares|Class [A-C] (Common|Ordinary|Subordinate)[\w ]*|Common Shares[\w ,.]*|American Depositary Shares[\w ,.()]*|"
+               r"Depositary Shares[\w ,.()]*|Sponsored ADR[\w ,.()]*|ADS[\w ,.()]*)$", "", n, flags=re.I)
+    for a, b in ((" Public Company Limited", ""), (" Public Co., Ltd.", ""), (" Public Co Ltd", ""), (" PCL", ""), (" Corporation", " Corp"),
+                 (" Incorporated", " Inc"), (" Inc.", " Inc"), (" Holdings", " Hldgs"), (" Company", " Co")):
+        n = n.replace(a, b)
+    return re.sub(r"\s+", " ", n).strip(" ,.")[:36] or s
+
+# ---------- who is on the list ----------
+def universe(cr):
+    th, off = [], 0
+    while off < 4000:
+        body = json.dumps({"size": 250, "offset": off, "sortField": "intradaymarketcap", "sortType": "DESC", "quoteType": "EQUITY",
+                           "query": {"operator": "AND", "operands": [{"operator": "eq", "operands": ["exchange", "SET"]}]}}).encode()
+        rq = urllib.request.Request("https://query1.finance.yahoo.com/v1/finance/screener?crumb=" + urllib.parse.quote(cr), data=body,
+                                    headers={"Content-Type": "application/json"})
+        res = json.loads(Y.op.open(rq, timeout=30).read())["finance"]["result"][0]["quotes"]
+        th += res; off += 250
+        if len(res) < 250: break
+        time.sleep(0.5)
+    T, D = [], []
+    for x in th:
+        s = (x.get("symbol") or "")[:-3]
+        if not re.fullmatch(r"[A-Z][A-Z0-9&\-]{0,9}", s) or re.search(r"-(R|F|Q)$", s): continue   # NVDR and foreign-board copies
+        dr = "_DR" in (x.get("shortName") or "")
+        (D if dr else T).append([s, nm(x.get("longName") or x.get("shortName"), s), "D" if dr else "T"])
+    rq = urllib.request.Request("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&download=true", headers={"User-Agent": Y.UA, "Accept": "application/json"})
+    rows = json.loads(urllib.request.build_opener().open(rq, timeout=60).read())["data"]["rows"]
+    def mc(r):
+        try: return float(r.get("marketCap") or 0)
+        except Exception: return 0
+    U = []
+    for r in sorted(rows, key=lambda r: -mc(r)):
+        s = (r.get("symbol") or "").strip().replace("/", "-")
+        if not re.fullmatch(r"[A-Z][A-Z0-9\-]{0,7}", s) or mc(r) <= 0: continue
+        U.append([s + ".US", nm(r.get("name"), s), "U"])
+    try:
+        en = {x["symbol"]: x.get("longName") or x.get("shortName") for x in Y.get("https://query1.finance.yahoo.com/v7/finance/quote?symbols=" + ",".join(ETF) + "&crumb=" + urllib.parse.quote(cr))["quoteResponse"]["result"]}
+    except Exception:
+        en = {}
+    E = [[s + ".US", nm(en.get(s), s), "E"] for s in ETF]
+    if len(T) < 300 or len(U) < 2000: raise RuntimeError(f"list too short: {len(T)} Thai, {len(U)} US")
+    seen, out = set(), []
+    for r in T + U + E + D:
+        if r[0] not in seen: seen.add(r[0]); out.append(r)
+    return out
+
+# ---------- prices for everybody ----------
+def quotes(keys, cr):
+    Q, fx = {}, None
+    ks = list(keys) + ["THB=X"]
+    for i in range(0, len(ks), 200):
+        part = ks[i:i + 200]
+        ys = [k if k == "THB=X" else ysym(k) for k in part]
+        back = dict(zip(ys, part))
+        try:
+            res = Y.get("https://query1.finance.yahoo.com/v7/finance/quote?symbols=" + urllib.parse.quote(",".join(ys)) + "&crumb=" + urllib.parse.quote(cr))["quoteResponse"]["result"]
+        except Exception:
+            time.sleep(3); continue
+        for x in res:
+            k = back.get(x.get("symbol"))
+            p = Y.r(x.get("regularMarketPrice"), 4 if (x.get("regularMarketPrice") or 0) < 1 else 2)
+            if not k or not p: continue
+            if k == "THB=X": fx = Y.r(p, 3); continue
+            cur = x.get("currency")
+            if cur not in ("THB", "USD"): continue
+            dyv = x.get("trailingAnnualDividendYield")
+            dr = k.endswith(".US") is False and "_DR" in (x.get("shortName") or "")
+            vol = (x.get("averageDailyVolume3Month") or 0) * p / 1e6
+            Q[k] = [p, Y.r(x.get("regularMarketPreviousClose")), int(x.get("regularMarketTime") or 0),
+                    Y.r(x.get("fiftyTwoWeekHigh")), Y.r(x.get("fiftyTwoWeekLow")), Y.r(x.get("fiftyDayAverage")), Y.r(x.get("twoHundredDayAverage")),
+                    Y.r(x.get("trailingPE"), 1), Y.r(x.get("priceToBook"), 2), Y.r(dyv * 100, 2) if isinstance(dyv, (int, float)) else None,
+                    None if dr else Y.r((x.get("marketCap") or 0) / 1e9, 2) or None, Y.r(vol, 2) or None]
+        time.sleep(0.25)
+    return Q, fx
+
+# ---------- news ----------
+def gnews(q, hl, gl, ceid, must, risk, days=30):
+    qq = urllib.parse.quote(q + f" when:{days}d")
+    try:
+        x = Y.op.open(f"https://news.google.com/rss/search?q={qq}&hl={hl}&gl={gl}&ceid={ceid}", timeout=20).read().decode("utf-8", "replace")
+    except Exception:
+        return None
+    out, seen = [], set()
+    for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+        t = re.search(r"<title>(.*?)</title>", it, re.S); l = re.search(r"<link>(.*?)</link>", it, re.S)
+        d = re.search(r"<pubDate>(.*?)</pubDate>", it); src = re.search(r"<source[^>]*>(.*?)</source>", it, re.S)
+        if not (t and l and d): continue
+        title = html.unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip()
+        sname = html.unescape(src.group(1)).strip() if src else ""
+        if sname and title.endswith(" - " + sname): title = title[: -len(sname) - 3].strip()
+        title = title.split(" | ")[0].strip()
+        if not must.search(title) or sname.lower() in ("facebook", "youtube", "tiktok"): continue
+        key = re.sub(r"\W+", "", title.lower())[:30]
+        if key in seen: continue
+        seen.add(key)
+        try: at = int(email.utils.parsedate_to_datetime(d.group(1)).timestamp())
+        except Exception: continue
+        link = html.unescape(l.group(1)).strip()
+        low = title.lower()
+        out.append({"t": title[:200], "s": sname[:40], "at": at, "u": link if link.startswith("https://") else "", "r": 1 if any(w.lower() in low for w in risk) else 0})
+    out.sort(key=lambda n: -n["at"])
+    return out[:5]
+
+def news_for(k, name, mk):
+    if mk == "D": return []
+    if not k.endswith(".US"): return Y.thai_news(k)
+    s = k[:-3]
+    first = re.sub(r"[^A-Za-z0-9&]", "", (name or "").split(" ")[0])
+    alt = first if len(first) >= 4 and first.lower() not in GENERIC and first.upper() != s else ""
+    must = re.compile(r"(?<![A-Za-z0-9])(" + re.escape(s) + (r"|" + re.escape(alt) if alt else "") + r")(?![A-Za-z0-9])", re.I if alt else 0)
+    th = gnews(f'"{s}" หุ้น' if not alt else f'({s} OR {alt}) หุ้น', "th", "TH", "TH:th", must, Y.RISK) or []
+    if len(th) >= 3: return th
+    en = gnews(f'"{s}" stock' if not alt else f'"{alt}" OR "{s}" stock', "en-US", "US", "US:en", must, EN_RISK, 14)
+    if en is None and not th: return None
+    return (th + (en or []))[:5]
+
+def deep(k, cr, name, mk, old):
+    y = ysym(k)
+    ch = Y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?range=1y&interval=1d")["chart"]["result"][0]
+    m = ch["meta"]; q = ch["indicators"]["quote"][0]
+    rows = [(t, c, l, h) for t, c, l, h in zip(ch.get("timestamp") or [], q["close"], q["low"], q["high"]) if c]
+    if len(rows) < 10: raise ValueError("short history")
+    closes = [c for _, c, _, _ in rows]
+    nd = 4 if closes[-1] < 1 else 2
+    ma = lambda n: sum(closes[-n:]) / min(n, len(closes))
+    o = {"n": name, "p": Y.r(m.get("regularMarketPrice"), nd), "pc": Y.r(m.get("chartPreviousClose")), "t": int(m.get("regularMarketTime") or rows[-1][0]),
+         "h52": Y.r(max(h for *_, h in rows if h)), "l52": Y.r(min(l for _, _, l, _ in rows if l)), "ma50": Y.r(ma(50)), "ma200": Y.r(ma(200)) if len(closes) >= 120 else None,
+         "d": [Y.r(c, nd) for c in closes[-60:]], "w": [Y.r(c, nd) for c in closes[::-5][:53][::-1]]}
+    s = {}
+    if mk != "D":
+        try:
+            s = Y.get(f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{urllib.parse.quote(y)}?modules=summaryDetail,defaultKeyStatistics,financialData,incomeStatementHistory,assetProfile&crumb={urllib.parse.quote(cr)}")["quoteSummary"]["result"][0]
+        except Exception:
+            s = {}
+    sd, ks, fd, ap = s.get("summaryDetail", {}), s.get("defaultKeyStatistics", {}), s.get("financialData", {}), s.get("assetProfile", {})
+    raw = Y.raw
+    pct = lambda v: Y.r(v * 100, 1) if isinstance(v, (int, float)) else None
+    o.update({"sec": ap.get("sector") or "", "ind": ap.get("industry") or "",
+              "pe": Y.r(raw(sd, "trailingPE"), 1), "fpe": Y.r(raw(sd, "forwardPE"), 1), "pbv": Y.r(raw(ks, "priceToBook"), 2),
+              "dy": pct(raw(sd, "dividendYield")), "pay": pct(raw(sd, "payoutRatio")), "beta": Y.r(raw(sd, "beta"), 2),
+              "mcap": Y.r((raw(sd, "marketCap") or 0) / 1e9, 1) or None,
+              "roe": pct(raw(fd, "returnOnEquity")), "npm": pct(raw(fd, "profitMargins")), "de": Y.r(raw(fd, "debtToEquity"), 0),
+              "cr": Y.r(raw(fd, "currentRatio"), 2), "rg": pct(raw(fd, "revenueGrowth")), "eg": pct(raw(fd, "earningsGrowth")),
+              "fcf": Y.r((raw(fd, "freeCashflow") or 0) / 1e9, 2) if raw(fd, "freeCashflow") is not None else None,
+              "tgt": Y.r(raw(fd, "targetMeanPrice")), "nan": raw(fd, "numberOfAnalystOpinions"),
+              "vol": Y.r((raw(sd, "averageVolume") or 0) * (o["p"] or 0) / 1e6, 1) or None})
+    inc = (s.get("incomeStatementHistory") or {}).get("incomeStatementHistory") or []
+    o["fy"] = [[str(datetime.datetime.fromtimestamp(raw(x, "endDate"), datetime.timezone.utc).year) if raw(x, "endDate") else "",
+                Y.r((raw(x, "totalRevenue") or 0) / 1e9, 2), Y.r((raw(x, "netIncome") or 0) / 1e9, 2)] for x in inc[:4]][::-1]
+    old = old or {}
+    if old.get("na") and time.time() - old["na"] < 2 * 3600:
+        o["news"], o["na"] = old.get("news", []), old["na"]
+    else:
+        n = news_for(k, name, mk)
+        o["news"], o["na"] = (n, int(time.time())) if n is not None else (old.get("news", []), old.get("na"))
+    o["da"] = int(time.time())
+    return {k2: v for k2, v in o.items() if v not in (None, "", [])}
+
+# ---------- the Claude link: a few big documents ----------
+def pack_claude(D, I, QF, det, at):
+    out = os.path.join(D, "claude")
+    os.makedirs(out, exist_ok=True)
+    parts, size = [[]], 0
+    for r in I["x"]:
+        if size > 170000: parts.append([]); size = 0
+        parts[-1].append(r); size += len(r[0]) + len(r[1]) * 2 + 12
+    for i in range(4):
+        jsave(os.path.join(out, f"si{i}.json"), {"v": 1, "at": I["at"], "x": parts[i] if i < len(parts) else []})
+    for i in range(4):
+        q = {}
+        for b in range(i * 8, i * 8 + 8): q.update(QF[b]["q"])
+        jsave(os.path.join(out, f"sq{i}.json"), {"v": 1, "at": at, "fx": QF[0].get("fx"), "q": q})
+    jsave(os.path.join(out, "core.json"), {"v": 1, "at": at, "s": {k: det[k] for k in CORE if k in det}})
+
+def main():
+    D = sys.argv[1] if len(sys.argv) > 1 else "stx-data"
+    N = int(sys.argv[sys.argv.index("--deep") + 1]) if "--deep" in sys.argv else 150
+    T0 = time.time(); os.makedirs(D, exist_ok=True)
+    cr = Y.crumb(); at = now()
+    I = jload(os.path.join(D, "i.json"))
+    if not I or time.time() - (I.get("ts") or 0) > 20 * 3600 or "--universe" in sys.argv:
+        try:
+            I = {"v": 1, "at": at, "ts": int(time.time()), "x": universe(cr)}
+            jsave(os.path.join(D, "i.json"), I)
+        except Exception as e:
+            print("list update failed, keeping the old one:", e)
+            if not I: raise
+    keys = [r[0] for r in I["x"]]; name = {r[0]: r[1] for r in I["x"]}; mk = {r[0]: r[2] for r in I["x"]}
+    Q, fx = quotes(keys, cr)
+    QF = []
+    for b in range(NQ):
+        old = jload(os.path.join(D, "q", f"{b:02d}.json"), {}) or {}
+        q = {k: v for k, v in (old.get("q") or {}).items() if k in name}   # keep yesterday's price if today's call failed
+        QF.append({"v": 1, "at": at, "fx": fx or old.get("fx"), "q": q})
+    for k, v in Q.items(): QF[hb(k) % NQ]["q"][k] = v
+    for b in range(NQ): jsave(os.path.join(D, "q", f"{b:02d}.json"), QF[b])
+    # deep slice: popular ones every 2 hours, then never-seen ones by size, then the oldest
+    DF = [jload(os.path.join(D, "d", f"{b:02x}.json"), None) or {"v": 1, "s": {}} for b in range(ND)]
+    det = {}
+    for f in DF: det.update(f.get("s") or {})
+    have = set(Q) | {k for f in QF for k in f["q"]}
+    core = [k for k in CORE if k in have and time.time() - (det.get(k, {}).get("da") or 0) > 2 * 3600]
+    new = [k for k in keys if k in have and k not in det]
+    T, U, R = [k for k in new if mk[k] == "T"], [k for k in new if mk[k] in "UE"], [k for k in new if mk[k] == "D"]
+    fresh = [k for pair in zip(T, U) for k in pair] + T[len(U):] + U[len(T):] + R   # Thai and US by size, taking turns
+    stale = sorted((k for k in det if k in have), key=lambda k: det[k].get("da") or 0)
+    todo, seen = [], set()
+    for k in core + fresh + stale:
+        if k not in seen and len(todo) < N: seen.add(k); todo.append(k)
+    ok = bad = 0
+    for k in todo:
+        if time.time() - T0 > 30 * 60: break
+        try:
+            o = deep(k, cr, name.get(k, k), mk.get(k, "T"), det.get(k))
+            if k in Q:   # the batch price is newer than the chart's
+                o["p"], o["t"] = Q[k][0], Q[k][2]
+                if Q[k][1]: o["pc"] = Q[k][1]
+            det[k] = o; DF[hb(k) % ND]["s"][k] = o; ok += 1
+        except Exception as e:
+            bad += 1
+        time.sleep(0.3)
+    for b in range(ND):
+        DF[b]["s"] = {k: v for k, v in DF[b]["s"].items() if k in name}
+        DF[b]["at"] = at
+        jsave(os.path.join(D, "d", f"{b:02x}.json"), DF[b])
+    pack_claude(D, I, QF, det, at)
+    jsave(os.path.join(D, "meta.json"), {"v": 1, "at": at, "fx": fx, "n": len(keys), "q": len(have), "deep": len(det), "run": {"ok": ok, "bad": bad, "s": round(time.time() - T0)}})
+    print(f"{len(keys)} stocks, {len(Q)} prices now, fx {fx}, deep {ok} ok {bad} failed, {len(det)} with charts, {round(time.time() - T0)}s")
+
+if __name__ == "__main__":
+    main()

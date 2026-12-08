@@ -15,5 +15,7 @@ if os.path.exists(cf):
 open(os.path.join(out,"index.html"),"w").write(s)
 for f in ["sw.js","manifest.webmanifest","icon-192.png","icon-512.png"]: shutil.copy(os.path.join("web",f),out)
 if os.path.exists(os.path.join("web","stocks.json")): shutil.copy(os.path.join("web","stocks.json"),out)   # first copy; the site's scheduled job keeps it fresh
-os.makedirs(os.path.join(out,"tools"),exist_ok=True); shutil.copy(os.path.join("tools","stocks.py"),os.path.join(out,"tools","stocks.py"))
+os.makedirs(os.path.join(out,"tools"),exist_ok=True)
+for f in ["stocks.py","stx.py","claude_pack.py"]: shutil.copy(os.path.join("tools",f),os.path.join(out,"tools",f))   # the site's data job runs these
+os.makedirs(os.path.join(out,".github","workflows"),exist_ok=True); shutil.copy(os.path.join("web","github","data.yml"),os.path.join(out,".github","workflows","data.yml"))
 print("built",len(s))

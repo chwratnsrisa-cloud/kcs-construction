@@ -1,0 +1,38 @@
+# Keeps the stock data for "หุ้นของฉัน" fresh: every Thai stock (SET, mai, DRs) and every US stock.
+# Data goes to the "data" branch as ONE commit that replaces the last one, so the repository does not grow.
+# The app reads it from raw.githubusercontent.com. Thai market hours and US market hours: every 20 minutes; otherwise every 2 hours.
+name: stock data
+on:
+  schedule:
+    - cron: "7,27,47 2-9 * * 1-5"
+    - cron: "7,27,47 13-21 * * 1-5"
+    - cron: "37 0,10,12,22 * * *"
+    - cron: "37 */2 * * 0,6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stock-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: last run's data
+        run: |
+          git clone --depth 1 --branch data --single-branch "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || (mkdir -p data && git -C data init -q && git -C data remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+      - name: prices, charts, financials and news
+        run: python3 tools/stx.py data --deep 160
+      - name: publish (replaces the previous data commit)
+        run: |
+          cd data
+          python3 -c "import json; m=json.load(open('meta.json')); assert m['q']>3000, m; print(m)"
+          git config user.name "aomt-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan next
+          git add -A
+          git commit -q -m "stock data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f origin next:data
