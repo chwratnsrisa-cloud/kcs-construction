@@ -561,7 +561,7 @@ canvas.chart{display:block;width:100%}
 .chChips button{flex:none;border:0;background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600}
 .chIn{display:flex;gap:8px}.chIn .in{flex:1;min-width:0}.chIn .btn{width:52px;padding:0;flex:none}
 @media (prefers-reduced-motion:reduce){.chAv,.chatb svg,.chDots i{animation:none}}
-.chtag{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:0;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--ink);border-radius:999px 999px 6px 999px;padding:7px 12px;font-size:13px;font-weight:600;line-height:1.3;text-align:left}.chtag .wv{display:inline-block;animation:chTag 1.6s ease-in-out infinite}
+.chtag{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:0;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--ink);border-radius:999px 999px 6px 999px;padding:7px 12px;font-size:13px;font-weight:600;line-height:1.3;text-align:left}.chtag b{display:block;font-weight:700}.chtag small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin-top:1px}.chtag .wv{display:inline-block;animation:chTag 1.6s ease-in-out infinite}
 @keyframes chTag{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.chtag .wv{animation:none}}
 </style>
@@ -666,7 +666,7 @@ canvas.chart{display:block;width:100%}
       <button class="pill" id="sync"><i></i><span id="syncTxt">พร้อม</span></button>
       <button class="av" id="av" aria-label="บัญชีของฉัน">?</button>
     </div>
-    <div class="hello"><div><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1><button type="button" class="chtag" id="hiChat"><span class="wv" aria-hidden="true">💬</span>คุยกับวาวาได้เสมอนะ แตะที่ตัวเลย 👉</button></div><span id="hiPal" class="pal" data-pal="home" title="ลากไปวางตรงไหนก็ได้"></span></div>
+    <div class="hello"><div><p id="hiSub">สวัสดี</p><h1 id="hiName"></h1><button type="button" class="chtag" id="hiChat"><span class="wv" aria-hidden="true">💬</span><span><b>คุยกับวาวาได้เสมอนะ กดค้างที่ตัวเลย 👉</b><small>แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด</small></span></button></div><span id="hiPal" class="pal" data-pal="home" title="ลากไปวางตรงไหนก็ได้"></span></div>
     <div class="bal">
       <div class="mnav">
         <button class="arr" id="mPrev" aria-label="เดือนก่อน"><svg class="ic"><use href="#i-left"/></svg></button>
@@ -972,7 +972,7 @@ const TIPS = [
   ["แอป","ลองเล่นเกมเส้นทางชีวิตในหน้า เรียนรู้ ดูว่าการตัดสินใจวันนี้ส่งผลถึงอายุ 100 อย่างไร"],
   ["แอป","ตอบคำถามประจำวันทุกวัน ความรู้การเงินจะเพิ่มขึ้นทีละนิด"],
   ["แอป","ตั้งเป้าหมายในหน้า เป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร"],
-  ["แอป","ลากน้องวาวาข้างชื่อไปวางมุมไหนของจอก็ได้ แตะทีเดียวน้องจะเล่าเคล็ดลับเรื่องเงินให้ฟัง ปิดเสียงได้ที่หน้า ฉัน"]
+  ["แอป","ลากน้องวาวาข้างชื่อไปวางมุมไหนของจอก็ได้ แตะเบา ๆ ฟังความรู้ กดค้างเพื่อคุยให้ช่วยจดเงิน ปิดเสียงได้ที่หน้า ฉัน"]
 ];
 /* ================== HOW TO USE THE APP ==================
    Short lessons a primary-school child can follow: what it is, steps with the real button names, a tip,
@@ -1029,8 +1029,8 @@ const GUIDE=[
  {id:"pay",pics:[[0,"bank","เลือกแอปธนาคาร"],[1,"pay","ปุ่มโอนเงิน สแกนจ่าย โยกเงิน"],[2,"pay2","ใส่ยอดและเลือกกระปุก"]],e:"📲",t:"โอน สแกน โยกเงิน",who:"wawa",intro:"จ่ายผ่านแอปธนาคารก็ยังรู้ว่าเงินแต่ละกระปุกเหลือเท่าไร",
   steps:["ไปที่หน้า ฉัน แล้วกด \"แอปธนาคารที่เชื่อมไว้\" เลือกแอปที่ใช้ เช่น K PLUS","หน้าหลัก กด \"โอนเงิน\" หรือ \"สแกนจ่าย\" ใส่ยอดเงินและเลือกกระปุก","กดบันทึก แอปจะจดรายจ่ายให้ แล้วเปิดแอปธนาคารให้","ในแอปธนาคาร โอนหรือสแกนตามปกติ ยอดเงินถูกคัดลอกไว้แล้ว กดวางได้เลย","อยากย้ายงบ เช่น จากความสุขไปจำเป็น กด \"โยกเงิน\""],
   tip:"กดผิดหรือสุดท้ายไม่ได้โอน กด \"ยกเลิกรายการนี้\" ได้ทันที",go:{l:"ลองโอนเงิน",f:()=>paySheet("tr")}},
- {id:"pals",pics:[[0,"pals","แตะน้องวาวาแล้วคุยกันได้เลย"]],e:"💬",t:"คุยกับน้องวาวา น้องออม",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะวาวาแล้วพิมพ์คุยได้ทันที ลากไปวางตรงไหนก็ได้",
-  steps:["แตะน้องวาวาข้างชื่อ หรือปุ่มหน้าวาวาบนหัวจอ แล้วพิมพ์คุยได้เลย เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"เดือนนี้เหลือเท่าไร\" วาวาจดและปรับกระปุกให้เอง","แตะน้องออมในหน้าเป้าหมาย น้องจะเล่าเคล็ดลับเรื่องเงิน มีทั้งหมด "+TIPS.length+" เรื่อง ไม่ซ้ำจนกว่าจะครบ","แตะค้างที่ตัวน้องแล้วลาก ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
+ {id:"pals",pics:[[0,"pals","แตะเบา ๆ ฟังความรู้ กดค้างเพื่อคุย"]],e:"💬",t:"คุยกับน้องวาวา น้องออม",who:"aom",intro:"เพื่อนตัวน้อยบนจอ แตะเบา ๆ ได้ความรู้ใหม่ไม่มีวันหมด กดค้างเพื่อคุย ลากไปวางตรงไหนก็ได้",
+  steps:["แตะน้องวาวา (หรือน้องออมในหน้าเป้าหมาย) เบา ๆ น้องจะเล่าความรู้เรื่องเงินใหม่ทุกครั้ง มีทั้งเคล็ดลับ "+TIPS.length+" เรื่อง และเรื่องจากเงินของคุณเอง ไม่มีวันหมด","กดค้างที่ตัวน้องครึ่งวินาที (หรือปุ่มหน้าวาวาบนหัวจอ) เพื่อพิมพ์คุย เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"เดือนนี้เหลือเท่าไร\" วาวาจดและปรับกระปุกให้เอง","แตะที่ตัวน้องแล้วลากทันที ไปวางมุมไหนของจอก็ได้ ลากกลับมาใกล้ที่เดิม น้องจะกลับบ้านเอง","ไม่อยากได้ยินเสียง ปิดได้ที่หน้า ฉัน > \"เสียงตัวละคร\""],
   tip:"วาวาทำอะไรผิด พิมพ์ \"ย้อนกลับ\" ได้ทุกครั้ง เรื่องใหญ่วาวาจะถามก่อนเสมอ",go:{l:"ไปคุยกับน้องวาวา",f:()=>{ closeSheet(); setTimeout(()=>chatOpen(),250); }}}
 ];
 const gDone=()=>GUIDE.filter(x=>S.guide[x.id]).length;
@@ -1196,14 +1196,17 @@ function palBind(el){
   el.addEventListener("pointerdown",e=>{ if(e.button>0) return;
     if(sndOn()) try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(_){} /* unlock sound inside the touch */
     const r=el.getBoundingClientRect();
-    st={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,mv:false};
+    st={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,mv:false,lp:false};
+    /* hold still for half a second: talk with Wawa */
+    const me=st; st.lt=setTimeout(()=>{ if(st!==me||me.mv) return; me.lp=true; el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); buzz(); chirp("up"); palHold(el); },480);
     try{ el.setPointerCapture(e.pointerId); }catch(_){} });
   el.addEventListener("pointermove",e=>{ if(!st||e.pointerId!==st.id) return;
     if(!st.mv){ if(Math.hypot(e.clientX-st.sx,e.clientY-st.sy)<6) return;
-      st.mv=true; sayHide(); const r=el.getBoundingClientRect(); el.classList.add("free","held"); el.classList.remove("land","hop");
+      st.mv=true; clearTimeout(st.lt); if(st.lp) return; sayHide(); const r=el.getBoundingClientRect(); el.classList.add("free","held"); el.classList.remove("land","hop");
       el.style.left=r.left+"px"; el.style.top=r.top+"px"; chirp("up"); buzz(); }
     el.style.left=(e.clientX-st.dx)+"px"; el.style.top=(e.clientY-st.dy)+"px"; e.preventDefault(); });
-  const end=e=>{ if(!st||e.pointerId!==st.id) return; const moved=st.mv; st=null; el.classList.remove("held");
+  const end=e=>{ if(!st||e.pointerId!==st.id) return; const moved=st.mv, held=st.lp; clearTimeout(st.lt); st=null; el.classList.remove("held");
+    if(held) return;
     if(!moved){ el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palTap(el); return; }
     const r=el.getBoundingClientRect(), P=palPos();
     /* dropped back near its first spot: it goes home */
@@ -1228,13 +1231,49 @@ function sayPlace(el){
   b.classList.toggle("up",!below); b.style.left=left+"px"; b.style.top=Math.max(6,top)+"px";
   b.style.setProperty("--tx",Math.min(Math.max(22,cx-left),w-22)+"px");
 }
-function palTap(el){ if(el.dataset.pal==="home"&&store){ sayHide(); chatOpen(); } else palSay(el); }
+function palTap(el){ palSay(el); }
+function palHold(el){ if(store){ sayHide(); chatOpen(); } else palSay(el); }
+/* tips never run out: the shared list, notes from your own money, and (with the Claude link) fresh ones from AI */
+let TIPAI=[], tipAIBusy=false, tipAICool=0, tipMineI=0;
+function tipMine(){
+  const L=[];
+  try{
+    const m=curM(), inc=mIncome(m);
+    if(inc>0){ const a=alloc(m), sp=spentBy(m); let left=0; useJars.forEach(j=>{ left+=Math.max(0,a[j.k]-sp[j.k]); });
+      const dl=Math.max(1,new Date(+m.slice(0,4),+m.slice(5,7),0).getDate()-new Date().getDate()+1);
+      L.push(["ของคุณเอง","เดือนนี้ยังใช้ได้อีก "+fmt(left)+" บาท เฉลี่ยวันละ "+fmt(left/dl)+" บาท ใช้น้อยกว่านี้ได้ ส่วนที่เหลือคือเงินเก็บเพิ่ม"]);
+      const over=useJars.filter(j=>sp[j.k]>a[j.k]); if(over.length) L.push(["ของคุณเอง","กระปุก "+over.map(j=>j.s).join(", ")+" ใช้เกินแล้ว ลองพักของไม่จำเป็นสัก 1 สัปดาห์นะ"]); }
+    const st=streak(); if(st>=2) L.push(["ของคุณเอง","จดเงินต่อเนื่อง "+st+" วันแล้ว เก่งมาก! คนที่จดสม่ำเสมอเก็บเงินได้มากกว่า"]);
+    const g=(S.goals||[]).find(x=>x.saved<x.target); if(g) L.push(["เป้าหมายของคุณ","\""+g.n+"\" ได้ "+Math.round(g.saved*100/Math.max(1,g.target))+"% แล้ว · "+goalPlan(g)]);
+    if(inc>0&&!emDone()) L.push(["เงินฉุกเฉินของคุณ","ควรมี "+fmt(emTarget())+" บาท ตอนนี้มี "+fmt(S.emer.saved||0)+" บาท ค่อย ๆ เติมทุกเดือน"]);
+    if(S.debt&&S.debt.amt>0&&S.debt.rate>=10) L.push(["หนี้ของคุณ","หนี้ดอก "+S.debt.rate+"% ปิดให้เร็วที่สุด เท่ากับได้กำไร "+S.debt.rate+"% แบบไม่มีความเสี่ยง"]);
+  }catch(e){}
+  if(!L.length) return null; return L[(tipMineI++)%L.length];
+}
+async function tipAIFill(){
+  if(tipAIBusy||TIPAI.length>=3||Date.now()<tipAICool) return;
+  const sm=await getSample(); if(!sm) return; tipAIBusy=true;
+  try{
+    const prompt=`Write 6 new, practical personal-finance tips for Thai people of every age, including primary-school children. Each tip: simple warm Thai, at most 120 characters, plain text, no markdown, one clear action. All different topics (saving, spending, debt, scams, investing basics like index funds and DCA, insurance, tax, earning, generosity, mindset). Never name a specific stock or coin. JSON only: {"tips":[{"c":"category, at most 10 Thai characters","t":"tip"}]}`;
+    let o; if(typeof sm.json==="function") o=await withTimeout(sm.json(prompt,{modelTier:"quick"}),30000);
+    else { const a=await withTimeout(sm(prompt,{modelTier:"quick"}),30000); const mm=String(a&&a.text||"").match(/\{[\s\S]*\}/); o=mm?JSON.parse(mm[0]):null; }
+    (o&&Array.isArray(o.tips)?o.tips:[]).slice(0,8).forEach(x=>{ const c=lpS(x&&x.c,14)||"ความรู้", t=lpS(x&&x.t,180); if(t&&t.length>=8&&!TIPAI.some(y=>y[1]===t)) TIPAI.push([c,t]); });
+  }catch(e){ tipAICool=Date.now()+(e&&e.code==="not_granted"?36e5:60000); }
+  tipAIBusy=false;
+}
+function tipNext(){
+  const n=(lsGet("wawa:tapN")|0)+1; lsSet("wawa:tapN",n); let t=null;
+  if(n%4===0) t=tipMine();
+  if(!t&&n%2===1&&TIPAI.length) t=TIPAI.shift();
+  if(!t){ nextTip(); t=TIPS[tipCur]; }
+  tipAIFill(); return [t[0],t[1],n];
+}
 function palSay(el,hint){
   const b=$("palSay"); if(!b||!el||!el.offsetWidth) return;
   let html;
-  if(hint) html=el.dataset.pal==="home"?`<b>วาวา</b>แตะฉันสิ คุยกันได้เลย ถามเรื่องเงิน หรือให้ช่วยจดก็ได้`:`<b>${palName(el)}</b>แตะฉันสิ มีเคล็ดลับเรื่องเงินมาเล่าให้ฟัง ${TIPS.length} เรื่อง`;
-  else { nextTip(); const [c,t]=TIPS[tipCur]; let n=0; try{ n=(JSON.parse(localStorage.getItem("wawaTips")||"[]")||[]).length; }catch(_){}
-    html=`<b>${palName(el)} · ${esc(c)}</b>${esc(t)}<span class="more">แตะ${palName(el)}อีกทีฟังเรื่องต่อไป · ${Math.max(1,n)}/${TIPS.length} · 💬 คุยกับวาวาได้เสมอ</span>`; }
+  if(hint) html=`<b>${palName(el)}</b>แตะเบา ๆ ได้ความรู้เรื่องเงินใหม่ทุกครั้ง ไม่มีวันหมด · กดค้างที่ตัวเพื่อคุยกัน 💬`;
+  else { const [c,t,n]=tipNext();
+    html=`<b>${palName(el)} · ${esc(c)}</b>${esc(t)}<span class="more">ความรู้เรื่องที่ ${fmt(n)} · แตะอีกทีฟังต่อ · กดค้างเพื่อคุย 💬</span>`; }
   b.innerHTML=html; b.classList.toggle("hint",!!hint); b.hidden=false;
   b.style.animation="none"; void b.offsetWidth; b.style.animation="";
   sayPlace(el); sayEl=hint?null:el; clearTimeout(sayT); sayT=setTimeout(sayHide,hint?4500:10000);
@@ -1243,7 +1282,7 @@ $("palSay").addEventListener("click",()=>{ const el=sayEl; if(el){ palSay(el); c
 document.addEventListener("pointerdown",e=>{ if($("palSay").hidden) return; if(e.target.closest("#palSay")||e.target.closest(".pal")) return; sayHide(); },true);
 addEventListener("scroll",()=>{ if(!$("palSay").hidden){ const el=sayEl||document.querySelector(".page.on .pal"); if(el&&el.classList.contains("free")) sayPlace(el); else sayHide(); } },{passive:true});
 addEventListener("resize",()=>{ if(!$("palSay").hidden) sayHide(); });
-document.querySelectorAll(".pal").forEach(el=>{ el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-label","แตะเพื่อฟังเคล็ดลับจาก"+palName(el));
+document.querySelectorAll(".pal").forEach(el=>{ el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-label","แตะฟังความรู้เรื่องเงินจาก"+palName(el)+" กดค้างเพื่อคุยกับวาวา");
   el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); chirp("tap"); palTap(el); } }); });
 /* once a day, a little hello so people find out the characters talk */
 function sayHello(){ if(lsGet("wawa:sayHi")===today()) return; setTimeout(()=>{ const el=$("hiPal");
@@ -2821,7 +2860,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.20";
+const APPV="13.21";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -5785,7 +5824,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#instB")) installApp
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="learn") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
