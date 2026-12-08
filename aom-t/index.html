@@ -1446,7 +1446,27 @@ function split(amount){
 }
 const items = m => LOG[m]||[];
 const extraIn = m => items(m).filter(x=>x.j==="inc").reduce((t,x)=>t+(+x.a||0),0);
-const alloc = (m,skip) => { m=m||curM(); const a=split(mIncome(m)+extraIn(m));
+/* Debt comes before investing and treats. Each month the payment is taken from the buckets in this order:
+   investing first (paying 16% debt beats any safe return), then treats, learning, giving and half of savings.
+   Essentials (food, rent, travel) and the other half of savings are never touched: what is still missing is shown
+   as a shortfall, with advice to negotiate the debt. */
+const DEBT_FROM=["invest","fun","learn","give","save"];
+const debtHigh = () => (+S.debt.rate||0)>=8;
+function debtMin(){ const d=S.debt, b=+d.amt||0; if(b<=0) return 0; return Math.min(Math.ceil(b*(1+(+d.rate||0)/1200)),Math.max(300,Math.ceil(b*(debtHigh()?.08:.03)))); }
+function debtDueFor(a){ const d=S.debt, b=+d.amt||0; if(b<=0) return 0;
+  const owe=Math.ceil(b*(1+(+d.rate||0)/1200)), base=+d.pay>0?+d.pay:debtMin();
+  return Math.min(owe,Math.max(base,debtHigh()&&!(+d.pay>0)?Math.round(a.invest||0):0)); }
+function debtTake(m,a){
+  const d=S.debt||{}, paid=(d.paid||{})[m];
+  let D=paid!=null?+paid||0:(+d.amt>0&&d.auto!==false&&m>=curM()&&(!d.since||m>=d.since))?debtDueFor(a):0;
+  if(!(D>0)) return a;
+  const from={}; let need=D;
+  DEBT_FROM.forEach(k=>{ if(need<=0) return; const keep=k==="save"?Math.round((a.save||0)*.5):0, x=Math.min(Math.max(0,(a[k]||0)-keep),need); if(x>0){ a[k]-=x; from[k]=x; need-=x; } });
+  a.debt=D-need; a.debtFrom=from; a.debtShort=need; a.debtPaid=paid!=null;
+  return a;
+}
+const debtFromTxt = a => Object.entries(a.debtFrom||{}).map(([k,v])=>jarBy(k).s+" "+fmt(v)).join(" · ");
+const alloc = (m,skip) => { m=m||curM(); const a=debtTake(m,split(mIncome(m)+extraIn(m)));
   items(m).forEach(x=>{ const f=jkey(x.f), t=jkey(x.to); if(x.j==="mv"&&x.id!==skip&&f in a&&t in a&&f!==t){ const v=+x.a||0; a[f]-=v; a[t]+=v; } }); return a; };
 const spentBy = m => { const o={}; JARS.forEach(j=>o[j.k]=0); items(m).forEach(x=>{ const k=jkey(x.j); if(k in o) o[k]+=(+x.a||0); }); return o; };
 const useJars = JARS.filter(j=>!KEEP.includes(j.k));
@@ -1929,6 +1949,17 @@ $("mPrev").onclick=async()=>{ viewM=shiftM(viewM,-1); await loadMonth(viewM); re
 $("mNext").onclick=async()=>{ if(viewM>=curM()) return; viewM=shiftM(viewM,1); await loadMonth(viewM); renderHome(); };
 $("editIncome").onclick=()=>incomeSheet();
 $("editPct").onclick=()=>pctSheet();
+/* the debt row under the buckets: how much goes to debt this month, where it came from, and whether it is paid */
+function debtRowHtml(a){
+  const d=S.debt; if(!(+d.amt>0)&&!a.debt) return "";
+  const r=a.debt?payoff(+d.amt||0,+d.rate||0,a.debt):null, off=d.auto===false;
+  return `<button class="jar press" id="debtRow" style="border:1.5px solid ${a.debtPaid?"var(--good)":"var(--bad)"}"><span class="jic gemo">💳</span><span class="mid">
+    <span class="t"><b>จ่ายหนี้${a.debtPaid?" ✓":""}</b><span class="amt">${fmt(a.debt||0)}</span></span>
+    <span class="s"><span>${off?"ปิดการหักอัตโนมัติอยู่ · แตะเพื่อเปิด":a.debt?"หักจาก "+debtFromTxt(a):"เดือนนี้ไม่ต้องหัก"}</span><span style="color:var(--${a.debtPaid?"good":"bad"});font-weight:600">${a.debtPaid?"จ่ายแล้ว":"ยังไม่ได้จ่าย"}</span></span>
+    <span class="s"><span>ยอดหนี้ ${fmt(d.amt)}${+d.rate?" · ดอก "+d.rate+"%":""}</span><span>${r&&isFinite(r.n)?"หมดใน "+dur(r.n):r?"จ่ายเท่านี้หนี้ไม่ลด":""}</span></span>
+    ${a.debtShort>0?`<span class="s" style="color:var(--bad)">ค่างวดเกินกำลัง ยังขาด ${fmt(a.debtShort)} บาท ลองเจรจาลดค่างวดกับเจ้าหนี้หรือคลินิกแก้หนี้</span>`:""}
+  </span></button>`;
+}
 function renderHome(){
   const name=S.name||acct.user||"";
   $("av").innerHTML=myAv(44); $("hiName").textContent=name||"บัญชีของฉัน";
@@ -1937,7 +1968,7 @@ function renderHome(){
   const a=alloc(viewM), sp=spentBy(viewM), inc=mIncome(viewM), ex=extraIn(viewM);
   const spentUse=useJars.reduce((t,j)=>t+sp[j.k],0), useBudget=useJars.reduce((t,j)=>t+a[j.k],0), left=useBudget-spentUse;
   countUp($("balLeft"),Math.round(left));
-  $("balInc").textContent="รายได้ "+fmt(inc)+(ex?" + พิเศษ "+fmt(ex):"")+" บาท";
+  $("balInc").textContent="รายได้ "+fmt(inc)+(ex?" + พิเศษ "+fmt(ex):"")+" บาท"+(a.debt?" · หนี้ "+fmt(a.debt):"");
   if(viewM===curM()){ const d=new Date(), dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(), rest=dim-d.getDate()+1;
     $("dayLab").textContent="ใช้ได้วันละ"; $("balDay").textContent=fmt(Math.max(0,left)/rest); }
   else { $("dayLab").textContent=left>=0?"เหลือ":"เกินงบ"; $("balDay").textContent=fmt(Math.abs(left)); }
@@ -1945,13 +1976,14 @@ function renderHome(){
   $("balKeep").textContent=fmt(KEEP.reduce((t,k)=>t+(a[k]||0),0)); $("jarsH").textContent="กระปุก "+JARS.length+" ใบ";
   const p=pcts();
   $("jars").innerHTML=JARS.map(j=>{
-    const keep=KEEP.includes(j.k), used=sp[j.k], rest=a[j.k]-used, pct=a[j.k]?Math.min(100,used/a[j.k]*100):(used?100:0), over=!keep&&rest<0, done=keep&&a[j.k]>0&&rest<=0;
+    const dg=(a.debtFrom||{})[j.k]||0, keep=KEEP.includes(j.k), used=sp[j.k], rest=a[j.k]-used, pct=a[j.k]?Math.min(100,used/a[j.k]*100):(used?100:0), over=!keep&&rest<0, done=keep&&a[j.k]>0&&rest<=0;
     return `<button class="jar press" data-jar="${j.k}">${jic(j.k)}<span class="mid">
       <span class="t"><b>${j.n}</b><span class="amt">${fmt(a[j.k])}</span></span>
       <span class="bar${over?" over":done?" done":""}"><i style="width:${pct}%"></i></span>
-      <span class="s"><span>${p[j.k]}% · ${keep?(used?"เก็บแล้ว "+fmt(used):"ยังไม่ได้เก็บ"):"ใช้ไป "+fmt(used)}</span><span style="${over?"color:var(--bad);font-weight:600":done?"color:var(--good);font-weight:600":""}">${keep?(rest>0?"อีก "+fmt(rest):"ครบแล้ว"):(over?"เกิน "+fmt(-rest):"เหลือ "+fmt(rest))}</span></span>
-    </span></button>`; }).join("");
+      <span class="s"><span>${p[j.k]}%${dg?` · <b style="color:var(--bad)">−${fmt(dg)} จ่ายหนี้</b>`:""} · ${keep?(used?"เก็บแล้ว "+fmt(used):"ยังไม่ได้เก็บ"):"ใช้ไป "+fmt(used)}</span><span style="${over?"color:var(--bad);font-weight:600":done?"color:var(--good);font-weight:600":""}">${keep?(rest>0?"อีก "+fmt(rest):"ครบแล้ว"):(over?"เกิน "+fmt(-rest):"เหลือ "+fmt(rest))}</span></span>
+    </span></button>`; }).join("")+debtRowHtml(a);
   renderStreak();
+  const dr=$("debtRow"); if(dr) dr.onclick=()=>debtSheet();
   $("homeTips").innerHTML=tipsHtml(a,sp); const hdb=$("homeDebt"); if(hdb){ hdb.onclick=()=>debtSheet(); hdb.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); debtSheet(); } }; }
   $("homeGuide").innerHTML=!S.guideOff&&gDone()<4?guideCard("home"):""; guideBind("home");
   $("hiPal").innerHTML=wawa(left<0?"sad":"happy",58); if(tab==="home") sayHello();
@@ -1975,8 +2007,8 @@ function tipsHtml(a,sp){
   if(!S.income) return `<div class="tip">${ic("bulb")}<div><b>เริ่มจากใส่รายได้</b>แตะ "รายได้" บนการ์ดด้านบน แอปจะแบ่งให้ 6 กระปุกทันที</div></div>`;
   if(sp.need>a.need) t.push(`<div class="tip bad">${ic("alert")}<div><b>ค่าใช้จ่ายจำเป็นเกินแล้ว ${fmt(sp.need-a.need)} บาท</b>ลดรายจ่ายหรือหารายได้เพิ่ม ห้ามดึงเงินลงทุนมาโปะ</div></div>`);
   if(sp.fun>a.fun) t.push(`<div class="tip bad">${ic("alert")}<div><b>กระปุกความสุขเกินแล้ว</b>พักช้อปไว้ก่อน รอเดือนหน้านะ</div></div>`);
-  if(S.debt.amt>0){ const d=S.debt, pay=+d.pay||0, r=pay?payoff(d.amt,+d.rate||0,pay):null;
-    t.push(`<div class="tip${r&&!isFinite(r.n)?" bad":""}" id="homeDebt" role="button" tabindex="0" style="cursor:pointer">${ic("card")}<div><b>หนี้ ${fmt(d.amt)} บาท${d.rate?" · ดอก "+d.rate+"% ต่อปี":""}</b>${!pay?"ยังไม่ได้ใส่ว่าจ่ายเดือนละเท่าไร แตะเพื่อวางแผนปลดหนี้":!isFinite(r.n)?"จ่ายเดือนละ "+fmt(pay)+" น้อยกว่าดอกเบี้ย หนี้ไม่ลด แตะเพื่อดูแผน":"จ่ายเดือนละ "+fmt(pay)+" หมดใน "+dur(r.n)+(d.rate>=8?" · เอาเงินกระปุกลงทุนไปปิดหนี้ก่อน คุ้มกว่าลงทุน":"")}</div></div>`); }
+  if(S.debt.amt>0){ const d=S.debt;
+    t.push(`<div class="tip" id="homeDebt" role="button" tabindex="0" style="cursor:pointer">${ic("card")}<div><b>${d.auto===false?"มีหนี้ "+fmt(d.amt)+" บาท ยังไม่ได้เปิดหักอัตโนมัติ":"ปลดหนี้ก่อน แล้วค่อยลงทุน"}</b>${d.auto===false?"แตะเพื่อให้แอปหักเงินจากกระปุกไปจ่ายหนี้ทุกเดือนให้เอง":debtHigh()?"หนี้ดอก "+d.rate+"% แพงกว่าผลตอบแทนการลงทุนที่ปลอดภัย แอปเลยย้ายเงินกระปุกลงทุนไปจ่ายหนี้ให้ก่อน หนี้หมดเมื่อไร เงินจะกลับไปลงทุนเอง":"แอปหักค่างวดจากกระปุกให้ทุกเดือน จ่ายแล้วแตะแถว 💳 เพื่อบันทึก"}</div></div>`); }
   if(S.debt.amt>0 && S.debt.rate>=8){}
   else if(!emDone()){ const need=Math.max(0,emTarget()-S.emer.saved), c=emContrib();
     t.push(`<div class="tip">${ic("save")}<div><b>ขั้นต่อไป: เงินฉุกเฉิน ${fmt(emTarget())} บาท</b>ยังขาด ${fmt(need)} บาท เก็บเดือนละ ${fmt(c)} จะครบใน ${dur(c?need/c:Infinity)}</div></div>`); }
@@ -2677,6 +2709,14 @@ async function chLocal(raw){
     if(!big){ CHAT.wait={k:"goal",n:nm,j:gj}; return {mood:"wow",say:"\""+nm+"\" น่าสนใจ! ราคาประมาณเท่าไรเหรอ? พิมพ์ตัวเลขมาได้เลย เช่น 3000 หรือ 3000 ใน 6 เดือน"}; }
     return chGoal(nm,big,MO?MO.v:0,gj);
   }
+  /* paying the debt this month */
+  if(/(จ่าย|โปะ|ใช้|คืน|ผ่อน)\s*(หนี้|บัตร)/.test(lo)&&!/มีหนี้|ติดหนี้|เป็นหนี้|ดอก/.test(lo)){
+    if(!(+S.debt.amt>0)) return {mood:"think",say:"ยังไม่มีหนี้ที่จดไว้ ถ้ามี บอกฉันได้ เช่น \"หนี้บัตรเครดิต 5000\""};
+    if((S.debt.paid||{})[curM()]!=null) return {mood:"happy",say:"เดือนนี้บันทึกจ่ายหนี้ไปแล้ว "+fmt(S.debt.paid[curM()])+" บาท เหลือหนี้ "+fmt(S.debt.amt)+" บาท เก่งมาก!"};
+    const v=big||alloc().debt||debtMin(), id=chAct({txt:"จ่ายหนี้ "+fmt(v)+" บาท",run:()=>{ const r=debtPayNow(v); return r?r.undo:()=>{}; }});
+    const bal=Math.max(0,Math.round(S.debt.amt*(1+(+S.debt.rate||0)/1200)-v));
+    return {mood:"wow",act:id,say:"จ่ายหนี้ "+fmt(v)+" บาท"+(bal<50?"\n🎉 แบบนี้หนี้หมดเลย! เงินจะกลับไปเข้ากระปุกเหมือนเดิม":"\nหลังจ่ายเหลือหนี้ประมาณ "+fmt(bal)+" บาท (รวมดอกเบี้ยเดือนนี้แล้ว)")};
+  }
   /* debt */
   if(/หนี้|บัตรเครดิต|กู้|ผ่อน.*ดอก/.test(lo)){
     if(!big) return {mood:"think",say:chDebtTxt()};
@@ -2750,11 +2790,13 @@ function chDebt(amt,rate,pay,guess){
   rate=Math.max(0,Math.min(100,+rate||0)); pay=Math.max(0,+pay||0);
   const r=pay?payoff(amt,rate,pay):null;
   const id=chAct({txt:"หนี้ "+fmt(amt)+" บาท"+(rate?" ดอก "+rate+"%":"")+(pay?" จ่ายเดือนละ "+fmt(pay):""),
-    run:()=>{ const old=clone(S.debt); S.debt={amt,rate,pay:pay||null}; changed(); return ()=>{ S.debt=old; changed(); }; }});
+    run:()=>{ const old=clone(S.debt); S.debt={amt,rate,pay:pay||null,auto:old.auto===false?false:true,since:old.since||curM(),paid:old.paid||{}}; changed();
+      const a=alloc(); if(a.debt) setTimeout(()=>{ chPush("bot","จัดพอร์ตให้แล้ว 💳 เดือนนี้หักไปจ่ายหนี้ "+fmt(a.debt)+" บาท จาก "+debtFromTxt(a)+(a.debtShort>0?" (ยังขาด "+fmt(a.debtShort)+")":"")+"\nหน้าหลักและกระปุกปรับตามแล้ว จ่ายจริงเมื่อไร พิมพ์ \"จ่ายหนี้แล้ว\" ได้เลย"); if(typeof chPaint==="function") chPaint(); },60);
+      return ()=>{ S.debt=old; changed(); }; }});
   return {mood:"think",act:id,say:"จดหนี้ "+fmt(amt)+" บาท"+(rate?" ดอกเบี้ย "+rate+"% ต่อปี":"")+(r?"\n"+(isFinite(r.n)?"จ่ายเดือนละ "+fmt(pay)+" หมดใน "+dur(r.n)+" ดอกเบี้ยรวม "+fmt(r.int)+" บาท":"จ่ายเท่านี้น้อยกว่าดอกเบี้ย หนี้จะไม่ลด ต้องจ่ายมากขึ้นนะ"):"\nบอกด้วยว่าจ่ายเดือนละเท่าไร เช่น \"หนี้ 20000 ดอก 16% จ่ายเดือนละ 2000\"")+(rate?"":"\nถ้ารู้ดอกเบี้ย เติม เช่น \"16%\"")
     +(guess?"\n(ไม่ได้บอกดอกเบี้ย เลยใช้ "+guess+"% ต่อปี ซึ่งเป็นเพดานตามกฎหมาย ถ้าไม่ใช่ บอกใหม่ได้ เช่น \"ดอก 12%\")":"")
     +(!pay&&guess===16?"\nบัตรเครดิตจ่ายขั้นต่ำราว 8% ของยอด = "+fmt(Math.max(300,Math.ceil(amt*.08)))+" บาท แต่จ่ายเต็มจะไม่เสียดอกเลย":"")
-    +"\nบันทึกแล้วหน้าหลักจะขึ้นการ์ดหนี้ แตะการ์ดเพื่อวางแผนปลดหนี้"};
+    +"\nพอบันทึก แอปจะหักค่างวดจากกระปุกให้อัตโนมัติ (ลงทุนก่อน แล้วความสุข พัฒนาตัวเอง ทำบุญ ไม่แตะเงินจำเป็น และเก็บเงินออมไว้ครึ่งหนึ่งเสมอ)"};
 }
 function chEmer(a){
   const id=chAct({txt:"เงินฉุกเฉินมีแล้ว "+fmt(a)+" บาท",run:()=>{ const o=S.emer.saved; S.emer.saved=a; changed(); return ()=>{ S.emer.saved=o; changed(); }; }});
@@ -2766,7 +2808,7 @@ async function chLeftTxt(){
   const a=alloc(m), sp=spentBy(m); let tot=0;
   const L=useJars.map(j=>{ const r=a[j.k]-sp[j.k]; tot+=Math.max(0,r); return "• "+j.s+(r<0?" เกินมา "+fmt(-r):" เหลือ "+fmt(r)); });
   const dl=Math.max(1,new Date(+m.slice(0,4),+m.slice(5,7),0).getDate()-new Date().getDate()+1);
-  return "เดือนนี้ใช้ได้อีก "+fmt(tot)+" บาท\n"+L.join("\n")+"\nเหลืออีก "+dl+" วัน ใช้ได้วันละประมาณ "+fmt(tot/dl)+" บาท";
+  return "เดือนนี้ใช้ได้อีก "+fmt(tot)+" บาท\n"+L.join("\n")+"\nเหลืออีก "+dl+" วัน ใช้ได้วันละประมาณ "+fmt(tot/dl)+" บาท"+(a.debt?"\n💳 หักไปจ่ายหนี้แล้ว "+fmt(a.debt)+" บาท ("+debtFromTxt(a)+")"+(a.debtPaid?" ✓ จ่ายแล้ว":""):"");
 }
 async function chSumTxt(){
   const m=curM(); await loadMonth(m); const inc=mIncome(m)+extraIn(m), sp=spentBy(m);
@@ -2974,7 +3016,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.28";
+const APPV="13.29";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -3160,21 +3202,45 @@ function wipeSheet(){
 }
 
 /* ---- tools ---- */
+/* record this month's payment: the balance grows by a month of interest and drops by what was paid */
+function debtPayNow(v){
+  const m=curM(), d=S.debt; d.paid=d.paid||{}; if(d.paid[m]!=null) return null;
+  const a=alloc(m), amt=Math.max(0,Math.round(v!=null?v:(a.debt||debtMin())));
+  if(!(amt>0)||!(+d.amt>0)) return null;
+  const old={amt:d.amt,paid:clone(d.paid)}, bal=Math.max(0,Math.round((+d.amt)*(1+(+d.rate||0)/1200)-amt));
+  d.paid[m]=amt; d.amt=bal<50?0:bal; d.since=d.since||m;
+  const ks=Object.keys(d.paid).sort(); if(ks.length>36) ks.slice(0,ks.length-36).forEach(k=>delete d.paid[k]);
+  changed();
+  return {amt,left:d.amt,undo:()=>{ d.amt=old.amt; d.paid=old.paid; changed(); }};
+}
 function debtSheet(){
+  const fresh=!(+S.debt.amt>0);
   sheet(`<h2>แผนปลดหนี้</h2>`,`
     ${field("dA","ยอดหนี้ทั้งหมด",S.debt.amt||"","บาท",'placeholder="0"')}
     ${field("dR","ดอกเบี้ยต่อปี",S.debt.rate||"","%",'placeholder="เช่น บัตรเครดิต 16"')}
-    ${field("dP","จ่ายเดือนละ",S.debt.pay??"","บาท",'placeholder="0"')}
-    <div class="card" style="margin-top:16px" id="dOut"></div>`,sh=>{
-    const paint=()=>{ S.debt.amt=v("dA"); S.debt.rate=Math.min(100,v("dR")); S.debt.pay=$("dP").value.trim()===""?null:v("dP"); saveState(); renderHome();
-      const P=S.debt.amt, pay=S.debt.pay||0;
+    ${field("dP","จ่ายเดือนละ",S.debt.pay??"","บาท",'placeholder="เว้นว่าง = ให้แอปคิดให้"')}
+    <label class="card" style="margin-top:12px;display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="dAuto" ${S.debt.auto===false?"":"checked"} style="width:22px;height:22px;accent-color:var(--acc)"><span><b>หักจากกระปุกให้อัตโนมัติ</b><span class="xs mute" style="display:block">ทุกเดือนแอปย้ายเงินไปจ่ายหนี้ตามลำดับ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น (ข้าว ค่าบ้าน ค่าเดินทาง) และเก็บเงินออมไว้ครึ่งหนึ่งเสมอ</span></span></label>
+    <div class="card" style="margin-top:12px" id="dNow"></div>
+    <div class="card" style="margin-top:12px" id="dOut"></div>`,sh=>{
+    const now=()=>{ const m=curM(), a=alloc(m), pd=(S.debt.paid||{})[m];
+      $("dNow").innerHTML=!(+S.debt.amt>0)&&pd==null?`<p class="mute sm">ใส่ยอดหนี้ แล้วแอปจะคิดค่างวดและหักจากกระปุกให้เอง</p>`
+        :pd!=null?`<p class="b">✅ เดือนนี้จ่ายหนี้แล้ว ${fmt(pd)} บาท</p><p class="xs mute">ยอดคงเหลือ ${fmt(S.debt.amt)} บาท (รวมดอกเบี้ยเดือนนี้แล้ว)</p><button class="btn soft sm" id="dUndo" style="margin-top:8px">↩︎ ยกเลิกการบันทึก</button>`
+        :`<p class="b">เดือนนี้จ่าย ${fmt(a.debt||0)} บาท</p><p class="xs mute">${a.debt?"หักจาก "+debtFromTxt(a):S.debt.auto===false?"ปิดการหักอัตโนมัติอยู่":""}${a.debtShort>0?" · ค่างวดเกินกำลัง ขาด "+fmt(a.debtShort)+" ลองเจรจาลดค่างวดกับเจ้าหนี้ หรือคลินิกแก้หนี้ (ธนาคารแห่งประเทศไทย)":""}</p>
+          <p class="xs mute">ขั้นต่ำ ${fmt(debtMin())} บาท${debtHigh()&&!(+S.debt.pay>0)?" · ดอกสูง เลยใช้เงินกระปุกลงทุนทั้งหมดจ่ายเพิ่ม หนี้จะหมดเร็วขึ้นมาก":""}</p>
+          <button class="btn acc w" id="dPaid" style="margin-top:10px">✅ จ่ายงวดเดือนนี้แล้ว ${fmt(a.debt||debtMin())} บาท</button>`;
+      const pb=$("dPaid"); if(pb) pb.onclick=()=>{ const r=debtPayNow(); if(!r) return; buzz(); chirp("up"); toast(r.left?"บันทึกแล้ว เหลือหนี้ "+fmt(r.left)+" บาท":"🎉 ปลดหนี้หมดแล้ว! ต่อจากนี้เงินกลับไปเข้ากระปุกเหมือนเดิม"); if(!r.left) confetti(); S._du=r.undo; $("dA").value=S.debt.amt||""; now(); paint(true); };
+      const ub=$("dUndo"); if(ub) ub.onclick=()=>{ const m2=curM(); if(S._du){ S._du(); S._du=null; } else if(S.debt.paid&&S.debt.paid[m2]!=null){ S.debt.amt=Math.round(((+S.debt.amt)+S.debt.paid[m2])/(1+(+S.debt.rate||0)/1200)); delete S.debt.paid[m2]; changed(); } toast("ยกเลิกแล้ว"); $("dA").value=S.debt.amt||""; now(); paint(true); };
+    };
+    const paint=(skip)=>{ if(!skip){ S.debt.amt=v("dA"); S.debt.rate=Math.min(100,v("dR")); S.debt.pay=$("dP").value.trim()===""?null:v("dP"); S.debt.auto=$("dAuto").checked; if(S.debt.amt>0&&!S.debt.since) S.debt.since=curM(); saveState(); renderAll(); now(); }
+      const P=S.debt.amt, pay=S.debt.pay||alloc().debt||0;
       if(!P){ $("dOut").innerHTML=`<p class="mute sm">ใส่ยอดหนี้เพื่อดูว่าจะหมดเมื่อไร</p>`; return; }
-      if(!pay){ $("dOut").innerHTML=`<p class="mute sm">ใส่เงินที่จ่ายต่อเดือน</p>`; return; }
+      if(!pay){ $("dOut").innerHTML=`<p class="mute sm">เปิดหักอัตโนมัติ หรือใส่เงินที่จ่ายต่อเดือน</p>`; return; }
       const r=payoff(P,S.debt.rate,pay), r2=payoff(P,S.debt.rate,pay+alloc().invest);
       $("dOut").innerHTML = !isFinite(r.n) ? `<p style="color:var(--bad)"><b>จ่ายเท่านี้หนี้ไม่ลด</b> เพราะน้อยกว่าดอกเบี้ย ต้องจ่ายเกิน ${fmt(P*S.debt.rate/1200)} บาท/เดือน</p>`
         : `<div class="kv"><span>หนี้หมดใน</span><b>${dur(r.n)}</b></div><div class="kv"><span>ดอกเบี้ยรวม</span><b>${fmt(r.int)} บาท</b></div>`+
           (alloc().invest&&isFinite(r2.n)&&r.n>r2.n?`<div class="tip" style="margin-top:12px;background:var(--bg)">${ic("bulb")}<div>ถ้าเอากระปุกลงทุน ${fmt(alloc().invest)} บาท มาช่วยจ่าย หนี้จะหมดใน <b style="display:inline">${dur(r2.n)}</b> ประหยัดดอกเบี้ย ${fmt(r.int-r2.int)} บาท</div></div>`:""); };
-    sh.oninput=paint; paint();
+    sh.oninput=()=>paint(); sh.onchange=e=>{ if(e.target&&e.target.id==="dAuto") paint(); }; now(); paint(true);
+    if(fresh) setTimeout(()=>{ const x=$("dA"); if(x) x.focus(); },250);
   });
 }
 function growSheet(){
@@ -7741,7 +7807,7 @@ setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; if(!(ST
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
