@@ -38,9 +38,7 @@ h1{font-size:clamp(26px,7vw,34px)}h2{font-size:20px}h3{font-size:16px;font-weigh
 [hidden]{display:none!important}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app{max-width:560px;margin:0 auto;padding:0 16px calc(104px + env(safe-area-inset-bottom))}
-body.dev .app{padding-top:46px}
 .page{display:none;animation:pg .22s ease}.page.on{display:block}@keyframes pg{from{opacity:0;transform:translateY(6px)}}
-.top{display:flex;align-items:center;gap:10px;padding:14px 0 12px;padding-top:max(14px,env(safe-area-inset-top))}
 .logo{width:42px;height:42px;border-radius:12px;background:var(--steel);color:#fff;display:grid;place-items:center;font:700 13px var(--h);letter-spacing:.5px;flex:none;box-shadow:inset 0 -4px 0 var(--acc);overflow:hidden;border:0;padding:0}
 .logo img{width:100%;height:100%;object-fit:cover}
 .brand{flex:1;line-height:1.25}.brand b{display:block;font:600 17px var(--h)}.brand small{color:var(--mute);font-size:12.5px}
@@ -49,7 +47,7 @@ body.dev .app{padding-top:46px}
 .hero{position:relative;border-radius:26px;overflow:hidden;background:var(--steel);color:#fff;isolation:isolate;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end}
 .hero .art{position:absolute;inset:0;z-index:-2}
 .hero .art svg,.hero .art img,.hero .art video{width:100%;height:100%;object-fit:cover;display:block}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 25%,rgba(14,16,18,.55) 55%,rgba(14,16,18,.94))}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,16,18,.05) 10%,rgba(14,16,18,.7) 45%,rgba(14,16,18,.95) 75%)}
 .hero .hin{padding:20px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:var(--acc);color:var(--onacc);border-radius:99px;padding:4px 11px}
 .hero h1{margin:10px 0 6px;color:#fff}.hero p{color:#d5d9dd;font-size:15px}
@@ -62,13 +60,6 @@ body.dev .app{padding-top:46px}
 .btn.red{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .btn.sm{min-height:38px;font-size:13.5px;padding:0 12px;border-radius:11px}.btn.w{width:100%}
 .btn .ic{width:19px;height:19px}
-.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.perk{background:var(--card);border-radius:16px;padding:12px 10px;border:1px solid var(--line)}
-.perk b{display:block;font-size:14px;line-height:1.3}.perk span{font-size:12.5px;color:var(--mute)}
-.perk i{display:block;width:22px;height:4px;border-radius:4px;background:var(--acc);margin-bottom:8px}
-.qact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.qact a,.qact button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);text-align:center}
-.qact .ic{color:var(--acc);width:26px;height:26px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 2px 10px}
 .sec small{display:block;color:var(--mute);font-size:13.5px;font-weight:400;font-family:var(--f)}
 .link{background:none;border:0;color:var(--accink);font-weight:600;font-size:14px;padding:6px 2px;white-space:nowrap}
@@ -137,8 +128,8 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.5}
 input[type=range]{width:100%;accent-color:var(--acc)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* chat */
-#p-chat.on{display:flex;flex-direction:column;height:calc(100dvh - 92px - env(safe-area-inset-bottom))}
-body.dev #p-chat.on{height:calc(100dvh - 138px - env(safe-area-inset-bottom))}
+#p-chat.on{display:flex;flex-direction:column;height:calc(100dvh - 104px - env(safe-area-inset-bottom))}
+body.dev #p-chat.on{height:calc(100dvh - 104px - var(--devh) - env(safe-area-inset-bottom))}
 .chead{display:flex;align-items:center;gap:10px;padding:12px 0;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
 .aiav{width:44px;height:44px;border-radius:50%;background:var(--steel);color:#fff;display:grid;place-items:center;font:600 16px var(--h);flex:none;overflow:hidden;box-shadow:0 0 0 2px var(--acc)}
 .aiav img{width:100%;height:100%;object-fit:cover}
@@ -243,7 +234,6 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
 .av{border-radius:50%;background:var(--card2);display:grid;place-items:center;overflow:hidden;flex:none;font-weight:700;color:var(--ink)}.av img{width:100%;height:100%;object-fit:cover}
 .acct{padding:16px;margin-bottom:6px}.acct .hd{display:flex;gap:14px;align-items:center}.acct .hd .av{width:64px;height:64px;font-size:34px}.acct h3{margin:0;font:600 19px var(--h)}
 .lvl{margin-top:14px;padding:12px;border-radius:14px;background:var(--accbg);color:var(--accink)}.lvl b{display:block}.lvl .bar{margin-top:8px;background:color-mix(in srgb,currentColor 18%,transparent)}
-@media(max-width:359px){#topShare{display:none}}
 .ben{display:grid;gap:8px;margin:12px 0}.ben div{display:flex;gap:10px;align-items:flex-start;font-size:14px}.ben .ic{color:var(--acc);flex:none;margin-top:2px}
 .avpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.avpick button{aspect-ratio:1;border-radius:50%;border:2px solid transparent;background:var(--card2);font-size:24px;display:grid;place-items:center;overflow:hidden;padding:0;color:var(--ink)}.avpick button.on{border-color:var(--acc)}.avpick img{width:100%;height:100%;object-fit:cover}
 .tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}.tl li{display:flex;gap:10px;align-items:flex-start;position:relative;padding-bottom:12px;font-size:14px}.tl li:last-child{padding-bottom:0}
@@ -252,6 +242,82 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--ink);vertical-align:middle}.tag.t0{background:var(--accbg);color:var(--accink)}
 .pcard{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--card2);margin-bottom:10px}.pcard .av{width:52px;height:52px;font-size:28px}.pcard p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stat3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}.stat3 b{display:block;font:600 20px var(--h)}.stat3 span{font-size:12px;color:var(--mute)}
+/* calm layout */
+:root{--bg:light-dark(#f3f1ee,#0e1012);--line:light-dark(#e7e2dc,#262a2f);--devh:0px}
+body.dev{--devh:44px;padding-top:var(--devh)}
+.tb{position:sticky;top:var(--devh);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tb .w{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+body.dev .tb .w{padding-top:10px}
+.tb .logo{width:40px;height:40px}
+.brand{flex:1;line-height:1.25;min-width:0}
+.brand b{display:block;font:600 16.5px var(--h);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .iconb{width:40px;height:40px;border:0;background:var(--card)}
+body.pg-chat .tb{display:none}
+.chead{padding-top:max(12px,env(safe-area-inset-top))}
+.hero{min-height:300px;border-radius:24px;margin-top:4px}
+.hero .hin{padding:18px}
+.hero p{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.edrow{display:none;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-top:6px}
+body.dev .edrow{display:flex}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:18px;margin-top:12px;padding:14px 0}
+.trust div{padding:0 8px;text-align:center;border-left:1px solid var(--line)}
+.trust div:first-child{border-left:0}
+.trust .ic{color:var(--acc);width:22px;height:22px;margin:0 auto 6px;display:block}
+.trust b{display:block;font-size:13.5px;line-height:1.3}
+.trust span{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin-top:2px}
+.sec{margin:30px 2px 12px;align-items:center}
+.sec h2{font-size:19px}
+.sec.first{margin-top:6px}
+.sec>span{display:flex;align-items:center;gap:6px}
+.card,.list,.svc,.work,.vid,.stat3 div{border:0}
+.card{border-radius:18px}
+.svc{flex-direction:row;align-items:center;gap:10px;padding:12px;border-radius:16px}
+.svc .pic{width:42px;height:42px;aspect-ratio:auto;border-radius:12px;background:var(--accbg);color:var(--accink);flex:none;overflow:hidden}
+.svc .pic .ic{width:22px;height:22px}
+.svc .t{padding:0;min-width:0}
+.svc b{font-size:14.5px;line-height:1.3}
+.svc p{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.work{border-radius:18px}
+.chip{border:0;background:var(--card)}
+.flow{list-style:none;margin:0;padding:4px 14px;counter-reset:f}
+.flow li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);counter-increment:f}
+.flow li:last-child{border:0}
+.flow li::before{content:counter(f);width:28px;height:28px;border-radius:50%;background:var(--accbg);color:var(--accink);display:grid;place-items:center;font:600 14px var(--h);flex:none}
+.flow li b{font-weight:600;font-size:15px;display:block}
+.flow.full li{align-items:flex-start}
+.flow.full li p{font-size:13.5px;color:var(--mute);margin-top:2px}
+.cta{margin-top:30px;background:var(--steel);color:#fff;border-radius:22px;padding:20px}
+.cta h2{color:#fff;font-size:21px}
+.cta p{color:#c9ced3;font-size:14px;margin:4px 0 14px}
+.cta .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.cta .btn{padding:0 8px}
+.calc .big{font-size:clamp(22px,6.6vw,36px)}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:8px 2px 14px}
+.ph h1{font-size:26px}
+.ph p{color:var(--mute);font-size:14px;margin-top:2px}
+.ph>span,.ph>.ed{flex:none}
+.tabs{margin-bottom:14px;position:sticky;top:calc(var(--devh) + 60px);z-index:20;box-shadow:0 0 0 6px var(--bg)}
+.tab{display:none}
+.tab.on{display:block;animation:pg .2s ease}
+.lead{margin:0 2px 10px}
+.menu .li{padding:14px}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accink);font-weight:600;padding:6px 0;margin-top:2px;font-size:15px}
+.back .ic{width:18px;height:18px}
+#plans .plans{margin:0 0 12px}
+.acct{padding:14px;margin-bottom:12px}
+.acct .hd{gap:12px}
+.acct .hd .av{width:54px;height:54px;font-size:28px}
+.acct h3{font-size:17px}
+.lvlp{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;background:var(--accbg);color:var(--accink);border-radius:99px;padding:2px 9px}
+.acct .bar{height:6px;margin-top:12px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts .btn{flex:1 1 0}
+.house{margin-bottom:12px}
+.house h3{font:600 17px var(--h)}
+.pal{width:64px;height:74px}
+.say{font-size:14.5px}
+.chead .mid{min-width:0}.chead #aiName,.chead #aiState{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -301,42 +367,38 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
 
 <div class="devbar"><div class="w"><b>🛠 โหมดผู้พัฒนา · <span id="devWhere"></span></b><button id="dbInbox">กล่องแชท<span class="dot" id="dbDot" hidden></span></button><button class="p" id="dbEdit">แก้ไขทั้งหมด</button><button id="dbOff" aria-label="ออกจากโหมดผู้พัฒนา">ออก</button></div></div>
 
+<header class="tb"><div class="w"><button class="logo" id="logo" aria-label="โลโก้"></button><div class="brand"><b id="bName"></b><small id="bTag"></small></div><button class="iconb" id="topShare" aria-label="แชร์เว็บ" hidden><svg class="ic"><use href="#i-share"/></svg></button><button class="iconb me" id="topMe" aria-label="บัญชีของฉัน"></button></div></header>
 <main class="app">
   <!-- HOME -->
   <section class="page on" id="p-home">
-    <div class="top"><button class="logo" id="logo" aria-label="โลโก้"></button><div class="brand"><b id="bName"></b><small id="bTag"></small></div><button class="iconb me" id="topMe" aria-label="บัญชีของฉัน"></button><button class="iconb" id="topShare" aria-label="แชร์เว็บ" hidden><svg class="ic"><use href="#i-share"/></svg></button><a class="iconb" id="topCall" aria-label="โทร"><svg class="ic"><use href="#i-phone"/></svg></a></div>
     <div class="hero" id="hero">
       <div class="art" id="heroArt"></div>
       <div class="hin"><span class="badge" id="hBadge"></span><h1 id="hTitle"></h1><p id="hSub"></p>
-        <div class="ctas"><button class="btn" data-go="quote"><svg class="ic"><use href="#i-doc"/></svg>ขอใบเสนอราคา</button><button class="btn ghost" data-go="chat"><svg class="ic"><use href="#i-chat"/></svg>แชทถามเลย</button></div>
+        <div class="ctas"><button class="btn" data-go="chat"><svg class="ic"><use href="#i-chat"/></svg>แชทถามเลย</button><a class="btn ghost" id="heroCall"><svg class="ic"><use href="#i-phone"/></svg>โทรหาเรา</a></div>
       </div>
     </div>
-    <div style="text-align:right;margin-top:6px"><button class="ed" data-ed="brand"><svg class="ic"><use href="#i-edit"/></svg>แก้ปก ชื่อ สี โลโก้</button></div>
-    <div class="perks" id="perks"></div>
-    <div style="text-align:right;margin-top:6px"><button class="ed" data-ed="perks"><svg class="ic"><use href="#i-edit"/></svg>แก้จุดเด่น</button></div>
+    <div class="edrow"><button class="ed" data-ed="brand"><svg class="ic"><use href="#i-edit"/></svg>แก้ปก ชื่อ สี โลโก้</button><button class="ed" data-ed="perks"><svg class="ic"><use href="#i-edit"/></svg>แก้จุดเด่น</button></div>
+    <div class="trust" id="perks"></div>
     <div id="promo"></div>
-    <div class="qact" id="qact"></div>
-    <div class="sec"><h2>รับงานอะไรบ้าง<small>ทีมช่างของเราเองทุกงาน</small></h2><button class="ed" data-ed="services"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="sec"><h2>บริการของเรา</h2><button class="ed" data-ed="services"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
     <div class="svcs" id="svcs"></div>
-    <div class="sec"><h2>ผลงานและแบบบ้าน</h2><span><button class="ed" data-ed="works"><svg class="ic"><use href="#i-edit"/></svg>แก้</button> <button class="link" data-go="works">ดูทั้งหมด</button></span></div>
+    <div class="sec"><h2>ผลงานและแบบบ้าน</h2><span><button class="ed" data-ed="works"><svg class="ic"><use href="#i-edit"/></svg>แก้</button><button class="link" data-go="works">ดูทั้งหมด</button></span></div>
     <div class="rail" id="workRail"></div>
-    <div id="plans"></div>
-    <div class="sec"><h2>วิดีโอและเรื่องน่ารู้</h2><button class="ed" data-ed="videos"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
-    <div class="vids" id="vids"></div>
-    <div class="sec"><h2>ทำงานกับเรายังไง</h2><button class="ed" data-ed="steps"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
-    <div class="card steps" id="steps"></div>
-    <button class="btn soft w" style="margin-top:10px" data-go="scope"><svg class="ic"><use href="#i-doc"/></svg>ดูรายละเอียดเนื้องานและงวดจ่าย</button>
-    <div class="sec"><h2>รีวิวลูกค้า</h2><button class="ed" data-ed="reviews"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
-    <div id="reviews"></div>
+    <div class="sec"><h2>ขั้นตอนการทำงาน</h2><span><button class="ed" data-ed="steps"><svg class="ic"><use href="#i-edit"/></svg>แก้</button><button class="link" data-go="steps">รายละเอียด</button></span></div>
+    <ol class="flow card" id="steps"></ol>
+    <div id="revSec"><div class="sec"><h2>รีวิวลูกค้า</h2><button class="ed" data-ed="reviews"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div><div id="reviews"></div></div>
+    <div class="cta" id="cta"></div>
     <div class="foot" id="foot"></div>
   </section>
 
   <!-- WORKS -->
   <section class="page" id="p-works">
-    <div class="top"><div class="brand"><b style="font-size:22px">ผลงานและแบบบ้าน</b><small>แตะเพื่อดูรูป วิดีโอ และรายละเอียด</small></div><button class="ed" data-ed="works"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div class="ph"><div><h1>ผลงานและแบบบ้าน</h1><p>แตะเพื่อดูรูปและรายละเอียด</p></div><button class="ed" data-ed="works"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+    <div id="plans"></div>
     <div class="chips" id="wCats"></div>
     <div class="works" id="works"></div>
-    <p class="samp" id="wSamp" hidden>รายการที่มีป้าย "ตัวอย่าง" เป็นข้อมูลตั้งต้น เจ้าของเปลี่ยนเป็นงานจริงได้ในโหมดผู้พัฒนา</p>
+    <p class="samp" id="wSamp" hidden>ป้าย "ตัวอย่าง" คือข้อมูลตั้งต้น เจ้าของร้านเปลี่ยนเป็นงานจริงได้</p>
+    <div id="vidSec"><div class="sec"><h2>วิดีโอ</h2><button class="ed" data-ed="videos"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div><div class="vids" id="vids"></div></div>
   </section>
 
   <!-- CHAT -->
@@ -348,9 +410,11 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
     <p class="note" id="cnote"></p>
   </section>
 
-  <!-- CALC -->
+  <!-- INFO -->
   <section class="page" id="p-calc">
-    <div class="top"><div class="brand"><b style="font-size:22px">ประเมินงบคร่าวๆ</b><small>ใส่ขนาดพื้นที่ ดูช่วงราคาก่อนคุยกัน</small></div><button class="ed" data-ed="rates"><svg class="ic"><use href="#i-edit"/></svg>แก้ราคา</button></div>
+    <div class="ph"><div><h1>ราคาและรายละเอียดงาน</h1><p>ประเมินงบ ขั้นตอน งวดจ่าย และสเปก</p></div><button class="ed" data-ed="rates"><svg class="ic"><use href="#i-edit"/></svg>แก้ราคา</button></div>
+    <div class="seg tabs" id="infoTabs" role="tablist"><button data-tab="calc" class="on" role="tab">ประเมินงบ</button><button data-tab="pay" role="tab">ขั้นตอน & งวด</button><button data-tab="spec" role="tab">สเปกงาน</button></div>
+    <div class="tab on" data-tab="calc">
     <div class="card calc">
       <p class="sm mute">งบประมาณโดยประมาณ</p>
       <div class="big" id="cRes">-</div>
@@ -362,22 +426,40 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
       <button class="btn w" style="margin-top:16px" id="cAsk"><svg class="ic"><use href="#i-chat"/></svg>ส่งตัวเลขนี้ให้ทีมงานประเมินจริง</button>
       <p class="xs mute" style="margin-top:8px" id="cNote"></p>
     </div>
-    <div class="sec"><h2>การแบ่งจ่ายงวดงาน<small>จ่ายตามงานที่เสร็จจริง ระบุในสัญญา</small></h2><button class="ed" data-ed="pay"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
-    <div class="card" id="pay"></div>
-    <div class="sec" id="scopeSec"><h2>รายละเอียดเนื้องาน<small>สเปกมาตรฐานที่รวมในงานสร้างบ้าน</small></h2><button class="ed" data-ed="scope"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
-    <ol class="card scope" id="scope"></ol>
+    </div>
+    <div class="tab" data-tab="pay">
+      <div class="sec first"><h2>ขั้นตอนการทำงาน</h2><button class="ed" data-ed="steps"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+      <ol class="flow full card" id="stepsFull"></ol>
+      <div class="sec"><h2>งวดการจ่ายเงิน</h2><button class="ed" data-ed="pay"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+      <div class="card" id="pay"></div>
+    </div>
+    <div class="tab" data-tab="spec">
+      <div class="sec first"><h2 id="scopeSec">รายละเอียดเนื้องาน</h2><button class="ed" data-ed="scope"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+      <p class="sm mute lead">สเปกมาตรฐานที่รวมในงานสร้างบ้าน ถ้าอยากเปลี่ยนหรือเพิ่ม คุยกันได้ก่อนทำสัญญา</p>
+      <ol class="card scope" id="scope"></ol>
+      <button class="btn soft w" style="margin-top:12px" id="askSpec"><svg class="ic"><use href="#i-chat"/></svg>ถามเรื่องสเปกในแชท</button>
+    </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- ME / CONTACT -->
   <section class="page" id="p-me">
-    <div class="top"><div class="brand"><b style="font-size:22px">ติดต่อเรา</b><small id="cArea2"></small></div><button class="ed" data-ed="contact"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
-    <div id="acct"></div>
-    <div class="card"><h3 id="abName"></h3><p class="sm" id="about" style="margin-top:6px;white-space:pre-line"></p>
-      <div style="margin-top:10px" id="facts"></div></div>
-    <div class="sec"><h2>ช่องทางติดต่อ</h2><button class="ed" data-ed="links"><svg class="ic"><use href="#i-edit"/></svg>เพิ่มลิงก์</button></div>
-    <div class="list" id="chan"></div>
-    <div id="qrBox"></div>
-    <div class="sec"><h2>ขอใบเสนอราคา</h2></div>
+    <div id="meMain">
+      <div class="ph"><div><h1>ติดต่อและบัญชี</h1><p id="cArea2"></p></div><button class="ed" data-ed="contact"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+      <div id="acct"></div>
+      <div class="list menu">
+        <button class="li" data-sub="contact"><span class="jic"><svg class="ic"><use href="#i-phone"/></svg></span><span class="mid"><b>ติดต่อเรา</b><p>โทร LINE เฟซบุ๊ก TikTok และ QR Code</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+        <button class="li" data-sub="quote"><span class="jic"><svg class="ic"><use href="#i-doc"/></svg></span><span class="mid"><b>ขอใบเสนอราคา</b><p>กรอกครั้งเดียว ทีมงานติดต่อกลับ</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+        <button class="li" data-sub="faq"><span class="jic"><svg class="ic"><use href="#i-chat"/></svg></span><span class="mid"><b>คำถามที่พบบ่อย</b><p>จองคิว จ่ายเงิน รับประกัน</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+        <button class="li" data-sub="about"><span class="jic"><svg class="ic"><use href="#i-house"/></svg></span><span class="mid"><b>เกี่ยวกับเรา</b><p>วิธีทำงานและพื้นที่ให้บริการ</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+        <button class="li" data-sub="set"><span class="jic"><svg class="ic"><use href="#i-gear"/></svg></span><span class="mid"><b>ตั้งค่า</b><p>หน้าตา ตัวละคร เสียง โหมดผู้พัฒนา</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="foot" id="foot2"></div>
+    </div>
+    <div class="sub" id="sub-contact" hidden><button class="back" data-back><svg class="ic"><use href="#i-left"/></svg>กลับ</button><div class="ph"><div><h1>ติดต่อเรา</h1></div><button class="ed" data-ed="contact"><svg class="ic"><use href="#i-edit"/></svg>แก้</button><button class="ed" data-ed="links"><svg class="ic"><use href="#i-edit"/></svg>เพิ่มลิงก์</button></div>
+      <div class="list" id="chan"></div>
+      <div id="qrBox"></div>
+    </div>
+    <div class="sub" id="sub-quote" hidden><button class="back" data-back><svg class="ic"><use href="#i-left"/></svg>กลับ</button><div class="ph"><div><h1>ขอใบเสนอราคา</h1><p>ข้อมูลยิ่งครบ ยิ่งประเมินได้ใกล้เคียง</p></div></div>
     <form class="card" id="qform">
       <div class="row2"><div><label class="xs mute">ชื่อ</label><input class="in" id="qName" required maxlength="60"></div><div><label class="xs mute">เบอร์โทร</label><input class="in" id="qTel" inputmode="tel" required maxlength="20"></div></div>
       <label class="xs mute" style="display:block;margin-top:10px">งานที่สนใจ</label><select class="in" id="qJob"></select>
@@ -386,9 +468,15 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
       <p class="err" id="qErr"></p>
       <button class="btn w">ส่งให้ทีมงาน</button>
     </form>
-    <div class="sec"><h2>คำถามที่พบบ่อย</h2><button class="ed" data-ed="faq"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
-    <div class="list" id="faq"></div>
-    <div class="sec"><h2>ตั้งค่า</h2></div>
+    </div>
+    <div class="sub" id="sub-faq" hidden><button class="back" data-back><svg class="ic"><use href="#i-left"/></svg>กลับ</button><div class="ph"><div><h1>คำถามที่พบบ่อย</h1></div><button class="ed" data-ed="faq"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+      <div class="list" id="faq"></div>
+      <button class="btn soft w" style="margin-top:12px" data-go="chat"><svg class="ic"><use href="#i-chat"/></svg>ไม่เจอคำตอบ ถามในแชท</button>
+    </div>
+    <div class="sub" id="sub-about" hidden><button class="back" data-back><svg class="ic"><use href="#i-left"/></svg>กลับ</button><div class="ph"><div><h1 id="abName"></h1></div><button class="ed" data-ed="brand"><svg class="ic"><use href="#i-edit"/></svg>แก้</button></div>
+      <div class="card"><p id="about" style="white-space:pre-line"></p><div style="margin-top:12px" id="facts"></div></div>
+    </div>
+    <div class="sub" id="sub-set" hidden><button class="back" data-back><svg class="ic"><use href="#i-left"/></svg>กลับ</button><div class="ph"><div><h1>ตั้งค่า</h1></div></div>
     <div class="list">
       <div class="li"><span class="mid"><b>หน้าตา</b></span><div class="seg" id="theme" style="width:210px"><button data-t="">ตามเครื่อง</button><button data-t="light">สว่าง</button><button data-t="dark">มืด</button></div></div>
       <label class="li" style="cursor:pointer"><span class="jic"><svg class="ic"><use href="#i-user"/></svg></span><span class="mid"><b>ตัวละครช่างน้อย</b><p>แตะฟังความรู้ช่าง ลากไปวางที่ไหนก็ได้</p></span><input type="checkbox" id="optPal" style="width:22px;height:22px;accent-color:var(--acc)"></label>
@@ -396,7 +484,7 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
       <button class="li" id="palHome"><span class="jic"><svg class="ic"><use href="#i-home"/></svg></span><span class="mid"><b>พาตัวละครกลับที่เดิม</b><p>ย้ายกลับมุมขวาล่าง</p></span></button>
       <button class="li" id="devEnter"><span class="jic"><svg class="ic"><use href="#i-gear"/></svg></span><span class="mid"><b>โหมดผู้พัฒนา</b><p>สำหรับเจ้าของร้าน แก้ไขเว็บและสอน AI</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
     </div>
-    <div class="foot" id="foot2"></div>
+    </div>
   </section>
 </main>
 
@@ -404,7 +492,7 @@ body.pg-chat .pal,body.nopal .pal,body.pg-chat .say{display:none}
   <button data-go="home" class="on"><svg class="ic"><use href="#i-home"/></svg>หน้าแรก</button>
   <button data-go="works"><svg class="ic"><use href="#i-grid"/></svg>ผลงาน</button>
   <button data-go="chat" aria-label="แชท"><span class="fab"><svg class="ic"><use href="#i-chat"/></svg><span class="dot" id="navDot" hidden></span></span></button>
-  <button data-go="calc"><svg class="ic"><use href="#i-calc"/></svg>ประเมินงบ</button>
+  <button data-go="calc"><svg class="ic"><use href="#i-calc"/></svg>ราคา</button>
   <button data-go="me"><svg class="ic"><use href="#i-user"/></svg>ติดต่อ</button>
 </div></nav>
 
@@ -455,7 +543,7 @@ const DEF={v:1,
   persona:"พูดสุภาพ เป็นกันเอง ลงท้ายด้วยครับ ตอบสั้น ตรงประเด็น ชวนลูกค้าให้ส่งรูปหน้างาน ขนาดพื้นที่ และจังหวัด เพื่อประเมินราคา",
   handoff:"เรื่องนี้ขอให้ทีมช่างติดต่อกลับเพื่อให้ข้อมูลที่ถูกต้องนะครับ ฝากชื่อกับเบอร์โทรไว้ได้เลย หรือโทร 083 431 7893",
   chips:["แบ่งจ่ายกี่งวด", "สเปกวัสดุมีอะไรบ้าง", "รับงานจังหวัดไหน", "จองคิวยังไง", "ขอดูแบบบ้าน"],
-  kb:[{"q": "พื้นที่ให้บริการ", "k": "จังหวัด,พื้นที่,ต่างจังหวัด,ไกล,รับงานที่ไหน,ทั่วประเทศ", "a": "เรารับงานทั่วประเทศครับ บอกจังหวัดและอำเภอมาได้เลย"}, {"q": "การจ่ายเงิน", "k": "จ่าย,งวด,มัดจำ,ผ่อน,แบ่งจ่าย,ล่วงหน้า,ค่าเดินทาง", "a": "วันทำสัญญาจ่ายล่วงหน้า 20% ของราคางานทั้งหมด พร้อมค่าขนย้าย/เดินทาง 25,000 บาท ส่วนที่เหลือแบ่งจ่าย 4 งวดตามงานที่เสร็จ: งวด 1 ฐานรากและตั้งเสา, งวด 2 คาน เทพื้น โครงหลังคา, งวด 3 มุงหลังคา ก่อ ฉาบ, งวด 4 ฝ้า ไฟ สี กระเบื้อง ประตูหน้าต่าง สุขภัณฑ์ ส่งงาน"}, {"q": "การจองคิว", "k": "จองคิว,คิว,ว่างเมื่อไร,เริ่มได้เมื่อไร,5000,5,000", "a": "เราเน้นทำงานให้เสร็จทีละหลัง ไม่มีระบบจองคิวล่วงหน้า เมื่อหลังปัจจุบันใกล้เสร็จจะประกาศเปิดคิวใหม่ทันที กรณีทำสัญญาจองคิว จะเบิก 5,000 บาทในวันทำสัญญา ซึ่งนำไปหักจากค่าเดินทาง 25,000 บาทครับ"}, {"q": "การรับประกัน", "k": "ประกัน,รับประกัน,เคลม", "a": "รับประกันงาน 1 ปีเต็มหลังงานเสร็จสิ้นครับ"}, {"q": "ใครดูแลหน้างาน", "k": "ดูแล,คุมงาน,หน้างาน,ไซต์,ขายงาน,ซับ", "a": "รับงานทีละไซต์ ผมเป็นผู้ดูแลงานเองและเข้าหน้างานเป็นประจำ ไม่มีการขายงานต่อ รับเอง ทำเอง ดูแลเองครับ"}, {"q": "สเปกเหล็ก", "k": "เหล็ก,ตะแกรง,ฟุตติ้ง,คาน,ปอก,มิล", "a": "เหล็กตะแกรงใช้เหล็ก 12 มิล ตะแกรง 80 x 80 ซ.ม. เหล็กคาน 12 มิล 4 เส้นทุกคาน ปอกคาน 6 มิล ระยะ 20 ซ.ม. เทคานสูง 40 ซ.ม. โครงหลังคาเหล็ก C3 กัลวาไนซ์ครับ"}, {"q": "สเปกวัสดุโดยรวม", "k": "สเปก,วัสดุ,รวมอะไร,มีอะไรบ้าง,เนื้องาน", "a": "เสาปูนสำเร็จ 5x5 ก่ออิฐบล็อก หลังคาเมทัลชีทหนา 28 ฝ้ายิปซั่มฉาบเรียบ ไฟสายขาวตีกิ๊ฟ หลอดดาวไลท์ 4 นิ้ว กระเบื้องพื้นแกรนิตโต้ 60x60 สีกำหนดให้ 2 สี ดูครบ 29 ข้อได้ที่หน้า 'ประเมินงบ' หัวข้อรายละเอียดเนื้องานครับ"}, {"q": "กระเบื้องห้องน้ำ", "k": "กระเบื้อง,ห้องน้ำ,140", "a": "กระเบื้องห้องน้ำทั้งผนังและพื้นกำหนดให้ตารางเมตรละไม่เกิน 140 บาท ติดสูงระดับหลังวงกบประตู ส่วนพื้นบ้านใช้แกรนิตโต้ 60x60 ครีมนาโนครับ"}, {"q": "งานพื้นและถมดิน", "k": "ถมดิน,ดิน,พื้น,wire mesh,ตะแกรงวายเม็ด", "a": "เจ้าของบ้านเอาดินเข้าถมในตัวบ้านเอง ทีมงานมีหน้าที่ปรับดิน อัดน้ำให้แน่น พร้อมเทพื้น โดยไม่มี WIRE MESH ครับ"}, {"q": "ค่าน้ำค่าไฟระหว่างก่อสร้าง", "k": "ค่าน้ำ,ค่าไฟ,น้ำไฟ", "a": "ค่าน้ำค่าไฟในช่วงที่สร้างบ้าน เจ้าของบ้านเป็นผู้รับผิดชอบทั้งหมดครับ"}, {"q": "เปลี่ยนแปลงแบบหรือวัสดุ", "k": "เปลี่ยน,เพิ่มเติม,อัพเกรด,แก้แบบ", "a": "ถ้ามีอะไรเปลี่ยนแปลงเพิ่มเติมจากรายละเอียดเนื้องาน ต้องตกลงรายละเอียดกันใหม่อีกทีครับ"}, {"q": "ดูแบบบ้าน แปลนบ้าน", "k": "แบบบ้าน,แปลน,ดูแบบ,ตัวอย่างบ้าน", "a": "ดูแบบบ้านและแปลนบ้านเบื้องต้นได้ที่ https://serentis-exhibition.my.canva.site/ ครับ"}, {"q": "ข้อมูลที่ต้องใช้ประเมินราคา", "k": "ราคา,เท่าไร,งบ,ค่าใช้จ่าย", "a": "ส่งรูปหน้างาน ขนาดพื้นที่ (กว้าง x ยาว) แบบที่ชอบ และจังหวัดมาได้เลยครับ เดี๋ยวคิดราคาให้ ลองใช้หน้า 'ประเมินงบ' ดูตัวเลขคร่าวๆ ก่อนก็ได้"}]},
+  kb:[{"q": "พื้นที่ให้บริการ", "k": "จังหวัด,พื้นที่,ต่างจังหวัด,ไกล,รับงานที่ไหน,ทั่วประเทศ", "a": "เรารับงานทั่วประเทศครับ บอกจังหวัดและอำเภอมาได้เลย"}, {"q": "การจ่ายเงิน", "k": "จ่าย,งวด,มัดจำ,ผ่อน,แบ่งจ่าย,ล่วงหน้า,ค่าเดินทาง", "a": "วันทำสัญญาจ่ายล่วงหน้า 20% ของราคางานทั้งหมด พร้อมค่าขนย้าย/เดินทาง 25,000 บาท ส่วนที่เหลือแบ่งจ่าย 4 งวดตามงานที่เสร็จ: งวด 1 ฐานรากและตั้งเสา, งวด 2 คาน เทพื้น โครงหลังคา, งวด 3 มุงหลังคา ก่อ ฉาบ, งวด 4 ฝ้า ไฟ สี กระเบื้อง ประตูหน้าต่าง สุขภัณฑ์ ส่งงาน"}, {"q": "การจองคิว", "k": "จองคิว,คิว,ว่างเมื่อไร,เริ่มได้เมื่อไร,5000,5,000", "a": "เราเน้นทำงานให้เสร็จทีละหลัง ไม่มีระบบจองคิวล่วงหน้า เมื่อหลังปัจจุบันใกล้เสร็จจะประกาศเปิดคิวใหม่ทันที กรณีทำสัญญาจองคิว จะเบิก 5,000 บาทในวันทำสัญญา ซึ่งนำไปหักจากค่าเดินทาง 25,000 บาทครับ"}, {"q": "การรับประกัน", "k": "ประกัน,รับประกัน,เคลม", "a": "รับประกันงาน 1 ปีเต็มหลังงานเสร็จสิ้นครับ"}, {"q": "ใครดูแลหน้างาน", "k": "ดูแล,คุมงาน,หน้างาน,ไซต์,ขายงาน,ซับ", "a": "รับงานทีละไซต์ ผมเป็นผู้ดูแลงานเองและเข้าหน้างานเป็นประจำ ไม่มีการขายงานต่อ รับเอง ทำเอง ดูแลเองครับ"}, {"q": "สเปกเหล็ก", "k": "เหล็ก,ตะแกรง,ฟุตติ้ง,คาน,ปอก,มิล", "a": "เหล็กตะแกรงใช้เหล็ก 12 มิล ตะแกรง 80 x 80 ซ.ม. เหล็กคาน 12 มิล 4 เส้นทุกคาน ปอกคาน 6 มิล ระยะ 20 ซ.ม. เทคานสูง 40 ซ.ม. โครงหลังคาเหล็ก C3 กัลวาไนซ์ครับ"}, {"q": "สเปกวัสดุโดยรวม", "k": "สเปก,วัสดุ,รวมอะไร,มีอะไรบ้าง,เนื้องาน", "a": "เสาปูนสำเร็จ 5x5 ก่ออิฐบล็อก หลังคาเมทัลชีทหนา 28 ฝ้ายิปซั่มฉาบเรียบ ไฟสายขาวตีกิ๊ฟ หลอดดาวไลท์ 4 นิ้ว กระเบื้องพื้นแกรนิตโต้ 60x60 สีกำหนดให้ 2 สี ดูครบ 29 ข้อได้ที่หน้า 'ราคา' แท็บ 'สเปกงาน' ครับ"}, {"q": "กระเบื้องห้องน้ำ", "k": "กระเบื้อง,ห้องน้ำ,140", "a": "กระเบื้องห้องน้ำทั้งผนังและพื้นกำหนดให้ตารางเมตรละไม่เกิน 140 บาท ติดสูงระดับหลังวงกบประตู ส่วนพื้นบ้านใช้แกรนิตโต้ 60x60 ครีมนาโนครับ"}, {"q": "งานพื้นและถมดิน", "k": "ถมดิน,ดิน,พื้น,wire mesh,ตะแกรงวายเม็ด", "a": "เจ้าของบ้านเอาดินเข้าถมในตัวบ้านเอง ทีมงานมีหน้าที่ปรับดิน อัดน้ำให้แน่น พร้อมเทพื้น โดยไม่มี WIRE MESH ครับ"}, {"q": "ค่าน้ำค่าไฟระหว่างก่อสร้าง", "k": "ค่าน้ำ,ค่าไฟ,น้ำไฟ", "a": "ค่าน้ำค่าไฟในช่วงที่สร้างบ้าน เจ้าของบ้านเป็นผู้รับผิดชอบทั้งหมดครับ"}, {"q": "เปลี่ยนแปลงแบบหรือวัสดุ", "k": "เปลี่ยน,เพิ่มเติม,อัพเกรด,แก้แบบ", "a": "ถ้ามีอะไรเปลี่ยนแปลงเพิ่มเติมจากรายละเอียดเนื้องาน ต้องตกลงรายละเอียดกันใหม่อีกทีครับ"}, {"q": "ดูแบบบ้าน แปลนบ้าน", "k": "แบบบ้าน,แปลน,ดูแบบ,ตัวอย่างบ้าน", "a": "ดูแบบบ้านและแปลนบ้านเบื้องต้นได้ที่ https://serentis-exhibition.my.canva.site/ ครับ"}, {"q": "ข้อมูลที่ต้องใช้ประเมินราคา", "k": "ราคา,เท่าไร,งบ,ค่าใช้จ่าย", "a": "ส่งรูปหน้างาน ขนาดพื้นที่ (กว้าง x ยาว) แบบที่ชอบ และจังหวัดมาได้เลยครับ เดี๋ยวคิดราคาให้ ลองใช้หน้า 'ราคา' ประเมินงบคร่าวๆ ก่อนก็ได้"}]},
  promo:{on:false,t:"",d:"",img:"",btn:"สนใจโปรนี้"},
  pal:{on:true,name:"ช่างน้อย KCS",sound:true},
  tips:["ก่อนสร้างบ้าน ควรสำรวจหรือทดสอบดินก่อน จะได้เลือกเสาเข็มที่เหมาะ บ้านไม่ทรุดทีหลัง",
@@ -579,25 +667,26 @@ function render(){
   applyBrand(); const B=S.brand,C=S.contact;
   const logo=safeUrl(B.logo); $("#logo").innerHTML=logo?`<img src="${esc(logo)}" alt="">`:esc(B.short||"KCS"); $("#logo").classList.toggle("im",!!logo);
   $("#bName").textContent=B.name; $("#bTag").textContent=B.tagline;
-  $$("#topCall,#chatCall").forEach(a=>a.href=telHref());
+  $$("#heroCall,#chatCall").forEach(a=>a.href=telHref());
   const cv=safeUrl(B.coverVideo)||"", cimg=safeUrl(B.cover);
   $("#heroArt").innerHTML= cv&&isVid(cv)?`<video src="${esc(cv)}" autoplay muted loop playsinline ${cimg?`poster="${esc(cimg)}"`:""}></video>`:(cimg?`<img src="${esc(cimg)}" alt="">`:heroSVG());
   $("#hBadge").textContent=B.badge; $("#hBadge").hidden=!B.badge; $("#hTitle").textContent=B.title; $("#hSub").textContent=B.sub;
-  $("#perks").innerHTML=S.perks.slice(0,6).map(p=>`<div class="perk"><i></i><b>${esc(p.t)}</b><span>${esc(p.d)}</span></div>`).join("");
+  const pk=S.perks.slice(0,4); $("#perks").innerHTML=pk.map((p,i)=>`<div>${ic(["user","house","shield","star"][i])}<b>${esc(p.t)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>`).join(""); $("#perks").hidden=!pk.length; $("#perks").style.gridTemplateColumns=`repeat(${Math.max(1,pk.length)},minmax(0,1fr))`;
   const P=S.promo; $("#promo").innerHTML=P.on&&P.t?`<div class="promo">${safeUrl(P.img)?`<div class="pi">${mediaHTML(P.img)}</div>`:""}<div><b>${esc(P.t)}</b>${P.d?`<p>${esc(P.d)}</p>`:""}<button class="btn" data-askpromo="1">${esc(P.btn||"สนใจ")}</button></div></div>`:(devOn?`<div style="margin-top:10px;text-align:right"><button class="ed" data-ed="promo">${ic("edit")}เพิ่มโปรโมชัน</button></div>`:"");
   $("#topShare").hidden=!(linkUrl(B.url)||!ART);
   const lh=lineHref();
-  $("#qact").innerHTML=`<a href="${esc(telHref())}">${ic("phone")}โทรเลย</a>`+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">${ic("line")}LINE</a>`:"")+
-    `<button data-go="quote">${ic("doc")}ขอราคา</button><button data-go="calc">${ic("calc")}ประเมินงบ</button>`;
-  $("#qact").style.gridTemplateColumns=`repeat(${lh?4:3},minmax(0,1fr))`;
   $("#svcs").innerHTML=S.services.map((s,i)=>`<button class="svc" data-svc="${i}"><div class="pic">${safeUrl(s.img)?mediaHTML(s.img):ic(ICONS.includes(s.ic)?s.ic:"house")}</div><div class="t"><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div></button>`).join("")||`<div class="empty">ยังไม่มีบริการ</div>`;
   $("#workRail").innerHTML=S.works.slice(0,8).map((w,i)=>workCard(w,i)).join("")||`<div class="empty" style="width:100%">ยังไม่มีผลงาน</div>`;
   renderWorks();
+  $("#vidSec").hidden=!S.videos.length&&!devOn;
   $("#vids").innerHTML=S.videos.map(v=>`<div class="vid"><div class="pic">${mediaHTML(v.url,{embed:1,alt:v.t})||""}</div><div class="t"><b>${esc(v.t)}</b>${v.d?`<p>${esc(v.d)}</p>`:""}</div></div>`).join("")||`<div class="empty">ยังไม่มีวิดีโอ${devOn?" — แตะ “แก้” เพื่อเพิ่มคลิปหรือรูป":""}</div>`;
   $("#plans").innerHTML=linkUrl(B.plans)?`<a class="card plans" href="${esc(B.plans)}" target="_blank" rel="noopener"><span class="jic">${ic("house")}</span><span class="mid"><b>อยากดูแบบบ้านหรือแปลนบ้านเบื้องต้น?</b><p class="sm mute">กดดูแบบบ้านทั้งหมดได้ทันที</p></span>${ic("right")}</a>`:"";
   $("#scope").innerHTML=(S.scope||[]).map(t=>`<li>${esc(t)}</li>`).join("")||`<div class="empty">ยังไม่มีรายละเอียด</div>`;
-  $("#steps").innerHTML=S.steps.map(s=>`<div class="step"><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div></div>`).join("");
+  $("#steps").innerHTML=S.steps.map(s=>`<li><b>${esc(s.t)}</b></li>`).join("")||`<li><span class="mute">ยังไม่มีขั้นตอน</span></li>`;
+  $("#stepsFull").innerHTML=S.steps.map(s=>`<li><div><b>${esc(s.t)}</b>${s.d?`<p>${esc(s.d)}</p>`:""}</div></li>`).join("")||`<li><span class="mute">ยังไม่มีขั้นตอน</span></li>`;
+  $("#revSec").hidden=!S.reviews.length&&!devOn;
   $("#reviews").innerHTML=S.reviews.map(r=>`<div class="card rev"><div class="av">${safeUrl(r.img)?mediaHTML(r.img):esc((r.n||"?").slice(0,1))}</div><div class="mid"><b>${esc(r.n)}</b><div class="stars">${"★".repeat(Math.max(0,Math.min(5,+r.s||5)))}</div><p>${esc(r.t)}</p>${safeUrl(r.photo)?`<div style="margin-top:8px;border-radius:12px;overflow:hidden">${mediaHTML(r.photo)}</div>`:""}</div></div>`).join("")||`<div class="empty">ยังไม่มีรีวิว${devOn?" — ใส่เฉพาะรีวิวจริงจากลูกค้า":""}</div>`;
+  $("#cta").innerHTML=`<h2>คุยเรื่องบ้านของคุณกับเรา</h2><p>${esc([B.area,B.hours].filter(Boolean).join(" · "))}</p><div class="row"><button class="btn" data-go="chat">${ic("chat")}แชท</button>${lh?`<a class="btn ghost" href="${esc(lh)}" target="_blank" rel="noopener">${ic("line")}LINE</a>`:""}<a class="btn ghost" href="${esc(telHref())}">${ic("phone")}โทร</a></div>`;
   const ft=`© ${esc(B.name)} · ${esc(B.area)}`; $("#foot").innerHTML=ft; $("#foot2").innerHTML=ft;
   renderCalc(); renderPay(); renderContact(); renderChatHead(); renderAcct();
 }
@@ -647,12 +736,21 @@ function renderContact(){ const B=S.brand,C=S.contact;
 
 /* ---------- navigation ---------- */
 let page="home";
-function go(p){ if(p==="scope"){go("calc");setTimeout(()=>$("#scopeSec").scrollIntoView({behavior:"smooth",block:"start"}),60);return}
-  if(p==="quote"){go("me");setTimeout(()=>$("#qform").scrollIntoView({behavior:"smooth",block:"start"}),60);return}
+function go(p){ if(p==="scope"||p==="steps"){ go("calc"); setTab(p==="scope"?"spec":"pay"); return }
+  if(["quote","contact","faq","about","set"].includes(p)){ go("me"); openSub(p); return }
+  if(p==="me") openSub("");
   page=p; document.body.classList.toggle("pg-chat",p==="chat"); if(p==="chat") palHide(); $$(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p)); $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
   if(p==="chat"){openChat()} else window.scrollTo({top:0});
   try{history.replaceState(null,"",p==="home"?location.pathname+location.search:"#"+p)}catch(e){} }
 
+function setTab(t){ $$("#infoTabs button").forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle("on",on); b.setAttribute("aria-selected",on) }); $$("#p-calc .tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===t)); window.scrollTo({top:0}) }
+let curSub="";
+function openSub(n){ curSub=n; $("#meMain").hidden=!!n; $$("#p-me .sub").forEach(x=>x.hidden=x.id!=="sub-"+n); if(n==="quote") fillQuote(); window.scrollTo({top:0}) }
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-sub],[data-back],[data-tab]"); if(!t) return;
+  if(t.dataset.tab!==undefined&&t.closest("#infoTabs")) setTab(t.dataset.tab);
+  else if(t.dataset.sub) openSub(t.dataset.sub);
+  else if(t.hasAttribute("data-back")) openSub("") });
+$("#askSpec").onclick=()=>askChat("อยากสอบถามเรื่องสเปกงาน รายละเอียดเนื้องานครับ");
 /* ---------- modals ---------- */
 function openM(n,html){ $("#s"+n).onclick=null; $("#s"+n).innerHTML=html; $("#m"+n).classList.add("on"); document.body.style.overflow="hidden" }
 function closeM(n){ $("#m"+n).classList.remove("on"); if(!$$(".modal.on").length)document.body.style.overflow="" }
@@ -744,11 +842,13 @@ function openDev(){ const n=(k)=>(k==="kb"?S.ai.kb:S[k]||[]).length;
   $("#dvReset").onclick=()=>confirmBox("คืนค่าเริ่มต้นทั้งหมด?","รูป วิดีโอ และข้อความที่แก้ไว้จะหายทั้งหมด",()=>{ S=clone(DEF); saveSite("คืนค่าแล้ว"); openDev() }) }
 function confirmBox(t,d,ok){ openM(3,head(t)+`<p class="mute">${esc(d)}</p><div class="row2" style="margin-top:16px"><button class="btn soft" data-close>ยกเลิก</button><button class="btn red" id="cfOk">ยืนยัน</button></div>`); $("#cfOk").onclick=()=>{closeM(3);ok()} }
 async function copy(t,msg){ try{ await navigator.clipboard.writeText(t); toast(msg) }catch(e){ openM(3,head("คัดลอกข้อความ")+`<textarea class="in" readonly style="min-height:200px">${esc(t)}</textarea><p class="xs mute">กดค้างที่ข้อความ แล้วเลือกคัดลอก</p>`); $("#s3 textarea").select() } }
-function buildFile(){ const d=document.documentElement.cloneNode(true);
+async function buildFile(){ const d=document.documentElement.cloneNode(true);
   d.querySelectorAll(".sheet").forEach(x=>x.innerHTML=""); d.querySelectorAll(".modal").forEach(x=>x.classList.remove("on"));
   const bd=d.querySelector("body"); bd.removeAttribute("class"); bd.removeAttribute("style"); d.removeAttribute("data-theme");
   d.querySelector("#seed").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+d.outerHTML],{type:"text/html"})); a.download="index.html"; document.body.appendChild(a); a.click(); a.remove(); toast("สร้างไฟล์แล้ว อัปไฟล์นี้ขึ้นโฮสต์ทับไฟล์เดิม") }
+  const html="<!DOCTYPE html>\n"+d.outerHTML; let dl=null; try{ dl=window.claude&&window.claude.use?await Promise.race([window.claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),3000))]):null }catch(e){ dl=null }
+  if(dl){ try{ await dl.save({filename:"index.html",data:html}) }catch(e){ toast("ยังไม่ได้บันทึกไฟล์"); return } }
+  else { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([html],{type:"text/html"})); a.download="index.html"; document.body.appendChild(a); a.click(); a.remove() } toast("สร้างไฟล์แล้ว อัปไฟล์นี้ขึ้นโฮสต์ทับไฟล์เดิม") }
 
 /* generic form */
 function fieldHTML([k,label,type],v){ const id="f_"+k;
@@ -1019,19 +1119,17 @@ function fillQuote(){ if(!PROF) return; const f=(id,v)=>{ const el=$(id); if(el&
 function renderAcct(){ const box=$("#acct"); if(!box) return; const me=$("#topMe");
   me.innerHTML=PROF?(/^data:image\//.test(PROF.av)?`<img src="${esc(PROF.av)}" alt="">`:esc(PROF.av.startsWith("e:")?PROF.av.slice(2):"👷")):ic("user");
   me.setAttribute("aria-label",PROF?"บัญชีของ "+PROF.name:"เข้าสู่ระบบ");
-  if(!PROF){ box.innerHTML=`<div class="card acct"><div class="hd">${avHTML("","?",64)}<div class="mid"><h3>ยังไม่ได้เข้าสู่ระบบ</h3><p class="sm mute">ใช้แค่ชื่อกับเบอร์โทร ไม่ต้องตั้งรหัสผ่าน</p></div></div>
-     <div class="ben"><div>${ic("chat")}<span>ทีมงานรู้ว่าคุยกับใคร ตอบตรงจุด ติดต่อกลับได้ถูกคน</span></div><div>${ic("home")}<span>ติดตามความคืบหน้าบ้านของคุณได้ทุกงวด</span></div><div>${ic("star")}<span>สะสมความรู้ช่างจากน้องช่างน้อย เลื่อนระดับได้</span></div></div>
-     <button class="btn w" data-signin="1">${ic("user")}เข้าสู่ระบบ / สมัครสมาชิก</button></div>`; return }
-  const N=S.tips.length, ln=learnedN(), lv=levelOf(ln), nFav=(ls.get("fav")||[]).length, ch=ls.get("chat"), nMsg=ch&&ch.msgs?ch.msgs.filter(m=>m.r==="u").length:0;
+  if(!PROF){ box.innerHTML=`<div class="card acct"><div class="hd"><span class="av" style="width:54px;height:54px">${ic("user")}</span><div class="mid"><h3>เข้าสู่ระบบ</h3><p class="sm mute">ใช้แค่ชื่อกับเบอร์โทร ทีมงานจะรู้ว่าคุยกับใคร และคุณติดตามงานบ้านตัวเองได้</p></div></div>
+     <button class="btn w" style="margin-top:12px" data-signin="1">${ic("user")}เข้าสู่ระบบ / สมัครสมาชิก</button></div>`; return }
+  const N=S.tips.length, ln=learnedN(), lv=levelOf(ln), nFav=(ls.get("fav")||[]).length;
   const stg=stagesAll(), pj=MYPROJ&&MYPROJ.on?MYPROJ:null, cs=pj?Math.max(0,Math.min(stg.length-1,+pj.stage||0)):-1;
-  box.innerHTML=`<div class="card acct"><div class="hd">${avHTML(PROF.av,PROF.name,64)}<div class="mid"><p class="xs mute">สวัสดีครับ</p><h3>คุณ${esc(PROF.name)}</h3><p class="sm mute">${esc([PROF.tel,PROF.prov].filter(Boolean).join(" · "))}</p></div><button class="iconb" data-signin="1" aria-label="แก้โปรไฟล์">${ic("edit")}</button></div>
-   <div class="lvl"><b>ระดับ: ${esc(lv.n)}</b><span class="xs">ความรู้ช่างที่ฟังแล้ว ${ln}/${N} เรื่อง${lv.nextN?` · อีก ${Math.max(0,lv.next-ln)} เรื่องเป็น "${esc(lv.nextN)}"`:" · ฟังครบทุกเรื่องแล้ว เก่งมาก!"}</span><div class="bar"><i style="width:${N?Math.round(ln/N*100):0}%"></i></div></div>
-   <div class="stat3" style="margin:12px 0 0"><div><b>${nFav}</b><span>แบบที่ชอบ</span></div><div><b>${ln}</b><span>ความรู้ช่าง</span></div><div><b>${nMsg}</b><span>ข้อความที่ส่ง</span></div></div>
-   ${pj?`<div style="margin-top:14px"><b>🏗️ บ้านของฉัน</b><p class="xs mute">อัปเดตล่าสุด ${esc(new Date(pj.at||Date.now()).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</p>${pj.note?`<p class="sm" style="margin-top:6px;white-space:pre-line">${esc(pj.note)}</p>`:""}<ol class="tl">${stg.map((t,i)=>`<li class="${i<cs?"d":i===cs?"c":"u"}"><span><b>${esc(t)}</b>${i===cs?" · กำลังดำเนินการ":i<cs?" · เสร็จแล้ว":""}</span></li>`).join("")}</ol></div>`:""}
-   <div class="row2" style="margin-top:14px"><button class="btn soft" id="acShare">${ic("share")}บอกต่อเพื่อน</button><button class="btn soft" data-go="works">${ic("heart")}แบบที่ชอบ</button></div>
-   <button class="link" id="acOut" style="margin-top:10px;width:100%">ออกจากระบบ</button></div>`;
+  box.innerHTML=`<div class="card acct"><div class="hd">${avHTML(PROF.av,PROF.name,54)}<div class="mid"><h3>คุณ${esc(PROF.name)}</h3><p class="sm mute">${esc([PROF.tel,PROF.prov].filter(Boolean).join(" · "))}</p><span class="lvlp" title="ความรู้ช่างที่ฟังแล้ว ${ln}/${N}">${esc(lv.n)} · ${ln}/${N}</span></div><button class="iconb" data-signin="1" aria-label="แก้โปรไฟล์">${ic("edit")}</button></div>
+   <div class="bar" title="${lv.nextN?`อีก ${Math.max(0,lv.next-ln)} เรื่องเป็น ${esc(lv.nextN)}`:"ฟังครบแล้ว"}"><i style="width:${N?Math.round(ln/N*100):0}%"></i></div>
+   <p class="xs mute" style="margin-top:6px">${lv.nextN?`แตะน้องช่างน้อยฟังอีก ${Math.max(0,lv.next-ln)} เรื่อง เลื่อนเป็น "${esc(lv.nextN)}"`:"ฟังความรู้ช่างครบทุกเรื่องแล้ว เก่งมาก!"}</p>
+   <div class="acts"><button class="btn soft sm" id="acFav">${ic("heart")}แบบที่ชอบ ${nFav}</button><button class="btn soft sm" id="acShare">${ic("share")}บอกต่อเพื่อน</button></div></div>
+   ${pj?`<div class="card house"><h3>🏗️ บ้านของฉัน</h3><p class="xs mute">อัปเดต ${esc(new Date(pj.at||Date.now()).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</p>${pj.note?`<p class="sm" style="margin-top:6px;white-space:pre-line">${esc(pj.note)}</p>`:""}<ol class="tl">${stg.map((t,i)=>`<li class="${i<cs?"d":i===cs?"c":"u"}"><span><b>${esc(t)}</b>${i===cs?" · กำลังดำเนินการ":i<cs?" · เสร็จแล้ว":""}</span></li>`).join("")}</ol></div>`:""}`;
   $("#acShare").onclick=async()=>{ const u=linkUrl(S.brand.url)||location.href.split("#")[0], t=`${S.brand.name} · ${S.brand.tagline}`; try{ if(navigator.share){ await navigator.share({title:S.brand.name,text:t,url:u}); return } }catch(e){ if(e&&e.name==="AbortError") return } copy(t+"\n"+u,"คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย") };
-  $("#acOut").onclick=signOut;
+  $("#acFav").onclick=()=>{ go("works"); if(nFav){ wCat="\u2665"; renderWorks() } else toast("ยังไม่มีแบบที่ชอบ กด ♡ ที่แบบบ้านเพื่อเก็บไว้") };
   fillQuote() }
 let avPick="e:👷";
 function signIn(after,why){ const p=PROF||{}; avPick=p.av||"e:👷"; const isNew=!PROF;
@@ -1042,7 +1140,8 @@ function signIn(after,why){ const p=PROF||{}; avPick=p.av||"e:👷"; const isNew
    <div class="fld"><label for="pfT">เบอร์โทร *</label><input class="in" id="pfT" maxlength="20" inputmode="tel" autocomplete="tel" value="${esc(p.tel||"")}" placeholder="08x xxx xxxx"></div>
    <div class="row2"><div class="fld"><label for="pfP">จังหวัด</label><input class="in" id="pfP" list="provs" maxlength="40" value="${esc(p.prov||"")}" placeholder="เลือก"></div><div class="fld"><label for="pfL">LINE ID</label><input class="in" id="pfL" maxlength="40" value="${esc(p.line||"")}" placeholder="ถ้ามี"></div></div>
    <p class="err" id="pfE"></p><button class="btn w" id="pfGo">${isNew?"เข้าสู่ระบบ":"บันทึก"}</button>
-   <p class="xs mute" style="margin-top:10px">ข้อมูลนี้ใช้ให้ทีม ${esc(S.brand.name)} รู้จักและติดต่อกลับเท่านั้น แก้ไขหรือออกจากระบบได้ทุกเมื่อ</p>`);
+   <p class="xs mute" style="margin-top:10px">ข้อมูลนี้ใช้ให้ทีม ${esc(S.brand.name)} รู้จักและติดต่อกลับเท่านั้น แก้ไขหรือออกจากระบบได้ทุกเมื่อ</p>${isNew?"":`<button class="link" id="pfOut" style="width:100%;margin-top:6px;color:var(--bad)">ออกจากระบบ</button>`}`);
+  if(!isNew) $("#pfOut").onclick=()=>{ closeM(3); signOut() };
   $("#avp").onclick=async e=>{ const b=e.target.closest("[data-av]"); if(!b) return;
     if(b.dataset.av==="up"){ const f=await pickFile("image/*"); if(!f) return; try{ avPick=await shrink(f,160,.72) }catch(_){ toast("เปิดรูปนี้ไม่ได้"); return } } else avPick=b.dataset.av;
     $("#avp").innerHTML=tiles(); tone(SND.tap) };
@@ -1063,7 +1162,7 @@ function signOut(){ openM(3,head("ออกจากระบบ")+`<p class="sm
     if(wipe){ chat={id:uid(),msgs:[],name:"",tel:""}; seenCount=0; ls.set("seen",0) } else { chat.name=""; chat.tel="" } ls.set("chat",chat);
     if(DB&&MYID){ try{ const ref=DB.doc("chats/"+MYID), s=await withTO(ref.get(),10000), d=s.exists?s.data():{}; await withTO(ref.set(wipe?{msgs:[],prof:null,name:"",tel:"",at:Date.now(),seenDev:Date.now()}:{...d,prof:null,name:"",tel:""}),10000) }catch(e){} }
     closeM(3); renderAcct(); if(page==="chat") openChat(); toast(wipe?"ออกจากระบบและลบแชทแล้ว":"ออกจากระบบแล้ว") } }
-$("#topMe").onclick=()=>{ if(PROF){ go("me"); setTimeout(()=>$("#acct").scrollIntoView({behavior:"smooth",block:"start"}),60) } else signIn() };
+$("#topMe").onclick=()=>{ if(PROF) go("me"); else signIn() };
 document.addEventListener("click",e=>{ if(e.target.closest("[data-signin]")) signIn() });
 
 /* ---------- start ---------- */
