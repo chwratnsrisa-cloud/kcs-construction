@@ -515,7 +515,7 @@ canvas.chart{display:block;width:100%}
 .mkg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mkt{background:var(--bg);border-radius:12px;padding:8px 10px}.mkt span{display:block;font-size:12px;color:var(--mute)}.mkt b{font-size:15px}.mkt p{margin-top:2px;line-height:1.35}
 .mknews{margin-top:10px;display:grid;gap:4px}.mkrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.mkrow:last-child{border-bottom:0}.mkrow .mid{flex:1;min-width:0}.mksh{font-size:16px;flex:none}
 .lpdl{font-size:11.5px;font-weight:600;margin-left:4px}.lpdl.up{color:var(--accink)}.lpdl.dn{color:var(--bad)}
-.stkq #stkR:not(:empty){margin-top:6px}.stkwh{display:block;font-size:11px;margin-top:1px}.stkic{font-size:10.5px;font-weight:700;letter-spacing:-.3px;--c:var(--acc)}.stkp{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}.stkp b{font-size:15px}
+.stkq #stkR:not(:empty){margin-top:6px}.stkhot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.stkht{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}.stkht .e{font-size:22px;line-height:1.2}.stkht b{font-size:14px}.stkht .stkhp{font-size:13px;font-weight:700;margin-top:2px}.stkwh{display:block;font-size:11px;margin-top:1px}.stkic{font-size:10.5px;font-weight:700;letter-spacing:-.3px;--c:var(--acc)}.stkp{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}.stkp b{font-size:15px}
 .stklb{border:0;background:none;padding:0;cursor:pointer;flex:none;-webkit-touch-callout:none;user-select:none;touch-action:manipulation}.scvr,.scvi,.scvc{margin-top:8px}.scvbox{position:relative;margin-top:8px}.scv{width:100%;height:190px;display:block;touch-action:pan-y}.scvsub{width:100%;height:60px;display:block}.scvtip{position:absolute;top:-6px;background:var(--ink);color:var(--card);font-size:12px;padding:4px 8px;border-radius:8px;white-space:nowrap;pointer-events:none}.scvsum{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}.scvsum .up{color:var(--acc)}.scvsum .dn{color:var(--bad)}.scvlab{margin-top:10px}.scvsrc{margin-top:10px}.scvno{margin:12px 0;line-height:1.7}.tvw{position:relative;margin-top:8px;min-height:60px}.tvw .tvmsg{margin:14px 0;line-height:1.7}.tvleg{margin-top:6px;min-height:18px}.tvleg .up{color:var(--acc)}.tvleg .dn{color:var(--bad)}
 .stkhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.stkbig{font-size:28px;line-height:1.1}.stkch{width:100%;height:130px;display:block;margin-top:8px}
 .stkld{display:flex;flex-direction:column;gap:8px;margin-top:12px}.stkr{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:9px 10px}.stkr.got{opacity:.62}.stkr .mid{flex:1;min-width:0}.stkr .dn,.stkfy .bad{color:var(--bad)}
@@ -3043,7 +3043,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.39";
+const APPV="13.40";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -7755,6 +7755,10 @@ const SFUT={"GC=F":["ทรอยออนซ์ (31.1 กรัม)",["GLD.US",
   "HG=F":["ปอนด์ (0.45 กก.)",["CPER.US"]],"ALI=F":["ตัน (1,000 กก.)",[]],"CL=F":["บาร์เรล (159 ลิตร)",["USO.US"]],"BZ=F":["บาร์เรล (159 ลิตร)",["BNO.US"]],
   "NG=F":["ล้านบีทียู (MMBtu)",["UNG.US"]],"ZC=F":["บุชเชล (ราว 25 กก.)",[]],"ZW=F":["บุชเชล (ราว 27 กก.)",[]],"ZS=F":["บุชเชล (ราว 27 กก.)",[]],
   "ZR=F":["100 ปอนด์ (45 กก.)",[]],"KC=F":["ปอนด์ (0.45 กก.)",[]],"SB=F":["ปอนด์ (0.45 กก.)",[]],"CC=F":["ตัน (1,000 กก.)",[]]};
+/* world gold, silver and oil: a ladder is a price plan in parts of one unit (bought for real through a fund, bar gold or a licensed app) */
+/* the three on the front: world gold, oil (WTI) and Bitcoin, each opening its own page */
+const SHOT=[["GC=F","🥇","ทองคำ","ทองโลก"],["CL=F","🛢️","น้ำมัน","น้ำมันดิบ WTI"],["BTC-USD","🪙","คริปโต","Bitcoin"]];
+const SPLN={"GC=F":"ออนซ์","SI=F":"ออนซ์","CL=F":"บาร์เรล","BZ=F":"บาร์เรล"};
 /* kind: T Thai stock, D Thai DR, U US stock, E US fund, G stock in another market, I index, C futures, K coin */
 const stkMk=s=>{ const ix=STKI.m[s]; if(ix) return ix[1]; if(SIDX[s]) return "I"; const h=stkShape(s); return h==="W"?"G":h; };
 const stkMI=s=>{ const k=stkMk(s); if(k==="T"||k==="D") return SMK.TH; if(k==="U"||k==="E") return SMK.US; if(k==="C") return SMK.CM; if(k==="K") return SMK.CR;
@@ -7847,8 +7851,9 @@ function stkX(k){
   }
   if(x){ const kd=stkMk(k); x.k=k; x.kind=kd; x.cur=stkCur(k)||"";
     x.us=kd==="T"||kd==="D"?false:(x.cur||"?");   /* not in baht: the currency it is priced in ("?" unknown), else false */
-    x.fr=kd==="U"||kd==="E"||kd==="K";             /* part of one share (or coin) can be bought */
-    x.buy=kd!=="I"&&kd!=="C";                      /* an index or a futures price cannot be bought as it is */
+    x.pl=kd==="C"&&SPLN[k]||"";                    /* gold, silver, oil: the ladder is a price plan in ounces or barrels */
+    x.fr=kd==="U"||kd==="E"||kd==="K"||!!x.pl;     /* part of one share (or coin, or ounce) can be counted */
+    x.buy=kd!=="I"&&(kd!=="C"||!!x.pl);            /* an index, and futures other than these, cannot be planned as they are */
     if(x.lite&&STKI.m[k]&&(!x.n||x.n===stkD(k))) x.n=STKI.m[k][0]; }
   return x||null;
 }
@@ -7913,7 +7918,7 @@ function stkLevels(x,n){
     if(v>=prev) v=stkRnd(prev*(1-step*.5),1,us);
     const tk=stkTick(prev,us); if(v>prev-tk*.5) v=+(prev-tk).toFixed(4);   /* a very cheap stock: at least one price step lower */
     if(v<stkTick(v,us)*.5) break;                                          /* no lower price exists */
-    L.push({v,why:near&&v>=near.v*.99?near.why:"ระยะห่างตามความผันผวนของหุ้นตัวนี้"});
+    L.push({v,why:near&&v>=near.v*.99?near.why:"ระยะห่างตามความผันผวนของราคาตัวนี้"});
   }
   return {L,step,hot,n};
 }
@@ -7925,7 +7930,7 @@ function stkPlan(x,b,n,lock){
   const p=x.p, us=x.us, fx=us?stkFx(x.cur):1; if(!fx) return null;
   const V=stkVol(x), lv=lock&&stkLOK(lock.L)?lock:stkLevels(x,n), L=lv.L, N=L.length, W=STW[N], T=63;
   let sh=0, cost=0, val=0;
-  const rows=L.map((l,i)=>{ const m=b*W[i]/100, q=b>0?(us&&x.fr?Math.floor(m/(l.v*fx)*(x.kind==="K"?1e6:1e3))/(x.kind==="K"?1e6:1e3):Math.floor(m/(l.v*fx))):0, at=p<=l.v*1.0001;
+  const rows=L.map((l,i)=>{ const m=b*W[i]/100, q=b>0?(us&&x.fr?Math.floor(m/(l.v*fx)*(x.kind==="K"?1e6:x.pl?1e4:1e3))/(x.kind==="K"?1e6:x.pl?1e4:1e3):Math.floor(m/(l.v*fx))):0, at=p<=l.v*1.0001;
     const ch=at?100:Math.round(100*Math.min(1,2*stkPhi(Math.log(l.v/p)/(V.sd*Math.sqrt(T)))));
     sh+=q; cost+=q*l.v*fx; val+=q*l.v; return {v:l.v,why:l.why,w:W[i],m,q,ch,at,dist:(l.v/p-1)*100}; });
   const step=lv.step||Math.min(.12,Math.max(.03,V.sw*1.3));
@@ -7979,7 +7984,7 @@ function stkHealth(x){
 /* ---------- loading ---------- */
 let STKL={at:0,p:null,full:0,sq:0,rpc:1,ask:0,ws:""};
 const STKF={q:{},d:{}};
-const stkWatch=()=>[...new Set(stkMine().map(x=>x.s).concat(STKO.s?[STKO.s]:[]))].slice(0,31);
+const stkWatch=()=>{ const a=[...new Set((STKO.s?[STKO.s]:[]).concat(stkMine().map(x=>x.s)))]; if(tab==="stk") SHOT.forEach(z=>{ if(!a.includes(z[0])) a.splice(Math.min(a.length,9),0,z[0]); }); return a.slice(0,31); };
 async function stkDb(){ if(!(window.claude&&typeof window.claude.use==="function")) return null; try{ return await withTimeout(window.claude.use("db"),8000); }catch(e){ return null; } }
 async function sxJ(path){ const r=await withTimeout(fetch(SXB+path,{cache:"no-cache"}),12000); if(!r.ok) throw new Error("sx "+r.status); return r.json(); }
 /* the list of every stock, for search: once, then twice a day */
@@ -8019,7 +8024,7 @@ function stkWant(){
   try{ const p=DB.doc("want/"+LBID).set({s:k.slice(0,30),at:new Date().toISOString()}); if(p&&p.catch) p.catch(()=>{ STKL.ws=""; }); }catch(e){ STKL.ws=""; }
 }
 async function stkLoad(force){
-  if(STKL.p) return STKL.p; if(!force&&Date.now()-STKL.at<25e3) return false;
+  if(STKL.p) return STKL.p; if(!force&&Date.now()-STKL.at<(stkOn()?13e3:25e3)) return false;   /* an open page: every ~15 seconds */
   STKL.p=(async()=>{ let ok=false; try{
       if(WEB){
         ok=(await stkNeed(stkWatch(),STKO.s?2:true))||ok;   /* an open stock: its news every ~8 minutes */
@@ -8041,7 +8046,7 @@ async function stkLoad(force){
   if(ok){ stkRefresh(); stkAlerts(); }
   return ok;
 }
-function stkRefresh(){ if(tab==="stk"){ renderStkCard(); stkHero(); } if(STKO.s&&$("stkBody")) stkBody(true); }
+function stkRefresh(){ if(tab==="stk"){ renderStkCard(); stkHero(); } if(STKO.s&&$("stkBody")){ stkBody(true); tvTick(); } }
 /* tell once when a price reaches one of my ladder steps */
 function stkAlerts(){
   if(!store) return; let said=false;
@@ -8393,15 +8398,13 @@ function stkRow(s,mine){
 function renderStkCard(){
   const el=$("lStk"); if(!el) return; const my=stkMine();
   const oq=$("stkQ"), qv=oq?oq.value:"", qf=oq&&document.activeElement===oq;   /* a refresh must not wipe what I am typing */
-  const ex=["PTT","CPALL","KBANK","NVDA.US","AAPL.US","VOO.US"].filter(s=>!my.some(m=>m.s===s));
   if(!STKI.x.length&&!STKI.p&&navigator.onLine) stkIdxLoad().then(ok=>{ if(ok&&$("lStk")&&tab==="stk") renderStkCard(); });
   const all=STKI.x.length, wait=!all&&!!STKI.p;
   el.innerHTML=`<p class="xs mute" style="margin-bottom:8px">${stkStamp()}</p>
-    <div class="stkq"><input class="in" id="stkQ" placeholder="ค้นหา เช่น PTT, NVDA, โตโยต้า, ทองคำ, หุ้นญี่ปุ่น" autocomplete="off" maxlength="30" aria-label="ค้นหาหุ้น กองทุน ดัชนี ทองคำ น้ำมัน หรือคริปโต"><div id="stkR" class="list"></div></div>
-    <div class="chips" style="margin-top:6px" role="group" aria-label="ค้นหาตามหมวด">${[["หุ้นไทย","🇹🇭"],["หุ้นอเมริกา","🇺🇸"],["หุ้นญี่ปุ่น","🇯🇵"],["หุ้นจีน","🇨🇳"],["หุ้นยุโรป","🇪🇺"],["ทองคำ","🥇"],["น้ำมัน","🛢️"],["ดัชนี","📊"],["ETF","🧺"],["คริปโต","🪙"]].map(([q,e])=>`<button class="chip" data-sq="${esc(q)}">${e} ${esc(q)}</button>`).join("")}</div>
-    <p class="xs mute" style="margin-top:4px">${all?"ค้นหาได้ "+fmt(all)+" รายการ: หุ้นไทย DR หุ้นอเมริกา หุ้นอีก 15 ตลาดทั่วโลก กองทุน ETF ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต":wait?"กำลังโหลดรายชื่อหุ้นทั้งหมด…":navigator.onLine?"ตอนนี้ค้นหาได้เฉพาะหุ้นยอดนิยม รายชื่อทั้งหมดยังโหลดไม่ได้":"ออฟไลน์อยู่ ค้นหาได้เฉพาะหุ้นยอดนิยม"}</p>
-    ${my.length?`<div class="list" id="stkMy" style="margin-top:10px">${my.map(m=>stkRow(m.s,m)).join("")}</div>`:`<p class="sm" style="margin:10px 0 4px">ยังไม่มีหุ้นในรายการ ค้นหาแล้วกด <b>＋ ใส่หุ้นของฉัน</b> พี่ทุนจะคำนวณไม้ช้อน 3–5 ไม้ พร้อมงบการเงินและความเสี่ยงให้</p>
-      <p class="xs mute">ลองดูหุ้นใหญ่เป็นตัวอย่าง (ไม่ใช่คำแนะนำให้ซื้อ):</p><div class="chips" style="margin-top:6px">${ex.map(s=>`<button class="chip" data-stk="${esc(s)}">${stkFlag(s)} ${esc(stkD(s))}</button>`).join("")}</div>`}
+    <div class="stkq"><input class="in" id="stkQ" placeholder="ค้นหา เช่น ETH, เงิน, น้ำมันเบรนท์, PTT" autocomplete="off" maxlength="30" aria-label="ค้นหาหุ้น กองทุน ดัชนี ทองคำ น้ำมัน หรือคริปโต"><div id="stkR" class="list"></div></div>
+    <div class="stkhot" role="group" aria-label="ทองคำ น้ำมัน คริปโต">${SHOT.map(([k,e,l,d])=>{ const x=STKQ[k]||STK.s[k]?stkX(k):null; return `<button class="stkht" data-stk="${k}" aria-label="${l} ${d}${x?" "+stkPx(x.p)+" "+esc(stkU(k)):""}"><span class="e">${e}</span><b>${l}</b><span class="xs mute">${d}</span><span class="stkhp">${x?stkPx(x.p):"–"}</span>${x?stkChg(x):`<span class="xs mute">แตะดู</span>`}</button>`; }).join("")}</div>
+    <p class="xs mute" style="margin-top:6px">${all?"แตะเพื่อดูกราฟ ข่าว และวางไม้ช้อน · ช่องค้นหาใช้หาเหรียญอื่นหรือหุ้นได้ ("+fmt(all)+" รายการ)":wait?"กำลังโหลดรายชื่อหุ้นทั้งหมด…":navigator.onLine?"ตอนนี้ค้นหาได้เฉพาะหุ้นยอดนิยม รายชื่อทั้งหมดยังโหลดไม่ได้":"ออฟไลน์อยู่ ค้นหาได้เฉพาะหุ้นยอดนิยม"}</p>
+    ${my.length?`<div class="list" id="stkMy" style="margin-top:10px">${my.map(m=>stkRow(m.s,m)).join("")}</div>`:`<p class="sm" style="margin:10px 0 4px">ยังไม่มีรายการของฉัน แตะ <b>ทองคำ น้ำมัน หรือคริปโต</b> แล้วกด <b>＋ ใส่รายการของฉัน</b> พี่ทุนจะแบ่งไม้ช้อน 3–5 ไม้ให้</p>`}
     <p class="xs mute" style="margin-top:10px">ใช้เงินจากกระปุกลงทุนที่ไม่ต้องใช้ 5 ปีขึ้นไป · ทยอยซื้อดีกว่าทุ่มก้อนเดียว · เป็นเครื่องมือช่วยคิด ไม่ใช่คำแนะนำซื้อขาย</p>`;
   const Q=$("stkQ"), R=$("stkR");
   const show=()=>{ const q=Q.value, f=stkFind(q);
@@ -8419,10 +8422,12 @@ function renderStkCard(){
 /* the Thai gold association's price, with its own date and source: a different thing from world gold */
 function stkThGoldRow(){ const g=MIT.gold;
   return `<button class="li" data-thgold="1"><span class="jic stkic">ทอง</span><span class="mid"><b>ราคาทองคำไทย 96.5%</b> <span class="xs mute">🇹🇭 ทองคำแท่งขายออก</span><span class="xs mute stkwh">สมาคมค้าทองคำ · บาทต่อ 1 บาททองคำ (15.24 กรัม) · ข้อมูล ${esc(MKT.d)}</span></span><span class="stkp">${g.p!=null?`<b>${fmt(g.p)}</b>`:`<span class="xs mute">แตะดู</span>`}</span></button>`; }
+/* a stock, coin or commodity page is on screen right now (a closed sheet keeps its last page, so the sheet must be open) */
+const stkOn=()=>!!(STKO.s&&$("stkBody")&&$("modal").classList.contains("on"));
 function stkStamp(){
   const live=STK.live&&Date.now()-STK.live<5*60e3;
-  return (live?"🟢 ราคาอัปเดตอัตโนมัติทุก 30 วินาทีขณะออนไลน์":STK.lt&&Date.now()-STK.lt<3*3600e3?"🟢 ราคาอัปเดต "+esc(mkAgo(STK.lt)):"ราคาอัปเดต "+esc(STK.at?mkAgo(STK.at):"–"))
-    +" · ราคาจากตลาดล่าช้าราว 15–30 นาที";
+  return (live?"🟢 ราคาอัปเดตอัตโนมัติทุก "+(stkOn()?15:30)+" วินาทีขณะออนไลน์":STK.lt&&Date.now()-STK.lt<3*3600e3?"🟢 ราคาอัปเดต "+esc(mkAgo(STK.lt)):"ราคาอัปเดต "+esc(STK.at?mkAgo(STK.at):"–"))
+    +" · คริปโตแทบไม่ล่าช้า ส่วนหุ้น ทอง และน้ำมันอาจล่าช้าได้ถึงราว 15–30 นาทีตามตลาด";
 }
 /* ---------- one stock ---------- */
 let STKO={s:"",tm:0};
@@ -8443,7 +8448,7 @@ function stkOpen(s){
       if(b.dataset.cvc){ STKC.cmp=STKC.cmp===b.dataset.cvc?"":b.dataset.cvc; chirp("tap"); stkBody(); return; }
       if(b.dataset.slr){ stkLearnGo(b.dataset.slr); return; }
       const m=stkMy(STKO.s);
-      if(b.dataset.sadd!=null){ stkMine().push({s:STKO.s,b:0,n:0,g:[],a:today()}); saveState(); chirp("up"); toast("ใส่ "+stkD(STKO.s)+" ในหุ้นของฉันแล้ว"); stkWant(); stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } return; }
+      if(b.dataset.sadd!=null){ stkMine().push({s:STKO.s,b:0,n:0,g:[],a:today()}); saveState(); chirp("up"); toast(/^[ICK]$/.test(stkMk(STKO.s))?"ใส่ "+stkName(STKO.s)+" ในรายการของฉันแล้ว":"ใส่ "+stkD(STKO.s)+" ในหุ้นของฉันแล้ว"); stkWant(); stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } return; }
       if(b.dataset.sdel!=null){ S.stk.my=stkMine().filter(z=>z.s!==STKO.s); delete S.stk.al[STKO.s]; saveState(); toast("เอา "+stkD(STKO.s)+" ออกแล้ว"); stkWant(); stkBody(); if(tab==="stk"){ renderStkCard(); stkHero(); } return; }
       if(!m) return;
       if(b.dataset.sn){ m.n=+b.dataset.sn; m.g=[]; m.L=null; m.px=[]; saveState(); stkBody(); return; }
@@ -8596,7 +8601,7 @@ function tvSig(s){ const m=stkMy(s), P=m&&m.b>0?stkPlanM(m):null; return stkTvBa
 function stkTvSync(){ const el=$("tvw"), s=STKO.s; if(!el||el.dataset.s!==s||TVC.sig===tvSig(s)) return; const tb=$("tvBar"); if(tb) tb.innerHTML=stkTvBar(s); stkTvDraw(); }
 async function stkTvDraw(){
   const s=STKO.s, el=$("tvw"); if(!el||el.dataset.s!==s) return; const tok=++TVC.tok, t=tvPref(); TVC.sig=tvSig(s);
-  if(TVC.ch){ try{ TVC.ch.remove(); }catch(_){} TVC.ch=null; }
+  if(TVC.ch){ try{ TVC.ch.remove(); }catch(_){} TVC.ch=null; } TVC.cs=null; TVC.lb=null; TVC.lt=0; TVC.lpl=null;
   const live=()=>tok===TVC.tok&&el.isConnected&&STKO.s===s;
   const msg=h=>{ if(!live()) return; el.style.height=""; el.innerHTML=`<p class="sm tvmsg">${h}</p>`; const g=$("tvLeg"); if(g) g.textContent=""; const q=$("tvSrc"); if(q) q.textContent=""; };
   el.style.height=""; el.innerHTML=`<p class="sm mute tvmsg">⏳ กำลังโหลดแท่งเทียนของ ${esc(stkD(s))}…</p>`;
@@ -8640,8 +8645,27 @@ async function stkTvDraw(){
   if(t.iv==="d") ch.timeScale().setVisibleLogicalRange({from:Math.max(0,B.length-125),to:B.length+1}); else ch.timeScale().fitContent();
   const leg=$("tvLeg"), lab=b=>{ const ch0=b.close-b.open; return `<b>${esc(stkD(s))}</b> ${tvDay(b.time)} · เปิด ${stkPx(b.open)} สูง ${stkPx(b.high)} ต่ำ ${stkPx(b.low)} ปิด <b class="${ch0>=0?"up":"dn"}">${stkPx(b.close)}</b>${hasV&&b.volume?" · ปริมาณ "+fmt(b.volume):""}`; };
   const BI=new Map(B.map(b=>[b.time,b])); if(leg) leg.innerHTML=lab(B[B.length-1]);
-  ch.subscribeCrosshairMove(p=>{ if(!leg||!leg.isConnected) return; const b=p&&p.time!=null?BI.get(p.time):null; leg.innerHTML=lab(b||B[B.length-1]); });
+  ch.subscribeCrosshairMove(p=>{ if(!leg||!leg.isConnected) return; const b=p&&p.time!=null?BI.get(p.time):null; TVC.hov=!!b; leg.innerHTML=lab(b||TVC.lb||B[B.length-1]); });
+  Object.assign(TVC,{cs,lb:Object.assign({},B[B.length-1]),s,iv:t.iv,lab,BI,hov:false}); tvTick();
   const src=$("tvSrc"); if(src) src.innerHTML=(I.bb&&cl.length>=20?"〰️ เส้นสีเขียวคู่ = Bollinger Bands ราคาส่วนใหญ่อยู่ในกรอบนี้ แตะขอบบน = ขึ้นแรงกว่าปกติ แตะขอบล่าง = ลงแรงกว่าปกติ (ไม่ใช่สัญญาณซื้อขาย)<br>":"")+(few.length?`⚠️ ${few.join(" · ")} ช่วงนี้มี ${cl.length} แท่ง ลองเลือกรายวันหรือรายสัปดาห์<br>`:"")+`📌 ${esc(stkD(s))} · ${esc(stkName(s))} · ${esc(stkWhere(s))} · แท่งเทียน${t.iv==="d"?"รายวัน (ย้อนหลังราว 1 ปี)":t.iv==="w"?"รายสัปดาห์ (ราว 2 ปี)":"รายเดือน (รวมจากรายสัปดาห์ ราว 2 ปี)"} จาก Yahoo Finance ถึง ${tvDay(B[B.length-1].time)} (ล่าช้า ไม่ใช่เรียลไทม์) · ลากซ้ายขวาเพื่อเลื่อน ถ่างสองนิ้วเพื่อซูม<br>วาดด้วย <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a> Lightweight Charts™ · Copyright (c) 2026 TradingView, Inc. · <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stkTv(s))}" target="_blank" rel="noopener noreferrer">เปิด ${esc(stkD(s))} บนเว็บ TradingView</a>`;
+}
+/* the newest price moves the last candle while the page is open (same day, week or month as that candle; a coin, which
+   trades all day every day, also starts the new day's candle from the last close); when the candles are older than the
+   newest price, a "ล่าสุด" line shows that price instead of drawing a candle that was never traded */
+function tvTick(){
+  const s=STKO.s, el=$("tvw"), x=s&&stkX(s); if(!TVC.cs||!el||el.dataset.s!==s||TVC.s!==s||!x||!x.t||!(x.p>0)||x.t<=TVC.lt) return;
+  const b=TVC.lb, p=x.p, d=Math.floor(x.t/86400)*86400; if(!b||Math.abs(p/b.close-1)>.35) return;
+  const same=TVC.iv==="d"?d<=b.time:TVC.iv==="w"?d-b.time<7*86400:(()=>{ const a=new Date(b.time*1000), c=new Date(d*1000); return a.getUTCFullYear()===c.getUTCFullYear()&&a.getUTCMonth()===c.getUTCMonth(); })();
+  let nb=null;
+  if(same) nb={time:b.time,open:b.open,high:Math.max(b.high,p),low:Math.min(b.low,p),close:p,volume:b.volume};
+  else if(TVC.iv==="d"&&x.kind==="K"&&d-b.time===86400) nb={time:d,open:b.close,high:Math.max(b.close,p),low:Math.min(b.close,p),close:p,volume:0};
+  try{
+    if(nb){ TVC.cs.update({time:nb.time,open:nb.open,high:nb.high,low:nb.low,close:nb.close}); TVC.lb=nb; if(TVC.BI) TVC.BI.set(nb.time,nb);
+      if(TVC.lpl){ TVC.cs.removePriceLine(TVC.lpl); TVC.lpl=null; } }
+    else if(TVC.lpl) TVC.lpl.applyOptions({price:p});
+    else TVC.lpl=TVC.cs.createPriceLine({price:p,color:tvCol("--ink"),lineWidth:1,lineStyle:0,axisLabelVisible:true,title:"ล่าสุด"});
+  }catch(_){ return; }
+  TVC.lt=x.t; const leg=$("tvLeg"); if(leg&&!TVC.hov&&TVC.lab) leg.innerHTML=TVC.lab(TVC.lb)+` <span class="mute">· ล่าสุด ${stkPx(p)} เมื่อ ${esc(stkWhen(x))}</span>`;
 }
 /* hold to talk in the chat: the browser's own speech-to-text (free; shown only where the browser has it) */
 const chSR=()=>MODE==="cloud"?null:(window.SpeechRecognition||window.webkitSpeechRecognition||null);
@@ -8688,6 +8712,7 @@ function stkLearnA(x,s){
   if(x.us&&k!=="I") add("💱","ค่าเงินมีผลด้วย",`ราคานี้เป็น${esc(curN(x.cur))} ถ้าเงินบาทแข็งขึ้น มูลค่าในบาทจะลดลงแม้ราคาไม่เปลี่ยน ${stkFx(x.cur)?"อัตราตอนนี้ "+esc(stkFxNote(x.cur)):"ตอนนี้ยังไม่มีอัตราแลกเปลี่ยนจากแหล่งข้อมูล"}`);
   const N5=stkNews5(x);
   add("📰","ข่าวช่วงนี้",N5.L.length?`5 วันล่าสุดมีข่าว ${N5.L.length} ข่าว${N5.r?" ควรระวัง "+N5.r+" ข่าว":""} อ่านในการ์ดข่าวด้านล่าง ข่าวใหญ่ข่าวเดียวทำให้ราคากระโดดได้`:"");
+  if(x.pl) add("🥄","ใช้ไม้ช้อนกับ"+nm,`ไม้ช้อนช่วยตั้งราคาที่จะทยอยซื้อ ไม่ต้องเดาจุดต่ำสุด ${s==="GC=F"?"ทองไม่มีดอกเบี้ยหรือปันผล กำไรมาจากราคาเท่านั้น":"น้ำมันขึ้นลงแรงตามเศรษฐกิจและข่าวการผลิต อาจลงต่อนานกว่าที่คิด"} ใช้แค่ส่วนหนึ่งของเงินลงทุน และซื้อจริงผ่านกองทุนหรือช่องทางที่ถูกกฎหมาย`);
   if(k==="K") add("🥄","ใช้ไม้ช้อนกับคริปโต",`ทยอยซื้อเป็นขั้นช่วยไม่ให้ซื้อตอนแพงก้อนเดียว แต่คริปโตอาจลงต่อได้ยาวและแรงกว่าหุ้นมาก ใช้เงินก้อนเล็กที่เสียได้ทั้งหมดเท่านั้น และอย่ากู้มาลงทุน`);
   return T;
 }
@@ -8915,7 +8940,7 @@ function stkHoursLine(x,s){ const mi=stkMI(s), o=mktOpenM(mi), now=o==null?"":" 
 /* an index or a futures price cannot be bought as it is: say what it is, and show funds that can be (only ones in the list) */
 function stkAltCard(x,s){ const k=x.kind, alt=((k==="I"?(SIDX[s]||[])[1]:(SFUT[s]||[])[1])||[]).filter(z=>STKI.m[z]||STK.s[z]);
   const what=k==="I"?"ดัชนีคือคะแนนรวมของหุ้นหลายตัวในตลาด ใช้ดูว่าทั้งตลาดขึ้นหรือลง ซื้อตัวดัชนีตรง ๆ ไม่ได้ จึงไม่มีไม้ช้อนสำหรับตัวนี้"
-    :"ราคานี้คือราคาสัญญาซื้อขายล่วงหน้า (ฟิวเจอร์ส) เดือนใกล้สุด ต้องวางหลักประกันและมีวันหมดอายุ ไม่เหมาะกับมือใหม่ และซื้อในแอปหุ้นทั่วไปไม่ได้ จึงไม่มีไม้ช้อนสำหรับตัวนี้";
+    :"ราคานี้คือราคาสัญญาซื้อขายล่วงหน้า (ฟิวเจอร์ส) เดือนใกล้สุด ต้องวางหลักประกันและมีวันหมดอายุ ไม่เหมาะกับมือใหม่ และซื้อในแอปหุ้นทั่วไปไม่ได้"+(x.pl?" ไม้ช้อนด้านบนจึงเป็นแผนราคา ส่วนการซื้อจริงใช้ทางเลือกด้านล่าง":" จึงไม่มีไม้ช้อนสำหรับตัวนี้");
   return `<div class="card" style="margin-top:12px" id="stkAlt"><h3>🧺 อยากลงทุนตาม${k==="I"?"ดัชนี":"ราคา"}นี้</h3><p class="sm">${what}</p>
     ${alt.length?`<p class="sm" style="margin-top:6px">ทางเลือกที่ซื้อได้จริง: กองทุน ETF ที่${k==="I"?"ลงทุนตามดัชนีนี้":"ถือของจริงหรือตามราคานี้"} แตะเพื่อดูและวางไม้ช้อน (ไม่ใช่คำแนะนำให้ซื้อ)</p><div class="chips" style="margin-top:6px">${alt.map(z=>`<button class="chip" data-sgo="${esc(z)}">${stkFlag(z)} ${esc(stkD(z))} · ${esc(stkName(z))}</button>`).join("")}</div>`
       :`<p class="xs mute" style="margin-top:6px">ตอนนี้ยังไม่มีกองทุนที่ตามราคานี้ในรายชื่อของแอป</p>`}
@@ -8930,35 +8955,37 @@ function stkGoldTh(s){ if(s!=="GC=F") return ""; const g=MIT.gold;
 function stkHowBuy(x,s){ const k=x.kind, mi=stkMI(s);
   if(k==="K") return "ซื้อได้ผ่านศูนย์ซื้อขายสินทรัพย์ดิจิทัลที่ได้รับอนุญาตจาก ก.ล.ต. เท่านั้น ราคาในไทยเป็นเงินบาทและอาจต่างจากราคานี้เล็กน้อย · คริปโตขึ้นลงแรงมาก อาจหายได้ทั้งหมด ใช้เงินที่เสียได้เท่านั้น";
   if(k==="G") return "ซื้อหุ้น"+(mi?mi.c:"ต่างประเทศ")+"ต้องใช้โบรกเกอร์ที่เปิดบริการตลาดนั้น (แอปหุ้นไทยส่วนใหญ่ซื้อได้แค่หุ้นไทยและอเมริกา) หรือซื้อทางอ้อมผ่าน DR กองทุน ETF หรือกองทุนรวมต่างประเทศ"+(mi&&mi.lot?" · "+mi.lot:"");
+  if(k==="C"&&x.pl) return "ซื้อสัญญาล่วงหน้าตัวนี้ในแอปหุ้นทั่วไปไม่ได้ ใช้ไม้ช้อนเป็นแผนราคา แล้วซื้อจริงผ่านกองทุน ETF ด้านบน"+(s==="GC=F"?" หรือซื้อทองคำแท่ง/ออมทองกับร้านทองหรือธนาคารที่เชื่อถือได้":"")+" · ดูกราฟและข่าวเพิ่มได้ที่นี่";
   if(k==="I"||k==="C") return "ซื้อตัวนี้ตรง ๆ ไม่ได้ ดูทางเลือกที่ซื้อได้จริงด้านบน หรือเปิดข้อมูลเพิ่มเติมได้ที่นี่";
   return ""; }
 function stkBody(soft){
   const box=$("stkBody"), s=STKO.s; if(!box) return; const x=stkX(s), m=stkMy(s);
   if(!x){ box.innerHTML=`<p class="sm" style="padding:8px 2px">${navigator.onLine?"⏳ กำลังโหลดราคาและข้อมูล "+esc(stkD(s))+"…":"📴 ต้องต่อเน็ตก่อน ถึงจะโหลดข้อมูลหุ้น "+esc(stkD(s))+" ได้"}</p>
       ${m?`<button class="btn sm soft" data-sdel="1">เอาออกจากหุ้นของฉัน</button>`:`<button class="btn sm acc" data-sadd="1">＋ ใส่หุ้นของฉัน</button>`}`; return; }
-  const H=stkHealth(x), sug=Math.round((alloc()||{}).invest||0), u=stkU(s);
+  const H=stkHealth(x), sug=Math.round((alloc()||{}).invest||0), u=stkU(s), aL=x.kind==="I"||x.kind==="C"||x.kind==="K"?"＋ ใส่รายการของฉัน":"＋ ใส่หุ้นของฉัน";
   const P=m&&m.b>0?stkPlanM(m):null;
   const news=(x.th&&x.th.n||[]);
   const lite=x.lite?`<div class="card" style="margin-top:12px"><p class="sm">📦 กราฟย้อนหลัง งบการเงิน และข่าวของ ${esc(stkD(s))} ${WEB?"กำลังทยอยเก็บ ระบบเก็บครบทุกตัววนรอบภายในราว 1 วัน":m?"จะตามมาในรอบอัปเดตถัดไป (ไม่กี่ชั่วโมง) เพราะใส่ในหุ้นของฉันแล้ว":"จะตามมาหลังกด ＋ ใส่หุ้นของฉัน ในรอบอัปเดตถัดไป"}</p><p class="xs mute">ตอนนี้วิเคราะห์ไม้ช้อนจากราคา จุดสูง-ต่ำรอบปี และเส้นค่าเฉลี่ยไปก่อน</p></div>`:"";
   const top=`<div class="stkhd"><div><b class="stkbig">${stkPx(x.p)}</b> <span class="sm">${u}</span> ${stkChg(x)}${stkBahtLine(x,s)}<p class="xs mute">${x.t?"ราคา ณ "+esc(stkWhen(x))+" · ":""}${esc(SSEC[x.sec]||x.ind||"")}${x.mcap?" · มูลค่าบริษัท "+(x.mcap<10?x.mcap.toFixed(1):fmt(x.mcap))+" พันล้าน"+(curN(curB(x.cur))||u):""}</p></div>
-      ${m?`<button class="btn sm soft" data-sdel="1">เอาออก</button>`:`<button class="btn sm acc" data-sadd="1">＋ ใส่หุ้นของฉัน</button>`}</div>
+      ${m?`<button class="btn sm soft" data-sdel="1">เอาออก</button>`:`<button class="btn sm acc" data-sadd="1">${aL}</button>`}</div>
     <p class="xs mute">${stkStamp()}${stkHoursLine(x,s)}</p>
     ${stkKin(s)}`;
   const cm=stkCm(), ck=cm==="live"?"live|"+s+"|"+stkDark()+"|"+(tvPref().rt&&WEB&&stkTvOK(s)?1:0):"mine";
-  const chart=`<div class="seg stkseg" role="tablist" aria-label="เลือกกราฟ"><button role="tab" data-cm="mine" class="${cm==="mine"?"on":""}" aria-selected="${cm==="mine"}">📈 กราฟราคา</button><button role="tab" data-cm="live" class="${cm==="live"?"on":""}" aria-selected="${cm==="live"}">📡 TradingView</button></div>`
+  const chart=`<div class="seg stkseg" role="tablist" aria-label="เลือกกราฟ"><button role="tab" data-cm="mine" class="${cm==="mine"?"on":""}" aria-selected="${cm==="mine"}">📈 กราฟราคา</button><button role="tab" data-cm="live" class="${cm==="live"?"on":""}" aria-selected="${cm==="live"}">${WEB&&stkTvOK(s)?"📡 TradingView":"🕯️ แท่งเทียน"}</button></div>`
     +(cm==="mine"?stkPro(x,s,P)
       :stkTvHtml(x,s));
-  const co=x.kind!=="I"&&x.kind!=="C"&&x.kind!=="K", uw=x.kind==="K"?"เหรียญ":"หุ้น", mi=stkMI(s);   /* co: a company, with accounts */
+  const co=x.kind!=="I"&&x.kind!=="C"&&x.kind!=="K", uw=x.pl||(x.kind==="K"?"เหรียญ":"หุ้น"), mi=stkMI(s);   /* co: a company, with accounts */
   const rest=`${lite}${stkGoldTh(s)}${stkLearnCard(x,s)}${x.buy?`<div class="card" style="margin-top:12px"><h3>🥄 ไม้ช้อน (ทยอยซื้อเป็นขั้น)</h3>
-    ${!m?`<p class="sm">กด <b>＋ ใส่หุ้นของฉัน</b> แล้วใส่งบ พี่ทุนจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของหุ้นตัวนี้</p>`:`
-      <label class="f" for="stkBud">งบสำหรับหุ้นตัวนี้</label><div class="unit"><input class="in" id="stkBud" inputmode="decimal" value="${m.b||""}" placeholder="เช่น 10000"><span>บาท</span></div>
+    ${x.pl?`<p class="xs mute" style="margin-bottom:6px">📝 ไม้ช้อนของ${esc(stkName(s))}เป็น<b>แผนราคา</b>ตามราคาโลก (สัญญาล่วงหน้าเดือนใกล้สุด) ใช้ตั้งว่าจะทยอยซื้อที่ราคาไหน แล้วซื้อจริงผ่านทางเลือกด้านล่าง${s==="GC=F"?" หรือทองคำแท่ง/ออมทองไทย ซึ่งราคาเป็นบาทและต่างจากราคาโลกตามค่าเงินและส่วนต่าง":""} · ราคาถึงไม้ไหน พี่ทุนจะเตือน</p>`:""}
+    ${!m?`<p class="sm">กด <b>${aL}</b> แล้วใส่งบ พี่ทุนจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของ${co?"หุ้นตัวนี้":"ราคานี้"}</p>`:`
+      <label class="f" for="stkBud">งบสำหรับ${co?"หุ้นตัวนี้":esc(stkName(s))}</label><div class="unit"><input class="in" id="stkBud" inputmode="decimal" value="${m.b||""}" placeholder="เช่น 10000"><span>บาท</span></div>
       ${sug>0&&m.b!==sug?`<div class="chips" style="margin-top:6px"><button class="chip" data-sbud="${sug}">ใช้เงินกระปุกลงทุนเดือนนี้ ${fmt(sug)} บาท</button></div>`:""}
       <div class="chips" style="margin-top:8px"><span class="xs mute" style="align-self:center">จำนวนไม้</span>${[0,3,4,5].map(n=>`<button class="chip${(m.n||0)===n?" on":""}" data-sn="${n}">${n?n+" ไม้":"อัตโนมัติ"}</button>`).join("")}</div>
       ${P?`<div class="stkld">${P.rows.map((r,i)=>`<div class="stkr${m.g[i]?" got":""}"><button class="stkck" data-sg="${i}" aria-label="ทำเครื่องหมายว่าซื้อไม้ที่ ${i+1} แล้ว">${m.g[i]?"✓":i+1}</button>
           <div class="mid"><b>${stkPx(r.v)}</b> <span class="xs ${r.at?"acc":r.dist<-.05?"dn":""}">${r.at?"ถึงแล้ว":r.dist.toFixed(1)+"%"}</span><p class="xs mute">${esc(r.why)}</p><p class="xs">${m.g[i]?"✅ ซื้อแล้ว"+(m.px&&m.px[i]?" ที่ "+stkPx(m.px[i])+" "+u:""):r.at?"✅ ราคาถึงแล้ว ซื้อได้ตามแผน":"โอกาสราคาลงมาถึงใน 3 เดือน ~"+r.ch+"%"}</p></div>
           <div class="stkm"><b>${fmt(r.m)}</b><span class="xs">บาท</span><span class="xs">${r.q?stkSh(r.q)+" "+uw:"ไม่พอ 1 "+uw}</span></div></div>`).join("")}</div>
         <p class="sm" style="margin-top:8px">ถ้าซื้อครบทุกไม้: <b>${stkSh(P.sh)}</b> ${uw} ใช้เงิน <b>${fmt(P.cost)}</b> บาท ต้นทุนเฉลี่ย <b>${stkPx(P.avg)}</b> ${u}${P.avg?" (ต่ำกว่าตอนนี้ "+Math.max(0,(1-P.avg/x.p)*100).toFixed(1)+"%)":""}</p>
-        ${P.us?`<p class="xs mute" style="margin-top:4px">ราคาไม้เป็น${esc(curN(P.cur))} งบเป็นบาท คิดที่ ${esc(stkFxNote(P.cur))} · ${x.kind==="K"?"ซื้อเป็นเศษเหรียญได้ (เช่น 0.001 เหรียญ)":P.fr?"หุ้นอเมริกาซื้อเป็นเศษหุ้นได้ (เช่น 0.25 หุ้น) ในแอปที่รองรับ":"คิดเป็นหุ้นเต็มตัว"+(mi&&mi.lot?" ("+esc(mi.lot)+")":"")} · ค่าเงินบาทขึ้นลงก็ทำให้กำไรขาดทุนเปลี่ยนได้</p>`:""}
+        ${P.us?`<p class="xs mute" style="margin-top:4px">ราคาไม้เป็น${esc(curN(P.cur))} งบเป็นบาท คิดที่ ${esc(stkFxNote(P.cur))} · ${x.kind==="K"?"ซื้อเป็นเศษเหรียญได้ (เช่น 0.001 เหรียญ)":x.pl?"นับเป็นเศษ"+uw+"ได้ เพื่อดูว่าเงินแต่ละไม้เท่ากับ"+esc(stkName(s))+"กี่"+uw+" (1 "+uw+" = "+esc(SFUT[s][0].replace(/^[^(]*\(|\)$/g,""))+")":P.fr?"หุ้นอเมริกาซื้อเป็นเศษหุ้นได้ (เช่น 0.25 หุ้น) ในแอปที่รองรับ":"คิดเป็นหุ้นเต็มตัว"+(mi&&mi.lot?" ("+esc(mi.lot)+")":"")} · ค่าเงินบาทขึ้นลงก็ทำให้กำไรขาดทุนเปลี่ยนได้</p>`:""}
         <p class="xs" style="margin-top:4px">🚩 จุดทบทวน <b>${stkPx(P.review)}</b> ${u}: ถ้าหลุดต่ำกว่านี้ หยุดช้อน แล้วกลับมาเช็กข่าวกับงบก่อน ไม่ต้องรีบเติมเงิน</p>
         ${m.g.some(Boolean)?`<p class="xs" style="margin-top:4px">🔒 ล็อกไม้ไว้ตั้งแต่ซื้อไม้แรก ${esc(m.pa?mkThDate(m.pa+"T12:00:00+07:00").replace(/ \d\d:\d\d น\./,""):"")} ไม้ที่เหลือรอราคาลงมาถึง ราคาขึ้นลงแค่ไหนก็ช้อนตามแผนได้ <button class="link" data-sre="1">↻ เริ่มแผนใหม่ตามราคาตอนนี้</button></p>`
           :`<p class="xs" style="margin-top:4px">🔄 ไม้เลื่อนตามราคาล่าสุดอัตโนมัติ ทั้งขาขึ้นและขาลง จนกว่าจะกด ✓ ซื้อไม้แรก แล้วไม้ที่เหลือจะล็อกไว้ให้ช้อนได้จริง</p>`}
@@ -8966,7 +8993,7 @@ function stkBody(soft){
         <p class="xs mute" style="margin-top:4px">ไม้ล่างเงินมากกว่าไม้บน (${STW[P.n].join("/")}%) ต้นทุนจึงเฉลี่ยลงได้ดี · ห่างกันไม้ละราว ${(P.step*100).toFixed(1)}% ตามความผันผวน · กด ✓ เมื่อซื้อแล้ว · ถึงไม้ไหนพี่ทุนจะเตือน</p>`
       :m.b>0?`<p class="xs bad" style="margin-top:8px">ยังไม่มีอัตราแลกเปลี่ยน${esc(curN(x.cur)||"สกุลเงินนี้")}เป็นบาทจากแหล่งข้อมูล จึงยังแบ่งงบเป็นไม้ไม่ได้ (แอปไม่เดาอัตราเอง) ลองใหม่เมื่อข้อมูลอัปเดต</p>`
       :`<p class="xs mute" style="margin-top:8px">ใส่งบก่อน แล้วไม้ช้อนจะขึ้นตรงนี้ทันที</p>`}`}
-    </div>`:stkAltCard(x,s)}
+    </div>${x.pl?stkAltCard(x,s):""}`:stkAltCard(x,s)}
     ${co?`<div class="card" style="margin-top:12px"><h3>${H.e} สุขภาพบริษัท: ${H.lab} <span class="tag ${H.sc>=70?"acc":H.sc>=50?"":"bad"}">${H.sc}/100</span></h3>
       <div class="stkhl">${H.I.map(i=>`<div class="stkh ${i.lvl}"><span class="dot"></span><div class="mid"><span class="xs mute">${esc(i.k)}</span><p><b>${esc(i.val)}</b></p><p class="xs">${esc(i.txt)}</p></div></div>`).join("")}</div>
       <p class="xs mute" style="margin-top:6px">🟢 ดี · 🟡 พอใช้ · 🔴 ต้องระวัง · ตัวเลขล่าสุด 12 เดือน คะแนนนี้ช่วยดูภาพรวม ไม่ได้บอกว่าราคาจะขึ้นหรือลง${x.lite?" · ตอนนี้มีตัวเลขไม่กี่ตัว คะแนนจะแม่นขึ้นเมื่องบการเงินมาครบ":""}</p></div>`:""}
@@ -8994,13 +9021,13 @@ function stkCopy(s){
 /* live prices while a stock screen or the stock card is on screen */
 setInterval(()=>{ if(!store||!navigator.onLine) return;
   if(!document.hidden&&((STKO.s&&$("stkBody"))||tab==="stk")){ stkLoad(); return; }
-  if(ntfOn()&&Date.now()-STKL.at>(document.hidden?110e3:170e3)&&ladList().length) stkLoad(); },30e3);
+  if(ntfOn()&&Date.now()-STKL.at>(document.hidden?110e3:170e3)&&ladList().length) stkLoad(); },15e3);
 setTimeout(()=>{ if(store&&ntfOn()&&ladList().length) stkLoad(); else if(store) ladSync(); },6000);
 
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.40":"🥇🛢️🪙 หน้าหุ้นเหลือแค่ 3 ปุ่ม ทองคำ น้ำมัน คริปโต พร้อมราคาล่าสุด แตะแล้วดูกราฟที่ขยับตามราคา (อัปเดตทุก 15 วินาที) ข่าว บทเรียน และวางไม้ช้อนได้เลย ทองกับน้ำมันเป็นแผนราคาตามราคาโลก ซื้อจริงผ่านกองทุน ETF หรือทองแท่ง","13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
