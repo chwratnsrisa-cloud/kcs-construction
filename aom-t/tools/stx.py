@@ -5,6 +5,8 @@ Writes into DATA_DIR (and reads what an earlier run left there):
   i.json            search list  {"x": [[key, name, market], ...]}   market: T Thai, D Thai DR, U US stock, E US ETF
   q/NN.json         prices and quick numbers for every stock, 32 files by hash(key)
   d/XX.json         chart, financials and news, 256 files by hash(key); refreshed a slice per run
+  c/XX.json         candles for the technical chart (same 256 buckets): {"s": {key: {"n": decimals, "d": series (about 1 year daily),
+                    "w": series (about 2 years weekly), "at": time}}}; see pack_bars for the series format
   claude/*.json     the same packed into a few documents for the Claude link
 Keys: Thai stocks as on SET ("PTT", "NVDA80"); US stocks with ".US" ("NVDA.US").
 Usage: python3 tools/stx.py DATA_DIR [--deep N]
@@ -224,14 +226,43 @@ def fin(y):
     o["tl"] = [l if l is not None else Y.r(a - e, 3) if a is not None and e is not None else None for l, a, e in zip(o["tl"], o["ta"], o["eq"])]
     return o
 
+def pack_bars(bars, nd):
+    """[[day, o, h, l, c, vol], ...] -> {"u": volume unit, "r": flat ints}, 6 per bar, all in 1/10**nd of the currency:
+    day (days since 1970-01-01, market time; from the 2nd bar the gap to the previous bar), close (from the 2nd bar the change
+    from the previous close), open - close, high - max(open, close), min(open, close) - low, volume / u"""
+    f = 10 ** nd; vm = max([b[5] for b in bars] + [1]); u = 10 ** max(0, len(str(int(vm))) - 4)
+    out, pd, pc = [], None, None
+    for d, o, h, l, c, v in bars:
+        O, H, L, C = (round(x * f) for x in (o, h, l, c))
+        out += [d if pd is None else d - pd, C if pc is None else C - pc, O - C, H - max(O, C), min(O, C) - L, round(v / u)]
+        pd, pc = d, C
+    return {"u": u, "r": out}
+
 def deep(k, cr, name, mk, old):
     y = ysym(k)
-    ch = Y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?range=1y&interval=1d")["chart"]["result"][0]
+    ch = Y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?range=2y&interval=1d")["chart"]["result"][0]
     m = ch["meta"]; q = ch["indicators"]["quote"][0]
-    rows = [(t, c, l, h) for t, c, l, h in zip(ch.get("timestamp") or [], q["close"], q["low"], q["high"]) if c]
-    if len(rows) < 10: raise ValueError("short history")
+    n0 = len(q.get("close") or [])
+    col = lambda f: (q.get(f) or [None] * n0) + [None] * max(0, n0 - len(q.get(f) or []))
+    full = [(t, o, h, l, c, v) for t, o, h, l, c, v in zip(ch.get("timestamp") or [], col("open"), col("high"), col("low"), col("close"), col("volume")) if c]
+    if len(full) < 10: raise ValueError("short history")
+    cut = full[-1][0] - 366 * 86400
+    rows = [(t, c, l, h) for t, o, h, l, c, v in full if t >= cut]
     closes = [c for _, c, _, _ in rows]
     nd = 4 if closes[-1] < 1 else 2
+    off = int(m.get("gmtoffset") or 0)
+    def bar(t, o, h, l, c, v):
+        o = o or c; h = max(x for x in (h, o, c) if x); l = min(x for x in (l, o, c) if x)
+        return [(t + off) // 86400, Y.r(o, nd), Y.r(h, nd), Y.r(l, nd), Y.r(c, nd), int(v or 0)]
+    daily = [bar(*x) for x in full if x[0] >= cut]
+    weekly = []
+    for x in full:   # weeks start on Monday (1970-01-01 was a Thursday)
+        b = bar(*x); wk = (b[0] + 3) // 7
+        if weekly and weekly[-1][6] == wk:
+            w = weekly[-1]; w[2] = max(w[2], b[2]); w[3] = min(w[3], b[3]); w[4] = b[4]; w[5] += b[5]
+        else:
+            weekly.append(b + [wk])
+    candles = {"n": nd, "d": pack_bars(daily, nd), "w": pack_bars([w[:6] for w in weekly], nd), "at": int(full[-1][0])}
     ma = lambda n: sum(closes[-n:]) / min(n, len(closes))
     o = {"n": name, "p": Y.r(m.get("regularMarketPrice"), nd), "pc": Y.r(m.get("chartPreviousClose")), "t": int(m.get("regularMarketTime") or rows[-1][0]),
          "h52": Y.r(max(h for *_, h in rows if h)), "l52": Y.r(min(l for _, _, l, _ in rows if l)), "ma50": Y.r(ma(50)), "ma200": Y.r(ma(200)) if len(closes) >= 120 else None,
@@ -257,6 +288,7 @@ def deep(k, cr, name, mk, old):
     inc = (s.get("incomeStatementHistory") or {}).get("incomeStatementHistory") or []
     o["fy"] = [[str(datetime.datetime.fromtimestamp(raw(x, "endDate"), datetime.timezone.utc).year) if raw(x, "endDate") else "",
                 Y.r((raw(x, "totalRevenue") or 0) / 1e9, 2), Y.r((raw(x, "netIncome") or 0) / 1e9, 2)] for x in inc[:4]][::-1]
+    o["_c"] = candles
     old = old or {}
     if mk != "D":   # financial statements change once a quarter: fetch them once a day
         if old.get("fin") and time.time() - (old.get("fa") or 0) < 20 * 3600: o["fin"], o["fa"] = old["fin"], old["fa"]
@@ -313,6 +345,7 @@ def main():
     for b in range(NQ): jsave(os.path.join(D, "q", f"{b:02d}.json"), QF[b])
     # deep slice: popular ones every 2 hours, then never-seen ones by size, then the oldest
     DF = [jload(os.path.join(D, "d", f"{b:02x}.json"), None) or {"v": 1, "s": {}} for b in range(ND)]
+    CF = [jload(os.path.join(D, "c", f"{b:02x}.json"), None) or {"v": 1, "s": {}} for b in range(ND)]
     det = {}
     for f in DF: det.update(f.get("s") or {})
     have = set(Q) | {k for f in QF for k in f["q"]}
@@ -329,6 +362,7 @@ def main():
         if time.time() - T0 > 30 * 60: break
         try:
             o = deep(k, cr, name.get(k, k), mk.get(k, "T"), det.get(k))
+            CF[hb(k) % ND]["s"][k] = o.pop("_c")
             if k in Q:   # the batch price is newer than the chart's
                 o["p"], o["t"] = Q[k][0], Q[k][2]
                 if Q[k][1]: o["pc"] = Q[k][1]
@@ -346,6 +380,9 @@ def main():
         DF[b]["s"] = {k: v for k, v in DF[b]["s"].items() if k in name}
         DF[b]["at"] = at
         jsave(os.path.join(D, "d", f"{b:02x}.json"), DF[b])
+        CF[b]["s"] = {k: v for k, v in CF[b]["s"].items() if k in name}
+        CF[b]["at"] = at
+        jsave(os.path.join(D, "c", f"{b:02x}.json"), CF[b])
     pack_claude(D, I, QF, det, at)
     jsave(os.path.join(D, "meta.json"), {"v": 1, "at": at, "fx": fx, "n": len(keys), "q": len(have), "deep": len(det), "run": {"ok": ok, "bad": bad, "news": nn, "s": round(time.time() - T0)}})
     print(f"{len(keys)} stocks, {len(Q)} prices now, fx {fx}, deep {ok} ok {bad} failed, {len(det)} with charts, {round(time.time() - T0)}s")
