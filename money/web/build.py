@@ -16,6 +16,7 @@ if os.path.exists(cf):
     print("stats on"+(" + push" if c.get("pushKey") else ""))
 open(os.path.join(out,"index.html"),"w").write(s)
 for f in ["sw.js","manifest.webmanifest","icon-192.png","icon-512.png"]: shutil.copy(os.path.join("web",f),out)
+shutil.copy("lwc.js",out)   # TradingView Lightweight Charts (Apache-2.0), loaded when the candle chart opens
 if os.path.exists(os.path.join("web","stocks.json")): shutil.copy(os.path.join("web","stocks.json"),out)   # first copy; the site's scheduled job keeps it fresh
 os.makedirs(os.path.join(out,"tools"),exist_ok=True)
 for f in ["stocks.py","stx.py","claude_pack.py"]: shutil.copy(os.path.join("tools",f),os.path.join(out,"tools",f))   # the site's data job runs these

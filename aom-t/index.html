@@ -516,7 +516,7 @@ canvas.chart{display:block;width:100%}
 .mknews{margin-top:10px;display:grid;gap:4px}.mkrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.mkrow:last-child{border-bottom:0}.mkrow .mid{flex:1;min-width:0}.mksh{font-size:16px;flex:none}
 .lpdl{font-size:11.5px;font-weight:600;margin-left:4px}.lpdl.up{color:var(--accink)}.lpdl.dn{color:var(--bad)}
 .stkq #stkR:not(:empty){margin-top:6px}.stkic{font-size:10.5px;font-weight:700;letter-spacing:-.3px;--c:var(--acc)}.stkp{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}.stkp b{font-size:15px}
-.stklb{border:0;background:none;padding:0;cursor:pointer;flex:none;-webkit-touch-callout:none;user-select:none;touch-action:manipulation}.scvr,.scvi,.scvc{margin-top:8px}.scvbox{position:relative;margin-top:8px}.scv{width:100%;height:190px;display:block;touch-action:pan-y}.scvsub{width:100%;height:60px;display:block}.scvtip{position:absolute;top:-6px;background:var(--ink);color:var(--card);font-size:12px;padding:4px 8px;border-radius:8px;white-space:nowrap;pointer-events:none}.scvsum{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}.scvsum .up{color:var(--acc)}.scvsum .dn{color:var(--bad)}.scvlab{margin-top:10px}.scvsrc{margin-top:10px}.scvno{margin:12px 0;line-height:1.7}
+.stklb{border:0;background:none;padding:0;cursor:pointer;flex:none;-webkit-touch-callout:none;user-select:none;touch-action:manipulation}.scvr,.scvi,.scvc{margin-top:8px}.scvbox{position:relative;margin-top:8px}.scv{width:100%;height:190px;display:block;touch-action:pan-y}.scvsub{width:100%;height:60px;display:block}.scvtip{position:absolute;top:-6px;background:var(--ink);color:var(--card);font-size:12px;padding:4px 8px;border-radius:8px;white-space:nowrap;pointer-events:none}.scvsum{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}.scvsum .up{color:var(--acc)}.scvsum .dn{color:var(--bad)}.scvlab{margin-top:10px}.scvsrc{margin-top:10px}.scvno{margin:12px 0;line-height:1.7}.tvw{position:relative;margin-top:8px;min-height:60px}.tvw .tvmsg{margin:14px 0;line-height:1.7}.tvleg{margin-top:6px;min-height:18px}.tvleg .up{color:var(--acc)}.tvleg .dn{color:var(--bad)}
 .stkhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.stkbig{font-size:28px;line-height:1.1}.stkch{width:100%;height:130px;display:block;margin-top:8px}
 .stkld{display:flex;flex-direction:column;gap:8px;margin-top:12px}.stkr{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:9px 10px}.stkr.got{opacity:.62}.stkr .mid{flex:1;min-width:0}.stkr .dn,.stkfy .bad{color:var(--bad)}
 .stkck{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--acc);background:var(--card);color:var(--accink);font:inherit;font-weight:700;cursor:pointer}.stkr.got .stkck{background:var(--acc);color:#fff}
@@ -3040,7 +3040,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.35";
+const APPV="13.36";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -8240,7 +8240,10 @@ function stkOpen(s){
   if(!x&&!STKI.m[s]&&!stkUS(s)){ toast("ยังไม่มีข้อมูลหุ้น "+stkD(s)); return; }
   STKO.s=s; act&&act("ดูหุ้น "+stkD(s)); fuHit("stk1");
   sheet(`<h2>📈 ${esc(stkD(s))} <span class="sm mute">${stkFlag(s)} ${esc(stkName(s))}</span></h2>`,`<div id="stkBody"></div>`,sh=>{
-    sh.onclick=e=>{ const b=e.target.closest("[data-sn],[data-sg],[data-sadd],[data-sdel],[data-sbuy],[data-sbud],[data-sre],[data-sgo],[data-cm],[data-cvr],[data-cvi],[data-cvc],[data-slr]"); if(!b||b.disabled) return;
+    sh.onclick=e=>{ const b=e.target.closest("[data-sn],[data-sg],[data-sadd],[data-sdel],[data-sbuy],[data-sbud],[data-sre],[data-sgo],[data-cm],[data-cvr],[data-cvi],[data-cvc],[data-slr],[data-tvi],[data-tviv]"); if(!b||b.disabled) return;
+      if(b.dataset.tviv||b.dataset.tvi){ const k=b.dataset.tvi, tp=tvPref(); if(k==="retry") return stkTvDraw(); chirp("tap");
+        if(k==="rt"){ tp.rt=tp.rt?0:1; saveState(); return stkBody(); }
+        if(b.dataset.tviv) tp.iv=b.dataset.tviv; else tp.i[k]=tp.i[k]?0:1; saveState(); const tb=$("tvBar"); if(tb) tb.innerHTML=stkTvBar(STKO.s); return stkTvDraw(); }
       if(b.dataset.sgo) return stkOpen(b.dataset.sgo);
       if(b.dataset.cm){ lsSet("aomt:chart2",b.dataset.cm); chirp("tap"); stkBody(); return; }
       if(b.dataset.cvr){ scvPref().r=b.dataset.cvr; saveState(); chirp("tap"); stkBody(); return; }
@@ -8357,6 +8360,91 @@ function stkProBind(box,x,s){
 /* ---------- tap to learn about the stock on screen ----------
    Each tap: the next topic, from basics to deeper, built only from this stock's own numbers (with their date).
    When its own topics run out, general investing lessons carry on without repeating. Progress is kept per stock. */
+/* ---------- 🕯️ technical chart: TradingView's open-source engine (Lightweight Charts™, Apache-2.0, file lwc.js)
+   drawn ONLY from the candles of the stock on screen (data job → c/XX.json). The free TradingView embed has no Thai
+   market data and silently shows another stock, so it is offered only as an extra for US stocks. ---------- */
+const STKCN={}, TVC={ch:null,tok:0};
+const TV_I=[["ma","เส้นเฉลี่ย"],["vol","ปริมาณซื้อขาย"],["lad","ไม้ช้อน"],["rsi","RSI"],["macd","MACD"]];
+const stkTvOK=s=>stkMk(s)==="U"||stkMk(s)==="E";
+let LWCP=null;
+function lwcLoad(){ if(window.LightweightCharts) return Promise.resolve(window.LightweightCharts);
+  if(!LWCP) LWCP=new Promise((ok,no)=>{ const e=document.createElement("script"); e.src="lwc.js?v="+APPV;
+    e.onload=()=>window.LightweightCharts?ok(window.LightweightCharts):no(new Error("lwc")); e.onerror=()=>no(new Error("lwc")); document.head.appendChild(e); })
+    .catch(e=>{ LWCP=null; throw e; });
+  return LWCP; }
+function tvPref(){ if(!S.stk.tv||typeof S.stk.tv!=="object"||Array.isArray(S.stk.tv)) S.stk.tv={}; const t=S.stk.tv;
+  if(!["d","w","m"].includes(t.iv)) t.iv="d"; if(!t.i||typeof t.i!=="object") t.i={ma:1,vol:1,lad:1,rsi:0,macd:0}; return t; }
+/* {u, r:[day, close, open-close, high-max, min-low, vol/u] ×n} → bars (see pack_bars in tools/stx.py) */
+function tvBars(sr,n){ const f=10**(n||2), r=(sr&&sr.r)||[], u=(sr&&sr.u)||1, o=[]; let d=0,C=0;
+  for(let i=0;i+5<r.length;i+=6){ d=i?d+r[i]:r[i]; C=i?C+r[i+1]:r[i+1]; const O=C+r[i+2], H=Math.max(O,C)+r[i+3], L=Math.min(O,C)-r[i+4];
+    o.push({time:d*86400,open:O/f,high:H/f,low:L/f,close:C/f,volume:r[i+5]*u}); } return o; }
+function tvMonth(w){ const o=[]; w.forEach(b=>{ const t=new Date(b.time*1000), k=t.getUTCFullYear()*12+t.getUTCMonth(), z=o[o.length-1];
+  if(z&&z.k===k){ z.high=Math.max(z.high,b.high); z.low=Math.min(z.low,b.low); z.close=b.close; z.volume+=b.volume; } else o.push(Object.assign({k},b)); });
+  return o.map(({k,...b})=>b); }
+async function tvCandles(k){ const z=STKCN[k]; if(z&&Date.now()-z.t<15*60e3) return z.v; if(!WEB) return null;
+  let j=null; try{ j=await sxJ("c/"+(stkH(k)%256).toString(16).padStart(2,"0")+".json"); }catch(e){ if(!/ 404$/.test(e.message)) throw e; }   /* 404: none prepared yet */
+  const t=Date.now();
+  Object.entries((j&&j.s)||{}).forEach(([kk,v])=>{ STKCN[kk]={v,t}; }); if(!STKCN[k]) STKCN[k]={v:null,t}; return STKCN[k].v; }
+const tvDay=t=>new Date(t*1000).toLocaleDateString("th-TH",{timeZone:"UTC",day:"numeric",month:"short",year:"2-digit"});
+function tvCol(k){ const e=document.createElement("i"); e.style.color="var("+k+")"; document.body.appendChild(e); const c=getComputedStyle(e).color; e.remove(); return c; }
+function stkTvBar(s){ const t=tvPref(), m=stkMy(s), rt=t.rt&&WEB&&stkTvOK(s);
+  const rtb=WEB&&stkTvOK(s)?`<button class="chip${rt?" on":""}" data-tvi="rt" aria-pressed="${!!rt}">📡 ราคาสด TradingView</button>`:"";
+  if(rt) return `<div class="chips scvi">${rtb}</div>`;
+  return `<div class="chips scvr" role="group" aria-label="ช่วงของแท่งเทียน">${[["d","รายวัน"],["w","รายสัปดาห์"],["m","รายเดือน"]].map(([k,l])=>`<button class="chip${t.iv===k?" on":""}" data-tviv="${k}">${l}</button>`).join("")}</div>
+    <div class="chips scvi" role="group" aria-label="เส้นช่วยดู">${TV_I.map(([k,l])=>`<button class="chip${t.i[k]?" on":""}" data-tvi="${k}" aria-pressed="${!!t.i[k]}"${k==="lad"&&!(m&&m.b>0)?" disabled":""}>${l}</button>`).join("")}${rtb}</div>`; }
+function stkTvHtml(x,s){ const t=tvPref();
+  if(t.rt&&WEB&&stkTvOK(s)) return `<div id="tvBar">${stkTvBar(s)}</div><div class="tvbox"><iframe src="${esc(stkTvUrl(s))}" title="กราฟ ${esc(stkD(s))} จาก TradingView" loading="lazy" allow="fullscreen" referrerpolicy="origin-when-cross-origin"></iframe></div><p class="xs mute" style="margin-top:4px">ราคาสดจาก TradingView (หุ้นอเมริกาเท่านั้น) ดูว่ามุมซ้ายบนเขียน <b>${esc(stkD(s))}</b> ถ้าเป็นตัวอื่นให้กด 📡 อีกครั้งเพื่อกลับไปกราฟของแอป</p>`;
+  return `<div id="tvBar">${stkTvBar(s)}</div><div class="tvw" id="tvw" data-s="${esc(s)}"><p class="sm mute tvmsg">⏳ กำลังโหลดแท่งเทียนของ ${esc(stkD(s))}…</p></div><div class="xs tvleg" id="tvLeg" aria-live="polite"></div><p class="xs mute scvsrc" id="tvSrc"></p>`; }
+/* what the chart shows from the ladder: when it changes (budget added, steps moved), the bar and chart are redrawn */
+function tvSig(s){ const m=stkMy(s), P=m&&m.b>0?stkPlanM(m):null; return stkTvBar(s)+"|"+(P&&tvPref().i.lad?P.rows.map(q=>q.v).join(",")+","+P.review:""); }
+function stkTvSync(){ const el=$("tvw"), s=STKO.s; if(!el||el.dataset.s!==s||TVC.sig===tvSig(s)) return; const tb=$("tvBar"); if(tb) tb.innerHTML=stkTvBar(s); stkTvDraw(); }
+async function stkTvDraw(){
+  const s=STKO.s, el=$("tvw"); if(!el||el.dataset.s!==s) return; const tok=++TVC.tok, t=tvPref(); TVC.sig=tvSig(s);
+  if(TVC.ch){ try{ TVC.ch.remove(); }catch(_){} TVC.ch=null; }
+  const live=()=>tok===TVC.tok&&el.isConnected&&STKO.s===s;
+  const msg=h=>{ if(!live()) return; el.style.height=""; el.innerHTML=`<p class="sm tvmsg">${h}</p>`; const g=$("tvLeg"); if(g) g.textContent=""; const q=$("tvSrc"); if(q) q.textContent=""; };
+  el.style.height=""; el.innerHTML=`<p class="sm mute tvmsg">⏳ กำลังโหลดแท่งเทียนของ ${esc(stkD(s))}…</p>`;
+  if(!WEB) return msg(`🕯️ กราฟแท่งเทียนใช้บนเว็บ <b>aom-t.github.io</b> · ในลิงก์ Claude ดูกราฟของ ${esc(stkD(s))} ได้ที่ 📈 กราฟราคา`);
+  let c, L; try{ [c,L]=await Promise.all([tvCandles(s),lwcLoad()]); }
+  catch(e){ return msg(`โหลดกราฟไม่สำเร็จ (เน็ตหรือที่เก็บข้อมูล) <button class="chip" data-tvi="retry">ลองใหม่</button><br>ระหว่างนี้ดู 📈 กราฟราคา ได้`); }
+  if(!live()) return;   /* another stock was opened meanwhile: never draw this one into it */
+  if(!c) return msg(`📦 ยังไม่มีแท่งเทียนของ ${esc(stkD(s))} ระบบกำลังเตรียม (ครบทุกตัวภายในราว 1 วัน) ระหว่างนี้ดู 📈 กราฟราคา ได้${stkTvOK(s)?" หรือกด 📡 ราคาสด TradingView":""}`);
+  let B=tvBars(t.iv==="d"?c.d:c.w,c.n); if(t.iv==="m") B=tvMonth(B);
+  const x=stkX(s); if(B.length<5) return msg(`📦 แท่งเทียนของ ${esc(stkD(s))} ยังน้อยเกินไปที่จะวาด`);
+  if(x&&x.p>0&&Math.abs(B[B.length-1].close/x.p-1)>.35) return msg(`⚠️ แท่งเทียนของ ${esc(stkD(s))} ไม่ตรงกับราคาล่าสุด (อาจแตกพาร์หรือข้อมูลยังไม่อัปเดต) จึงไม่แสดง เพื่อไม่ให้เห็นกราฟที่ผิด`);
+  const I=t.i, up=tvCol("--acc"), dn=tvCol("--bad"), ink=tvCol("--ink"), mute=tvCol("--mute"), line=tvCol("--line"), gold=tvCol("--gold");
+  const cl=B.map(b=>b.close), H=250+(I.rsi?90:0)+(I.macd?100:0);
+  el.innerHTML=""; el.style.height=H+"px";
+  const ch=L.createChart(el,{autoSize:true,layout:{background:{type:"solid",color:"rgba(0,0,0,0)"},textColor:mute,fontSize:11,attributionLogo:true,panes:{separatorColor:line}},
+    grid:{vertLines:{visible:false},horzLines:{color:line}},rightPriceScale:{borderVisible:false},
+    timeScale:{borderVisible:false,rightOffset:2,fixLeftEdge:true,fixRightEdge:true,tickMarkFormatter:(tm,k)=>{ const d=new Date(tm*1000), M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][d.getUTCMonth()]; return k===0?String(d.getUTCFullYear()+543):k===1?M:d.getUTCDate()+" "+M; }},
+    localization:{locale:"th-TH",priceFormatter:v=>stkPx(v),timeFormatter:tvDay},
+    handleScroll:{vertTouchDrag:false},crosshair:{mode:0}});
+  TVC.ch=ch;
+  const cs=ch.addSeries(L.CandlestickSeries,{upColor:up,downColor:dn,borderVisible:false,wickUpColor:up,wickDownColor:dn,priceLineVisible:true});
+  cs.setData(B.map(({time,open,high,low,close})=>({time,open,high,low,close})));
+  if(I.vol){ const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:"volume"},priceScaleId:"",lastValueVisible:false,priceLineVisible:false});
+    vs.priceScale().applyOptions({scaleMargins:{top:.82,bottom:0}}); cs.priceScale().applyOptions({scaleMargins:{top:.08,bottom:.2}});
+    vs.setData(B.map((b,i)=>({time:b.time,value:b.volume,color:(b.close>=(i?B[i-1].close:b.open)?up:dn).replace("rgb(","rgba(").replace(")",",.35)")}))); }
+  const ln=(v,col,pane,w)=>{ const sr=ch.addSeries(L.LineSeries,{color:col,lineWidth:w||1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},pane||0);
+    sr.setData(v.map((q,i)=>q==null?{time:B[i].time}:{time:B[i].time,value:q})); return sr; };
+  const m1=t.iv==="d"?20:t.iv==="w"?10:6, m2=t.iv==="d"?50:t.iv==="w"?40:12;
+  if(I.ma){ ln(scvMA(cl,m1),"#e0a106"); ln(scvMA(cl,m2),"#7a6cf0"); }
+  const m=stkMy(s), P=m&&m.b>0?stkPlanM(m):null;
+  if(I.lad&&P){ P.rows.forEach((q,i)=>cs.createPriceLine({price:q.v,color:gold,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"ไม้"+(i+1)}));
+    if(P.review) cs.createPriceLine({price:P.review,color:dn,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"ทบทวน"}); }
+  let pane=0;
+  if(I.rsi){ pane++; const r=ln(scvRSI(cl),"#7a6cf0",pane,1.5); r.createPriceLine({price:70,color:mute,lineWidth:1,lineStyle:3,axisLabelVisible:true,title:""}); r.createPriceLine({price:30,color:mute,lineWidth:1,lineStyle:3,axisLabelVisible:true,title:""}); }
+  const few=[I.rsi&&cl.length<16?"RSI ต้องมีอย่างน้อย 16 แท่ง":"",I.macd&&cl.length<35?"MACD ต้องมีอย่างน้อย 35 แท่ง":""].filter(Boolean);
+  if(I.macd){ pane++; const q=scvMACD(cl), h=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},pane);
+    h.setData(q.h.map((v,i)=>v==null?{time:B[i].time}:{time:B[i].time,value:v,color:v>=0?up:dn})); ln(q.m,ink,pane,1.2); ln(q.sig,"#e0a106",pane,1.2); }
+  try{ const ps=ch.panes(); ps[0].setStretchFactor(2.6); for(let i=1;i<ps.length;i++) ps[i].setStretchFactor(1); }catch(_){}
+  if(t.iv==="d") ch.timeScale().setVisibleLogicalRange({from:Math.max(0,B.length-125),to:B.length+1}); else ch.timeScale().fitContent();
+  const leg=$("tvLeg"), lab=b=>{ const ch0=b.close-b.open; return `<b>${esc(stkD(s))}</b> ${tvDay(b.time)} · เปิด ${stkPx(b.open)} สูง ${stkPx(b.high)} ต่ำ ${stkPx(b.low)} ปิด <b class="${ch0>=0?"up":"dn"}">${stkPx(b.close)}</b>${b.volume?" · ปริมาณ "+fmt(b.volume):""}`; };
+  const BI=new Map(B.map(b=>[b.time,b])); if(leg) leg.innerHTML=lab(B[B.length-1]);
+  ch.subscribeCrosshairMove(p=>{ if(!leg||!leg.isConnected) return; const b=p&&p.time!=null?BI.get(p.time):null; leg.innerHTML=lab(b||B[B.length-1]); });
+  const src=$("tvSrc"); if(src) src.innerHTML=(few.length?`⚠️ ${few.join(" · ")} ช่วงนี้มี ${cl.length} แท่ง ลองเลือกรายวันหรือรายสัปดาห์<br>`:"")+`📌 ${esc(stkD(s))} · ${esc(stkName(s))} · ${stkUS(s)?"ตลาดอเมริกา · ดอลลาร์":stkMk(s)==="D"?"DR ตลาดไทย · บาท":"ตลาดไทย · บาท"} · แท่งเทียน${t.iv==="d"?"รายวัน (ย้อนหลังราว 1 ปี)":t.iv==="w"?"รายสัปดาห์ (ราว 2 ปี)":"รายเดือน (รวมจากรายสัปดาห์ ราว 2 ปี)"} จาก Yahoo Finance ถึง ${tvDay(B[B.length-1].time)} (ล่าช้า ไม่ใช่เรียลไทม์) · ลากซ้ายขวาเพื่อเลื่อน ถ่างสองนิ้วเพื่อซูม<br>วาดด้วย <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a> Lightweight Charts™ · Copyright (c) 2026 TradingView, Inc. · <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stkTv(s))}" target="_blank" rel="noopener noreferrer">เปิด ${esc(stkD(s))} บนเว็บ TradingView</a>`;
+}
 /* hold to talk in the chat: the browser's own speech-to-text (free; shown only where the browser has it) */
 const chSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition||null;
 function chMicBind(){ const b=$("chMic"), SR=chSR(); if(!b||!SR) return; let r=null, txt="", on=false, t0=0, done=true;
@@ -8594,13 +8682,10 @@ function stkBody(soft){
       ${m?`<button class="btn sm soft" data-sdel="1">เอาออก</button>`:`<button class="btn sm acc" data-sadd="1">＋ ใส่หุ้นของฉัน</button>`}</div>
     <p class="xs mute">${stkStamp()}${x.us?" · ตลาดอเมริกาเปิด 21:30–04:00 น. เวลาไทย (ฤดูร้อน 20:30–03:00)":""}</p>
     ${stkKin(s)}`;
-  const cm=stkCm(), ck=cm==="live"?"live|"+s+"|"+stkDark():"mine";
-  const tvOK=stkMk(s)==="U"||stkMk(s)==="E", tvLink=`<a class="btn soft" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stkTv(s))}" target="_blank" rel="noopener noreferrer">📡 เปิด ${esc(stkD(s))} บนเว็บ TradingView</a>`;
+  const cm=stkCm(), ck=cm==="live"?"live|"+s+"|"+stkDark()+"|"+(tvPref().rt&&WEB&&stkTvOK(s)?1:0):"mine";
   const chart=`<div class="seg stkseg" role="tablist" aria-label="เลือกกราฟ"><button role="tab" data-cm="mine" class="${cm==="mine"?"on":""}" aria-selected="${cm==="mine"}">📈 กราฟราคา</button><button role="tab" data-cm="live" class="${cm==="live"?"on":""}" aria-selected="${cm==="live"}">📡 TradingView</button></div>`
     +(cm==="mine"?stkPro(x,s,P)
-      :WEB&&tvOK?`<div class="tvbox"><iframe src="${esc(stkTvUrl(s))}" title="กราฟ ${esc(stkD(s))} จาก TradingView" loading="lazy" allow="fullscreen" referrerpolicy="origin-when-cross-origin"></iframe></div><p class="xs mute" style="margin-top:4px">กราฟจาก TradingView (แท่งเทียน ปริมาณซื้อขาย ซูมได้) ดูว่ามุมซ้ายบนเขียน <b>${esc(stkD(s))}</b> ถ้าเป็นตัวอื่น ให้ใช้ 📈 กราฟราคา แทน</p>`
-      :!tvOK?`<p class="sm" style="margin:10px 0">กราฟ TradingView แบบฝังในแอปไม่มีข้อมูลหุ้นไทยและ DR (ถ้าฝังไว้ มันจะแอบโชว์กราฟหุ้นตัวอื่นแทน) จึงไม่ฝัง ดูกราฟของ ${esc(stkD(s))} ได้ที่ 📈 กราฟราคา หรือเปิดบนเว็บ TradingView</p><div class="stkbuy">${tvLink}</div>`
-      :`<div class="stkbuy">${tvLink}</div><p class="xs mute" style="margin-top:4px">ในลิงก์ Claude กราฟ TradingView เปิดเป็นหน้าใหม่</p>`);
+      :stkTvHtml(x,s));
   const rest=`${lite}${stkLearnCard(x,s)}<div class="card" style="margin-top:12px"><h3>🥄 ไม้ช้อน (ทยอยซื้อเป็นขั้น)</h3>
     ${!m?`<p class="sm">กด <b>＋ ใส่หุ้นของฉัน</b> แล้วใส่งบ พี่ทุนจะแบ่งเป็น 3–5 ไม้ ตามแนวรับเดิมและความผันผวนของหุ้นตัวนี้</p>`:`
       <label class="f" for="stkBud">งบสำหรับหุ้นตัวนี้</label><div class="unit"><input class="in" id="stkBud" inputmode="decimal" value="${m.b||""}" placeholder="เช่น 10000"><span>บาท</span></div>
@@ -8633,8 +8718,8 @@ function stkBody(soft){
       <div class="stkbuy">${stkBrok(s).map(b=>`<a class="btn ${b.k==="set"||b.k==="yf"?"soft":"acc"}" href="${esc(b.u(stkD(s)))}" target="_blank" rel="noopener noreferrer" data-sbuy="${b.k}">${b.e} ${esc(b.n)}</a>`).join("")}</div></div>
     <p class="xs mute" style="margin:12px 2px 0">ข้อมูลจาก Yahoo Finance อาจคลาดเคลื่อนหรือล่าช้า · ไม้ช้อนคำนวณจากสถิติราคาในอดีต ไม่ได้รับประกันว่าราคาจะลงมาถึงหรือจะเด้งกลับ · ทุกการลงทุนมีความเสี่ยง ศึกษาข้อมูลก่อนตัดสินใจ</p>`;
   const cw=$("stkChW");
-  if(cw&&cw.dataset.k===ck&&(ck!=="mine"||cw.__h===chart)&&$("stkTop")&&$("stkRest")){ $("stkTop").innerHTML=top; if(!(soft&&document.activeElement&&document.activeElement.id==="stkBud")) $("stkRest").innerHTML=rest; }   /* keep the live chart running */
-  else { box.innerHTML=`<div id="stkTop">${top}</div><div id="stkChW" data-k="${esc(ck)}">${chart}</div><div id="stkRest">${rest}</div>`; $("stkChW").__h=chart; stkProBind(box,x,s); }   /* own chart: redrawn only when it changes */ stkLearnBind(); stkAIBind(); const od=$("stkOld"); if(od) od.addEventListener("toggle",()=>{ STKO.nOpen=od.open; });
+  if(cw&&cw.dataset.k===ck&&(ck!=="mine"||cw.__h===chart)&&$("stkTop")&&$("stkRest")){ $("stkTop").innerHTML=top; if(!(soft&&document.activeElement&&document.activeElement.id==="stkBud")) $("stkRest").innerHTML=rest; if(cm==="live") stkTvSync(); }   /* keep the live chart running */
+  else { box.innerHTML=`<div id="stkTop">${top}</div><div id="stkChW" data-k="${esc(ck)}">${chart}</div><div id="stkRest">${rest}</div>`; $("stkChW").__h=chart; stkProBind(box,x,s); if(cm==="live") stkTvDraw(); }   /* own chart: redrawn only when it changes */ stkLearnBind(); stkAIBind(); const od=$("stkOld"); if(od) od.addEventListener("toggle",()=>{ STKO.nOpen=od.open; });
   box.querySelectorAll("[data-sbuy]").forEach(a=>a.addEventListener("click",()=>{ stkCopy(stkD(s)); if(a.dataset.sbuy!=="set"&&a.dataset.sbuy!=="yf") act&&act("เปิดแอปหุ้นเพื่อซื้อ "+stkD(s)); }));
 }
 function stkCopy(s){
@@ -8651,7 +8736,7 @@ setTimeout(()=>{ if(store&&ntfOn()&&ladList().length) stkLoad(); else if(store) 
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
