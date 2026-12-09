@@ -8031,7 +8031,8 @@ function stkWant(){
   try{ const p=DB.doc("want/"+LBID).set({s:k.slice(0,30),at:new Date().toISOString()}); if(p&&p.catch) p.catch(()=>{ STKL.ws=""; }); }catch(e){ STKL.ws=""; }
 }
 async function stkLoad(force){
-  if(STKL.p) return STKL.p; if(!force&&Date.now()-STKL.at<(stkOn()?13e3:25e3)) return false;   /* an open page: every ~15 seconds */
+  if(STKL.p){ if(!force) return STKL.p; const s=STKO.s; return STKL.p.then(()=>s&&STKO.s===s&&!stkX(s)?stkLoad(true):false); }   /* a page opened mid-load: its own data right after */
+  if(!force&&Date.now()-STKL.at<(stkOn()?13e3:25e3)) return false;   /* an open page: every ~15 seconds */
   STKL.p=(async()=>{ let ok=false; try{
       if(WEB){
         const w0=stkWatch(); ok=(await stkNeed(w0,STKO.s?2:true))||ok;   /* an open stock: its news every ~8 minutes */
