@@ -1,7 +1,8 @@
--- Aom-T website: live Thai and US stock prices for "หุ้นของฉัน" (optional).
+-- Aom-T website: live prices for "หุ้นของฉัน" (optional): Thai, US, and world stocks, indices, commodities and crypto.
 -- Paste ALL of this into Supabase > SQL Editor > New query > Run. Safe to run again.
 -- The website asks this function for prices; it fetches Yahoo Finance (delayed quotes),
--- keeps each answer 20 seconds, and refuses anything that is not a plain ticker (Thai, DR, or US written as NVDA.US).
+-- keeps each answer 20 seconds, and refuses anything that is not a plain ticker: Thai or DR (PTT), US (NVDA.US),
+-- world (7203.T, 0700.HK), index (^N225), commodity (GC=F) or crypto (BTC-USD). Each answer says its currency.
 
 create extension if not exists http with schema extensions;
 
@@ -23,8 +24,10 @@ begin
   perform extensions.http_set_curlopt('CURLOPT_TIMEOUT', '6');
   foreach s in array p_syms[1:12] loop
     s := upper(coalesce(s, ''));
-    if s !~ '^[A-Z][A-Z0-9&-]{0,11}(\.US)?$' then continue; end if;
-    if s like '%.US' then ys := replace(left(s, length(s) - 3), '&', '%26'); cur := 'USD';
+    if s ~ '^([A-Z0-9][A-Z0-9&-]{0,9}\.(T|SS|SZ|HK|KS|TW|NS|AX|TO|SI|L|DE|PA|AS|SW)|\^[A-Z0-9]{2,8}(\.BK)?|[A-Z]{1,3}=F|[A-Z0-9]{2,6}-USD)$' then
+      ys := replace(replace(replace(s, '&', '%26'), '^', '%5E'), '=', '%3D'); cur := null;   -- any currency; the app checks it
+    elsif s !~ '^[A-Z][A-Z0-9&-]{0,11}(\.US)?$' then continue;
+    elsif s like '%.US' then ys := replace(left(s, length(s) - 3), '&', '%26'); cur := 'USD';
     else ys := replace(s, '&', '%26') || '.BK'; cur := 'THB'; end if;
     ck := s || case when p_hist then ':h' else '' end;
     select data into c from aomt_quote_cache where aomt_quote_cache.k = ck and at > now() - fresh;
@@ -38,8 +41,8 @@ begin
         if r.status = 200 then
           j := r.content::jsonb -> 'chart' -> 'result' -> 0;
           m := j -> 'meta';
-          if m ? 'regularMarketPrice' and (m ->> 'currency') = cur then
-            c := jsonb_build_object('s', s, 'p', (m ->> 'regularMarketPrice')::numeric,
+          if m ? 'regularMarketPrice' and (cur is null or (m ->> 'currency') = cur) then
+            c := jsonb_build_object('s', s, 'cur', left(m ->> 'currency', 3), 'p', (m ->> 'regularMarketPrice')::numeric,
                    'pc', case when p_hist then null else coalesce(m ->> 'chartPreviousClose', m ->> 'previousClose')::numeric end,
                    't', (m ->> 'regularMarketTime')::bigint,
                    'h52', (m ->> 'fiftyTwoWeekHigh')::numeric, 'l52', (m ->> 'fiftyTwoWeekLow')::numeric,

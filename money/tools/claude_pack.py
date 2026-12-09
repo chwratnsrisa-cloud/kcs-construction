@@ -5,13 +5,14 @@ Downloads what tools/stx.py published on the "data" branch and writes, into OUT_
 database document (all under collection "mkt"):
   si0..si3  search list        sq0..sq3  prices of every stock
   stk, stk1, stk2, stk3  charts, financials and news: the stocks people added (KEY arguments) first, then popular ones
-Usage: python3 tools/claude_pack.py OUT_DIR [KEY ...]     KEY like PTT or NVDA.US (anything else is ignored)
+Usage: python3 tools/claude_pack.py OUT_DIR [KEY ...]     KEY like PTT, NVDA.US, 7203.T, ^N225, GC=F or BTC-USD (anything else is ignored)
 """
 import json, os, re, sys, time, urllib.request
 
 BASE = os.environ.get("AOMT_DATA", "https://raw.githubusercontent.com/aom-t/aom-t.github.io/data/")
 CAP = 230000
 
+KEY_RE = re.compile(r"[A-Z][A-Z0-9&\-]{0,9}(\.US)?|[A-Z0-9][A-Z0-9&\-]{0,9}\.(T|SS|SZ|HK|KS|TW|NS|AX|TO|SI|L|DE|PA|AS|SW)|\^[A-Z0-9]{2,8}(\.BK)?|[A-Z]{1,3}=F|[A-Z0-9]{2,6}-USD")   # as in stx.py
 def hb(k):
     h = 5381
     for c in k: h = (h * 33 + ord(c)) & 0xffffffff
@@ -30,8 +31,8 @@ def main():
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     want = []
     for a in sys.argv[2:]:
-        for k in re.split(r"[\s,]+", a.upper()):
-            if re.fullmatch(r"[A-Z][A-Z0-9&\-]{0,9}(\.US)?", k) and k not in want: want.append(k)
+        for k in re.split(r"[\s,]+", a.upper().replace("^", "^")):
+            if KEY_RE.fullmatch(k) and k not in want: want.append(k)
     want = want[:80]
     for i in range(4):
         for p in ("si", "sq"):
