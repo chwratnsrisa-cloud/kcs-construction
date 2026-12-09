@@ -77,6 +77,31 @@ def main():
                 bad += 1; print("push failed", type(e).__name__, str(e)[:160])
         if al: rpc(cf, "aomt_push_mark", {"p_key": dev, "p_th": th, "p_al": al, "p_drop": False})
     print(f"push: {len(rows)} phones, sent {sent}, gone {gone}, failed {bad}")
+    devnews(cf, dev, priv, webpush, WebPushException)
+
+def devnews(cf, dev, priv, webpush, WebPushException):
+    """someone new signed up since the last news: one push to the developer's phone (web/supabase-devnews.sql)"""
+    try:
+        d = rpc(cf, "aomt_dev_news", {"p_key": dev}) or {}
+    except Exception as e:
+        print("dev news: not set up (", str(e)[:80], ")"); return
+    now, seen, sub = int(d.get("now") or 0), d.get("seen"), d.get("sub")
+    if not isinstance(sub, dict) or seen is None or now <= int(seen):
+        print(f"dev news: {now} accounts, nothing to say"); return
+    k = now - int(seen)
+    msg = {"t": f"🎉 มีคนสมัครใหม่ +{k} คน", "b": f"ตอนนี้มี {now:,} บัญชีบนเว็บ (ใหม่ใน 24 ชม. {int(d.get('day') or 0)}) แตะเพื่อเปิดแดชบอร์ด", "go": "dev"}
+    drop = False
+    try:
+        webpush(subscription_info=sub, data=json.dumps(msg, ensure_ascii=False), vapid_private_key=priv,
+                vapid_claims={"sub": cf.get("site") or "https://aom-t.github.io"}, ttl=12 * 3600, timeout=15)
+        print(f"dev news: told +{k}")
+    except WebPushException as e:
+        code = getattr(getattr(e, "response", None), "status_code", 0)
+        if code not in (404, 410): print("dev news push failed", code, str(e)[:160]); return
+        drop = True
+    except Exception as e:
+        print("dev news push failed", type(e).__name__, str(e)[:160]); return
+    rpc(cf, "aomt_dev_seen", {"p_key": dev, "p_n": now, "p_drop": drop})
 
 if __name__ == "__main__":
     main()

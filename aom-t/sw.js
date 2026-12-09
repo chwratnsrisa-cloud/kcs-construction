@@ -1,7 +1,7 @@
 /* Aom-T: works offline. Pages: network first (new versions show up), cache as fallback. Fonts: cache first.
    Ladder alerts: the app keeps its waiting steps in the "aomt-lad" cache; a push from the stock data job,
    or a periodic check while the app is closed, pops a notification when a price reaches a step. */
-const C="aomt-v3", LC="aomt-lad", SXB="https://raw.githubusercontent.com/aom-t/aom-t.github.io/data/";
+const C="aomt-v4", LC="aomt-lad", SXB="https://raw.githubusercontent.com/aom-t/aom-t.github.io/data/";
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./manifest.webmanifest","./icon-192.png","./icon-512.png"])).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==LC).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
 self.addEventListener("fetch",e=>{
@@ -48,15 +48,15 @@ self.addEventListener("push",e=>{
   e.waitUntil((async()=>{
     if(d.s&&d.key){ const D=await ladGet(); if(D){ if(!D.al||typeof D.al!=="object") D.al={};
       if(D.al[d.s]===d.key||(Array.isArray(D.it)&&D.it.some(x=>x&&x.s===d.s&&x.al===d.key))) return; D.al[d.s]=d.key; await ladPut(D); } }
-    await self.registration.showNotification(String(d.t||"Aom-T").slice(0,120),Object.assign({},NO,{body:String(d.b||"").slice(0,300),tag:d.s?"lad-"+d.s:"aomt",data:{s:d.s||""}}));
+    await self.registration.showNotification(String(d.t||"Aom-T").slice(0,120),Object.assign({},NO,{body:String(d.b||"").slice(0,300),tag:d.s?"lad-"+d.s:d.go==="dev"?"aomt-dev":"aomt",data:{s:d.s||"",go:d.go==="dev"?"dev":""}}));
   })());
 });
 /* tapped: bring the app forward on that stock */
 self.addEventListener("notificationclick",e=>{
-  e.notification.close(); const s=(e.notification.data&&e.notification.data.s)||"";
+  e.notification.close(); const s=(e.notification.data&&e.notification.data.s)||"", dv=(e.notification.data&&e.notification.data.go)==="dev";
   e.waitUntil((async()=>{
     const L=await self.clients.matchAll({type:"window",includeUncontrolled:true});
-    for(const c of L){ if(new URL(c.url).origin===location.origin&&"focus" in c){ try{ await c.focus(); }catch(x){} if(s) c.postMessage({t:"stk",s}); return; } }
-    await self.clients.openWindow("./"+(s?"?stk="+encodeURIComponent(s):""));
+    for(const c of L){ if(new URL(c.url).origin===location.origin&&"focus" in c){ try{ await c.focus(); }catch(x){} if(dv) c.postMessage({t:"dev"}); else if(s) c.postMessage({t:"stk",s}); return; } }
+    await self.clients.openWindow("./"+(dv?"#dev":s?"?stk="+encodeURIComponent(s):""));
   })());
 });
