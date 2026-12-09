@@ -8011,7 +8011,11 @@ async function stkNeed(keys,deep){
 async function stkLive(syms,hist){
   if(!WEB||!webSt()||!STKL.rpc||!syms.length||!navigator.onLine) return false;
   try{ const a=await webRpc("aomt_quote",{p_syms:syms.slice(0,12),p_hist:!!hist}); if(!Array.isArray(a)) return false; let n=0;
-    a.forEach(r=>{ const s=stkSym(r&&r.s); if(!s) return; const x=stkX(s), p=stkN(r.p,1e-4,1e7), t=stkN(r.t,1e9,4e9); if(!x||p===null||t===null||(x.t&&t<x.t)||Math.abs(p/x.p-1)>.6||(r.cur&&x.cur&&r.cur!==x.cur)) return;
+    a.forEach(r=>{ const s=stkSym(r&&r.s); if(!s) return; const p=stkN(r.p,1e-4,1e7), t=stkN(r.t,1e9,4e9);
+      /* a gold, oil or coin price the data files do not have yet: start it from this answer (only when its money is the one that market uses) */
+      if(!STKQ[s]&&!STK.s[s]&&p!==null&&t!==null&&/^[ICK]$/.test(stkShape(s))&&/^[A-Za-z]{3}$/.test(r.cur||"")&&(!stkMI(s)||!stkMI(s).cur||stkMI(s).cur===r.cur))
+        STKQ[s]=[p,stkN(r.pc,1e-4,1e7),t,stkN(r.h52,1e-4,1e7),stkN(r.l52,1e-4,1e7),null,null,null,null,null,null,null,r.cur];
+      const x=stkX(s); if(!x||p===null||t===null||(x.t&&t<x.t)||Math.abs(p/x.p-1)>.6||(r.cur&&x.cur&&r.cur!==x.cur)) return;
       x.p=p; const pc=stkN(r.pc,1e-4,1e7); if(pc!==null) x.pc=pc; x.t=t; const h=stkN(r.h52,1e-4,1e7), l=stkN(r.l52,1e-4,1e7); if(h) x.h52=h; if(l) x.l52=l; n++; });
     if(n) STK.live=Date.now(); return n>0;
   }catch(e){ if(/rpc (404|400)/.test(String(e&&e.message))) STKL.rpc=0; return false; }
