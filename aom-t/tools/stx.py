@@ -504,7 +504,8 @@ def main():
         except Exception as e:
             print("list update failed, keeping the old one:", e)
             if not I: raise
-    if not any(r[0] == TG for r in I["x"]): I["x"].append([TG, TGN, "C"])
+    if not any(r[0] == TG for r in I["x"]):   # Thai gold in the search list, saved so the app can find it
+        I["x"].append([TG, TGN, "C"]); jsave(os.path.join(D, "i.json"), I)
     keys = [r[0] for r in I["x"]]; name = {r[0]: r[1] for r in I["x"]}; mk = {r[0]: r[2] for r in I["x"]}
     Q, fx, fxm = quotes([k for k in keys if k != TG], cr)
     QF = []
