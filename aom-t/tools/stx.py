@@ -451,7 +451,8 @@ def main():
     T0 = time.time(); os.makedirs(D, exist_ok=True)
     cr = Y.crumb(); at = now()
     I = jload(os.path.join(D, "i.json"))
-    if not I or time.time() - (I.get("ts") or 0) > 20 * 3600 or "--universe" in sys.argv:
+    old_list = I and not any(r[2] in "GICK" for r in I.get("x") or [])   # a list made before world markets: rebuild now
+    if not I or old_list or time.time() - (I.get("ts") or 0) > 20 * 3600 or "--universe" in sys.argv:
         try:
             I = {"v": 1, "at": at, "ts": int(time.time()), "x": universe(cr)}
             jsave(os.path.join(D, "i.json"), I)
