@@ -59,6 +59,9 @@ FIXED = {
           ("SOL-USD", "โซลานา Solana", "Solana", "Solana crypto"), ("BNB-USD", "BNB", "BNB", "BNB crypto"), ("XRP-USD", "XRP", "XRP", "XRP crypto"),
           ("ADA-USD", "คาร์ดาโน Cardano", "Cardano", "Cardano crypto"), ("DOGE-USD", "ดอจคอยน์ Dogecoin", "Dogecoin", "Dogecoin")]}
 FIXQ = {k: (th, en) for g in FIXED.values() for k, n, th, en in g}
+# Thai gold: the Gold Traders Association's own bar price (96.5%, selling price), from its public website; never worked out from world gold
+TG, TGN = "THGOLD", "ทองคำแท่ง 96.5% สมาคมค้าทองคำ"
+FIXQ[TG] = ("ราคาทองคำวันนี้ สมาคมค้าทองคำ", "gold price")
 KEY_RE = re.compile(r"[A-Z][A-Z0-9&\-]{0,9}(\.US)?|[A-Z0-9][A-Z0-9&\-]{0,9}\.(T|SS|SZ|HK|KS|TW|NS|AX|TO|SI|L|DE|PA|AS|SW)|\^[A-Z0-9]{2,8}(\.BK)?|[A-Z]{1,3}=F|[A-Z0-9]{2,6}-USD")
 def plain(k): return "^" in k or "=" in k or k.endswith("-USD") or bool(re.search(r"\.[A-Z]{1,2}$", k)) and not k.endswith(".US")
 CORE = ["GC=F", "CL=F", "BTC-USD", "^SET.BK", "^GSPC", "7203.T", "2330.TW", "0700.HK"] + Y.UNI + [s + ".US" for s in US_CORE + ETF[:12]]
@@ -429,6 +432,48 @@ def deep(k, cr, name, mk, old):
     o["da"] = int(time.time())
     return {k2: v for k2, v in o.items() if v not in (None, "", [])}
 
+def gt_get(path):
+    rq = urllib.request.Request("https://www.goldtraders.or.th/api/GoldPrices/" + path, headers={"User-Agent": Y.UA, "Accept": "application/json"})
+    with urllib.request.urlopen(rq, timeout=40) as r: return json.load(r)
+
+def thgold(old, oldc):
+    """the association's latest bar price, and its hourly history made into daily and weekly candles (history at most once an hour)"""
+    L = gt_get("Latest?readjson=false")
+    p, b = float(L["bL_SellPrice"]), float(L["bL_BuyPrice"])
+    if not (10000 < p < 300000 and 0 < b <= p): raise ValueError("odd Thai gold price")
+    tz = datetime.timezone(datetime.timedelta(hours=7))
+    t = int(datetime.datetime.fromisoformat(L["asTime"][:19]).replace(tzinfo=tz).timestamp())
+    old = old or {}
+    o = {k: v for k, v in old.items() if k in ("h52", "l52", "ma50", "ma200", "d", "w", "ha", "news", "na")}
+    c = oldc
+    if not c or time.time() - (old.get("ha") or 0) > 55 * 60:
+        H = gt_get("ohlc?readjson=true"); days = {}
+        for r in H:
+            d = (datetime.date.fromisoformat(r["hour"][:10]) - datetime.date(1970, 1, 1)).days
+            o_, h_, l_, c_ = (float(r[f]) for f in ("open", "high", "low", "close"))
+            if not all(10000 < v < 300000 for v in (o_, h_, l_, c_)): continue
+            if d in days: z = days[d]; z[2] = max(z[2], h_); z[3] = min(z[3], l_); z[4] = c_
+            else: days[d] = [d, o_, h_, l_, c_, 0]
+        bars = [days[d] for d in sorted(days)]
+        if len(bars) < 60: raise ValueError("short Thai gold history")
+        daily = [x for x in bars if x[0] > bars[-1][0] - 366]
+        weekly = []
+        for x in bars:
+            if x[0] <= bars[-1][0] - 3 * 366: continue
+            wk = (x[0] + 3) // 7
+            if weekly and weekly[-1][6] == wk: w = weekly[-1]; w[2] = max(w[2], x[2]); w[3] = min(w[3], x[3]); w[4] = x[4]
+            else: weekly.append(list(x) + [wk])
+        c = {"n": 2, "d": pack_bars(daily, 2), "w": pack_bars([w[:6] for w in weekly], 2), "at": t}
+        closes = [x[4] for x in daily]; ma = lambda n: round(sum(closes[-n:]) / min(n, len(closes)), 2)
+        o.update({"h52": max(x[2] for x in daily), "l52": min(x[3] for x in daily), "ma50": ma(50), "ma200": ma(200),
+                  "d": closes[-60:], "w": closes[::-5][:53][::-1], "ha": int(time.time())})
+    pcd = L.get("priceChangeFromPrevDayLast")
+    o.update({"n": TGN, "cur": "THB", "p": p, "b": b, "t": t, "seq": L.get("seq"), "spot": L.get("goldSpot"), "bfx": L.get("bahtPerUSD"),
+              "pc": round(p - float(pcd), 2) if isinstance(pcd, (int, float)) else None})
+    if not old.get("na") or time.time() - old["na"] > 30 * 60: refresh_news(TG, TGN, "C", o, old)
+    o["da"] = int(time.time())
+    return {k: v for k, v in o.items() if v not in (None, "", [])}, c
+
 # ---------- the Claude link: a few big documents ----------
 def pack_claude(D, I, QF, det, at):
     out = os.path.join(D, "claude")
@@ -459,8 +504,9 @@ def main():
         except Exception as e:
             print("list update failed, keeping the old one:", e)
             if not I: raise
+    if not any(r[0] == TG for r in I["x"]): I["x"].append([TG, TGN, "C"])
     keys = [r[0] for r in I["x"]]; name = {r[0]: r[1] for r in I["x"]}; mk = {r[0]: r[2] for r in I["x"]}
-    Q, fx, fxm = quotes(keys, cr)
+    Q, fx, fxm = quotes([k for k in keys if k != TG], cr)
     QF = []
     ok_fx = lambda old: len(fxm) > 2 and len(fxm) >= len(old.get("fxm") or {})   # a failed rate call must not replace a fuller table
     for b in range(NQ):
@@ -474,7 +520,7 @@ def main():
     CF = [jload(os.path.join(D, "c", f"{b:02x}.json"), None) or {"v": 1, "s": {}} for b in range(ND)]
     det = {}
     for f in DF: det.update(f.get("s") or {})
-    have = set(Q) | {k for f in QF for k in f["q"]}
+    have = (set(Q) | {k for f in QF for k in f["q"]}) - {TG}   # Thai gold is not on Yahoo: done on its own below
     core = [k for k in CORE if k in have and time.time() - (det.get(k, {}).get("da") or 0) > 2 * 3600]
     new = [k for k in keys if k in have and k not in det]
     T, U, R = [k for k in new if mk[k] == "T"], [k for k in new if mk[k] in "UE"], [k for k in new if mk[k] == "D"]
@@ -497,6 +543,14 @@ def main():
         except Exception as e:
             bad += 1
         time.sleep(0.3)
+    try:   # Thai gold from the association: price, candles, news; a failed call keeps the last good copy
+        o, c = thgold(det.get(TG), CF[hb(TG) % ND]["s"].get(TG))
+        det[TG] = o; DF[hb(TG) % ND]["s"][TG] = o; CF[hb(TG) % ND]["s"][TG] = c
+        qb = hb(TG) % NQ
+        QF[qb]["q"][TG] = [o["p"], o.get("pc"), o["t"], o.get("h52"), o.get("l52"), o.get("ma50"), o.get("ma200"), None, None, None, None, None, "THB"]
+        jsave(os.path.join(D, "q", f"{qb:02d}.json"), QF[qb])
+    except Exception as e:
+        print("Thai gold failed, keeping the last one:", e)
     sweep = sorted((k for k in CORE if k in det and k not in todo and time.time() - (det[k].get("na") or 0) > 15 * 60), key=lambda k: det[k].get("na") or 0)
     nn = 0
     for k in sweep:
