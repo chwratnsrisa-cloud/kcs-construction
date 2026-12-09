@@ -3040,7 +3040,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.36";
+const APPV="13.37";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -3061,7 +3061,7 @@ function renderMe(){
   const p=pcts(); $("mePct").textContent=JARS.map(j=>p[j.k]).join(" / ")+(S.custom?" (ปรับเอง)":" (มาตรฐาน)");
   { const b=bankOf(), nj=Object.keys(S.bankJ||{}).length; $("meBank").textContent=(b?b.n+" · กดโอน/สแกนแล้วพาไปแอปนี้":"ยังไม่ได้เลือก · เลือกไว้ จะพาไปแอปให้ตอนโอน")+(nj?" · ตั้งแยกกระปุก "+nj+" ใบ":""); }
   $("gRow").hidden=!(MODE==="web"&&GOOG); if(!$("gRow").hidden){ const g=lsGet(gKey()); $("gRowP").textContent=g?"เชื่อมกับ "+g+" แล้ว · ครั้งหน้ากดปุ่ม Google แล้วใส่ PIN":"เชื่อมไว้ เข้าเครื่องใหม่ได้ไว แค่กด Google แล้วใส่ PIN 6 หลัก"; }
-  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn()&&!webSt(); $("stShare").checked=!S.stOff; $("stNameRow").hidden=$("stRow").hidden||!!S.stOff; $("stName").checked=S.stName!==false; $("stNameP").textContent=S.name?"ผู้พัฒนาจะเห็นชื่อ \""+S.name+"\" กับภาพรวมการเงินแบบปัดเลข":"ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ"; $("devDash").hidden=!DEVOK; $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
+  $("lbShow").checked=!S.lbHide; $("stRow").hidden=!stOn()&&!webSt(); $("stShare").checked=!S.stOff; $("stNameRow").hidden=$("stRow").hidden||!!S.stOff; $("stName").checked=S.stName!==false; $("stNameP").textContent=S.name?"ผู้พัฒนาจะเห็นชื่อ \""+S.name+"\" กับภาพรวมการเงินแบบปัดเลข":"ผู้พัฒนาจะรู้ว่าใครใช้อยู่ ช่วยดูแลและพัฒนาแอปให้ตรงใจ"; $("devDash").hidden=!DEVOK&&!devWebKey(); devBadge(); $("meGuide").textContent="ทีละขั้น เข้าใจง่าย · อ่านแล้ว "+gDone()+"/"+GUIDE.length+" เรื่อง";
   const lv=level();
   $("lvlCard").innerHTML=`<div class="lvl"><div class="flame">${ic("star")}</div><div class="mid"><p class="xs mute">ระดับของคุณ</p><h2>${lv.name}</h2>
     <p class="xs mute">${lv.next?"อีก "+(lv.next[0]-lv.n)+" เหรียญถึงระดับ "+lv.next[1]:"ระดับสูงสุดแล้ว"}</p></div><b style="font-size:22px;white-space:nowrap">${lv.n}/${BADGES.length}</b></div>
@@ -3701,7 +3701,7 @@ async function stPush(force){
 async function devCheck(){
   if(MODE!=="cloud"||!DB){ DEVOK=false; return false; }
   try{ const q=await withTimeout(DB.collection("st").get(),10000); DEVOK=q; }catch(e){ DEVOK=false; }
-  const b=$("devDash"); if(b) b.hidden=!DEVOK; return DEVOK;
+  const b=$("devDash"); if(b) b.hidden=!DEVOK&&!devWebKey(); return DEVOK;
 }
 function stRows(q){
   const R=[]; (q&&q.docs||[]).forEach(d=>{ const a=((d.data&&d.data())||{}).a||{}; for(const k in a){ const x=a[k]; if(x&&typeof x==="object") R.push(x); } }); return R;
@@ -3716,7 +3716,7 @@ async function devDash(){
   sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB"><p class="mute sm">กำลังโหลด…</p></div>`,async()=>{
     const q=await devCheck(), box=$("dvB"); if(!box) return;
     if(!q){ box.innerHTML=`<p class="mute sm">เปิดได้เฉพาะเจ้าของแอป หรือยังเชื่อมต่อไม่ได้</p>`; return; }
-    const src="ผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ"; DV.web=null; DV.inbox=null;
+    const src="ผู้ใช้ผ่านลิงก์ Claude ที่เปิดแบ่งปันสถิติ"; DV.web=null; DV.inbox=null; DV.news=null;
     devRender(box,stRows(q),src);
     devLive(async()=>{ const q2=await devCheck(); if(q2&&$("dvB")) devRender($("dvB"),stRows(q2),src); });
   });
@@ -3927,11 +3927,12 @@ function devDraw(){
   const tabs=[["ov","📊 ภาพรวม"],["pp","👥 คน"],["use","🎮 ใช้อะไร"],["msg","💌 แชท"+(DV.ib?" "+DV.ib:"")]];
   const keep=box.querySelector("#dvQ"), hadFocus=keep&&document.activeElement===keep, pos=keep?keep.selectionStart:0;
   box.innerHTML=`<div class="seg" id="dvTabs" style="margin-bottom:10px">${tabs.map(([k,n])=>`<button type="button" data-dt="${k}" class="${DV.tab===k?"on":""}" style="font-size:13.5px;padding:0 4px;white-space:nowrap">${n}</button>`).join("")}</div>
-    <p class="xs mute">${esc(DV.src)} · อัปเดตสดทุก 20 วินาที · ${new Date().toLocaleTimeString("th-TH")}</p><div id="dvBody"></div>`;
+    <p class="xs mute">${esc(DV.src)} · อัปเดตสดทุก 20 วินาที · ${new Date().toLocaleTimeString("th-TH")}</p>${DV.tab==="ov"||DV.tab==="pp"?devNote():""}<div id="dvBody"></div>`;
   const body=box.querySelector("#dvBody");
   if(DV.tab==="msg") devMsgDraw(body);
   else if(!N) body.innerHTML=`<p class="mute sm" style="margin-top:12px">ยังไม่มีข้อมูล เมื่อมีคนใช้แอปและเปิดแบ่งปันสถิติ ตัวเลขจะขึ้นที่นี่</p>`;
   else body.innerHTML=DV.tab==="pp"?devPeople(R):DV.tab==="use"?devUse(R):devOverview(R);
+  const dn=box.querySelector("#dvNtf"); if(dn) dn.onclick=devNtfToggle;
   box.querySelector("#dvTabs").onclick=e=>{ const b=e.target.closest("[data-dt]"); if(!b) return; DV.tab=b.dataset.dt; DV.open=null; devDraw(); if(DV.tab==="msg") devInbox(true); };
   const q=box.querySelector("#dvQ"); if(q){ q.oninput=()=>{ DV.q=q.value; const L=box.querySelector("#dvPeople"); if(L) L.innerHTML=devPeopleList(R); }; if(hadFocus){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(e){} } }
   const fs=box.querySelector("#dvF"); if(fs) fs.onclick=e=>{ const b=e.target.closest("[data-df]"); if(!b) return; DV.f=b.dataset.df; devDraw(); };
@@ -4078,23 +4079,82 @@ function devMsgDraw(body){
 }
 
 let devTap=0, devTapT=0, devT=null;
+/* ---------- new sign-ups, for the developer ----------
+   Website accounts live in the developer's Supabase; the Claude link cannot reach it (Claude blocks other sites),
+   so the Claude dashboard says where to look. On the website, the developer's device (developer code saved)
+   checks every minute while the app is open, and can turn on a push for when the app is closed
+   (web/supabase-devnews.sql + the stock data job). Only counts: nothing about who signed up. */
+const devWebKey=()=>WEB&&webSt()?lsGet("aomt:devkey")||"":"";
+function devNote(){
+  if(!WEB) return `<div class="card" style="margin:10px 0;padding:12px 14px"><p class="sm" style="margin:0">🌐 <b>คนที่สมัครบนเว็บ aom-t.github.io ไม่ขึ้นที่นี่</b> เพราะเก็บคนละที่ (ฐานข้อมูลของเว็บ) และลิงก์ Claude ไม่อนุญาตให้ดึงข้อมูลจากเว็บอื่น</p>
+    <p class="xs mute" style="margin:6px 0 0">ดูคนบนเว็บ: เปิด <a href="https://aom-t.github.io/#dev" target="_blank" rel="noopener noreferrer">aom-t.github.io/#dev</a> แล้วใส่รหัสผู้พัฒนาครั้งเดียว ครั้งต่อไปจะมีปุ่ม 🛠️ ในหน้า ฉัน และเปิดเด้งเตือนเมื่อมีคนสมัครใหม่ได้</p></div>`;
+  const n=DV.news; if(!n) return "";
+  const st=ntfApi()?Notification.permission:"none", on=lsGet("aomt:devntf")===1&&st==="granted";
+  return `<div class="card" style="margin:10px 0;padding:12px 14px"><p class="sm" style="margin:0">👋 บัญชีบนเว็บทั้งหมด <b>${fmt(n.now)}</b>${n.day!=null?` · สมัครใหม่ใน 24 ชม. <b>${fmt(n.day)}</b>`:""}</p>
+    <p class="xs mute" style="margin:4px 0 8px">คนที่ปิดแบ่งปันสถิติจะนับรวมในจำนวนนี้ แต่ไม่ขึ้นในรายชื่อ</p>
+    ${n.push===false?`<p class="xs mute" style="margin:0">🔔 อยากให้มือถือเด้งเตือนตอนปิดแอปด้วย: รันไฟล์ <b>web/supabase-devnews.sql</b> ใน Supabase &gt; SQL Editor หนึ่งครั้ง (ตอนนี้เตือนเฉพาะตอนเปิดแอปอยู่)</p>`
+      :st==="denied"&&!on?`<p class="xs mute" style="margin:0">🔕 เบราว์เซอร์บล็อกการแจ้งเตือนของเว็บนี้ไว้ เปิดได้ที่ตั้งค่าเว็บไซต์ของเบราว์เซอร์ (ตอนเปิดแอปอยู่ยังเตือนทุกนาที)</p>`
+      :`<button type="button" class="btn sm ${on?"soft":"acc"}" id="dvNtf">${on?"🔕 ปิดเด้งเตือนคนสมัครใหม่":"🔔 เด้งเตือนเมื่อมีคนสมัครใหม่"}</button><p class="xs mute" style="margin:6px 0 0">${on?"มือถือเครื่องนี้จะเด้งเตือน แม้ปิดแอป (เช็กทุกราว 10 นาทีในวันทำการ)":st==="denied"?"เบราว์เซอร์บล็อกการแจ้งเตือนไว้ เปิดได้ที่ตั้งค่าเว็บไซต์ของเบราว์เซอร์":"ตอนเปิดแอปอยู่จะเตือนทุกนาทีอยู่แล้ว กดปุ่มนี้เพื่อให้เด้งแม้ปิดแอป"}</p>`}</div>`;
+}
+/* accounts now / at the last news, from the developer's own database */
+let devNQ=null;
+function devNewsCheck(){ if(!devNQ) devNQ=devNews1().finally(()=>{ devNQ=null; }); return devNQ; }   /* one check at a time: never told twice */
+async function devNews1(){
+  const key=devWebKey(); if(!key||!navigator.onLine) return null;
+  let d=null;
+  try{ const r=await webRpc("aomt_dev_news",{p_key:key}); if(r&&typeof r==="object") d={now:+r.now||0,day:r.day==null?null:+r.day,push:true}; }
+  catch(e){ if(/rpc 40[134]/.test(String(e&&e.message))){ try{ const c=await webRpc("aomt_accounts_count",{p_key:key}); d={now:+c||0,day:null,push:false}; }catch(x){ if(/rpc 40[13]/.test(String(x&&x.message))) lsDel("aomt:devkey"); return null; } } else return null; }
+  DV.news=d; const base=+lsGet("aomt:devN");
+  if(!(base>=0)||lsGet("aomt:devN")==null){ lsSet("aomt:devN",d.now); return d; }
+  if(d.now>base){ const k=d.now-base; lsSet("aomt:devN",d.now); lsSet("aomt:devNew",(+lsGet("aomt:devNew")||0)+k); devBadge();
+    if(d.push) webRpc("aomt_dev_seen",{p_key:key,p_n:d.now,p_drop:false}).catch(()=>{});   /* the job need not push this one again */
+    { chirp("coin"); toast("🎉 มีคนสมัครใหม่ +"+k+" คน · รวม "+fmt(d.now)+" บัญชี",4200);
+      if(document.hidden) ntfShow("🎉 มีคนสมัครใหม่ +"+k+" คน","ตอนนี้มี "+fmt(d.now)+" บัญชีบนเว็บ แตะเพื่อเปิดแดชบอร์ด","aomt-dev"); } }
+  else if(d.now<base) lsSet("aomt:devN",d.now);
+  return d;
+}
+function devBadge(){ const b=$("devDash"); if(!b) return; const n=+lsGet("aomt:devNew")||0, p=b.querySelector("p"); if(!p) return;
+  const open=!!$("dvB")&&$("modal").classList.contains("on");   /* a closed sheet keeps its content */
+  if(open&&WEB&&n){ lsSet("aomt:devNew",0); }
+  const m=open?0:n; p.innerHTML=m?`<b style="color:var(--acc)">🎉 สมัครใหม่ ${m} คน</b> · แตะเพื่อดู`:"จำนวนผู้ใช้และภาพรวมการเงิน (เห็นเฉพาะเจ้าของแอป)"; }
+async function devNtfToggle(){
+  const key=devWebKey(); if(!key) return; const b=$("dvNtf"); if(b) b.disabled=true;
+  try{
+    const on=lsGet("aomt:devntf")===1&&ntfApi()&&Notification.permission==="granted";
+    if(on){ await webRpc("aomt_dev_sub",{p_key:key,p_sub:null}); lsDel("aomt:devntf"); toast("ปิดเด้งเตือนคนสมัครใหม่แล้ว"); }
+    else{
+      if(!ntfApi()) throw new Error(ntfIOS()&&!ntfApp()?"ios":"none");
+      if(Notification.permission!=="granted"&&await Notification.requestPermission()!=="granted") throw new Error("denied");
+      const r=await ntfReg(); if(!r||!r.pushManager||!CONFIG.pushKey) throw new Error("push");
+      let sub=await r.pushManager.getSubscription(); if(!sub) sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8k(CONFIG.pushKey)});
+      const c=await webRpc("aomt_dev_sub",{p_key:key,p_sub:sub.toJSON()}); lsSet("aomt:devntf",1); if(typeof c==="number"&&c>=0) lsSet("aomt:devN",c);
+      toast("เปิดแล้ว! มีคนสมัครใหม่ มือถือเครื่องนี้จะเด้งเตือน"); }
+  }catch(e){ const m=String(e&&e.message);
+    toast(m==="ios"?"iPhone: กดแชร์ › เพิ่มไปยังหน้าจอโฮม แล้วเปิดจากไอคอนก่อน":m==="denied"?"เบราว์เซอร์ไม่อนุญาตการแจ้งเตือน":m==="push"?"เว็บนี้ยังไม่ได้ตั้งค่ากุญแจแจ้งเตือน (ดูการ์ดแจ้งเตือนไม้ช้อนในแดชบอร์ด)":/rpc 40[34]/.test(m)?"รันไฟล์ web/supabase-devnews.sql ใน Supabase ก่อนนะ":"เปิดไม่สำเร็จ ลองใหม่อีกครั้ง",4200); }
+  devDraw();
+}
+/* while the app is open on the developer's device: check for new people every minute */
+setInterval(()=>{ if(store&&!document.hidden&&devWebKey()) devNewsCheck().catch(()=>{}); },60e3);
 /* the dashboard refreshes itself while it is open */
 function devLive(fn){ clearInterval(devT); devT=setInterval(()=>{ if(!$("dvB")||!$("modal").classList.contains("on")){ clearInterval(devT); return; } if(!document.hidden&&navigator.onLine) fn().catch(()=>{}); },20e3); }
 function devWeb(){
   if(!webSt()) return toast("ยังไม่ได้ตั้งค่าฐานข้อมูลสถิติ");
   const go=async key=>{ const box=$("dvB"); box.innerHTML=`<p class="mute sm">กำลังโหลด…</p>`;
     try{ const R=await webRpc("aomt_stats_read",{p_key:key}); if(!Array.isArray(R)) throw new Error("key"); lsSet("aomt:devkey",key); DV.web=key; DV.inbox=null;
-      let on=null; try{ on=await webRpc("aomt_accounts_count",{p_key:key}); }catch(e){}
+      let on=null; const cnt=async()=>{ await devNewsCheck().catch(()=>null); on=DV.news?DV.news.now:null; if(on==null){ try{ on=await webRpc("aomt_accounts_count",{p_key:key}); }catch(e){} } };
+      await cnt();
       const src=()=>"ผู้ใช้บนเว็บ aom-t.github.io ที่เปิดแบ่งปันสถิติ"+(on!=null&&+on>=0?" · บัญชีออนไลน์ทั้งหมด "+fmt(+on)+" บัญชี (นับรวมคนที่ปิดสถิติ)":"");
-      devRender(box,R,src());
-      devLive(async()=>{ const R2=await webRpc("aomt_stats_read",{p_key:key}); try{ on=await webRpc("aomt_accounts_count",{p_key:key}); }catch(e){} if(Array.isArray(R2)&&$("dvB")) devRender($("dvB"),R2,src()); }); }
-    catch(e){ lsDel("aomt:devkey"); box.innerHTML=`<p class="err">รหัสผู้พัฒนาไม่ถูกต้อง หรือยังเชื่อมต่อไม่ได้</p>`; } };
+      devRender(box,R,src()); devBadge();
+      devLive(async()=>{ const R2=await webRpc("aomt_stats_read",{p_key:key}); await cnt(); if(Array.isArray(R2)&&$("dvB")) devRender($("dvB"),R2,src()); }); }
+    catch(e){ const bad=/^key$|rpc 40[13]/.test(String(e&&e.message)); if(bad) lsDel("aomt:devkey"); if(!$("dvB")) return;
+      $("dvB").innerHTML=bad?`<p class="err">รหัสผู้พัฒนาไม่ถูกต้อง</p>`:`<p class="err">ยังเชื่อมต่อไม่ได้ ลองใหม่อีกครั้งนะ</p><button class="btn w" id="dvRe" style="margin-top:10px">ลองใหม่</button>`;
+      if($("dvRe")) $("dvRe").onclick=()=>go(key); } };
   const k=lsGet("aomt:devkey");
   sheet(`<h2>แดชบอร์ดผู้พัฒนา</h2>`,`<div id="dvB">${k?"":`<label class="f" for="dvK">รหัสผู้พัฒนา</label><input class="in" id="dvK" type="password" autocomplete="off"><button class="btn w" id="dvGo" style="margin-top:10px">เปิดแดชบอร์ด</button>`}</div>`,()=>{
     if(k) return go(k); $("dvGo").onclick=()=>{ const v=$("dvK").value.trim(); if(v) go(v); }; });
 }
 document.addEventListener("click",e=>{ if(!WEB||!e.target.closest("#appVer")) return; const n=Date.now(); devTap=n-devTapT<900?devTap+1:1; devTapT=n; if(devTap>=5){ devTap=0; devWeb(); } });
-$("devDash").addEventListener("click",devDash);
+$("devDash").addEventListener("click",()=>WEB?devWeb():devDash());
 $("msgRow").addEventListener("click",()=>{ buzz(); msgOpen(); });
 $("stShare").addEventListener("change",async()=>{ S.stOff=!$("stShare").checked; saveState(); renderMe(); await stPush(true); await webStPush(true); toast(S.stOff?"หยุดส่งสถิติแล้ว และลบสถิติของบัญชีนี้แล้ว":"ขอบคุณที่ช่วยพัฒนาแอปนะ"); });
 $("stName").addEventListener("change",async()=>{ S.stName=$("stName").checked; saveState(); await stPush(true); await webStPush(true); toast(S.stName?"ผู้พัฒนาจะเห็นชื่อเล่นของคุณ ขอบคุณนะ":"ซ่อนชื่อจากผู้พัฒนาแล้ว"); });
@@ -8031,7 +8091,10 @@ function ntfDraw(){
   const tt=$("ntfT"); if(tt) tt.onclick=async()=>{ buzz(); const ok=await ntfShow("🥄 ทดสอบแจ้งเตือนไม้ช้อน","หน้าตาจะเป็นแบบนี้เมื่อราคาลงมาถึงไม้ของคุณ","aomt-test"); toast(ok?"ส่งแจ้งเตือนทดสอบแล้ว ดูที่แถบด้านบนของจอ":"เด้งไม่ได้ ลองเช็กว่าเครื่องอนุญาตการแจ้งเตือน"); };
 }
 /* tapped a notification: the service worker tells the open app which stock */
-if(WEB&&"serviceWorker" in navigator){ try{ navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d&&d.t==="stk"&&typeof d.s==="string") stkGoTo(d.s); }); }catch(e){} }
+if(WEB&&"serviceWorker" in navigator){ try{ navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d&&d.t==="stk"&&typeof d.s==="string") stkGoTo(d.s); if(d&&d.t==="dev") devGo(); }); }catch(e){} }
+function devGo(n){ if(!WEB) return; if(!store){ if((n||0)<60) setTimeout(()=>devGo((n||0)+1),500); return; } if($("modal").classList.contains("on")) closeSheet(); go("me"); setTimeout(devWeb,150); }
+function devHash(){ if(!WEB||location.hash!=="#dev") return; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} devGo(); }
+devHash(); window.addEventListener("hashchange",devHash);
 (()=>{ try{ const q=new URLSearchParams(location.search), s=q.get("stk"); if(s){ q.delete("stk"); const r=q.toString(); history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash); stkGoTo(s); } }catch(e){} })();
 /* leaving the app: hand the latest steps to the service worker */
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&store) ladDo().catch(()=>{}); });
@@ -8446,7 +8509,7 @@ async function stkTvDraw(){
   const src=$("tvSrc"); if(src) src.innerHTML=(few.length?`⚠️ ${few.join(" · ")} ช่วงนี้มี ${cl.length} แท่ง ลองเลือกรายวันหรือรายสัปดาห์<br>`:"")+`📌 ${esc(stkD(s))} · ${esc(stkName(s))} · ${stkUS(s)?"ตลาดอเมริกา · ดอลลาร์":stkMk(s)==="D"?"DR ตลาดไทย · บาท":"ตลาดไทย · บาท"} · แท่งเทียน${t.iv==="d"?"รายวัน (ย้อนหลังราว 1 ปี)":t.iv==="w"?"รายสัปดาห์ (ราว 2 ปี)":"รายเดือน (รวมจากรายสัปดาห์ ราว 2 ปี)"} จาก Yahoo Finance ถึง ${tvDay(B[B.length-1].time)} (ล่าช้า ไม่ใช่เรียลไทม์) · ลากซ้ายขวาเพื่อเลื่อน ถ่างสองนิ้วเพื่อซูม<br>วาดด้วย <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a> Lightweight Charts™ · Copyright (c) 2026 TradingView, Inc. · <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stkTv(s))}" target="_blank" rel="noopener noreferrer">เปิด ${esc(stkD(s))} บนเว็บ TradingView</a>`;
 }
 /* hold to talk in the chat: the browser's own speech-to-text (free; shown only where the browser has it) */
-const chSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const chSR=()=>MODE==="cloud"?null:(window.SpeechRecognition||window.webkitSpeechRecognition||null);
 function chMicBind(){ const b=$("chMic"), SR=chSR(); if(!b||!SR) return; let r=null, txt="", on=false, t0=0, done=true;
   const sub=$("chSub"), sub0=sub?sub.innerHTML:"", st=h=>{ if(sub) sub.textContent=h; }, back=ms=>setTimeout(()=>{ if(sub&&!on) sub.innerHTML=sub0; },ms||2600);
   const end=()=>{ if(done) return; done=true; b.classList.remove("on"); const f=$("chTxt"), v=((f&&f.value)||txt).trim();
@@ -8736,7 +8799,7 @@ setTimeout(()=>{ if(store&&ntfOn()&&ladList().length) stkLoad(); else if(store) 
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
