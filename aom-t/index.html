@@ -8024,7 +8024,7 @@ function stkWant(){
   try{ const p=DB.doc("want/"+LBID).set({s:k.slice(0,30),at:new Date().toISOString()}); if(p&&p.catch) p.catch(()=>{ STKL.ws=""; }); }catch(e){ STKL.ws=""; }
 }
 async function stkLoad(force){
-  if(STKL.p) return STKL.p; if(!force&&Date.now()-STKL.at<(STKO.s&&$("stkBody")?13e3:25e3)) return false;   /* an open page: every ~15 seconds */
+  if(STKL.p) return STKL.p; if(!force&&Date.now()-STKL.at<(stkOn()?13e3:25e3)) return false;   /* an open page: every ~15 seconds */
   STKL.p=(async()=>{ let ok=false; try{
       if(WEB){
         ok=(await stkNeed(stkWatch(),STKO.s?2:true))||ok;   /* an open stock: its news every ~8 minutes */
@@ -8422,9 +8422,11 @@ function renderStkCard(){
 /* the Thai gold association's price, with its own date and source: a different thing from world gold */
 function stkThGoldRow(){ const g=MIT.gold;
   return `<button class="li" data-thgold="1"><span class="jic stkic">ทอง</span><span class="mid"><b>ราคาทองคำไทย 96.5%</b> <span class="xs mute">🇹🇭 ทองคำแท่งขายออก</span><span class="xs mute stkwh">สมาคมค้าทองคำ · บาทต่อ 1 บาททองคำ (15.24 กรัม) · ข้อมูล ${esc(MKT.d)}</span></span><span class="stkp">${g.p!=null?`<b>${fmt(g.p)}</b>`:`<span class="xs mute">แตะดู</span>`}</span></button>`; }
+/* a stock, coin or commodity page is on screen right now (a closed sheet keeps its last page, so the sheet must be open) */
+const stkOn=()=>!!(STKO.s&&$("stkBody")&&$("modal").classList.contains("on"));
 function stkStamp(){
   const live=STK.live&&Date.now()-STK.live<5*60e3;
-  return (live?"🟢 ราคาอัปเดตอัตโนมัติทุก "+(STKO.s&&$("stkBody")?15:30)+" วินาทีขณะออนไลน์":STK.lt&&Date.now()-STK.lt<3*3600e3?"🟢 ราคาอัปเดต "+esc(mkAgo(STK.lt)):"ราคาอัปเดต "+esc(STK.at?mkAgo(STK.at):"–"))
+  return (live?"🟢 ราคาอัปเดตอัตโนมัติทุก "+(stkOn()?15:30)+" วินาทีขณะออนไลน์":STK.lt&&Date.now()-STK.lt<3*3600e3?"🟢 ราคาอัปเดต "+esc(mkAgo(STK.lt)):"ราคาอัปเดต "+esc(STK.at?mkAgo(STK.at):"–"))
     +" · คริปโตแทบไม่ล่าช้า ส่วนหุ้น ทอง และน้ำมันอาจล่าช้าได้ถึงราว 15–30 นาทีตามตลาด";
 }
 /* ---------- one stock ---------- */
