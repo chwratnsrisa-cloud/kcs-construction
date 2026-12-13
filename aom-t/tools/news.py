@@ -12,7 +12,7 @@ Colour is importance only, never a buy or sell signal. Unknown publishers are ne
 Sources:
   gn  Google News RSS search feeds (Thai and English publishers; headline, publisher, time and link only)
   ms  Morningstar: needs a licensing agreement and an API key (GitHub secret MORNINGSTAR_KEY). Until then: waiting.
-Usage: python3 tools/news.py DATA_DIR   (skips if the last run was under 25 minutes ago; --force to run anyway)
+Usage: python3 tools/news.py DATA_DIR   (skips if the last run was under 4 minutes ago; --force to run anyway)
 """
 import json, os, re, sys, time, html, hashlib, email.utils, urllib.request, urllib.parse, datetime
 
@@ -35,7 +35,7 @@ TRUST = ("reuters", "bloomberg", "cnbc", "wall street journal", "wsj", "financia
     "ข่าวหุ้น", "kaohoon", "ทันหุ้น", "thunhoon", "the standard", "infoquest", "อินโฟเควสท์", "efinance", "ผู้จัดการ", "mgr online",
     "thai pbs", "ไทยพีบีเอส", "ไทยรัฐ", "thairath", "มติชน", "matichon", "money channel", "โพสต์ทูเดย์", "posttoday", "เดลินิวส์",
     "dailynews", "bangkok insight", "ไทยโพสต์", "thaipost", "สำนักข่าวไทย", "อสมท", "pptv", "ch3", "amarin", "workpoint", "brandinside",
-    "longtunman", "the momentum", "spring news", "ไทยรัฐออนไลน์", "set.or.th", "ตลาดหลักทรัพย์", "ธนาคารแห่งประเทศไทย", "bot.or.th")
+    "longtunman", "the momentum", "spring news", "ไทยรัฐออนไลน์", "set.or.th", "ตลาดหลักทรัพย์", "ธนาคารแห่งประเทศไทย", "bot.or.th", "federal reserve", "european central bank")
 US_NAMES = {"apple": "AAPL.US", "microsoft": "MSFT.US", "nvidia": "NVDA.US", "alphabet": "GOOGL.US", "google": "GOOGL.US",
     "amazon": "AMZN.US", "meta": "META.US", "facebook": "META.US", "tesla": "TSLA.US", "broadcom": "AVGO.US", "berkshire": "BRK-B.US",
     "tsmc": "TSM.US", "taiwan semiconductor": "TSM.US", "eli lilly": "LLY.US", "jpmorgan": "JPM.US", "visa": "V.US",
@@ -54,7 +54,7 @@ SURP = r"beat|beats|tops|miss|misses|falls short|surprise|unexpected|above estim
 LONG = r"long-term|for years|structural|decade|ระยะยาว|หลายปี|ถาวร"
 MOVE = r"plunge|tumble|soar|surge|crash|record|ร่วงหนัก|ดิ่ง|พุ่ง|ทะยาน|นิวไฮ|ทรุด|ทุบสถิติ"
 EV = [  # (code, level, regex, Thai reason)
-    ("rate", 3, r"interest rate|rate cut|rate hike|rate decision|(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|hold|holds|held) (?:interest )?rates|fomc|fed (?:holds|cuts|raises)|ดอกเบี้ยนโยบาย|กนง|ขึ้นดอกเบี้ย|ลดดอกเบี้ย|คงดอกเบี้ย|คงอัตราดอกเบี้ย|ประชุมเฟด",
+    ("rate", 3, r"interest rate|monetary policy decision|federal open market committee|rate cut|rate hike|rate decision|(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|hold|holds|held) (?:interest )?rates|fomc|fed (?:holds|cuts|raises)|ดอกเบี้ยนโยบาย|กนง|ขึ้นดอกเบี้ย|ลดดอกเบี้ย|คงดอกเบี้ย|คงอัตราดอกเบี้ย|ประชุมเฟด",
         "เป็นเรื่องอัตราดอกเบี้ย ซึ่งกระทบต้นทุนเงินและราคาหุ้นทั้งตลาด"),
     ("crisis", 3, r"recession|financial crisis|debt crisis|default|bank run|market crash|stock market crash|วิกฤต|ถดถอย|ผิดนัดชำระ",
         "เป็นสัญญาณวิกฤตหรือเศรษฐกิจถดถอย ซึ่งกระทบวงกว้าง"),
@@ -83,7 +83,7 @@ POS = r"\bbeat|\btops\b|surge|soar|jump|rall(?:y|ies)|record high|\brises\b|\bga
 NEG = r"\bmiss|falls short|plunge|tumble|slump|\bsinks?\b|\bdrops?\b|\bfalls\b|downgrade|layoff|job cuts|lawsuit|\bsues\b|probe|fraud|bankrupt|recall|\bloss(?:es)?\b|warns|raises rates|rate hike|ขาดทุน|ร่วง|ดิ่ง|ทรุด|วูบ|ติดลบ|ฉุด|ต่ำกว่าคาด|แย่กว่าคาด|ฟ้อง|ล้มละลาย|ปลดพนักงาน|เลิกจ้าง|หั่น|ขึ้นดอกเบี้ย|ปิดลบ"
 NEU = r"\bholds\b|unchanged|steady|\bflat\b|คงดอกเบี้ย|คงอัตราดอกเบี้ย|ทรงตัว|คงที่"
 FARMS = ("vietnam.vn", "kucoin", "primexbt", "binance", "coinpedia", "benzinga pro", "msn")
-RATE_DEC = r"(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|holds|held|keeps|kept|lowers|lowered) (?:its |key |benchmark |interest |policy )*rates?|rate decision|มีมติ|มติ.{0,20}ดอกเบี้ย|ประกาศ.{0,10}ดอกเบี้ย"
+RATE_DEC = r"(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|holds|held|keeps|kept|lowers|lowered) (?:its |key |benchmark |interest |policy )*rates?|rate decision|fomc statement|monetary policy decisions?$|มีมติ|มติ.{0,20}ดอกเบี้ย|ประกาศ.{0,10}ดอกเบี้ย"
 OPIN = r"here's|here is|what to|how to|should you|forget |\bbest\b|top \d|\b\d+ (?:stocks|etfs|reports|reasons|things)|prediction|could |may |might |\?|ควร|คาดการณ์|มุมมอง|บทวิเคราะห์|เปิดโผ|น่าจับตา"
 WRAP = r"ปิดลบ|ปิดบวก|ปิดตลาด|ปิดตัว|ปิดร่วง|ปิดพุ่ง|\bclose[sd]? (?:higher|lower|up|down|mixed)|stocks (?:rise|fall|edge|slip)|ราคาทองวันนี้|ทองเปิดตลาด|ทองคำแท่ง"
 ASSET = r"gold|oil|bitcoin|crude|ทองคำ|ราคาทอง|น้ำมัน|บิตคอยน์"
@@ -178,6 +178,33 @@ def parse(raw, cat, en, now):
         out.append({"t": title[:240], "s": pub[:60], "u": link[:600], "at": at, "c": [cat], "en": 0 if re.search(r"[\u0e00-\u0e7f]", title) else 1})
     return out
 
+# Official sources: free and public, first-hand for the news that matters most (rate decisions).
+# (publisher, feed, categories, links to keep). Big newsrooms' own RSS feeds are for personal use only, so they come
+# in through Google News headlines with a link to the original instead.
+OFFICIAL = [
+    ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml", ["macro", "us"], ""),
+    ("European Central Bank", "https://www.ecb.europa.eu/rss/press.html", ["macro", "eu"], r"/press/pr/"),
+]
+MIN_GAP = 4 * 60  # the news job runs every 5 minutes; a run sooner than this is skipped
+
+def parse_official(raw, pub, cats, now, keep="", home=None):
+    x = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    cd = lambda v: html.unescape(re.sub(r"^\s*<!\[CDATA\[|\]\]>\s*$", "", v.strip())).strip()
+    out = []
+    for it in re.findall(r"<item[ >](.*?)</item>", x, re.S):
+        t = re.search(r"<title>(.*?)</title>", it, re.S); l = re.search(r"<link>(.*?)</link>", it, re.S)
+        d = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
+        if not (t and l and d): continue
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", cd(t.group(1)))).strip()
+        link = re.sub(r"(?<=[a-z])//+", "/", cd(l.group(1)))
+        if not title or not link.startswith("https://") or (keep and not re.search(keep, link)): continue
+        if home and urllib.parse.urlsplit(link).hostname != home: continue  # an official feed links to its own site only
+        try: at = int(email.utils.parsedate_to_datetime(cd(d.group(1))).timestamp())
+        except Exception: continue
+        if at < now - KEEP_S or at > now + 3600: continue
+        out.append({"t": title[:240], "s": pub, "u": link[:600], "at": at, "c": list(cats), "en": 1})
+    return out
+
 def gn_url(q, lang):
     hl, gl, ceid = lang
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:2d", "hl": hl, "gl": gl, "ceid": ceid})
@@ -222,6 +249,11 @@ def run(D, fetch=http_get):
             got += sorted(xs, key=lambda x: -x["at"])[:PER_FEED]
         except Exception as e:
             fails += 1; err = (type(e).__name__ + ": " + str(e))[:160]
+    ofails, oerr = 0, ""
+    for pub, url, cats, kp in OFFICIAL:
+        try: got += parse_official(fetch(url), pub, cats, now, kp, urllib.parse.urlsplit(url).hostname)
+        except Exception as e:
+            ofails += 1; oerr = (pub + ": " + type(e).__name__ + ": " + str(e))[:160]
     for x in got:
         x["tk"] = tickers(x["t"], th_keys, US_NAMES)
         x.update(classify(x["t"], x["s"], x["tk"]))
@@ -237,6 +269,9 @@ def run(D, fetch=http_get):
     else:
         src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": True, "at": iso(now), "n_new": len(got),
                      "err": f"{fails} จาก {len(FEEDS)} หมวดดึงไม่ได้รอบนี้" if fails else ""}
+    po = src.get("of") or {}
+    src["of"] = {"n": "ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) จากเว็บทางการ", "ok": ofails < len(OFFICIAL),
+                 "at": iso(now) if ofails < len(OFFICIAL) else po.get("at"), "err": oerr if ofails else ""}
     src["ms"] = morningstar()
     out = {"v": 1, "at": iso(now), "src": src, "it": items}
     jsave(os.path.join(D, "news.json"), out)
@@ -259,7 +294,7 @@ def main():
     old = jload(os.path.join(D, "news.json"), {}) or {}
     try: last = datetime.datetime.strptime(old.get("at", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).timestamp()
     except Exception: last = 0
-    if "--force" not in sys.argv and time.time() - last < 25 * 60:
+    if "--force" not in sys.argv and time.time() - last < MIN_GAP:
         print("news: fresh enough, skipped"); return
     o = run(D)
     c = {l: sum(1 for x in o["it"] if x["lv"] == l) for l in (3, 2, 1)}
