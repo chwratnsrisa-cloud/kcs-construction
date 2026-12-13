@@ -20,7 +20,7 @@ shutil.copy("en.json",out)   # English words, loaded only when English is chosen
 shutil.copy("lwc.js",out)   # TradingView Lightweight Charts (Apache-2.0), loaded when the candle chart opens
 if os.path.exists(os.path.join("web","stocks.json")): shutil.copy(os.path.join("web","stocks.json"),out)   # first copy; the site's scheduled job keeps it fresh
 os.makedirs(os.path.join(out,"tools"),exist_ok=True)
-for f in ["stocks.py","stx.py","claude_pack.py"]: shutil.copy(os.path.join("tools",f),os.path.join(out,"tools",f))   # the site's data job runs these
+for f in ["stocks.py","stx.py","claude_pack.py","news.py"]: shutil.copy(os.path.join("tools",f),os.path.join(out,"tools",f))   # the site's data job runs these
 shutil.copy(os.path.join("tools","push.py"),os.path.join(out,"tools","push.py"))
 pj=os.path.join(out,"tools","push.json")
 if os.path.exists(cf) and json.load(open(cf)).get("pushKey"):

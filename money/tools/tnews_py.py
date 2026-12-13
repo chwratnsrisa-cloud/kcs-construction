@@ -84,5 +84,16 @@ D3 = tempfile.mkdtemp()
 j = N.run(D3, fetch=lambda url: R2.encode())
 check(not any("KuCoin" == x["s"] for x in j["it"]), "English items from unknown publishers are left out")
 check(len([x for x in j["it"] if x["t"].startswith("ราคาทองวันนี้")]) <= N.PER_FEED, "one feed cannot flood the list")
+import push as P
+NW = {"it": [{"id": "r1", "t": "Fed raises rates", "s": "Reuters", "at": int(time.time()) - 600, "lv": 3},
+             {"id": "y1", "t": "CEO resigns", "s": "Reuters", "at": int(time.time()) - 60, "lv": 2}]}
+row = {"th": "h1", "sub": {"endpoint": "https://x"}, "lad": [{"s": "#news", "d": "ข่าว", "u": "", "k": "r", "lv": []}], "al": {}}
+pl = P.plan([row], {}, NW)
+check(len(pl) == 1 and len(pl[0][2]) == 1 and pl[0][2][0][1] == "r1" and "Fed raises rates" in pl[0][2][0][2]["t"], "phone that asked for red news hears the new red story only")
+row["al"] = {"#news": "r1"}
+check(P.plan([row], {}, NW) == [], "the same red story is not sent twice")
+check(P.plan([dict(row, al={}, lad=[])], {}, NW) == [], "phones that did not ask hear nothing")
+old = {"it": [{"id": "r0", "t": "old", "s": "Reuters", "at": int(time.time()) - 20 * 3600, "lv": 3}]}
+check(P.plan([dict(row, al={})], {}, old) == [], "red news older than 6 hours is not pushed")
 print(f"{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)
