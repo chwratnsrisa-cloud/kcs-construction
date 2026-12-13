@@ -427,6 +427,13 @@ canvas.chart{display:block;width:100%}
 .qhost h2{font-size:18px}
 .qopt:disabled{cursor:default;color:var(--ink)}
 .qopt.pick{border-color:var(--acc);background:var(--accbg)}
+.qopt.sel{border-color:var(--acc);border-style:dashed;background:var(--accbg)}
+.lpcf{border:2px solid var(--acc);margin-top:10px}
+.lpkind{border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:600}
+.lpsrcbox{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:var(--card2)}
+.lpsrc{margin:4px 0 0 18px;padding:0}.lpsrc li{margin-top:3px}.lpsrc a{color:var(--acc)}
+.lplearn{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.lplearn summary{font-weight:700;cursor:pointer}.lplearn p,.lplearn ul{margin-top:6px}
 .qstat{display:flex;align-items:center;gap:14px;font-size:14px}
 .hearts{display:flex;gap:2px}
 .hearts i{color:var(--line)}.hearts i.on{color:#ef4444}
@@ -1170,7 +1177,7 @@ const GUIDE=[
   steps:["หน้า \"เรียนรู้\" เลื่อนลงไปที่ตารางอันดับ","มี 2 แบบ: \"ตอบคำถาม\" กับ \"เส้นทางชีวิต\" กดสลับได้","กด \"ชวนเพื่อน\" เพื่อส่งลิงก์ให้เพื่อนมาแข่งกัน","ไม่อยากให้ใครเห็นชื่อ ปิดได้ที่หน้า \"ฉัน\" > \"แสดงชื่อในตารางอันดับ\""],
   tip:"ตารางเก็บแค่ชื่อ อีโมจิ และคะแนน ไม่มีข้อมูลเงินเลย",go:{l:"ดูตารางอันดับ",f:()=>go("learn")}},
  {id:"lrank",nu:1,e:"⚔️",t:"เส้นทางชีวิตโหมดแรงค์",who:"wawa",intro:"โหมดโหดของจริง เหตุการณ์ไม่ซ้ำเลยสักครั้ง ทุกการตัดสินใจมีผลแบบชีวิตจริง",
-   steps:["เริ่มอายุ 20 ไม่มีเงินสักบาท ทักษะ 15 เหตุการณ์สร้างใหม่ทุกครั้ง ไม่ซ้ำกับชีวิตก่อน ๆ 1 เหตุการณ์ = 1 เดือน","มี 4 หลอด: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ตัวไหนเหลือ 0 คือจบชีวิต และจบแบบไหนขึ้นกับว่าเราใช้ชีวิตอย่างไร กด \"ทำไมหลอดเปลี่ยนเดือนนี้\" ดูเหตุผลได้ทุกเดือน","กด 💼 เลือกอาชีพก่อน: แอปวิเคราะห์ให้ว่าสายไหนเหมาะ เติบโตสูง เสี่ยง หรือมั่นคง ตำแหน่งไม่ขึ้นเองตามเวลา ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออกเอง และอาจโดนเลิกจ้างได้ (ได้ค่าชดเชยตามกฎหมาย)","ปุ่มแถวล่าง: 🏪 เปิดธุรกิจ จ้างคน จ้างผู้จัดการ ตรวจบัญชี · 🏢 ซื้อที่ดิน คอนโด ปล่อยเช่า · 👥 ดูแลคนรอบตัว (เขาจำสิ่งที่เราทำ) · 🎯 ภารกิจ · 📒 บัญชีชีวิตบอกที่มาของทุกบาท · 🧠 ทักษะ 6 ด้าน โตจากการลงมือทำจริง","บางเดือนจะมีคนประกาศเซ้งกิจการ บอกแค่ราคากับกำไรที่เขาอ้าง ลูกค้าจริง หนี้ค้าง และคนโกงในร้านต้องจ้างตรวจสอบก่อนถึงจะรู้ ต่อราคาได้แต่อาจทำให้เขาไม่ขาย · ที่ดินที่ซื้อไว้สร้างบ้านขายได้ ใช้เวลา 6 เดือน","แตะตัวละครเบา ๆ ได้ความรู้ใหม่ไม่ซ้ำ ยิ่งแตะยิ่งยากขึ้น กดค้างเพื่อคุยถามเรื่องชีวิตนี้ (คุยแล้วไม่เปลี่ยนอะไรในเกม)","ปุ่ม \"🏦 จัดการเงิน · ดูแลตัวเอง\" ถอนเงินออม ขายเงินลงทุน โปะหนี้ หรือขอเลื่อนจ่ายได้ตลอด และใช้เงินพักผ่อน พาครอบครัวไปกินข้าว หรือออกกำลังกายได้อย่างละครั้งระหว่างเหตุการณ์","หนี้มีดอกเบี้ยจริง จ่ายไม่ถึงครึ่งงวดนับว่าค้าง ค้าง 2 งวดได้หนังสือทวงถาม ยังเจรจาปรับโครงสร้างหนี้ได้ ค้าง 3 งวดติดเครดิตบูโร และเสี่ยงโดนฟ้อง ยิ่งหนี้ก้อนใหญ่หรือเกิน 500,000 บาท ยิ่งโอกาสโดนหมายศาลสูง","ที่ศาลเลือกได้: ไกล่เกลี่ย ขายทรัพย์สินโปะ ขอครอบครัวช่วย หรือไม่ไป ซึ่งจะโดนยึดเงินออม เงินลงทุน และอายัดเงินเดือน","หนี้เกิน 1 ล้านหลังคำพิพากษา 1 ปี อาจถูกฟ้องล้มละลาย 3 ปี ติดเครดิตบูโรแล้วกู้ในระบบไม่ได้ ต้องพึ่งเงินกู้ดอกโหด"],
+   steps:["เริ่มอายุ 20 ไม่มีเงินสักบาท ทักษะ 15 เหตุการณ์สร้างใหม่ทุกครั้ง ไม่ซ้ำกับชีวิตก่อน ๆ 1 เหตุการณ์ = 1 เดือน","มี 4 หลอด: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ตัวไหนเหลือ 0 จะเข้าช่วงฟื้นฟูพร้อมทางช่วยเหลือจริงและเสียคะแนน หนี้หรือความเครียดไม่ทำให้ชีวิตจบ กด \"ทำไมหลอดเปลี่ยนเดือนนี้\" ดูเหตุผลได้ทุกเดือน","กด 💼 เลือกอาชีพก่อน: แอปวิเคราะห์ให้ว่าสายไหนเหมาะ เติบโตสูง เสี่ยง หรือมั่นคง ตำแหน่งไม่ขึ้นเองตามเวลา ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออกเอง และอาจโดนเลิกจ้างได้ (ได้ค่าชดเชยตามกฎหมาย)","ปุ่มแถวล่าง: 🏪 เปิดธุรกิจ จ้างคน จ้างผู้จัดการ ตรวจบัญชี · 🏢 ซื้อที่ดิน คอนโด ปล่อยเช่า · 👥 ดูแลคนรอบตัว (เขาจำสิ่งที่เราทำ) · 🎯 ภารกิจ · 📒 บัญชีชีวิตบอกที่มาของทุกบาท · 🧠 ทักษะ 6 ด้าน โตจากการลงมือทำจริง","บางเดือนจะมีคนประกาศเซ้งกิจการ บอกแค่ราคากับกำไรที่เขาอ้าง ลูกค้าจริง หนี้ค้าง และคนโกงในร้านต้องจ้างตรวจสอบก่อนถึงจะรู้ ต่อราคาได้แต่อาจทำให้เขาไม่ขาย · ที่ดินที่ซื้อไว้สร้างบ้านขายได้ ใช้เวลา 6 เดือน","แตะตัวละครเบา ๆ ได้ความรู้ใหม่ไม่ซ้ำ ยิ่งแตะยิ่งยากขึ้น กดค้างเพื่อคุยถามเรื่องชีวิตนี้ (คุยแล้วไม่เปลี่ยนอะไรในเกม)","ปุ่ม \"🏦 จัดการเงิน · ดูแลตัวเอง\" ถอนเงินออม ขายเงินลงทุน โปะหนี้ หรือขอเลื่อนจ่ายได้ตลอด และใช้เงินพักผ่อน พาครอบครัวไปกินข้าว หรือออกกำลังกายได้อย่างละครั้งระหว่างเหตุการณ์","หนี้มีดอกเบี้ยจริง จ่ายไม่ถึงครึ่งงวดนับว่าค้าง ค้าง 2 งวดได้หนังสือทวงถาม ยังเจรจาปรับโครงสร้างหนี้ได้ ค้าง 3 งวดติดเครดิตบูโร และเสี่ยงโดนฟ้อง ยิ่งหนี้ก้อนใหญ่หรือเกิน 500,000 บาท ยิ่งโอกาสโดนหมายศาลสูง","ที่ศาลเลือกได้: ไกล่เกลี่ย ขายทรัพย์สินโปะ ขอครอบครัวช่วย หรือไม่ไป ซึ่งจะโดนยึดเงินออม เงินลงทุน และอายัดเงินเดือน","หนี้เกิน 1 ล้านหลังคำพิพากษา 1 ปี อาจถูกฟ้องล้มละลาย 3 ปี ติดเครดิตบูโรแล้วกู้ในระบบไม่ได้ ต้องพึ่งเงินกู้ดอกโหด"],
    tip:"ใช้จ่ายน้อยกว่ารายได้ มีเงินสำรอง ไม่กู้เกินตัว และดูแลใจกับคนที่รักด้วย จึงจะรอดไปถึงแก่",go:{l:"เล่นโหมดแรงค์",f:()=>{ closeSheet(); go("learn"); }}},
  {id:"me",pics:[[0,"me","ชื่อด้านบนในหน้า ฉัน"]],e:"😊",t:"โปรไฟล์ของฉัน",who:"aom",intro:"แต่งโปรไฟล์ให้เป็นตัวเรา ใส่รูป อีโมจิ หรือคติประจำใจ",
   steps:["หน้า \"ฉัน\" แตะชื่อด้านบน แล้วกด \"แก้ไขโปรไฟล์\"","กด \"📷 เลือกรูปจากคลังภาพ\" เพื่อใช้รูปของเรา หรือเลือกอีโมจิที่ชอบ","เลือกสีพื้นหลัง ใส่คติประจำใจ และปีเกิด","กดบันทึก รูปจะเปลี่ยนทั้งแอป"],
@@ -3134,7 +3141,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.42";
+const APPV="13.43";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -4604,7 +4611,7 @@ GQ.push(
  {l:4,c:"tax",f:()=>{ const s=gR(25000,120000,1000), y=s*12, ex=Math.min(100000,y*.5), sso=9000, n=Math.max(0,y-ex-60000-sso), tx=taxOf(n).t;
    return {k:"t4"+s,q:`เงินเดือน ${gB(s)} ทั้งปี หักค่าใช้จ่าย 50% (ไม่เกิน 100,000) ลดหย่อนส่วนตัว 60,000 และประกันสังคม 9,000 ต้องเสียภาษีเท่าไร`,a:tx,w:[taxOf(y-60000).t,Math.round(n*.1),taxOf(Math.max(0,n-40000)).t+200],e:`เงินได้ ${fmt(y)} − ${fmt(ex)} − 60,000 − 9,000 = ${fmt(n)} คิดขั้นบันไดได้ ${fmt(tx)} บาท`}; }},
  {l:4,c:"invest",f:()=>{ const b=gR(9000,30000,3000), p=gR(20,80,2), s=[5,6,8,10][Math.random()*4|0], L=[p,p*(1-s/100),p*(1-2*s/100)], W=[.2,.3,.5], sh=L.map((v,i)=>b*W[i]/v), avg=b/sh.reduce((a,c)=>a+c,0);
-   return {k:"lad"+b+p+s,q:`งบ ${gB(b)} แบ่งไม้ช้อน 20% / 30% / 50% ซื้อที่ราคา ${L.map(v=>v.toFixed(2)).join(" / ")} บาท ต้นทุนเฉลี่ยต่อหุ้นเท่าไร`,a:avg.toFixed(2)+" บาท",w:[(L.reduce((a,c)=>a+c,0)/3).toFixed(2)+" บาท",L[1].toFixed(2)+" บาท",(L[0]*.2+L[1]*.3+L[2]*.5+.4).toFixed(2)+" บาท"],e:`ได้หุ้น ${sh.map(x=>x.toFixed(1)).join(" + ")} หุ้น เอางบหารจำนวนหุ้นรวม = ${avg.toFixed(2)} บาท ไม้ล่างเงินมากจึงดึงต้นทุนลง`}; }},
+   return {k:"lad"+b+p+s,q:`งบ ${gB(b)} แบ่งไม้ช้อน 20% / 30% / 50% ซื้อที่ราคา ${L.map(v=>v.toFixed(2)).join(" / ")} บาท ต้นทุนเฉลี่ยต่อหุ้นเท่าไร`,a:avg.toFixed(2)+" บาท",w:[L[0].toFixed(2)+" บาท",L[1].toFixed(2)+" บาท",(L[0]*.2+L[1]*.3+L[2]*.5+.4).toFixed(2)+" บาท",L[2].toFixed(2)+" บาท"],e:`ได้หุ้น ${sh.map(x=>x.toFixed(1)).join(" + ")} หุ้น เอางบหารจำนวนหุ้นรวม = ${avg.toFixed(2)} บาท ไม้ล่างเงินมากจึงดึงต้นทุนลง`}; }},
  {l:4,c:"invest",f:()=>{ const fx0=gR(31,37,1), fx1=fx0+[-3,-2,-1,1,2][Math.random()*5|0], g=gR(-10,30,5), net=((1+g/100)*fx1/fx0-1)*100;
    return {k:"fx"+fx0+fx1+g,q:`ซื้อหุ้นอเมริกาตอน 1 ดอลลาร์ = ${fx0} บาท ราคาหุ้น${g>=0?"ขึ้น":"ลง"} ${Math.abs(g)}% แล้วขายตอน 1 ดอลลาร์ = ${fx1} บาท กำไร/ขาดทุนเป็นเงินบาทกี่ %`,a:gP(net),w:[gP(g),gP(g+(fx1-fx0)),gP(net+(fx1>fx0?-4:4))],e:`(1 ${g>=0?"+":"−"} ${Math.abs(g)}%) × ${fx1}/${fx0} − 1 = ${gP(net)} ค่าเงินทำให้ผลเปลี่ยนได้มาก`}; }},
  {l:4,c:"manage",f:()=>{ const d1=gR(10,50,5), d2=gR(5,30,5), tot=100-(100-d1)*(100-d2)/100;
@@ -4736,7 +4743,7 @@ function lpNew(age,dreamI,jar,ai,heir,real){
     r.notes=(r.notes||[]).concat("เริ่มจากตัวเลขจริงของคุณในแอป ลองดูว่าถ้าใช้ชีวิตแบบนี้ต่อไป อนาคตจะเป็นอย่างไร"); }
   if(heir&&heir.custom) r.custom=1;
   if(heir&&heir.ranked) lpRankify(r);
-  lpMixOK(r); lpClamp(r); r.title=lpTitle(r); r.hist=[lpSnap(r)]; return r;
+  lpMixOK(r); lpClamp(r); r.title=lpTitle(r); r.hist=[lpSnap(r)]; r.d0=Date.now(); r.m0=r.m; return r;
 }
 /* ranked life: the same game, but hard and the same for everyone. Start at 22, no auto jars, no AI,
    costs 12% higher, prices rise faster. Its score goes to its own board. */
@@ -4744,8 +4751,9 @@ function lpRankify(r){ r.ranked=1; r.jar=false; r.ai=false; r.exp=Math.round(r.e
 /* ranked starts the same hard way for everyone: age 20, skill 15, no money, nothing invested. It cannot be edited. */
 const LP_RK_AGE=20;
 function lpRankStart(r){ r.sk=15; r.exp=Math.min(r.exp,Math.round(r.inc*.9)); r.cash=0; r.save=0; r.inv=0; r.inh=0; r.debt=0; r.dr=.16; r.flags.debt0=0; r.mix={fund:1}; r.stb=50; r.rep=50; lpXInit(r); r.hist=[lpSnap(r)]; r.title=lpTitle(r); return r; }
-function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 มี 4 หลอดชีวิต: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ตัวไหนหมดเป็น 0 = แพ้ทันที จบชีวิต ไม่มีชุบชีวิต ต่ำกว่า 20 คือวิกฤต","📅 1 เหตุการณ์ = 1 เดือน · เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน"); S.life.run=r; fuHit("rlife"); saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
+function lpRankNew(){ const r=lpRankStart(lpRankify(lpNew(LP_RK_AGE,-1,false,false,null,null))); r.notes=(r.notes||[]).concat("⚔️ โหมดแรงค์ โหดของจริง: เริ่มอายุ 20 ทักษะ 15 ไม่มีเงินสักบาท ไม่มีกระปุกอัตโนมัติ ไม่มี AI ของแพงขึ้นเร็ว และพลังชีวิตลดง่ายมาก","💀 มี 4 หลอดชีวิต: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ถ้าหลอดไหนหมดจะเข้าช่วงฟื้นฟู 6 เดือนและเสียคะแนน ชีวิตจบเมื่ออายุมากเท่านั้น","📅 1 เหตุการณ์ = 1 เดือน · เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน"); S.life.run=r; fuHit("rlife"); saveState(); act("เล่นโหมดแรงค์ เส้นทางชีวิต"); lpIntro(r); }
 function lpClamp(r){
+  if(r.ranked&&r.why) ["hp","joy","rel","stb"].forEach(k=>{ const v=r[k]; if(v==null||!r.why[k]) return; if(v<0) lpXWhy(r,k,"หลอดหมดแล้ว ลดต่อไม่ได้",-v); else if(v>100) lpXWhy(r,k,"หลอดเต็มแล้ว",100-v); });
   ["hp","joy","sk","rel"].forEach(k=>r[k]=lpC(r[k],0,100)); if(r.stb!=null) r.stb=lpC(r.stb,0,100); if(r.rep!=null) r.rep=lpC(r.rep,0,100);
   ["cash","save","inv","debt","mort","sl"].forEach(k=>{ r[k]=Math.round(+r[k]||0); if(k!=="cash"&&r[k]<0) r[k]=0; });
   r.inc=Math.max(0,Math.round(r.inc)); r.exp=Math.max(300,Math.round(r.exp));
@@ -4756,7 +4764,7 @@ function lpCover(r){
   const a=Math.min(x,r.save); r.save-=a; x-=a;
   if(x>0&&r.inv>0){ const b=Math.min(x,r.inv*.95); r.inv-=b/.95; x-=b; }
   if(x>0){ r.debt+=x; r.flags.borrow=1; r.flags.debt0=1;
-    if(r.ranked&&r.ncb&&!r.bkr){ r.dr=lpC((r.dr*(r.debt-x)+.36*x)/r.debt,0,.36); if(r.sharkT!==r.turn){ r.sharkT=r.turn; r.joy-=3; r.hp-=2; } r.flags.shark=1; } }
+    if(r.ranked&&r.ncb&&!r.bkr){ r.dr=lpC((r.dr*(r.debt-x)+.36*x)/r.debt,0,.36); if(r.sharkT!==r.turn){ r.sharkT=r.turn; r.joy-=3; r.hp-=2; lpXWhy(r,"joy","ต้องกู้เงินนอกระบบมาจ่าย ถูกทวงหนัก",-3); lpXWhy(r,"hp","เครียดจากหนี้นอกระบบ",-2); } r.flags.shark=1; } }
 }
 
 /* pay debt with cash first, then savings (investments stay invested) */
@@ -5283,9 +5291,9 @@ function lpTick(r){
   lpXM(r,"💳 ดอกเบี้ย ค่าทวงถาม ค่าธรรมเนียมหนี้");
   if(r.ranked){ /* a judgment takes part of the pay above 20,000 a month; bankruptcy after a year when 1 million or more is still owed */
     if(r.judg&&r.debt>0&&r.inc>20000){ const g=Math.min(r.debt,Math.min(r.inc*.3,r.inc-20000)*mo,Math.max(0,r.cash)); r.cash-=g; r.debt-=g; if(g>0) lpWarn(r,N,"garn","💼 ถูกอายัดเงินเดือนส่วนที่เกิน 20,000 บาท ส่งให้เจ้าหนี้ "+fmt(g)+" บาทในช่วงนี้ จนกว่าจะชำระครบ"); }
-    if(r.judg&&!r.bkr&&r.debt>=1e6&&r.m-(r.judgM||r.m)>=12){ r.bkr=r.m; r.flags.bk=1; r.save=0; r.inv=0; r.mix={fund:1}; r.cash=Math.min(r.cash,r.exp); r.dr=0; r.inc*=.9; r.exp*=.85; r.joy-=20; r.rel-=8; r.score=Math.max(0,r.score-50);
+    if(r.judg&&!r.bkr&&r.debt>=lawV("bk_min")&&r.m-(r.judgM||r.m)>=12){ r.bkr=r.m; r.flags.bk=1; r.save=0; r.inv=0; r.mix={fund:1}; r.cash=Math.min(r.cash,r.exp); r.dr=0; r.inc*=.9; r.exp*=.85; r.joy-=20; r.rel-=8; r.score=Math.max(0,r.score-50);
       N.push("⚖️ ถูกฟ้องล้มละลาย (หนี้เกิน 1 ล้านบาท) ทรัพย์สินถูกยึดหมด เงินเดือนถูกอายัด ห้ามเดินทางต่างประเทศและทำบางอาชีพ ต้องรอ 3 ปีกว่าจะพ้นสภาพ"); lpXSeize(r,N,1); }
-    if(r.bkr&&r.m-r.bkr>=36){ r.bkr=0; r.debt=0; r.judg=0; r.dr=.16; N.push("🕊️ พ้นสภาพบุคคลล้มละลายแล้ว หนี้ที่เหลือถูกปลด เริ่มชีวิตใหม่ด้วยบทเรียนราคาแพง"); }
+    if(r.bkr&&r.m-r.bkr>=lawV("bk_free")){ r.bkr=0; r.debt=0; r.judg=0; r.dr=.16; N.push("🕊️ พ้นสภาพบุคคลล้มละลายแล้ว หนี้ที่เหลือถูกปลด เริ่มชีวิตใหม่ด้วยบทเรียนราคาแพง"); }
     if(r.debt===0&&r.judg){ r.judg=0; N.push("✅ ชำระหนี้ตามคำพิพากษาครบแล้ว ไม่โดนอายัดเงินเดือนอีก"); }
     if(r.ncb&&r.debt===0){ r.ncbM=r.ncbM||r.m; if(r.m-r.ncbM>=36){ r.ncb=0; r.ncbM=0; N.push("✅ ประวัติค้างชำระหายจากเครดิตบูโรแล้ว (เก็บไว้ 3 ปี) กู้ในระบบได้อีกครั้ง"); } }
     if(r.debt>0&&r.miss===0&&!r.judg) r.ncbM=0; lpXM(r,"⚖️ บังคับคดี ยึดทรัพย์ ล้มละลาย"); }
@@ -5328,7 +5336,7 @@ function lpTick(r){
   if(r.ranked){ lpXM(r,"👨‍👩‍👧 เงินช่วยจากลูกหลาน"); lpXMonth(r,N); }
   lpClamp(r);
   const liq=lpLiq(r);
-  if(r.ranked) [["hp","❤️ สุขภาพ","พักผ่อน กินดี ออกกำลังกาย"],["joy","😊 ความสุข","ให้รางวัลตัวเองบ้าง พักใจ ทำสิ่งที่ชอบ"],["rel","👨‍👩‍👧 ครอบครัว/เพื่อน","ให้เวลากับคนที่รัก"],["stb","🛡️ ความมั่นคง","เพิ่มเงินสำรอง ลดหนี้ เจรจาหนี้"]].forEach(([k,n,h])=>{ if(r[k]!=null&&r[k]<20) lpWarn(r,N,"rk"+k,"⚠️ "+n+" เหลือ "+Math.round(r[k])+" ถ้าถึง 0 แพ้ทันที! "+h); });
+  if(r.ranked) [["hp","❤️ สุขภาพ","พักผ่อน กินดี ออกกำลังกาย"],["joy","😊 ความสุข","ให้รางวัลตัวเองบ้าง พักใจ ทำสิ่งที่ชอบ"],["rel","👨‍👩‍👧 ครอบครัว/เพื่อน","ให้เวลากับคนที่รัก"],["stb","🛡️ ความมั่นคง","เพิ่มเงินสำรอง ลดหนี้ เจรจาหนี้"]].forEach(([k,n,h])=>{ if(r[k]!=null&&r[k]<20) lpWarn(r,N,"rk"+k,"⚠️ "+n+" เหลือ "+Math.round(r[k])+" ถ้าถึง 0 จะเข้าช่วงฟื้นฟูและเสียคะแนน "+h); });
   if(r.debt>Math.max(r.inc*20,150000)&&liq<r.debt*.3) lpWarn(r,N,"debt","⚠️ หนี้เริ่มท่วมแล้ว ถ้าปล่อยไว้อาจล้มละลาย รีบลดรายจ่ายหรือหารายได้เพิ่ม");
   else if(st.k==="old"&&r.inc<r.exp&&liq<(r.exp-r.inc)*24) lpWarn(r,N,"old","⚠️ เงินเก็บเหลือใช้ได้อีกไม่ถึง 2 ปี ลองลดค่าใช้จ่ายหรือหารายได้เล็ก ๆ น้อย ๆ");
   /* below half health, illness comes more often, and what it is follows the habits of this life */
@@ -5345,6 +5353,7 @@ function lpTick(r){
     const yi=r.yinf||0; r.yinf=0; const ni=lpInfl(r);
     r.bday={a:Math.floor(r.age),prev,cur,t0,ys,picks:r.picks-(r.ypk||0),good:r.good-(r.ygd||0),yi,ni,shock:r.ishock,kap:lpKap(r),cpi:r.cpi}; r.ypk=r.picks; r.ygd=r.good;
     if(r.ishock) N.push("⛽ ปีหน้าน้ำมันและอาหารแพงขึ้น เงินเฟ้ออาจสูงถึง "+(ni*100).toFixed(1)+"% วางแผนค่าใช้จ่ายเผื่อไว้นะ"); }
+  N.push(...lpFutTick(r)); lpRecTick(r,N);
   if(r.ranked) lpXEnd(r);
   return N;
 }
@@ -5394,9 +5403,11 @@ function lpMilestones(r){
 function lpRescue(r){
   const N=[], F=r.flags;
   /* health at zero: children are always nursed back by their family; an adult has one slim chance, then life ends */
-  if(!r.ranked&&r.hp<=0&&r.age<75&&(r.age<18||!(F.rv|0)&&Math.random()<(r.ins?.65:.45))){ F.rv=(F.rv|0)+1; const bill=lpN(r.exp*(r.ins?1:r.age<18?.3:4));
+  /* ranked: any bar at zero before old age starts a recovery period, never the end of a life */
+  if(r.ranked){ if(r.hp<=0&&r.age<75) lpRecStart(r,"hp",N); ["joy","rel","stb"].forEach(k=>{ if(r[k]!=null&&r[k]<=0) lpRecStart(r,k,N); }); lpClamp(r); }
+  if(!r.ranked&&r.hp<=0&&r.age<75){ F.rv=(F.rv|0)+1; const bill=lpN(r.exp*(r.ins?1:r.age<18?.3:4));
     r.hp=30; r.joy-=8; r.cash-=bill; lpCover(r); lpClamp(r);
-    N.push("🏥 ป่วยหนักจนต้องนอนโรงพยาบาล แต่รอดมาได้! ค่ารักษา "+fmt(bill)+" บาท"+(r.ins?" (ประกันช่วยจ่าย)":"")+(r.age<18?" ครอบครัวดูแลจนหายดี":" ร่างกายเตือนแล้ว ครั้งหน้าถ้าหลอดสุขภาพหมดอีก ชีวิตอาจจบลง")); }
+    N.push("🏥 ป่วยหนักจนต้องนอนโรงพยาบาล แต่รอดมาได้! ค่ารักษา "+fmt(bill)+" บาท"+(r.ins?" (ประกันช่วยจ่าย)":"")+(r.age<18?" ครอบครัวดูแลจนหายดี":" ร่างกายเตือนแล้ว ดูแลสุขภาพให้ดี เงินสำรองและประกันช่วยได้มากในวันแบบนี้")); }
   /* happiness at zero: a hard, low time with real costs, and a way back by reaching out (never the end of a life) */
   if(r.joy<=0&&!r.ranked){ F.burn=(F.burn|0)+1; F.blue=1; r.fev="blue"; r.joy=12; r.hp-=3; if(lpWage(r)>0) r.inc*=.92; lpClamp(r);
     N.push("🌧️ ช่วงนี้ใจไม่ไหว ไม่อยากทำอะไรเลย งานและการเรียนเลยแย่ลง ความรู้สึกแบบนี้เกิดได้กับทุกคน และไม่ต้องผ่านมันคนเดียว"+(r.age<18?" (สายเด็ก 1387 โทรฟรี)":" (สายด่วนสุขภาพจิต 1323 โทรฟรี 24 ชม.)")); }
@@ -5416,10 +5427,8 @@ function lpRescue(r){
   return N;
 }
 function lpOver(r){
-  if(r.hp<=0){ const c=lpCause(r); return {k:"hp",c:c.c,t:c.t,d:c.d}; }
-  if(r.ranked&&r.joy<=0){ const c=lpCauseJoy(r); return {k:"joy",c:c.c,t:c.t,d:c.d}; }
-  if(r.ranked&&r.rel<=0){ const c=lpCauseRel(r); return {k:"rel",c:c.c,t:c.t,d:c.d}; }
-  if(r.ranked&&r.stb!=null&&r.stb<=0){ const c=lpCauseStb(r); return {k:"stb",c:c.c,t:c.t,d:c.d}; }
+  /* only old age ends a life. Debt, stress, loneliness or money trouble never do: they start a recovery period */
+  if(r.hp<=0&&r.age>=75){ const c=lpCause(r); return {k:"hp",c:c.c,t:c.t,d:c.d}; }
   if(r.age>=100) return {k:"100",t:"ครบ 100 ปีอย่างสง่างาม",d:"ใช้ชีวิตยาวนานและมั่นคง สุดยอดมาก!"};
   return null;
 }
@@ -5575,7 +5584,7 @@ function lpXFit(r,k){ const T=LXCAR[k], s=lpXCS(r,T.sk), ed=r.path==="uni"?["off
   return Math.round(lpC(30+s*80+(ed.includes(k)?18:0)-T.ai*Math.max(0,(r.eco.tech||1)-1)*40,5,99)); }
 const lpXLay=(r)=>{ const c=r.car, T=c&&LXCAR[c.k]; if(!T||c.un) return 0; const ph=r.eco.ph;
   return .003*(ph==="c"?4:ph==="b"?.6:1)*(1+T.ai*Math.max(0,(r.eco.tech||1)-1)*8)*(c.perf<40?3:c.perf>75?.5:1)*(c.pr>0?2:1)/T.st; };
-function lpXSev(c){ const m=c.ten|0, d=m<4?0:m<12?30:m<36?90:m<72?180:m<120?240:m<240?300:400; return Math.round(c.pay/30*d); }
+function lpXSev(c){ return Math.round(c.pay/30*lawSevDays(c.ten|0)); } /* Labour Protection Act s.118 (LLAW.sev) */
 function lpXHire(r,o,N){ const c=r.car, was=c.k; if(was&&was!==o.k) c.sw=(c.sw|0)+1;
   Object.assign(c,{k:o.k,lv:o.lv,pay:o.pay,co:o.co,mo:0,ten:0,un:0,ssb:0,pr:3,perf:Math.max(45,c.perf||50),po:0,offs:[],want:null});
   c.best=Math.max(c.best|0,o.lv); r.job=LXCAR[o.k].L[o.lv][0]+(o.co&&o.co!=="ทำงานให้ตัวเอง"?" · "+o.co:""); r.inc=o.pay; c.lw=o.pay;
@@ -5597,7 +5606,7 @@ function lpXCareer(r,N,add){
     p=Math.round(p); r.cash+=p; c.sinc=p; lpXSk(r,G.sk,.15,N);
     add("hp","ทำ"+G.n+"หลังเลิกงาน",G.hp); add("rel","เวลาครอบครัวหายไปกับงานเสริม",G.rel); if(G.joy) add("joy",G.joy>0?"สนุกกับงานเสริมที่ชอบ":"เหนื่อยจากงานเสริม",G.joy); } }
   if(c.un){ c.un++; r.inc=0;
-    if(c.ssb>0){ const b=Math.round(Math.min(c.lw||0,15000*(r.cpi||1))*(c.ssr||.5)); r.cash+=b; c.ssb--; }
+    if(c.ssb>0){ const b=Math.round(Math.min(c.lw||0,lawV("ss_cap",lpDate(r)))*(c.ssr||lawV("ssu_lay",lpDate(r)))); r.cash+=b; c.ssb--; }
     add("joy","ว่างงานมา "+(c.un-1)+" เดือน",-Math.min(1.5,.3*c.un)); add("stb","ไม่มีรายได้ประจำ",-Math.min(2,.4*c.un)); return; }
   c.mo=(c.mo|0)+1; c.ten=(c.ten|0)+1; if(c.pr>0) c.pr--;
   const s=lpXCS(r,T.sk), own=(r.biz||[]).filter(b=>!b.mgr).length;
@@ -5608,9 +5617,9 @@ function lpXCareer(r,N,add){
   const nx=T.L[(c.lv|0)+1];
   if(nx&&!c.po&&c.mo>=nx[2]&&c.perf>=78&&s>=.2+(c.lv+1)*.1&&(!T.lic||c.lic===c.k)&&Math.random()<.08){ c.po=r.m+2; N.push("📨 หัวหน้าเสนอให้ขึ้นเป็น "+nx[0]+" ตอบรับได้ที่ปุ่มอาชีพ ภายใน 2 เดือน"); }
   if(c.po&&r.m>c.po){ c.po=0; N.push("📨 ข้อเสนอเลื่อนตำแหน่งหมดเวลา ตำแหน่งนั้นไปเป็นของเพื่อนร่วมงาน"); }
-  if(T.co&&Math.random()<lpXLay(r)){ const sev=lpXSev(c); r.cash+=sev; c.lw=c.pay; c.un=1; c.ssb=c.ten>=6||(c.hist||[]).length>1?6:0; c.ssr=.5; r.inc=0;
+  if(T.co&&Math.random()<lpXLay(r)){ const sev=lpXSev(c); r.cash+=sev; c.lw=c.pay; c.un=1; c.ssb=c.ten>=6||(c.hist||[]).length>1?6:0; c.ssr=lawV("ssu_lay",lpDate(r)); r.inc=0;
     c.hist=(c.hist||[]).concat([[r.m,"ถูกเลิกจ้างจาก"+c.co]]).slice(-12); r.job="ว่างงาน (กำลังหางาน)";
-    N.push("📉 "+c.co+" ปรับโครงสร้าง คุณถูกเลิกจ้าง! ได้ค่าชดเชยตามกฎหมาย "+fmt(sev)+" บาท"+(c.ssb?" และเงินว่างงานประกันสังคม 6 เดือน":"")+" ไปที่ปุ่มอาชีพเพื่อสมัครงานใหม่");
+    N.push("📉 "+c.co+" ปรับโครงสร้าง คุณถูกเลิกจ้าง! ได้ค่าชดเชยตามกฎหมาย "+fmt(sev)+" บาท"+(c.ssb?" และเงินว่างงานประกันสังคม "+Math.round(c.ssr*100)+"% ของค่าจ้าง (ฐานสูงสุด "+fmt(lawV("ss_cap",lpDate(r)))+" บาท) นาน 6 เดือน":"")+" ไปที่ปุ่มอาชีพเพื่อสมัครงานใหม่");
     add("joy","ถูกเลิกจ้าง",-6); add("stb","ตกงานกะทันหัน",-8); return; }
   let inc=c.pay; if(T.com) inc+=c.pay*lpR(0,.7)*c.perf/70; if(T.vr) inc=c.pay*lpR(.5,1.4)*(.5+c.perf/100)*(LXEC[r.eco.ph].dem||1);
   r.inc=Math.round(inc); c.lw=c.pay;
@@ -5646,7 +5655,7 @@ function lpXCarAct(r,x,a){
     if(Math.random()<lpC(.15+s*.8,.05,.9)){ c.lic=c.k; return "🎓 สอบผ่าน"+T.lic+"แล้ว! ขอเลื่อนตำแหน่งในสายนี้ได้"; }
     return "📝 สอบไม่ผ่าน"+T.lic+" ฝึกทักษะเพิ่มแล้วลองใหม่ใน 6 เดือน"; }
   if(x==="gig"){ if(c.side===a){ c.side=null; return "หยุดงานเสริมแล้ว มีเวลาพักมากขึ้น"; } if(!LXGIG[a]) return ""; c.side=a; c.cg=0; return LXGIG[a].e+" เริ่ม"+LXGIG[a].n+" รายได้เข้าเดือนหน้า แต่จะเหนื่อยและมีเวลาให้ครอบครัวน้อยลง"; }
-  if(x==="quit"){ if(c.un) return ""; c.lw=c.pay; c.un=1; c.ssb=c.ten>=6?3:0; c.ssr=.3; r.inc=0; c.po=0; c.hist=(c.hist||[]).concat([[r.m,"ลาออกจาก"+c.co]]).slice(-12); r.job="ว่างงาน";
+  if(x==="quit"){ if(c.un) return ""; c.lw=c.pay; c.un=1; c.ssb=c.ten>=6?3:0; c.ssr=lawV("ssu_quit"); r.inc=0; c.po=0; c.hist=(c.hist||[]).concat([[r.m,"ลาออกจาก"+c.co]]).slice(-12); r.job="ว่างงาน";
     return "ลาออกแล้ว ไม่ได้ค่าชดเชย"+(c.ssb?" ได้เงินว่างงานประกันสังคม 30% นาน 3 เดือน":"")+" · ถ้ามีรายได้จากทรัพย์สินพอ นี่คืออิสรภาพ ถ้าไม่พอ ต้องรีบหางาน"; }
   return "";
 }
@@ -5922,7 +5931,7 @@ function lpXCrisis(r,N,add){
   if(r.joy<=20){ r.sk-=1; const L=r.inc>0?lpN(r.inc*.08):0; r.cash-=L; add("rel","หมดไฟ หงุดหงิดใส่คนรอบตัว",-.6); lpWarn(r,N,"xjoy","🔥 หมดไฟ ทำงานพลาดบ่อย ทักษะถดถอย"+(L?" เสียรายได้ราว "+fmt(L)+" บาทต่อเดือน":"")); }
   if(r.rel<=20){ add("joy","ไม่มีใครให้พึ่งพา",-.8); add("stb","ไม่มีใครช่วยยามลำบาก",-1); lpWarn(r,N,"xrel","🥀 ไม่มีใครให้พึ่ง เวลามีปัญหาต้องสู้คนเดียว และครอบครัวไม่ส่งเงินช่วย"); }
   if(r.stb<=20){ if(r.debt>0){ const fee=lpN(Math.max(150,r.debt*.002)); r.debt+=fee; } add("hp","กังวลเรื่องเงินจนนอนไม่หลับ",-.6); add("joy","ชีวิตไม่มั่นคง",-.5);
-    lpWarn(r,N,"xstb","🛡️ ความมั่นคงวิกฤต ค่าปรับล่าช้าพอกพูน นอนไม่หลับ ถ้าถึง 0 ชีวิตล่มสลาย · ลดรายจ่าย หารายได้ เจรจาหนี้ที่ปุ่มธนาคาร"); }
+    lpWarn(r,N,"xstb","🛡️ ความมั่นคงวิกฤต ค่าปรับล่าช้าพอกพูน นอนไม่หลับ ถ้าถึง 0 จะเข้าช่วงฟื้นฟูวิกฤตการเงิน · ลดรายจ่าย หารายได้ เจรจาหนี้ที่ปุ่มธนาคาร"); }
   lpCover(r);
 }
 /* ---------- missions ---------- */
@@ -6395,7 +6404,7 @@ const LKN=[
  [3,"สุขภาพ","อาการหมดไฟ (Burnout): เหนื่อยแม้นอนพอ หงุดหงิด งานแย่ลง พักให้จริงและคุยกับหัวหน้าเรื่องภาระงาน ดีกว่าฝืนจนป่วยหนัก"],
  [3,"อาชีพ","Headhunter เสนองานเงินเดือนสูงกว่า ให้ขอข้อเสนอเป็นลายลักษณ์อักษร และถามคนที่เคยทำที่นั่นก่อน เงินเดือนไม่ใช่ทุกอย่าง"],
  [2,"อาชีพ","ถูกเลิกจ้างโดยไม่ได้ทำผิด กฎหมายแรงงานให้ค่าชดเชยตามอายุงาน: 120 วันขึ้นไปได้ 30 วัน · 1 ปีได้ 90 วัน · 3 ปีได้ 180 วัน · 6 ปีได้ 240 วัน · 10 ปีได้ 300 วัน · 20 ปีได้ 400 วัน"],
- [2,"อาชีพ","ผู้ประกันตนมาตรา 33 ถ้าถูกเลิกจ้างได้เงินทดแทน 50% ของค่าจ้าง (ฐานสูงสุด 15,000) นาน 6 เดือน ถ้าลาออกเองได้ 30% นาน 3 เดือน ต้องขึ้นทะเบียนว่างงานภายใน 30 วัน"],
+ [2,"อาชีพ","ผู้ประกันตนมาตรา 33 ถ้าถูกเลิกจ้างได้เงินทดแทน 60% ของค่าจ้าง (ใช้กับการเลิกจ้างตั้งแต่ 28 มิ.ย. 2568 · ฐานค่าจ้างสูงสุด 17,500 บาทในปี 2569–2571 แล้วขยับเป็น 20,000 และ 23,000) นาน 180 วัน ถ้าลาออกเองได้ 30% นาน 90 วัน ต้องขึ้นทะเบียนว่างงานภายใน 30 วัน"],
  [2,"อาชีพ","ขอขึ้นเงินเดือนให้ได้ผล: เตรียมตัวเลขผลงานจริง เทียบเงินเดือนตลาด และเลือกจังหวะหลังผลงานดี ไม่ใช่ตอนบริษัทกำลังลดคน"],
  [3,"อาชีพ","อาชีพที่ต้องมีใบอนุญาต เช่น พยาบาล ทนาย ข้าราชการ เข้ายากกว่าแต่มั่นคงกว่า เพราะคนแข่งน้อยและถูกแทนด้วยเทคโนโลยียาก"],
  [3,"อาชีพ","ก่อนลาออก ให้มีเงินสำรองอย่างน้อย 6 เดือน หรือได้งานใหม่ก่อน เพราะลาออกเองไม่ได้ค่าชดเชย"],
@@ -6490,6 +6499,300 @@ function lpXState(r){
 }
 
 /* ---------- event templates (st: stages it can happen in) ---------- */
+/* ================== LAW REGISTER, HELP REGISTER, EVENT LABELS, REAL CASES ==================
+   Every law the game states lives here once, with its source and the day it was checked. Numbers the engine uses
+   (severance, unemployment pay, bankruptcy, interest caps) are read from here, so a change of law is one edit.
+   A law can have steps [[from date, value], ...]; lawV(id, date) gives the value in force on that date. */
+const LCHK="2026-12-13";
+const LLAW={
+  cc_rate:{n:"ประกาศ ธปท. เพดานดอกเบี้ยบัตรเครดิต",rule:"ดอกเบี้ย ค่าปรับ และค่าธรรมเนียมบัตรเครดิตรวมกันไม่เกิน 16% ต่อปี",v:.16,from:"2020-08-01",u:"https://moneyhub.in.th/article/debt-phase-2/",by:"ธนาคารแห่งประเทศไทย (สรุปโดย MoneyHub)"},
+  cc_min:{n:"ประกาศ ธปท. อัตราผ่อนชำระขั้นต่ำบัตรเครดิต",rule:"ผ่อนขั้นต่ำ 8% ของยอดค้าง ขยายถึงสิ้นปี 2571 (ประกาศ 23 พ.ย. 2569)",v:.08,from:"2024-01-01",to:"2028-12-31",u:"https://thestandard.co/bot-extends-credit-card-minimum-payment/",by:"ธนาคารแห่งประเทศไทย (ข่าว THE STANDARD)"},
+  pl_rate:{n:"ประกาศ ธปท. สินเชื่อส่วนบุคคลภายใต้การกำกับ",rule:"ดอกเบี้ยสินเชื่อส่วนบุคคลไม่เกิน 25% ต่อปี",v:.25,from:"2020-08-01",u:"https://wealth4freedom.com/personal-loan-thailand-2026-approval-criteria-dsr/",by:"ธนาคารแห่งประเทศไทย (สรุปโดย Wealth4Freedom)"},
+  usury:{n:"ป.พ.พ. มาตรา 654 และ พ.ร.บ.ห้ามเรียกดอกเบี้ยเกินอัตรา พ.ศ. 2560",rule:"คนทั่วไปให้กู้คิดดอกเบี้ยได้ไม่เกิน 15% ต่อปี เกินกว่านั้นดอกเบี้ยเป็นโมฆะ และผู้ให้กู้มีความผิดอาญา",v:.15,from:"2017-11-14",u:"https://www.thailawonline.com/th/thai-civil-code/section-654/",by:"ประมวลกฎหมายแพ่งและพาณิชย์"},
+  def_int:{n:"ป.พ.พ. มาตรา 224 (แก้ไขโดย พ.ร.ก. พ.ศ. 2564)",rule:"ดอกเบี้ยผิดนัด 5% ต่อปี และคิดได้เฉพาะเงินต้นของงวดที่ผิดนัด (มาตรา 224/1)",v:.05,from:"2021-04-11",u:"https://www.thebangkokinsight.com/news/business/594709/",by:"ราชกิจจานุเบกษา (ข่าว The Bangkok Insight)"},
+  cc_limit:{n:"ป.พ.พ. มาตรา 193/34(7)",rule:"หนี้บัตรเครดิตทั่วไปมีอายุความ 2 ปี ลูกหนี้ต้องยกขึ้นต่อสู้เองในศาล",v:2,from:"1992-01-01",u:"https://www.thailawonline.com/th/thai-civil-code/section-193-34/",by:"ประมวลกฎหมายแพ่งและพาณิชย์"},
+  collect:{n:"พ.ร.บ.การทวงถามหนี้ พ.ศ. 2558 และประกาศคณะกรรมการฯ",rule:"ทวงได้วันละไม่เกิน 1 ครั้ง วันทำการ 08.00–20.00 น. วันหยุด 08.00–18.00 น. ห้ามข่มขู่ ห้ามใช้ความรุนแรง ห้ามประจาน",from:"2015-09-02",u:"https://www.thaipbs.or.th/news/content/283298",by:"ราชกิจจานุเบกษา (ข่าว Thai PBS)"},
+  guar:{n:"ป.พ.พ. มาตรา 681/1 และ 686 (แก้ไข พ.ศ. 2557)",rule:"ข้อสัญญาให้ผู้ค้ำรับผิดอย่างลูกหนี้ร่วมเป็นโมฆะ เจ้าหนี้ต้องแจ้งผู้ค้ำเป็นหนังสือภายใน 60 วันหลังลูกหนี้ผิดนัด",v:60,from:"2015-02-11",u:"https://www.thailawonline.com/th/thai-civil-code/section-686/",by:"ประมวลกฎหมายแพ่งและพาณิชย์"},
+  heir:{n:"ป.พ.พ. มาตรา 1601",rule:"ทายาทรับผิดหนี้ของผู้ตายไม่เกินทรัพย์มรดกที่ตกทอดได้แก่ตน",from:"1935-10-01",u:"https://www.thailawonline.com/th/thai-civil-code/section-1601/",by:"ประมวลกฎหมายแพ่งและพาณิชย์"},
+  bk_min:{n:"พ.ร.บ.ล้มละลาย มาตรา 9",rule:"เจ้าหนี้ฟ้องบุคคลธรรมดาล้มละลายได้เมื่อหนี้ไม่น้อยกว่า 1,000,000 บาท",v:1000000,from:"2016-02-14",u:"https://www.ilaw.or.th/articles/5429",by:"iLaw สรุปกฎหมายล้มละลาย"},
+  bk_free:{n:"พ.ร.บ.ล้มละลาย มาตรา 81/1",rule:"บุคคลธรรมดาพ้นจากการเป็นบุคคลล้มละลายเมื่อครบ 3 ปีนับแต่วันพิพากษา (เว้นกรณีทุจริตที่กฎหมายกำหนด)",v:36,from:"1999-04-10",u:"https://ratchakitcha.soc.go.th/documents/136352.pdf",by:"ราชกิจจานุเบกษา ประกาศปลดจากล้มละลาย"},
+  sev:{n:"พ.ร.บ.คุ้มครองแรงงาน มาตรา 118 (ฉบับที่ 7 พ.ศ. 2562)",rule:"ค่าชดเชยเมื่อถูกเลิกจ้าง: ทำงาน 120 วันขึ้นไป 30 วัน · 1 ปี 90 วัน · 3 ปี 180 วัน · 6 ปี 240 วัน · 10 ปี 300 วัน · 20 ปีขึ้นไป 400 วัน",v:[[4,30],[12,90],[36,180],[72,240],[120,300],[240,400]],from:"2019-05-05",u:"https://www.sanook.com/money/619343/",by:"พ.ร.บ.คุ้มครองแรงงาน (ข่าว Sanook)"},
+  ssu_lay:{n:"กฎกระทรวงประโยชน์ทดแทนกรณีว่างงาน (ฉบับที่ 2) พ.ศ. 2568",rule:"ผู้ประกันตนมาตรา 33 ถูกเลิกจ้าง ได้ 60% ของค่าจ้าง ไม่เกิน 180 วัน (ต้องส่งเงินสมทบ 6 เดือนใน 15 เดือน และขึ้นทะเบียนว่างงานภายใน 30 วัน)",steps:[["2004-01-01",.5],["2025-06-28",.6]],from:"2025-06-28",u:"https://www.thansettakij.com/general-news/631324",by:"ราชกิจจานุเบกษา (ข่าวฐานเศรษฐกิจ)"},
+  ssu_quit:{n:"กฎกระทรวงประโยชน์ทดแทนกรณีว่างงาน",rule:"ลาออกเองหรือสิ้นสุดสัญญาจ้าง ได้ 30% ของค่าจ้าง ไม่เกิน 90 วัน",v:.3,from:"2004-01-01",u:"https://policywatch.thaipbs.or.th/article/life-51",by:"สำนักงานประกันสังคม (สรุปโดย Thai PBS Policy Watch)"},
+  ss_cap:{n:"กฎกระทรวงค่าจ้างขั้นต่ำ-ขั้นสูงที่ใช้คำนวณเงินสมทบ มาตรา 33 พ.ศ. 2568",rule:"ฐานค่าจ้างสูงสุด 17,500 บาท (2569–2571) · 20,000 บาท (2572–2574) · 23,000 บาท (ตั้งแต่ 2575) ใช้คำนวณทั้งเงินสมทบและเงินทดแทน",steps:[["2004-01-01",15000],["2026-01-01",17500],["2029-01-01",20000],["2032-01-01",23000]],from:"2026-01-01",u:"https://www.thaipost.net/general-news/914119/",by:"ราชกิจจานุเบกษา (ข่าวไทยโพสต์)"},
+  mule:{n:"พ.ร.ก.มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566 มาตรา 9",rule:"เปิดหรือให้คนอื่นใช้บัญชีธนาคาร/ซิม โดยรู้ว่าจะใช้กระทำผิด จำคุกไม่เกิน 3 ปี หรือปรับไม่เกิน 300,000 บาท หรือทั้งจำทั้งปรับ",from:"2023-03-17",u:"https://www.bot.or.th/content/dam/bot/documents/th/news-and-media/media-gallery/infographic/2023_04_05_tech_crime_act.pdf",by:"ธนาคารแห่งประเทศไทย (อินโฟกราฟิก)"},
+  kyo:{n:"พ.ร.บ.กองทุนเงินให้กู้ยืมเพื่อการศึกษา (ฉบับที่ 2) พ.ศ. 2566",rule:"ดอกเบี้ยไม่เกิน 1% ต่อปี เบี้ยปรับผิดนัดไม่เกิน 0.5% ต่อปี ไม่ต้องมีผู้ค้ำประกัน",v:.01,from:"2023-03-20",u:"https://www.thaipost.net/news-update/347559/",by:"ราชกิจจานุเบกษา (ข่าวไทยโพสต์)"},
+  ucep:{n:"สิทธิ UCEP ผู้ป่วยฉุกเฉินวิกฤต",rule:"ฉุกเฉินวิกฤตเข้ารักษาโรงพยาบาลที่ใกล้ที่สุดได้ฟรีจนพ้นวิกฤต ไม่เกิน 72 ชั่วโมง ทุกสิทธิ โทร 1669",v:72,from:"2017-04-01",u:"https://policywatch.thaipbs.or.th/article/life-31",by:"สพฉ. / สปสช. (สรุปโดย Thai PBS Policy Watch)"}
+};
+function lawStep(L,d){ if(!L.steps) return L.v; let v=L.steps[0][1]; const t=+d; for(const s of L.steps) if(t>=Date.parse(s[0])) v=s[1]; return v; }
+function lawV(id,d){ const L=LLAW[id]; return L?lawStep(L,d||new Date()):undefined; }
+/* the date inside a life: the day it began plus the months lived since */
+function lpDate(r){ if(!r) return new Date(); if(!r.d0){ r.d0=Date.now(); r.m0=r.m; } const d=new Date(r.d0); d.setMonth(d.getMonth()+Math.max(0,Math.round(r.m-(r.m0??r.m)))); return d; }
+/* severance days for months worked, from the law table */
+function lawSevDays(mo,d){ let x=0; for(const [m,days] of lawV("sev",d)) if(mo>=m) x=days; return x; }
+
+/* where to get real help, by topic */
+const LHELP={
+  debt:[{n:"ศูนย์คุ้มครองผู้ใช้บริการทางการเงิน ธปท. (ปรึกษาปรับโครงสร้างหนี้)",tel:"1213"},{n:"คลินิกแก้หนี้ (หนี้บัตร/สินเชื่อส่วนบุคคลค้างเกิน 120 วัน ดอกเบี้ย 3–5% ผ่อนได้ถึง 10 ปี)",u:"https://www.thairath.co.th/money/personal_finance/finance_banking/2748868"},{n:"ร้องเรียนการทวงหนี้ผิดกฎหมาย: สถานีตำรวจหรือที่ว่าการอำเภอในพื้นที่"}],
+  job:[{n:"สำนักงานประกันสังคม (เงินทดแทนว่างงาน)",tel:"1506"},{n:"กรมการจัดหางาน (ขึ้นทะเบียนว่างงาน หางาน)",tel:"1694"}],
+  biz:[{n:"ศูนย์คุ้มครองผู้ใช้บริการทางการเงิน ธปท. (เจรจาหนี้ธุรกิจ)",tel:"1213"},{n:"ศูนย์ดำรงธรรม",tel:"1567"}],
+  family:[{n:"ศูนย์ดำรงธรรม (ปรึกษาปัญหาและร้องเรียน)",tel:"1567"},{n:"สายด่วนสุขภาพจิต",tel:"1323"}],
+  law:[{n:"ศูนย์ดำรงธรรม (ปรึกษากฎหมายเบื้องต้น)",tel:"1567"},{n:"ศูนย์คุ้มครองผู้ใช้บริการทางการเงิน ธปท.",tel:"1213"}],
+  health:[{n:"แจ้งเหตุฉุกเฉิน สพฉ.",tel:"1669"},{n:"สปสช. (สิทธิบัตรทอง)",tel:"1330"},{n:"สายด่วนสุขภาพจิต (ฟรี 24 ชม.)",tel:"1323"}],
+  disaster:[{n:"กรมป้องกันและบรรเทาสาธารณภัย",tel:"1784"},{n:"ศูนย์ดำรงธรรม",tel:"1567"}],
+  scam:[{n:"ศูนย์ต่อต้านการฉ้อโกงออนไลน์ (แจ้งอายัดบัญชีทันที)",tel:"1441"},{n:"แจ้งความออนไลน์ thaipoliceonline.go.th"}],
+  invest:[{n:"ก.ล.ต. ตรวจรายชื่อผู้ได้รับอนุญาต",tel:"1207"},{n:"ศูนย์ต่อต้านการฉ้อโกงออนไลน์",tel:"1441"}],
+  edu:[{n:"กยศ. (ปรับโครงสร้างหนี้การศึกษา)",u:"https://www.thaipost.net/news-update/347559/"}],
+  mind:[{n:"สายด่วนสุขภาพจิต (ฟรี 24 ชม.)",tel:"1323"},{n:"สายเด็ก (อายุต่ำกว่า 18 ปี ฟรี)",tel:"1387"}]
+};
+const LKIND={real:["🟢","เรื่องจริง"],adapted:["🟡","ดัดแปลงจากเรื่องจริง"],fiction:["⚪","สถานการณ์สมมติ"]};
+
+/* labels for the events written before the register: their kind, topic and the laws they state */
+const LMETA={
+  _:{kind:"fiction"},
+  mquiz:{kind:"fiction",topic:"invest"},mplan:{kind:"fiction",topic:"invest"},btcnow:{kind:"fiction",topic:"invest"},goldnow:{kind:"fiction",topic:"invest"},
+  court:{kind:"fiction",topic:"law",law:["collect","def_int","cc_limit"]},blue:{kind:"fiction",topic:"mind"},alone:{kind:"fiction",topic:"family"},
+  rec:{kind:"fiction",topic:"mind"}
+};
+/* key words in an event's text that show which law it states, so the label can cite it */
+const LLAWHINT=[[/ทวงถาม|ทวงหนี้/,"collect"],[/ล้มละลาย/,"bk_min"],[/ค่าชดเชย/,"sev"],[/เงินว่างงาน|ว่างงานประกันสังคม/,"ssu_lay"],[/ค้ำประกัน|คนค้ำ|ผู้ค้ำ/,"guar"],
+  [/บัญชีม้า/,"mule"],[/กยศ/,"kyo"],[/มรดก/,"heir"],[/บัตรเครดิต/,"cc_rate"],[/นอกระบบ|ดอกโหด/,"usury"],[/ฉุกเฉิน.*(ฟรี|1669)|1669/,"ucep"]];
+const LTOPHINT=[[/หนี้|บัตรเครดิต|ผ่อน/,"debt"],[/เลิกจ้าง|ตกงาน|ว่างงาน|ลาออก/,"job"],[/ร้าน|ธุรกิจ|กิจการ/,"biz"],[/แม่|พ่อ|ญาติ|ลูก|แฟน|น้อง|พี่|ครอบครัว/,"family"],
+  [/ศาล|ฟ้อง|คดี|ตำรวจ/,"law"],[/ป่วย|โรงพยาบาล|หมอ|สุขภาพ/,"health"],[/น้ำท่วม|ไฟไหม้|พายุ|แผ่นดินไหว|ภัย/,"disaster"],[/หลอก|มิจฉา|แชร์ลูกโซ่|ม้า/,"scam"],[/หุ้น|กองทุน|ทอง|บิตคอยน์|ลงทุน/,"invest"]];
+function lpMeta(ev){
+  if(!ev) return LMETA._;
+  if(ev.meta) return ev.meta;
+  const k=String(ev.k||"").split(":")[0], m=Object.assign({},LMETA[k]||LMETA._);
+  const txt=[ev.t,ev.d].concat((ev.ch||[]).map(c=>c.l+" "+c.r)).join(" ");
+  if(!m.law){ m.law=[...new Set(LLAWHINT.filter(x=>x[0].test(txt)).map(x=>x[1]))]; }
+  if(!m.topic){ const t=LTOPHINT.find(x=>x[0].test(txt)); m.topic=t?t[1]:"life"; }
+  if(ev.src==="ai"){ m.kind="fiction"; m.law=[]; m.ai=1; }
+  return m;
+}
+
+/* nothing in the game may offer death or self-harm as a way out; AI events are checked before they are shown */
+const LBAN=/ฆ่าตัวตาย|ทำร้ายตัวเอง|ทำร้ายตนเอง|จบชีวิตตัวเอง|ปลิดชีพ|กระโดดตึก|กินยาตาย|ผูกคอ|ตายหนีหนี้|ตายเพื่อ(หนี|ใช้)หนี้|suicide|kill (my|your)self|self-harm/i;
+function lpSafeEv(ev){
+  if(!ev||!Array.isArray(ev.ch)) return ev;
+  const help={l:"ขอความช่วยเหลือ คุยกับคนที่ไว้ใจ หรือโทรสายด่วนสุขภาพจิต 1323 (ฟรี 24 ชม.)",r:"มีคนรับฟังโดยไม่ตัดสิน ปัญหาเงินมีทางออกเสมอ เช่น เจรจาหนี้ คลินิกแก้หนี้ หรือไกล่เกลี่ยที่ศาล",w:3,fx:{joy:10,rel:3},risk:null};
+  let bad=LBAN.test(String(ev.t)+" "+String(ev.d));
+  ev.ch=ev.ch.map(c=>{ if(LBAN.test(String(c.l)+" "+String(c.r))){ bad=true; return Object.assign({},help); } return c; });
+  if(bad&&!ev.ch.some(c=>c.l===help.l)) ev.ch.push(Object.assign({},help));
+  if(bad){ ev.t=String(ev.t).replace(LBAN,"…"); ev.d=String(ev.d).replace(LBAN,"…"); }
+  if(ev.src==="ai") ev.meta={kind:"fiction",topic:lpMeta(Object.assign({},ev,{src:""})).topic,law:[],ai:1};
+  return ev;
+}
+
+/* ---------- outcomes come from the character's situation, never from a dice roll ----------
+   A choice can carry a risk {p, fx, r, f?}. p is how likely it is for an average person (from the event's own story).
+   The character's state moves it up or down, each reason written down. The risky outcome happens only when the
+   final score reaches 0.5, so the same situation and the same choice always give the same result. */
+function lpRiskScore(r,risk){
+  const F=[], add=(d,t)=>{ if(d) F.push([d,t]); };
+  const fx=risk.fx||{}, good=(+fx.m||0)>0||(+fx.joy||0)>0&&!((+fx.hp||0)<0)&&!((+fx.m||0)<0);
+  if(!good){
+    const mo=(Math.max(0,r.cash)+r.save)/Math.max(1,r.exp);
+    if(mo>=6) add(-.15,"มีเงินสำรองครบ 6 เดือน รับมือเรื่องไม่คาดฝันได้"); else if(mo<1) add(.1,"เงินสำรองไม่ถึง 1 เดือน พลาดนิดเดียวก็ลำบาก");
+    if(r.sk>=60) add(-.1,"ทักษะสูง มองความเสี่ยงออกก่อน"); else if(r.sk<25) add(.05,"ทักษะและประสบการณ์ยังน้อย");
+    if(r.ins&&((+fx.hp||0)<0||/ป่วย|โรงพยาบาล|อุบัติเหตุ|น้ำท่วม/.test(risk.r||""))) add(-.1,"มีประกันช่วยรับความเสียหาย");
+    if(r.picks>=5){ const g=r.good/r.picks; if(g>=.6) add(-.05,"ตัดสินใจรอบคอบมาตลอด"); else if(g<=.3) add(.05,"ที่ผ่านมามักตัดสินใจเสี่ยง"); }
+    if(r.debt>Math.max(1,r.inc)*12) add(.1,"หนี้เกินรายได้ทั้งปี ไม่มีที่ว่างให้พลาด");
+    if(r.ranked&&r.rep>=70) add(-.05,"ชื่อเสียงดี คนรอบตัวพร้อมช่วย");
+  }
+  if(typeof risk.f==="function") (risk.f(r)||[]).forEach(x=>add(x[0],x[1]));
+  const s=Math.round(((+risk.p||0)+F.reduce((a,x)=>a+x[0],0))*100)/100;
+  return {s,hit:s>=.5,f:F};
+}
+
+/* ---------- consequences later in life: a choice can leave effects that arrive months or years on ---------- */
+function lpFutAdd(r,c,ev){ if(!Array.isArray(c.later)||!c.later.length) return; r.fut=Array.isArray(r.fut)?r.fut:[];
+  const from=lpClean(ev&&ev.t||c.l).slice(0,40);
+  c.later.forEach(x=>{ if(x&&x.in>0) r.fut.push({at:Math.round(r.m)+Math.round(x.in),fx:x.fx||{},r:String(x.r||""),risk:x.risk||null,from}); });
+  if(r.fut.length>30) r.fut=r.fut.slice(-30); }
+function lpFutFx(r,fx){
+  if(r.ranked){ lpXInit(r); lpXM(r,"🔁 ซื้อขาย/ค่าธรรมเนียมระหว่างเดือน"); }
+  const m=+fx.m||0; r.cash+=m;
+  if(fx.payDebt){ const p=Math.min(+fx.payDebt,r.debt); r.cash-=p; r.debt-=p; }
+  if(fx.debt>0){ r.debt+=fx.debt; r.flags.debt0=1; if(fx.dr) r.dr=r.debt>0?(r.dr*(r.debt-fx.debt)+fx.dr*fx.debt)/r.debt:fx.dr; }
+  if(fx.drSet&&r.debt>0) r.dr=fx.drSet;
+  if(fx.inc) r.inc*=1+fx.inc/100; if(fx.incAdd) r.inc+=fx.incAdd; if(fx.exp) r.exp*=1+fx.exp/100; if(fx.expAdd) r.exp+=fx.expAdd;
+  if(fx.job) r.job=lpTxt(fx.job)||r.job;
+  ["hp","joy","sk","rel"].concat(r.ranked?["stb"]:[]).forEach(k=>{ const d=+fx[k]||0; if(d){ const b=r[k]; r[k]=lpC(b+d,0,100); if(r.ranked&&k!=="sk") lpXWhy(r,k,"ผลจากการตัดสินใจในอดีต",r[k]-b); } });
+  lpCover(r); lpClamp(r); if(r.ranked) lpXM(r,"🕰️ ผลจากการตัดสินใจในอดีต");
+}
+function lpFutTick(r){
+  if(!Array.isArray(r.fut)||!r.fut.length) return [];
+  const N=[], now=Math.round(r.m), due=r.fut.filter(x=>x.at<=now); r.fut=r.fut.filter(x=>x.at>now);
+  due.forEach(x=>{ let fx=x.fx, t=x.r, why="";
+    if(x.risk){ const R=lpRiskScore(r,x.risk); if(R.hit){ fx=Object.assign({},fx,x.risk.fx||{}); t=x.risk.r||t; } why=R.f.length?" (เพราะ"+R.f.map(f=>f[1]).join(", ")+")":""; }
+    lpFutFx(r,fx||{}); if(t) N.push("🕰️ ผลจาก \""+x.from+"\": "+t+why); });
+  return N;
+}
+
+/* ---------- recovery: when a bar runs out, life does not end. It slows down, help arrives, and the way back is real ----------
+   Only old age (75+) with health gone, or reaching 100, ends a life. */
+const LREC={
+  hp:{n:"สุขภาพ",e:"🏥",t:"พักฟื้นหลังป่วยหนัก",topic:"health"},
+  joy:{n:"ความสุข",e:"🌧️",t:"ช่วงใจไม่ไหว",topic:"mind"},
+  rel:{n:"ครอบครัว/เพื่อน",e:"🥀",t:"ช่วงที่ไม่มีใครเหลือ",topic:"family"},
+  stb:{n:"ความมั่นคง",e:"⚖️",t:"วิกฤตการเงิน",topic:"debt"}
+};
+function lpRecStart(r,k,N){
+  const R=LREC[k]; if(!R) return; const a=Math.floor(r.age);
+  /* already recovering: the bar is held up by the help around you, with no new penalty */
+  if(r.rec){ const b=r[k], v=Math.max(b,5); if(v!==b){ r[k]=v; if(r.ranked) lpXWhy(r,k,"ช่วงฟื้นฟู มีคนช่วยประคอง",v-b); } return; }
+  r.rec={k,s:Math.round(r.m),until:Math.round(r.m)+6}; r.flags.rec=(r.flags.rec|0)+1; const b0=r[k];
+  /* the help event comes once per cause in 2 years, so it never repeats back to back */
+  r.recEv=r.recEv||{}; if(r.recEv[k]==null||r.m-r.recEv[k]>=24){ r.fev="rec"; r.recEv[k]=Math.round(r.m); }
+  const pen=r.ranked?15:5; r.score=Math.max(0,r.score-pen);
+  if(k==="hp"){ const bill=lpN(r.exp*(r.ins?1:r.inc<20000?.3:4)); if(r.ranked){ lpXInit(r); lpXM(r,"🔁 ซื้อขาย/ค่าธรรมเนียมระหว่างเดือน"); } r.cash-=bill; r.hp=15; if(r.ranked) lpXWhy(r,"hp","เข้าช่วงฟื้นฟู มีคนช่วยประคอง",15-b0); lpCover(r); if(r.ranked) lpXM(r,"🏥 ค่ารักษาพยาบาล");
+    N.push("🏥 ป่วยหนักจนต้องนอนโรงพยาบาลในวัย "+a+" ปี แต่รักษาทันและรอดมาได้ ค่ารักษา "+fmt(bill)+" บาท"+(r.ins?" (ประกันช่วยจ่าย)":r.inc<20000?" (ใช้สิทธิบัตรทอง/ประกันสังคมช่วยได้มาก)":"")+" · ต้องพักฟื้นอย่างน้อย 6 เดือน"); }
+  else { r[k]=8; N.push(R.e+" "+R.t+": หลอด"+R.n+"หมด ชีวิตไม่จบ แต่ต้องเข้าช่วงฟื้นฟู 6 เดือน เลือกทางช่วยเหลือในเหตุการณ์ถัดไป · "+LHELP[R.topic].filter(x=>x.tel).map(x=>x.n+" "+x.tel).slice(0,2).join(" · ")); }
+  if(r.ranked&&k!=="hp") lpXWhy(r,k,"เข้าช่วงฟื้นฟู มีคนช่วยประคอง",r[k]-b0);
+}
+function lpRecTick(r,N){
+  const x=r.rec; if(!x) return;
+  const b1=r[x.k]; r[x.k]=Math.max(b1,5); if(r.ranked&&r[x.k]!==b1) lpXWhy(r,x.k,"ช่วงฟื้นฟู มีคนช่วยประคอง",r[x.k]-b1);
+  const ok=r[x.k]>=25, end=Math.round(r.m)>=x.until;
+  if(ok||end){ r.rec=null; r.flags.recOk=(r.flags.recOk|0)+(ok?1:0); if(ok){ r.score+=r.ranked?20:8; }
+    N.push(ok?"🌱 ผ่านช่วงฟื้นฟูแล้ว! หลอด"+LREC[x.k].n+"กลับมาอยู่ที่ "+Math.round(r[x.k])+" ล้มแล้วลุกได้ คือทักษะชีวิตที่สำคัญที่สุด":"🌤️ ครบ 6 เดือนของช่วงฟื้นฟู หลอด"+LREC[x.k].n+"ยังต่ำอยู่ ("+Math.round(r[x.k])+") ค่อย ๆ ดูแลต่อไป เลือกทางที่ช่วยหลอดนี้ในเหตุการณ์ถัดไป"); }
+}
+/* the recovery event: real help, by cause */
+function lpRecEv(r){
+  const x=r.rec||{k:"joy"}, R=LREC[x.k], kid=r.age<18, N=v=>lpN(v), exp=Math.max(r.exp,3000);
+  const base={v:0,k:"rec:"+r.m,src:"gen",sc:{bg:x.k==="hp"?"hospital":"night",pr:[R.e]},meta:{kind:"fiction",topic:R.topic,law:x.k==="stb"?["collect","bk_min","bk_free"]:x.k==="hp"?["ucep"]:[]}};
+  if(x.k==="stb") return Object.assign(base,{t:"วิกฤตการเงิน: เริ่มต้นใหม่ทีละก้าว",d:"หนี้ท่วม เงินสำรองหมด ความกดดันสูงมาก แต่ปัญหาเงินมีทางออกเสมอ เลือกก้าวแรกของการฟื้นตัว",ch:[
+    lpCh("โทร 1213 ปรึกษาปรับโครงสร้างหนี้ และขอเข้าคลินิกแก้หนี้","ได้ผ่อนยาวขึ้น ดอกเบี้ยลดเหลือราว 3–5% ค่างวดต่อเดือนเบาลงมาก",3,{drSet:.05,stb:12,joy:5,sk:3}),
+    lpCh("ทำบัญชีรายรับรายจ่าย ตัดค่าใช้จ่ายที่ไม่จำเป็น 15%","เงินเหลือทุกเดือน เริ่มมีกำลังจ่ายหนี้",2,{exp:-15,stb:8,joy:-2}),
+    lpCh("หางานเสริมที่ทำได้จริง เช่น ขายของออนไลน์ช่วงเย็น","รายได้เพิ่มขึ้นทีละนิด เหนื่อยแต่เห็นทางออก",2,{incAdd:N(exp*.15),stb:6,hp:-2}),
+    lpCh("คุยกับครอบครัวตรง ๆ ขอคำปรึกษา ไม่แบกคนเดียว","ครอบครัวช่วยคิดทางออก ใจเบาขึ้นมาก",2,{rel:6,joy:6,stb:4})]});
+  if(x.k==="hp") return Object.assign(base,{t:"พักฟื้นหลังออกจากโรงพยาบาล",d:"หมอบอกว่าร่างกายต้องใช้เวลาฟื้นตัว ช่วงนี้จะดูแลตัวเองอย่างไร",ch:[
+    lpCh("ไปตามนัดหมอ กินยาครบ และลดงานหนักชั่วคราว","ร่างกายฟื้นตัวเร็ว รายได้ลดลงนิดหน่อยแต่คุ้มค่า",3,{hp:14,inc:-10,joy:2}),
+    lpCh("เช็กสิทธิรักษา (บัตรทอง/ประกันสังคม) ลดค่าใช้จ่ายส่วนเกิน","ใช้สิทธิที่มีอยู่ ค่ารักษาส่วนใหญ่ไม่ต้องจ่ายเอง",2,{hp:8,m:N(exp*.5),sk:2}),
+    lpCh("ขอให้ครอบครัวช่วยดูแลช่วงแรก","มีคนดูแล ฟื้นตัวเร็วขึ้น และใกล้ชิดกันมากขึ้น",2,{hp:10,rel:5}),
+    lpCh("รีบกลับไปทำงานเต็มที่ทันที กลัวขาดรายได้","ได้เงินต่อ แต่ร่างกายยังไม่พร้อม ฟื้นตัวช้า",-1,{hp:2,joy:-3})]});
+  if(x.k==="rel") return Object.assign(base,{t:"เริ่มสร้างสะพานใหม่",d:"ไม่มีใครให้คุยมาสักพักแล้ว ความสัมพันธ์สร้างใหม่ได้เสมอ เริ่มจากก้าวเล็ก ๆ",ch:[
+    lpCh("ทักไปขอโทษหรือถามไถ่คนที่เคยสนิท","บางคนยังรอเราอยู่ บทสนทนาแรกยากที่สุด",3,{rel:14,joy:5}),
+    lpCh("เข้าร่วมกิจกรรมอาสาหรือชมรมใกล้บ้าน","ได้เจอคนใหม่ที่สนใจเรื่องเดียวกัน",2,{rel:10,joy:4,m:-N(exp*.05)}),
+    lpCh("นัดกินข้าวกับครอบครัวทุกสัปดาห์","ความอบอุ่นค่อย ๆ กลับมา",2,{rel:9,joy:3,m:-N(exp*.08)}),
+    lpCh(kid?"โทรสายเด็ก 1387 คุยเรื่องที่ไม่สบายใจ":"โทรสายด่วนสุขภาพจิต 1323 คุยเรื่องความเหงา","มีคนรับฟังโดยไม่ตัดสิน ใจสงบขึ้น",2,{joy:8,rel:3})]});
+  return Object.assign(base,{t:"ช่วงใจไม่ไหว: ก้าวเล็ก ๆ ที่ช่วยได้",d:"ความรู้สึกหนักแบบนี้เกิดได้กับทุกคน และไม่ต้องผ่านมันคนเดียว",ch:[
+    lpCh(kid?"โทรสายเด็ก 1387 (ฟรี)":"โทรสายด่วนสุขภาพจิต 1323 (ฟรี 24 ชม.)","มีผู้เชี่ยวชาญรับฟังโดยไม่ตัดสิน ได้คำแนะนำดี ๆ ใจสงบขึ้น",3,{joy:16}),
+    lpCh("บอกคนที่ไว้ใจว่าช่วงนี้ไม่ไหว","มีคนอยู่ข้าง ๆ เรื่องหนักก็เบาลง",3,{joy:10,rel:5}),
+    lpCh("ลาพักสั้น ๆ นอนให้พอ ออกไปเดินรับแดด","ร่างกายกับใจค่อย ๆ กลับมา",2,{joy:9,hp:3,inc:-3}),
+    lpCh("ฝืนทำงานต่อ ไม่บอกใคร","งานเดินต่อ แต่ใจยังหนักเหมือนเดิม",-1,{joy:1,hp:-2})]});
+}
+
+/* ---------- real and adapted cases from public sources ----------
+   Each case: kind (real = how it happens today under today's rules and numbers; adapted = a past real event retold in
+   this life), topic, life stages, when(r), story, choices with fx/later/risk, lsn (pros, cons, risks, what to do for real),
+   src (title, url, date of the source) and law ids. Names are never real; amounts follow the character's own money. */
+const LCASE=[
+ {k:"c_debtclinic",kind:"real",topic:"debt",st:"work family pre",when:r=>r.age>=20&&r.debt>Math.max(30000,r.inc*2),
+  src:[{t:"บสส. ตั้งคลินิกแก้หนี้ ดอกเบี้ย 3–5% ผ่อนนานสุด 10 ปี",u:"https://www.thairath.co.th/money/personal_finance/finance_banking/2748868",d:"2566"},{t:"ธปท. คงอัตราผ่อนขั้นต่ำบัตรเครดิต 8% ถึงสิ้นปี 2571",u:"https://thestandard.co/bot-extends-credit-card-minimum-payment/",d:"2569-11-23"}],
+  law:["cc_rate","cc_min","usury","collect"],
+  g:r=>{ const D=r.debt, mn=lpN(D*lawV("cc_min",lpDate(r))), it=lpN(D*r.dr/12), N=lpN;
+   return {t:"ผ่อนขั้นต่ำมานาน ยอดหนี้ไม่ลดเลย",d:"หนี้บัตรและสินเชื่อ "+fmt(D)+" บาท ดอกเบี้ย "+Math.round(r.dr*100)+"% ต่อปี จ่ายขั้นต่ำเดือนละราว "+fmt(mn)+" บาท แต่เป็นดอกเบี้ยไปแล้วราว "+fmt(it)+" บาท",ch:[
+    {l:"ติดต่อธนาคารขอปรับโครงสร้างหนี้ (ถ้าค้างเกิน 120 วันเข้าคลินิกแก้หนี้ได้)",r:"ได้ผ่อนเป็นงวดยาวขึ้น ดอกเบี้ยลดเหลือราว 5% ค่างวดชัดเจน มีวันจบ",w:3,fx:{drSet:.05,joy:-1,sk:3},later:[{in:12,fx:{joy:5},r:"ผ่านไป 1 ปี ยอดหนี้ลดลงชัดเจน เห็นวันปลดหนี้แล้ว"}]},
+    {l:"จ่ายขั้นต่ำต่อไปเรื่อย ๆ",r:"ไม่ผิดนัด แต่เงินส่วนใหญ่เป็นค่าดอกเบี้ย",w:0,fx:{},later:[{in:12,fx:{joy:-3},r:"ผ่านไป 1 ปี ยอดหนี้แทบไม่ลด เพราะจ่ายแค่ขั้นต่ำ"}]},
+    {l:"กู้เงินนอกระบบมาโปะครึ่งหนึ่ง เพราะได้เงินเร็ว",r:"ปิดหนี้บัตรได้ครึ่งหนึ่ง แต่หนี้ใหม่ดอกเบี้ยวันละ 1% หรือราว 365% ต่อปี",w:-3,fx:{m:N(D*.5),payDebt:N(D*.5),debt:N(D*.5),dr:.6,joy:-4},later:[{in:3,fx:{joy:-6,rel:-3},r:"เจ้าหนี้นอกระบบทวงทุกวัน ทั้งที่กฎหมายห้ามข่มขู่และห้ามคิดดอกเกิน 15% ต่อปี"}]}],
+   lsn:{pro:"ปรับโครงสร้างหนี้ทำให้ค่างวดแน่นอนและดอกเบี้ยต่ำลงมาก",con:"ต้องมีวินัยผ่อนตรงงวดหลายปี และอาจถูกระงับวงเงินบัตร",risk:"จ่ายแค่ขั้นต่ำทำให้เป็นหนี้นานหลายปี ส่วนเงินกู้นอกระบบมีดอกเบี้ยผิดกฎหมายและการทวงที่รุนแรง",real:"โทร 1213 ปรึกษาธนาคารแห่งประเทศไทย หรือติดต่อธนาคารเจ้าหนี้ขอปรับโครงสร้างหนี้ ถ้าโดนทวงแบบข่มขู่ แจ้งตำรวจหรืออำเภอได้"}}; }},
+ {k:"c_layoff",kind:"real",topic:"job",st:"work family pre",when:r=>!r.ranked&&r.age>=22&&r.age<60&&r.inc>=9000&&!/ว่างงาน|เกษียณ/.test(r.job),
+  src:[{t:"ประกันสังคมเพิ่มเงินทดแทนว่างงานกรณีเลิกจ้างเป็น 60% มีผล 28 มิ.ย. 2568",u:"https://www.thansettakij.com/general-news/631324",d:"2568-06-28"},{t:"ปรับเพดานค่าจ้าง ม.33 เป็น 17,500 บาท เริ่ม 1 ม.ค. 2569",u:"https://www.thaipost.net/general-news/914119/",d:"2568-12-12"},{t:"เพิ่มค่าชดเชยเป็น 400 วัน เมื่อทำงานครบ 20 ปี",u:"https://www.sanook.com/money/619343/",d:"2562"}],
+  law:["sev","ssu_lay","ss_cap"],
+  g:r=>{ const d=lpDate(r), ten=Math.round(lpC((r.age-22)*12*.6,6,300)), days=lawSevDays(ten,d), day=r.inc/30, sev=lpN(day*days), rate=lawV("ssu_lay",d), cap=lawV("ss_cap",d), ssm=lpN(Math.min(r.inc,cap)*rate), inc0=r.inc;
+   return {t:"บริษัทปิดสาขา คุณถูกเลิกจ้าง",d:"ทำงานมาราว "+(ten>=12?Math.floor(ten/12)+" ปี":ten+" เดือน")+" ได้ค่าชดเชยตามกฎหมาย "+days+" วัน = "+fmt(sev)+" บาท และถ้าขึ้นทะเบียนว่างงานจะได้ "+Math.round(rate*100)+"% ของค่าจ้าง (ฐานไม่เกิน "+fmt(cap)+") เดือนละ "+fmt(ssm)+" บาท นานสูงสุด 6 เดือน",ch:[
+    {l:"รับค่าชดเชย ขึ้นทะเบียนว่างงานภายใน 30 วัน แล้วหางานใหม่จริงจัง",r:"ได้ค่าชดเชยครบ และเงินทดแทนช่วยค่าครองชีพระหว่างหางาน",w:3,fx:{m:sev,inc:-100,job:"ว่างงาน (กำลังหางาน)",joy:-5},later:[{in:3,fx:{m:ssm*3},r:"ได้เงินทดแทนว่างงาน 3 เดือนแรก "+fmt(ssm*3)+" บาท"},{in:4,fx:{incAdd:lpN(inc0*.95),job:lpJob(r),joy:6},r:"ได้งานใหม่ เงินเดือนใกล้เคียงเดิม"},{in:6,fx:{m:ssm*2},r:"เงินทดแทนช่วงที่เหลือ (หยุดจ่ายเมื่อได้งานใหม่ตามจริงอาจน้อยกว่านี้)"}]},
+    {l:"ไม่ขึ้นทะเบียน พักใจก่อนสักพัก แล้วค่อยหางาน",r:"ได้ค่าชดเชย แต่เสียสิทธิเงินทดแทนเพราะไม่ขึ้นทะเบียนภายใน 30 วัน",w:0,fx:{m:sev,inc:-100,job:"ว่างงาน",joy:2},later:[{in:6,fx:{incAdd:lpN(inc0*.88),job:lpJob(r),joy:3},r:"ได้งานใหม่ แต่ว่างนานจนต้องรับเงินเดือนต่ำกว่าเดิม"}]},
+    {l:"เอาค่าชดเชยทั้งหมดเปิดร้านทันที",r:"ลงทุนเปิดร้านเล็ก ๆ ทั้งก้อน ยังไม่ได้ขึ้นทะเบียนว่างงาน",w:-1,fx:{m:0,inc:-100,job:"เจ้าของร้านเล็ก ๆ",joy:3},later:[{in:6,fx:{incAdd:lpN(inc0*.7),joy:2},r:"ร้านพอไปได้ รายได้ยังไม่เท่างานเดิม",risk:{p:.45,r:"ร้านไปไม่รอด ทุนหายเกือบหมด ต้องกลับไปหางานใหม่",fx:{m:-lpN(sev*.2),incAdd:lpN(inc0*.8),joy:-8},f:r=>[[r.sk>=55?-.15:.05,r.sk>=55?"มีทักษะบริหารพอ":"ไม่เคยทำธุรกิจมาก่อน"]]}}]}],
+   lsn:{pro:"ค่าชดเชยและเงินทดแทนว่างงานคือสิทธิตามกฎหมาย ช่วยประคองชีวิตระหว่างหางาน",con:"เงินทดแทนได้แค่ส่วนหนึ่งของค่าจ้าง ต้องปรับค่าใช้จ่ายลงด้วย",risk:"ไม่ขึ้นทะเบียนภายใน 30 วันเสียสิทธิบางส่วน และเอาเงินก้อนสุดท้ายไปลงทุนทั้งหมดโดยไม่มีแผน เสี่ยงหมดตัว",real:"ขึ้นทะเบียนว่างงานที่ e-service ของกรมการจัดหางาน หรือสำนักงานจัดหางานภายใน 30 วัน สอบถามประกันสังคม 1506 ถ้านายจ้างไม่จ่ายค่าชดเชย ร้องที่สำนักงานสวัสดิการและคุ้มครองแรงงาน"}}; }},
+ {k:"c_covidshop",kind:"adapted",topic:"biz",st:"work family pre",when:r=>r.age>=22&&Math.max(0,r.cash)+r.save>=lpN(60000*(r.cpi||1)),
+  src:[{t:"ปี 2563 ผู้ประกันตนสูญเสียรายได้และว่างงานรวม 2.16 ล้านราย",u:"https://www.thaipost.net/main/detail/103972",d:"2563"},{t:"หวั่นผู้ว่างงานในระบบประกันสังคม 1.7 ล้านคน",u:"https://www.thairath.co.th/news/business/1912043",d:"2563"}],
+  law:["usury"],
+  g:r=>{ const A=lpN(100000*(r.cpi||1)), B=lpN(30000*(r.cpi||1)), liq=Math.max(0,r.cash)+r.save;
+   return {t:"เพื่อนชวนร่วมหุ้นเปิดร้านอาหาร",d:"เพื่อนสนิทจะเปิดร้านอาหารตามสั่ง ขอให้ร่วมหุ้น "+fmt(A)+" บาท เรื่องนี้ดัดแปลงจากปี 2563 ที่ร้านเล็กจำนวนมากต้องปิดหน้าร้านกะทันหันเพราะโรคระบาด",ch:[
+    {l:"ร่วมหุ้นเต็มก้อน "+fmt(Math.min(A,liq))+" บาท ไม่ทำสัญญา เพราะเชื่อใจเพื่อน",r:"ร้านเปิดได้สวย ทุกคนตื่นเต้น",w:-1,fx:{m:-Math.min(A,liq),joy:3},later:[{in:6,fx:{m:lpN(Math.min(A,liq)*.25),rel:2},r:"ร้านพอมีกำไร ได้ปันผลกลับมาบ้าง",risk:{p:.5,r:"เกิดเหตุการณ์ปิดหน้าร้านแบบปี 2563 ร้านไม่มีเงินสำรอง ต้องปิดกิจการ ทุนหายเกือบทั้งหมด และไม่มีสัญญาจะเรียกคืน",fx:{m:0,joy:-8,rel:-5},f:r=>[[.1,"ร้านไม่มีเงินสำรองและไม่มีสัญญา"]]}}]},
+    {l:"ร่วมหุ้นน้อย ๆ "+fmt(Math.min(B,liq))+" บาท ทำสัญญาเป็นลายลักษณ์อักษร และให้ร้านกันเงินสำรอง 6 เดือน",r:"ทำสัญญาชัดเจน แบ่งกำไรตามสัดส่วน ร้านมีเงินสำรอง",w:3,fx:{m:-Math.min(B,liq),sk:3,rel:2},later:[{in:6,fx:{m:lpN(Math.min(B,liq)*.3),joy:3},r:"ช่วงลูกค้าหาย ร้านใช้เงินสำรองและเปลี่ยนไปส่งเดลิเวอรี จนรอดมาได้ ได้ปันผลกลับ"}]},
+    {l:"ไม่ร่วมหุ้น แต่ช่วยเพื่อนทำแผนต้นทุนและหาลูกค้า",r:"เพื่อนขอบคุณมาก ได้ความรู้ธุรกิจโดยไม่เสี่ยงเงิน",w:2,fx:{sk:4,rel:3}}],
+   lsn:{pro:"ร่วมลงทุนธุรกิจอาจได้ผลตอบแทนสูงกว่าเงินฝาก",con:"ธุรกิจเล็กเสี่ยงสูง และเงินที่ลงไปอาจไม่ได้คืนเลย",risk:"ไม่มีสัญญาและไม่มีเงินสำรอง พอรายได้หายกะทันหันร้านจะไปต่อไม่ได้ ถ้าไปกู้นอกระบบมาประคอง หนี้จะยิ่งพอก",real:"ร่วมลงทุนเฉพาะเงินที่เสียได้ ทำสัญญาหุ้นส่วนเป็นลายลักษณ์อักษร ให้ธุรกิจมีเงินสำรองอย่างน้อย 3–6 เดือน"}}; }},
+ {k:"c_guarantor",kind:"real",topic:"family",st:"work family pre",when:r=>r.age>=20,
+  src:[{t:"ป.พ.พ. มาตรา 686 (แก้ไข พ.ศ. 2557) หน้าที่เจ้าหนี้ต้องแจ้งผู้ค้ำภายใน 60 วัน",u:"https://www.thailawonline.com/th/thai-civil-code/section-686/",d:"2558-02-11"},{t:"ป.พ.พ. มาตรา 681/1 ข้อสัญญาให้ผู้ค้ำรับผิดอย่างลูกหนี้ร่วมเป็นโมฆะ",u:"https://www.thailawonline.com/th/thai-civil-code/section-681-1/",d:"2558-02-11"}],
+  law:["guar"],
+  g:r=>{ const G=lpN(400000*(r.cpi||1)), unsure=(r.fm||1)<1;
+   return {t:"ญาติขอให้เซ็นค้ำประกันเงินกู้ซื้อรถ",d:"ลูกพี่ลูกน้องจะกู้ซื้อรถ "+fmt(G)+" บาท ธนาคารขอคนค้ำ "+(unsure?"ช่วงนี้รายได้ของเขายังไม่แน่นอน":"เขามีงานประจำ"),ch:[
+    {l:"ปฏิเสธอย่างสุภาพ และเสนอช่วยดูรถที่ราคาเหมาะกับรายได้แทน",r:"ญาติผิดหวังนิดหน่อย แต่เข้าใจ และได้รถที่ผ่อนไหว",w:2,fx:{rel:-2,sk:2}},
+    {l:"ค้ำ แต่อ่านสัญญาทุกข้อ ขอสำเนา และตกลงกันว่าถ้าผ่อนไม่ไหวต้องบอกทันที",r:"ญาติดีใจมาก คุณรู้สิทธิ์ของผู้ค้ำตามกฎหมายใหม่",w:1,fx:{rel:5},later:[{in:18,fx:{rel:2},r:"ญาติผ่อนรถตรงงวดมาตลอด",risk:{p:.3,r:"ญาติผิดนัด ธนาคารแจ้งผู้ค้ำเป็นหนังสือ ต้องช่วยผ่อนส่วนที่ค้างบางส่วน",fx:{debt:lpN(G*.15),dr:.05,joy:-5,rel:-6},f:r=>[[unsure?.15:-.05,unsure?"ผู้กู้รายได้ไม่แน่นอน":"ผู้กู้มีงานประจำ"]]}}]},
+    {l:"เซ็นค้ำทันทีโดยไม่อ่านสัญญา เพราะเกรงใจ",r:"ญาติดีใจมาก แต่คุณไม่รู้เลยว่าเซ็นอะไรไป",w:-2,fx:{rel:6},later:[{in:18,fx:{rel:1},r:"โชคดีที่ญาติผ่อนได้ตามปกติ",risk:{p:.4,r:"ญาติหยุดผ่อน ธนาคารฟ้องผู้กู้และผู้ค้ำ ต้องรับภาระหนี้ส่วนหนึ่ง",fx:{debt:lpN(G*.3),dr:.05,joy:-8,rel:-10},f:r=>[[unsure?.15:-.05,unsure?"ผู้กู้รายได้ไม่แน่นอน":"ผู้กู้มีงานประจำ"],[.05,"ไม่ได้อ่านสัญญา ไม่รู้เงื่อนไข"]]}}]}],
+   lsn:{pro:"ช่วยคนในครอบครัวได้จริง และกฎหมายใหม่คุ้มครองผู้ค้ำมากขึ้น",con:"ถ้าลูกหนี้ไม่จ่าย ผู้ค้ำยังต้องรับผิดตามสัญญา",risk:"เซ็นโดยไม่อ่านสัญญา หรือค้ำให้คนที่รายได้ไม่แน่นอน อาจต้องแบกหนี้ที่ไม่ได้ก่อเอง",real:"ค้ำเฉพาะวงเงินที่จ่ายแทนได้ เก็บสำเนาสัญญา ถ้าเจ้าหนี้แจ้งช้ากว่า 60 วันหลังลูกหนี้ผิดนัด ผู้ค้ำไม่ต้องจ่ายดอกเบี้ยช่วงที่ล่าช้า"}}; }},
+ {k:"c_cccourt",kind:"real",topic:"law",st:"work family pre old",when:r=>r.age>=21&&r.debt>=20000,
+  src:[{t:"อายุความหนี้บัตรเครดิต 2 ปี ตามมาตรา 193/34(7)",u:"https://www.checkraka.com/creditcard/article/111808/",d:"2564"},{t:"พ.ร.ก. แก้ไข ป.พ.พ. ลดดอกเบี้ยผิดนัดเหลือ 5% มีผล 11 เม.ย. 2564",u:"https://www.thebangkokinsight.com/news/business/594709/",d:"2564-04-11"}],
+  law:["cc_limit","def_int","collect"],
+  g:r=>{ const D=lpN(Math.min(r.debt,Math.max(20000,r.debt*.6)));
+   return {t:"หมายศาลคดีบัตรเครดิตมาถึงบ้าน",d:"ธนาคารฟ้องเรียกหนี้บัตรเครดิตเก่า "+fmt(D)+" บาท ศาลนัดไกล่เกลี่ยและพิจารณาคดีเดือนหน้า",ch:[
+    {l:"ไปศาลตามนัด เอาเอกสารไปครบ ขอไกล่เกลี่ยผ่อนตามกำลัง",r:"ศาลช่วยไกล่เกลี่ย ได้ผ่อนเป็นงวดยาวขึ้น ดอกเบี้ยลดลง ไม่ถูกยึดทรัพย์",w:3,fx:{law:"mediate",sk:3}},
+    {l:"ตรวจวันผิดนัดครั้งแรก ถ้าเกิน 2 ปีแล้วยกอายุความขึ้นสู้ (ไปศาลเอง)",r:"ตรวจแล้วพบว่ายังไม่เกิน 2 ปี จึงไกล่เกลี่ยผ่อนชำระแทน ได้รู้สิทธิ์ตัวเองชัดเจน",w:2,fx:{law:"mediate",sk:5}},
+    {l:"ไม่ไปศาล หวังว่าเรื่องจะเงียบไปเอง",r:"ศาลตัดสินฝ่ายเดียว (ขาดนัด) ให้ชำระเต็มจำนวนพร้อมดอกเบี้ยผิดนัด ถูกบังคับคดีได้",w:-3,fx:{law:"ignore"}}],
+   lsn:{pro:"ไปศาลแล้วได้ไกล่เกลี่ย ค่างวดตรงกับกำลังจ่าย และไม่ถูกยึดทรัพย์",con:"ต้องลางานไปศาล และต้องผ่อนตามข้อตกลงอย่างเคร่งครัด",risk:"ไม่ไปศาลคือแพ้คดีแน่นอน ถูกอายัดเงินเดือนหรือยึดทรัพย์ได้ และศาลไม่ยกอายุความให้เอง ลูกหนี้ต้องยกเอง",real:"อ่านหมายศาลให้ละเอียด ไปตามนัดเสมอ ขอไกล่เกลี่ยได้ ปรึกษาฟรีที่ศูนย์ดำรงธรรม 1567 หรือ 1213"}}; }},
+ {k:"c_ucep",kind:"real",topic:"health",st:"work family pre old",when:r=>r.age>=30,
+  src:[{t:"สิทธิ UCEP ฉุกเฉินวิกฤต รักษาฟรี 72 ชั่วโมงทุกสิทธิ",u:"https://policywatch.thaipbs.or.th/article/life-31",d:"2569"},{t:"6 อาการวิกฤตที่ใช้สิทธิ UCEP",u:"https://www.thairath.co.th/lifestyle/health-and-beauty/2942808",d:"2569"}],
+  law:["ucep"],
+  g:r=>{ const B=lpN(Math.max(30000,r.exp*4)*(r.cpi||1));
+   return {t:"พ่อเจ็บหน้าอกเฉียบพลันกลางดึก",d:"พ่อเหงื่อแตก เจ็บแน่นหน้าอก หายใจไม่ทัน โรงพยาบาลที่ใกล้ที่สุดเป็นโรงพยาบาลเอกชน",ch:[
+    {l:"โทร 1669 ทันที ไปโรงพยาบาลที่ใกล้ที่สุด แจ้งขอใช้สิทธิ UCEP",r:"พ่อได้รับการรักษาทันเวลา ช่วง 72 ชั่วโมงแรกไม่ต้องจ่ายเงิน แล้วย้ายไปโรงพยาบาลตามสิทธิเมื่อพ้นวิกฤต",w:3,fx:{rel:6,sk:2}},
+    {l:"ขับรถพาไปโรงพยาบาลรัฐตามสิทธิที่ไกลกว่า เพราะกลัวค่าใช้จ่าย",r:"ไปถึงช้ากว่าที่ควร",w:-1,fx:{rel:2},later:[{in:1,fx:{},r:"พ่อรักษาตัวต่อที่บ้าน ค่อย ๆ ดีขึ้น",risk:{p:.45,r:"อาการทรุดระหว่างทาง พ่อต้องนอนรักษานาน ค่าใช้จ่ายส่วนเกินและรายได้ที่หายไปรวมกันสูง",fx:{m:-lpN(B*.3),joy:-6,rel:-2},f:r=>[[.05,"เสียเวลาทองของอาการวิกฤต"]]}}]},
+    {l:"รอดูอาการถึงเช้า อาจหายเอง",r:"รอจนเช้าอาการไม่ดีขึ้น",w:-3,fx:{joy:-4},later:[{in:1,fx:{m:-lpN(B*.6),joy:-10,rel:-4},r:"พ่อต้องผ่าตัดใหญ่เพราะมาช้า ค่ารักษาและเวลาพักฟื้นมากกว่าที่ควรหลายเท่า"}]}],
+   lsn:{pro:"UCEP ให้ผู้ป่วยวิกฤตรักษาที่ใกล้ที่สุดได้ทันทีโดยไม่ต้องสำรองจ่ายใน 72 ชั่วโมงแรก",con:"ใช้ได้เฉพาะอาการวิกฤตตามเกณฑ์ หลังพ้นวิกฤตต้องย้ายไปโรงพยาบาลตามสิทธิ",risk:"รอดูอาการหรือเลือกที่ไกลเพราะกลัวเงิน อาจทำให้ป่วยหนักกว่าเดิมและเสียเงินมากกว่า",real:"จำอาการวิกฤต: หมดสติ ไม่หายใจ เจ็บหน้าอกเฉียบพลัน ชักต่อเนื่อง ช็อก แขนขาอ่อนแรงทันที โทร 1669 และบอกว่าขอใช้สิทธิ UCEP"}}; }},
+ {k:"c_flood54",kind:"adapted",topic:"disaster",st:"work family pre old",when:r=>r.age>=20,
+  src:[{t:"ธนาคารโลกประเมินน้ำท่วมปี 2554 เสียหาย 1.356 ล้านล้านบาท",u:"https://thaipublica.org/2011/12/world-bank-flood-damage/",d:"2554-12"},{t:"ครม. อนุมัติเงินช่วยเหลือผู้ประสบอุทกภัยครัวเรือนละ 5,000 บาท",u:"https://mgronline.com/politics/detail/9540000143716",d:"2554-11-08"}],
+  law:[],
+  g:r=>{ const L=lpN(Math.max(40000,r.inc*3)*(r.cpi||1)), aid=5000;
+   return {t:"น้ำเหนือไหลบ่า บ้านอยู่ในพื้นที่เสี่ยงน้ำท่วม",d:"ดัดแปลงจากมหาอุทกภัยปี 2554 ที่ท่วมหลายจังหวัดนานหลายสัปดาห์ ทางการเตือนว่าน้ำจะมาถึงใน 3 วัน ของในบ้านมีมูลค่าราว "+fmt(L)+" บาท",ch:[
+    {l:"ย้ายของมีค่าขึ้นที่สูง ถ่ายรูปทรัพย์สินเก็บไว้ และเตรียมถุงยังชีพ",r:"น้ำท่วมจริง แต่ความเสียหายลดลงมาก มีหลักฐานไว้ยื่นขอเงินช่วยเหลือ",w:3,fx:{m:-lpN(L*.15)+aid,sk:3},later:[{in:3,fx:{joy:3},r:"ฟื้นฟูบ้านได้เร็ว เพราะของสำคัญรอดเกือบหมด"}]},
+    {l:"ซื้อประกันอัคคีภัยที่คุ้มครองน้ำท่วมไว้ก่อนฤดูฝนปีหน้า และขนของบางส่วน",r:"ปีนี้ประกันยังไม่ทันคุ้มครอง ต้องรับความเสียหายบางส่วนเอง แต่ปีหน้าปลอดภัยขึ้น",w:2,fx:{m:-lpN(L*.35)+aid,ins:1,joy:-3}},
+    {l:"ไม่เชื่อว่าน้ำจะมาถึง ไม่ขนอะไรเลย",r:"น้ำท่วมสูงเกินเมตร เครื่องใช้ไฟฟ้าและเฟอร์นิเจอร์เสียหายเกือบหมด",w:-3,fx:{m:-lpN(L*.8)+aid,joy:-8,hp:-3}}],
+   lsn:{pro:"เตรียมตัวก่อนน้ำมาช่วยลดความเสียหายได้มากที่สุด และหลักฐานภาพถ่ายช่วยให้ได้เงินช่วยเหลือ",con:"ต้องใช้เวลาและแรง บางครั้งเตรียมแล้วน้ำไม่มา",risk:"ไม่เตรียมตัวอาจเสียทรัพย์สินเกือบทั้งหมด ส่วนเงินช่วยเหลือจากรัฐมักน้อยกว่าความเสียหายจริงมาก",real:"ติดตามประกาศ ปภ. 1784 ย้ายของขึ้นที่สูง ถ่ายรูปความเสียหายเพื่อยื่นขอความช่วยเหลือ ตรวจว่าประกันบ้านคุ้มครองภัยน้ำท่วมหรือไม่"}}; }},
+ {k:"c_invscam",kind:"real",topic:"scam",st:"uni work family pre old",when:r=>r.age>=18&&Math.max(0,r.cash)+r.save>3000,
+  src:[{t:"คดีออนไลน์ปี 2568 เสียหาย 2.5 หมื่นล้านบาท เฉลี่ยวันละ 69 ล้านบาท",u:"https://www.pptvhd36.com/news/สังคม/271385",d:"2568"}],
+  law:["mule"],
+  g:r=>{ const liq=Math.max(0,r.cash)+r.save, A=lpN(Math.min(liq*.5,Math.max(3000,r.inc)));
+   return {t:"มีคนในกลุ่มไลน์ชวนลงทุน กำไรวันละ 3%",d:"มีคนแชร์สลิปกำไรทุกวัน บอกว่าเริ่มที่ "+fmt(A)+" บาท ถอนได้จริง ปีที่ผ่านมาคนไทยถูกหลอกออนไลน์เฉลี่ยวันละราว 69 ล้านบาท",ch:[
+    {l:"ตรวจรายชื่อผู้ได้รับอนุญาตกับ ก.ล.ต. ก่อน ไม่พบชื่อ จึงไม่ลงทุนและออกจากกลุ่ม",r:"รอดตัว! ผลตอบแทนวันละ 3% คือสัญญาณหลอกลวงชัดเจน",w:3,fx:{sk:4}},
+    {l:"ลองโอนก้อนเล็กดูก่อน "+fmt(lpN(A*.2))+" บาท",r:"ได้กำไรเล็ก ๆ จริง จนเริ่มอยากโอนเพิ่ม",w:-2,fx:{m:-lpN(A*.2),joy:2},later:[{in:1,fx:{m:-lpN(A*.8),joy:-10},r:"โอนเพิ่มเพราะเห็นกำไร สุดท้ายถอนไม่ได้ กลุ่มหายไป เป็นแชร์ลูกโซ่ที่เอาเงินคนใหม่จ่ายคนเก่า"}]},
+    {l:"ลงเต็มก้อน "+fmt(A)+" บาท เพราะคนในกลุ่มบอกว่าได้จริง",r:"ผ่านไป 2 สัปดาห์ แอปปิดหนี เงินหายทั้งหมด",w:-3,fx:{m:-A,joy:-12,rel:-2}}],
+   lsn:{pro:"ตรวจก่อนลงทุนทุกครั้ง ใช้เวลาไม่ถึง 5 นาที",con:"อาจพลาดโอกาสที่ดูดีเกินจริง (ซึ่งส่วนใหญ่ไม่จริง)",risk:"การลองก้อนเล็กแล้วได้กำไรคือกลยุทธ์ของมิจฉาชีพที่ทำให้เหยื่อโอนก้อนใหญ่ และอย่าให้ใครยืมบัญชีรับเงิน เพราะเป็นความผิดบัญชีม้า",real:"เช็กรายชื่อที่ ก.ล.ต. 1207 ถ้าโอนไปแล้ว โทร 1441 ให้อายัดบัญชีทันที และแจ้งความที่ thaipoliceonline.go.th"}}; }},
+ {k:"c_kyo",kind:"real",topic:"debt",st:"uni work",when:r=>(r.sl||0)>0&&r.age>=21,
+  src:[{t:"พ.ร.บ.กยศ. ฉบับใหม่ ลดเบี้ยปรับเหลือ 0.5% ไม่ต้องมีคนค้ำ",u:"https://www.thaipost.net/news-update/347559/",d:"2566-03-20"}],
+  law:["kyo"],
+  g:r=>{ const S=r.sl||0, y=lpN(S/15);
+   return {t:"ถึงเวลาเริ่มใช้หนี้ กยศ.",d:"หนี้ กยศ. "+fmt(S)+" บาท ดอกเบี้ยไม่เกิน 1% ต่อปี งวดปีนี้ราว "+fmt(y)+" บาท",ch:[
+    {l:"ตั้งหักบัญชีอัตโนมัติ จ่ายตรงงวดทุกปี",r:"ไม่มีเบี้ยปรับ เครดิตดี และเงินที่จ่ายกลับไปให้น้องรุ่นต่อไปได้กู้เรียน",w:3,fx:{m:-y,sk:1},later:[{in:24,fx:{joy:3},r:"ประวัติการชำระดี ยื่นกู้บ้านหรือรถได้ง่ายขึ้น"}]},
+    {l:"ขอปรับโครงสร้างหนี้กับ กยศ. เพราะรายได้ยังน้อย",r:"ได้ผ่อนงวดเล็กลงตามกำลัง ไม่ผิดนัด",w:2,fx:{m:-lpN(y*.5),sk:2}},
+    {l:"ไม่จ่าย เพราะคิดว่าไม่มีใครตาม",r:"ผิดนัด มีเบี้ยปรับ (ไม่เกิน 0.5% ต่อปี) และ กยศ. ฟ้องได้",w:-2,fx:{joy:-2},later:[{in:12,fx:{m:-lpN(y*1.1),joy:-5},r:"ถูกเรียกชำระย้อนหลังพร้อมเบี้ยปรับ และอาจถูกหักจากเงินเดือนผ่านนายจ้าง"}]}],
+   lsn:{pro:"หนี้ กยศ. ดอกเบี้ยต่ำมาก จ่ายตรงงวดแทบไม่เสียค่าใช้จ่ายเพิ่ม",con:"เป็นภาระรายปีหลายปีหลังเรียนจบ",risk:"ผิดนัดทำให้ถูกฟ้องและหักเงินเดือน เสียประวัติการเงิน",real:"ตรวจยอดและปรับโครงสร้างหนี้ได้ที่แอป กยศ. Connect หรือเว็บไซต์ กยศ."}}; }}
+];
+function lpCaseFits(r,C){ return C.st.split(" ").includes(lpSt(r).k)&&!r.used.some(x=>x.split(":")[0]===C.k)&&(!C.when||C.when(r)); }
+function lpCaseEv(r,C){
+  const e=C.g(r);
+  const ev={v:0,k:C.k+":0",src:"case",t:e.t,d:e.d,lsn:e.lsn,ch:e.ch.map(c=>Object.assign(lpCh(c.l,c.r,c.w,c.fx,c.risk||null),{later:c.later||null})),
+    meta:{kind:C.kind,topic:C.topic,src:C.src,law:C.law||[]}};
+  ev.sc=lpSceneOf(ev); return ev;
+}
+/* topics that fit this life right now get more weight */
+function lpTopicW(r,topic){
+  const liq=Math.max(0,r.cash)+r.save;
+  if(topic==="debt"&&r.debt>Math.max(1,r.inc)*6) return 2;
+  if(topic==="job"&&/ว่างงาน/.test(r.job)) return 2;
+  if(topic==="disaster"&&/อยุธยา|ปทุมธานี|นนทบุรี|กรุงเทพฯ|สุพรรณบุรี|นครศรีธรรมราช|อุบลราชธานี/.test(r.prov)) return 2;
+  if(topic==="scam"&&liq>r.inc*3) return 1.5;
+  return 1;
+}
+function lpCasePick(r){
+  const C=LCASE.filter(c=>lpCaseFits(r,c)); if(!C.length) return null;
+  const W=C.map(c=>lpTopicW(r,c.topic)), s=W.reduce((a,b)=>a+b,0); let t=Math.random()*s;
+  for(let i=0;i<C.length;i++){ t-=W[i]; if(t<=0) return lpCaseEv(r,C[i]); }
+  return lpCaseEv(r,C[0]);
+}
+
 const lpCh=(l,r,w,fx,risk)=>({l,r,w,fx:fx||{},risk:risk||null});
 const LPT=[
  {k:"mquiz",st:"teen uni work family pre old",wt:8,g:r=>lpQuizEv(r)},
@@ -6868,6 +7171,7 @@ const LPT=[
 
 /* a few turning points every life meets, whatever the source of events */
 function lpForced(r){
+  if(r.fev==="rec"){ r.fev=""; if(r.rec) return lpRecEv(r); }
   if(r.fev==="court"){ r.fev=""; const liq=Math.max(0,r.cash)+r.save+r.inv;
     const e={v:0,k:"court:"+r.m,src:"gen",sc:{bg:"office",pr:["📜","⚖️"]},t:"หมายศาลมาถึงบ้าน",d:"เจ้าหนี้ฟ้องเรียกหนี้ "+fmt(r.debt)+" บาท เพราะค้างจ่ายมา "+r.miss+" งวด ศาลนัดไกล่เกลี่ย ถ้าไม่ไปตามนัด ศาลพิพากษาฝ่ายเดียวได้ แล้วเจ้าหนี้ยึดทรัพย์และอายัดเงินเดือนได้",ch:[
       lpCh("ไปศาลตามนัด ขอไกล่เกลี่ยปรับโครงสร้างหนี้","ศาลช่วยเจรจา ลดดอกเหลือราว 5% ผ่อนยาว ต้องโปะก่อน 10% และห้ามผิดนัดอีก ไม่งั้นโดนบังคับคดีทันที",3,{law:"mediate"}),
@@ -6981,6 +7285,11 @@ function lpProc(r){
 }
 /* ranked lives remember every situation across lives on this device, so none comes back */
 const LPS={k:"aomt:lpseen",has(k){ return (lsGet(this.k)||[]).includes(k); },add(k){ let a=lsGet(this.k); if(!Array.isArray(a)) a=[]; if(!a.includes(k)){ a.push(k); if(a.length>4000) a=a.slice(-4000); lsSet(this.k,a); } }};
+/* made-up monthly stories are built from parts; a long life can draw the same one twice, so each story seen is kept as a short hash */
+const lpTDH=e=>{ let h=5381; const t=String(e.t)+"|"+String(e.d); for(let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))|0; return (h>>>0).toString(36); };
+function lpFreshEv(r,f){ r.seenT=Array.isArray(r.seenT)?r.seenT:[];
+  for(let i=0;i<10;i++){ const e=f(r); if(!e) return null; const h=lpTDH(e); if(!r.seenT.includes(h)){ r.seenT.push(h); if(r.seenT.length>1500) r.seenT=r.seenT.slice(-1500); return e; } }
+  return null; }
 function lpGen(r){
   const fo=lpForced(r); if(fo) return fo;
   const st=lpSt(r).k, recent=new Set(r.used.slice(-10).map(x=>x.split(":")[0]));
@@ -6992,10 +7301,10 @@ function lpGen(r){
   /* prefer templates with a variant this life has not seen */
   const fresh=T.filter(t=>t.wt>1||!r.used.some(x=>x.split(":")[0]===t.k)); /* weighted ones (quizzes) have new questions each time */ if(fresh.length&&Math.random()<.7) T=fresh;
   T=T.flatMap(t=>Array(t.wt||1).fill(t)); /* some templates come up more often */
-  if(r.ranked&&r.age>=18){ const x=Math.random(); if(x<.35){ const e=lpXProc(r); if(e) return e; } if(x<.6) return lpProc(r); }
+  if(r.ranked&&r.age>=18){ const x=Math.random(); if(x<.35){ const e=lpFreshEv(r,lpXProc); if(e) return e; } if(x<.6){ const e=lpFreshEv(r,lpProc); if(e) return e; } }
   let ev=null, ok=false;
   for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)&&!(r.ranked&&LPS.has(ev.k))){ ok=true; break; } }
-  if(!ok&&r.ranked&&r.age>=18) return lpProc(r);
+  if(!ok&&r.ranked&&r.age>=18) return lpFreshEv(r,lpProc)||ev;
   return ev;
 }
 
@@ -7119,13 +7428,16 @@ async function lpGetEvent(r){
   const fo=lpForced(r); if(fo){ r.used.push(fo.k); r.titles.push(fo.t); return fo; }
   const urgent=LPT.some(t=>t.pri&&t.st.split(" ").includes(lpSt(r).k)&&(!t.ok||t.ok(r)));
   let ev=null;
+  /* real and adapted cases from public sources, picked by what this life is going through */
+  if(r.age>=18&&Math.random()<.25) ev=lpCasePick(r);
   /* new templates for this age keep showing up too, so lives with AI still meet them */
-  if(!(urgent&&Math.random()<.4)&&!(r.q.length&&Math.random()<.18)){
+  if(!ev&&!(urgent&&Math.random()<.4)&&!(r.q.length&&Math.random()<.18)){
     ev=lpTake(r);
     if(!ev&&r.ai&&SAMPLE&&Date.now()>=lpCool){ const p=lpFill(r); if(p){ await Promise.race([p,new Promise(z=>setTimeout(z,6500))]); if(S.life.run!==r) return null; ev=lpTake(r); } }
   }
   if(!ev) ev=lpGen(r);
-  if(r.ranked){ LPS.add(ev.k); if(!/^(court|path|blue|alone):/.test(ev.k)){ const ch=ev.ch; for(let i=ch.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [ch[i],ch[j]]=[ch[j],ch[i]]; } } }
+  ev=lpSafeEv(ev);
+  if(r.ranked){ LPS.add(ev.k); if(!/^(court|path|blue|alone|rec):/.test(ev.k)){ const ch=ev.ch; for(let i=ch.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [ch[i],ch[j]]=[ch[j],ch[i]]; } } }
   r.used.push(ev.k); if(r.used.length>400) r.used=r.used.slice(-400);
   r.titles.push(ev.t); if(r.titles.length>60) r.titles=r.titles.slice(-60);
   lpFill(r);
@@ -7192,8 +7504,10 @@ function lpApply(r,c){
   act("เล่นเกมเส้นทางชีวิต (ตัวละครอายุ "+Math.floor(r.age)+" ปี)"); if(!r.ranked&&!r.fuH){ r.fuH=1; fuHit("life"); }
   if(r.ranked){ lpXInit(r); lpXM(r,"🔁 ซื้อขาย/ค่าธรรมเนียมระหว่างเดือน"); }
   let fx=c.fx||{}, txt=c.r, luck=null;
-  if(c.risk&&Math.random()<c.risk.p){ fx=Object.assign({},fx,c.risk.fx); txt=c.risk.r||txt; luck=c.risk.back?"bad":"twist"; }
-  else if(c.risk&&c.risk.back){ fx=Object.assign({},fx,{m:(fx.m||0)+c.risk.back}); }
+  /* the risky outcome follows the character's own situation, never a dice roll (see lpRiskScore) */
+  const rk=c.risk?lpRiskScore(r,c.risk):null;
+  if(rk&&rk.hit){ fx=Object.assign({},fx,c.risk.fx); txt=c.risk.r||txt; luck=c.risk.back?"bad":"twist"; }
+  else if(rk&&c.risk.back){ fx=Object.assign({},fx,{m:(fx.m||0)+c.risk.back}); }
   /* ranked: the bank checks before lending. Instalment over 40% of income, no down payment, or a credit-bureau record = refused */
   if(r.ranked&&fx.loan){ const i=.05/12, n=fx.loan.y*12, ins=fx.loan.a*i/(1-Math.pow(1+i,-n)), down=-(+fx.m||0);
     const why=r.ncb?"ติดเครดิตบูโรอยู่":ins+(r.mpay||0)/6>r.inc*.4?"ค่างวด "+fmt(ins)+" บาท เกิน 40% ของรายได้":down>Math.max(0,r.cash)+r.save?"มีเงินดาวน์ไม่พอ ("+fmt(down)+" บาท)":"";
@@ -7234,7 +7548,8 @@ function lpApply(r,c){
   const pts=w>0?[0,2,4,6][Math.round(w)]:w===0?1:0;
   r.score+=pts;
   if(r.ranked){ r.rep=lpC(r.rep+w*.4,0,100); lpXM(r,"🎯 "+lpClean(c.l).slice(0,40)); }
-  return {txt,pts,luck,w};
+  lpFutAdd(r,c,r.ev);
+  return {txt,pts,luck,w,rk};
 }
 
 /* ---------- screens ---------- */
@@ -7276,6 +7591,7 @@ let lpTok=0;
 async function lpTurn(){
   const r=S.life.run; if(!r) return;
   const tok=++lpTok;
+  if(r.over&&!r.counted&&(/^(joy|rel|stb|debt)$/.test(r.over.k)||r.over.k==="hp"&&r.age<75)){ const k=r.over.k==="debt"?"stb":r.over.k; r.over=null; const N=[]; if(k==="hp") r.hp=1; lpRecStart(r,k,N); r.notes=(r.notes||[]).concat(N); saveState(); }
   if(r.over){ lpEnd(r); return; }
   if(r.needTick){
     r.needTick=false; r.notes=(r.pn||[]).concat(lpTick(r)); r.pn=[]; r.notes.push(...lpRescue(r),...lpMilestones(r));
@@ -7377,22 +7693,62 @@ function lpGrowth(r,back){
     <button class="btn w acc" id="lpGB" style="margin-top:14px">กลับไปใช้ชีวิตต่อ</button>`,()=>{ $("lpGB").onclick=back; });
 }
 const lpMoney=r=>`💰 ใช้ได้ตอนนี้ ${fmt(Math.max(0,r.cash+r.save))} บาท <span class="mute">(เงินสด ${fmt(r.cash)} · ออม ${fmt(r.save)})</span>`;
+/* ---------- the label on every event: real, adapted or made up, with its sources and the laws it states ---------- */
+function lpSrcHtml(ev){
+  const m=lpMeta(ev), K=LKIND[m.kind]||LKIND.fiction;
+  const src=(m.src||[]).map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${x.d?` <span class="mute">(${esc(x.d)})</span>`:""}</li>`).join("");
+  const law=(m.law||[]).filter(k=>LLAW[k]).map(k=>{ const L=LLAW[k]; return `<li><b>${esc(L.n)}</b>: ${esc(L.rule)}${L.u?` · <a href="${esc(L.u)}" target="_blank" rel="noopener">ที่มา</a>`:""}</li>`; }).join("");
+  const why=m.kind==="real"?"เรื่องที่เกิดขึ้นจริงในสังคมไทยตอนนี้ ใช้กฎและตัวเลขจริงตามแหล่งด้านล่าง ชื่อคนและบริษัทเป็นนามสมมติ"
+    :m.kind==="adapted"?"ดัดแปลงจากเหตุการณ์จริงในอดีต เล่าใหม่ในชีวิตของตัวละครนี้ ชื่อคนเป็นนามสมมติ"
+    :m.ai?"เรื่องที่ AI แต่งขึ้นเพื่อการเรียนรู้ ไม่ใช่ข้อมูลจริง ตัวเลขหรือกฎในเรื่องอาจไม่ตรงกับปัจจุบัน ควรตรวจกับแหล่งทางการ"
+    :"สถานการณ์สมมติเพื่อการเรียนรู้ ตัวเลขคำนวณจากเงินของตัวละครนี้";
+  return `<p class="xs">${K[0]} <b>${K[1]}</b>: ${why}</p>${src?`<p class="xs b" style="margin-top:6px">📰 แหล่งที่มา</p><ul class="xs lpsrc">${src}</ul>`:""}${law?`<p class="xs b" style="margin-top:6px">⚖️ กฎหมายที่เกี่ยวข้อง (ตรวจล่าสุด ${esc(LCHK)})</p><ul class="xs lpsrc">${law}</ul>`:""}`;
+}
+/* ---------- after each decision: why it turned out this way, pros, cons, risks, later effects, and what to do for real ---------- */
+const LBARN={hp:"สุขภาพ",joy:"ความสุข",sk:"ทักษะ",rel:"ครอบครัว/เพื่อน",stb:"ความมั่นคง"};
+const lpWhen=n=>n>=12&&n%12===0?"อีก "+n/12+" ปี":n>=12?"อีกราว "+(Math.round(n/6)/2)+" ปี":"อีก "+n+" เดือน";
+function lpLearn(r,ev,c,res){
+  const m=lpMeta(ev), L=ev.lsn||null, f=c.fx||{}, up=[], dn=[], P=v=>Math.round(v*100)+"%";
+  if(+f.m>0&&!(f.save>=f.m||f.inv>=f.m)) up.push("ได้เงิน "+fmt(f.m)+" บาท"); if(+f.m<0) dn.push("ใช้เงิน "+fmt(-f.m)+" บาท");
+  if(f.save>0) up.push("เงินออมเพิ่ม"); if(f.inv>0||f.buy) up.push("ให้เงินทำงานผ่านการลงทุน"); if(f.debt>0) dn.push("มีหนี้เพิ่ม "+fmt(f.debt)+" บาท"); if(f.payDebt) up.push("หนี้ลดลง");
+  if(f.inc>0||f.incAdd>0) up.push("รายได้เพิ่ม"); if(f.inc<0) dn.push("รายได้ลด"); if(f.exp>0||f.expAdd>0) dn.push("ค่าใช้จ่ายต่อเดือนเพิ่ม"); if(f.exp<0) up.push("ค่าใช้จ่ายลด");
+  Object.keys(LBARN).forEach(k=>{ const d=+f[k]||0; if(d>0) up.push(LBARN[k]+"ดีขึ้น"); if(d<0) dn.push(LBARN[k]+"ลดลง"); });
+  let why=res.w>0?"ทางนี้ช่วยทั้งเรื่องเงินและชีวิตในระยะยาว":res.w<0?"ทางนี้ได้ประโยชน์สั้น ๆ แต่สร้างภาระหรือความเสี่ยงตามมา":"ทางนี้ไม่ได้ดีหรือแย่ชัดเจน ผลขึ้นกับสิ่งที่ทำต่อจากนี้";
+  const rk=res.rk;
+  if(rk&&c.risk) why+=`<br>ทางนี้มีผลที่ไม่แน่นอน: สำหรับคนทั่วไปโอกาสราว ${P(+c.risk.p||0)} ของชีวิตนี้คิดได้ ${P(Math.max(0,rk.s))} (เกิดเมื่อถึง 50%) จึง${rk.hit?"เกิดขึ้น":"ไม่เกิด"}${rk.f.length?`<ul class="lpsrc">${rk.f.map(x=>`<li>${x[0]>0?"+":"−"}${Math.round(Math.abs(x[0])*100)}% ${esc(x[1])}</li>`).join("")}</ul>`:""}`;
+  const pro=L?esc(L.pro):up.length?esc(up.join(" · ")):"ไม่มีผลดีที่เห็นชัดในทันที";
+  const con=L?esc(L.con):dn.length?esc(dn.join(" · ")):"ไม่มีต้นทุนที่เห็นชัดในทันที";
+  const risk=L?esc(L.risk):c.risk?esc(rk&&rk.hit?"ความเสี่ยงของทางนี้เกิดขึ้นแล้ว ดูผลด้านบน":"ถ้าสถานการณ์เปลี่ยน อาจเกิดผลแบบนี้ได้: "+lpTk(lpClean(c.risk.r||""),r)):res.w<0?"ผลเสียมักสะสมช้า ๆ จนแก้ยากขึ้น":"ไม่มีความเสี่ยงใหญ่ในทันที";
+  const later=(Array.isArray(c.later)?c.later:[]).filter(x=>x&&x.in>0).map(x=>`<li>${lpWhen(Math.round(x.in))}: ${esc(lpClean(x.r||""))}${x.risk?" (ขึ้นกับสถานการณ์ของคุณตอนนั้น)":""}</li>`).join("");
+  const help=(LHELP[m.topic]||[]).slice(0,2).map(h=>esc(h.n)+(h.tel?" โทร "+h.tel:"")).join(" · ");
+  const real=L&&L.real?esc(L.real)+(help?"<br>📞 "+help:""):help?"📞 "+help:"ลองคิดว่าถ้าเรื่องนี้เกิดกับคุณจริง จะเลือกแบบเดิมไหม และมีเงินสำรองพอหรือยัง";
+  const law=(m.law||[]).filter(k=>LLAW[k]).map(k=>esc(LLAW[k].n)).join(" · ");
+  return `<details class="lplearn" open><summary>📘 เรียนรู้จากการตัดสินใจนี้</summary>
+    <p class="xs"><b>🤔 ทำไมผลเป็นแบบนี้:</b> ${why}</p>
+    <p class="xs"><b>👍 ข้อดี:</b> ${pro}</p><p class="xs"><b>👎 ข้อเสีย:</b> ${con}</p><p class="xs"><b>⚠️ ความเสี่ยง:</b> ${risk}</p>
+    ${later?`<p class="xs b">⏳ ผลระยะกลางและยาว (จะมาถึงทีหลัง)</p><ul class="xs lpsrc">${later}</ul>`:""}
+    <p class="xs"><b>🧭 ใช้ในชีวิตจริง:</b> ${real}</p>${law?`<p class="xs mute">⚖️ ${law} · ตรวจล่าสุด ${esc(LCHK)}</p>`:""}</details>`;
+}
 function lpShow(r){
   const ev=r.ev, notes=r.notes||[], sc=ev.sc||(ev.sc=lpSceneOf(ev));
   if(r.ranked) lpXInit(r);
   sheet(lpHead(r),`${lpHero(r)}<div class="lpkn" id="lpKn" hidden></div>${notes.length?`<div class="lpnotes">${notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div>`:""}
     ${lpStats(r)}${r.ranked?lpXPanel(r):""}<button class="btn soft w sm" id="lpMk" style="margin-top:8px">📊 ตลาด · พอร์ตลงทุน${r.inv>0?" "+esc(lpMixT(r)):""}</button>${r.debt>0&&r.cash+r.save>0?`<button class="btn soft w sm" id="lpPay" style="margin-top:8px">💳 ใช้เงินสด/เงินออมโปะหนี้ ${fmt(Math.min(r.debt,Math.max(0,r.cash)+r.save))} บาท</button>`:""}<button class="btn soft w sm" id="lpBankB" style="margin-top:8px">🏦 จัดการเงิน · ดูแลตัวเอง: ถอนเงินออม · ขายลงทุน · โปะหนี้ · พักผ่อน${r.ranked&&r.debt>0?" · งดจ่าย":""}</button>${r.ranked?lpXNav(r):""}
     ${lpScene(r,sc,[],{label:lpClean(ev.t)})}
-    <div class="card evc"><div><span class="tag ${ev.src==="ai"?"acc":""}" style="margin-bottom:4px">${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"}</span><b style="display:block">${lpT(ev.t,r)}</b><p class="sm mute">${lpT(ev.d,r)}</p>${(ev.kn||[]).length||(ev.unk||[]).length?`<div class="lpku">${(ev.kn||[]).map(x=>`<p class="xs">✅ รู้แล้ว: ${esc(x)}</p>`).join("")}${(ev.unk||[]).map(x=>`<p class="xs">❔ ยังไม่รู้: ${esc(x)}</p>`).join("")}</div>`:""}${r.ranked?`<p class="xs mute" style="margin-top:4px">⏳ ต้องตัดสินใจภายในเดือนนี้ · ไม่มีคำตอบไหนสมบูรณ์แบบ</p>`:""}
+    <div class="card evc"><div><button class="tag lpkind ${ev.src==="ai"?"acc":""}" id="lpSrcB" style="margin-bottom:4px" aria-expanded="false">${(LKIND[lpMeta(ev).kind]||LKIND.fiction).join(" ")} · ${ev.src==="ai"?"เรื่องใหม่โดย AI":"เหตุการณ์ตามวัย"} ⓘ</button><div class="lpsrcbox" id="lpSrcX" hidden>${lpSrcHtml(ev)}</div><b style="display:block">${lpT(ev.t,r)}</b><p class="sm mute">${lpT(ev.d,r)}</p>${(ev.kn||[]).length||(ev.unk||[]).length?`<div class="lpku">${(ev.kn||[]).map(x=>`<p class="xs">✅ รู้แล้ว: ${esc(x)}</p>`).join("")}${(ev.unk||[]).map(x=>`<p class="xs">❔ ยังไม่รู้: ${esc(x)}</p>`).join("")}</div>`:""}${r.ranked?`<p class="xs mute" style="margin-top:4px">⏳ ต้องตัดสินใจภายในเดือนนี้ · ไม่มีคำตอบไหนสมบูรณ์แบบ</p>`:""}
       <p class="xs lpmoney">${lpMoney(r)}</p></div></div>
     <div id="lpCh">${ev.ch.map((c,i)=>`<button class="qopt" data-i="${i}">${lpT(c.l,r)}${lpCost(c,r)}</button>`).join("")}<button class="qopt lpown" id="lpOwnB">✏️ เลือกทางของฉันเอง (พิมพ์เอง)</button></div>
     <div id="lpOwn" hidden style="margin-top:8px"><textarea id="lpOwnT" maxlength="120" rows="2" placeholder="เช่น ขอทำงานแลกเงินแทน หรือ ชวนเพื่อนลงขันกัน" style="width:100%;border-radius:14px;padding:10px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;resize:vertical"></textarea>
       <div class="acts" style="margin-top:8px"><button class="btn soft" id="lpOwnX">ยกเลิก</button><button class="btn acc" id="lpOwnGo">${r.ai&&SAMPLE?"ให้ AI บอกผลลัพธ์":"ดูผลลัพธ์"}</button></div><p class="hint" id="lpOwnE"></p></div>
+    <div class="card lpcf" id="lpCf" hidden><p class="xs mute">คุณเลือก</p><b id="lpCfT" style="display:block"></b><div id="lpCfC"></div><p class="xs mute" style="margin-top:6px">ตรวจให้แน่ใจก่อน กดยืนยันแล้วจะย้อนกลับไม่ได้</p>
+      <div class="acts" style="margin-top:10px"><button class="btn soft" id="lpCfN">✕ ยกเลิก เลือกใหม่</button><button class="btn acc" id="lpCfY">✓ ยืนยัน</button></div></div>
     <div class="tip" id="lpR" hidden style="margin-top:12px"></div>
+    <div id="lpL" hidden></div>
     <div class="dl" id="lpD" hidden></div>
     <button class="btn w acc" id="lpN" hidden style="margin-top:12px">ใช้ชีวิตต่อ →</button>
-    <button class="link" id="lpPause" style="display:block;margin:12px auto 0">พักก่อน เล่นต่อทีหลังได้</button>`,()=>{
+    <button class="link" id="lpPause" style="display:block;margin:12px auto 0">← กลับ (พักก่อน เล่นต่อทีหลังได้)</button>`,()=>{
     $("lpPause").onclick=()=>{ closeSheet(); renderLearn(); };
+    $("lpSrcB").onclick=()=>{ const x=$("lpSrcX"); x.hidden=!x.hidden; $("lpSrcB").setAttribute("aria-expanded",String(!x.hidden)); };
     if($("lpPay")) $("lpPay").onclick=()=>{ if(done) return; const p=lpPayDebt(r); saveState(); toast(r.debt>0?"โปะหนี้ "+fmt(p)+" บาท เหลือหนี้ "+fmt(r.debt)+" บาท":"ปลดหนี้หมดแล้ว! ไม่ต้องเสียดอกเบี้ยอีก"); r.notes=lpMilestones(r); lpShow(r); };
     $("lpGrow").onclick=()=>{ if(!done) lpGrowth(r,()=>lpShow(r)); };
     $("lpMk").onclick=()=>{ if(!done) lpMarket(r,()=>lpShow(r)); };
@@ -7406,7 +7762,8 @@ function lpShow(r){
       r.ev=null; r.notes=[]; r.needTick=true; r.pn=lpRescue(r);
       const o=lpOver(r); if(o) r.over=o;
       lpBest(r); saveState();
-      if(b) b.classList.add("pick"); [...$("lpCh").children].forEach(x=>x.disabled=true); $("lpOwn").hidden=true; buzz();
+      if(b) b.classList.add("pick"); [...$("lpCh").children].forEach(x=>{ x.disabled=true; x.classList.remove("sel"); }); $("lpOwn").hidden=true; $("lpCf").hidden=true; buzz();
+      const LB=$("lpL"); LB.innerHTML=lpLearn(r,ev,c,res); LB.hidden=false;
       const R=$("lpR"); R.hidden=false; R.className="tip "+(res.w>0?"good":res.w<0?"bad":"");
       R.innerHTML=ic(res.w>0?"check":res.w<0?"alert":"bulb")+`<div>${b?"":`<p class="xs b" style="margin-bottom:4px">ทางของคุณ: ${esc(c.l)}</p>`}${res.luck?`<b>${res.luck==="bad"?"ไม่เป็นไปตามคาด":"เหตุการณ์พลิกผัน!"}</b>`:""}${lpT(res.txt,r)}${r.job!==job0?`<p class="xs b" style="margin-top:6px">👔 อาชีพใหม่: ${esc(r.job)}</p>`:""}${ev.lesson?`<p class="xs" style="margin-top:6px;opacity:.85">💡 ${lpT(ev.lesson,r)}</p>`:""}<p class="xs b" style="margin-top:6px">${res.pts?"+"+res.pts+" คะแนน":"ครั้งนี้ไม่ได้คะแนน ครั้งหน้าลองเลือกให้รอบคอบขึ้น"}</p></div>`;
       const D=$("lpD"); D.innerHTML=lpDelta(before,r); D.hidden=!D.innerHTML;
@@ -7421,7 +7778,13 @@ function lpShow(r){
       lpFill(r);
       N.scrollIntoView({block:"nearest",behavior:"smooth"});
     };
-    $("lpCh").onclick=e=>{ const b=e.target.closest("[data-i]"); if(!b||busy) return; pick(ev.ch[+b.dataset.i],b); };
+    /* a tap only selects; nothing happens until the player confirms (or cancels and picks again) */
+    let sel=null;
+    const ask=(c,b)=>{ if(done) return; sel={c,b}; [...$("lpCh").children].forEach(x=>x.classList.toggle("sel",x===b));
+      $("lpCfT").textContent=b?lpTk(lpClean(c.l),r):"ทางของคุณ: "+c.l; $("lpCfC").innerHTML=lpCost(c,r); $("lpCf").hidden=false; $("lpCf").scrollIntoView({block:"nearest",behavior:"smooth"}); };
+    $("lpCfN").onclick=()=>{ sel=null; $("lpCf").hidden=true; [...$("lpCh").children].forEach(x=>x.classList.remove("sel")); };
+    $("lpCfY").onclick=()=>{ if(!sel||done) return; const s0=sel; sel=null; pick(s0.c,s0.b); };
+    $("lpCh").onclick=e=>{ const b=e.target.closest("[data-i]"); if(!b||busy) return; ask(ev.ch[+b.dataset.i],b); };
     if($("lpOwnB")){
       $("lpOwnB").onclick=()=>{ if(done||busy) return; $("lpOwn").hidden=false; $("lpOwnT").focus(); };
       $("lpOwnX").onclick=()=>{ if(busy) return; $("lpOwn").hidden=true; };
@@ -7433,7 +7796,7 @@ function lpShow(r){
           if(S.life.run!==r||!$("lpOwnGo")) return; }
         if(!c) c=lpOwnLocal(r,ev,t); /* no AI (website) or AI busy: the game still answers */
         if(!c){ $("lpOwnE").textContent="ลองเขียนใหม่อีกนิด หรือเลือกจากตัวเลือกด้านบน"; const g=$("lpOwnGo"); g.disabled=false; return; }
-        pick(c,null); };
+        const g=$("lpOwnGo"); g.disabled=false; g.textContent=ai?"ให้ AI บอกผลลัพธ์":"ดูผลลัพธ์"; ask(c,null); };
     }
   });
 }
@@ -7517,7 +7880,7 @@ function lpIntro(r){
     <div class="acts" style="margin-top:10px"><button class="btn soft" id="lpReroll">🎲 สุ่มใหม่</button>${rk?"":`<button class="btn soft" id="lpEditB">✏️ ปรับเองทุกอย่าง</button>`}</div>
     ${rk?`<p class="hint" style="margin-top:8px">ชีวิตแรงค์: สุ่มบ้านเกิด ครอบครัว นิสัยใหม่ได้ แต่${r.gen>1?"":"อายุ 20 ทักษะ 15 เงิน 0 "}ปรับเองไม่ได้ ทุกคนเริ่มเท่ากัน</p>`:""}
     ${r.custom?`<p class="hint" style="margin-top:8px">ชีวิตนี้ปรับตัวเลขเอง เล่นสนุกได้ตามปกติ แต่คะแนนไม่ขึ้นตารางอันดับ เพื่อความแฟร์กับเพื่อน ๆ</p>`:""}
-    <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">${rk?"⚔️ แรงค์: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ถึง 0 คือจบชีวิตทันที ไม่มีชุบชีวิต ไม่มีย้อนเวลา ทุกหลอดขยับเพราะมีเหตุผลและบอกให้รู้ทุกเดือน เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน · แตะตัวละคร = ความรู้ใหม่ กดค้าง = คุยเรื่องชีวิตนี้ ":""}ปีหนึ่งมี 5–8 เหตุการณ์ แต่ละครั้งเวลาผ่านไป 1–3 เดือน ครบปีมีรายงานวันเกิดให้ดูว่าเติบโตด้านไหน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง เลือกทางไหนก็ได้ ทั้งทางดีและทางพลาด พลาดแล้วชีวิตยังไปต่อได้ (มีคลินิกแก้หนี้ หมอ และคนที่รักช่วย) แต่ทุกการพลาดมีราคาที่ต้องจ่าย ชีวิตจบเมื่ออายุครบ 100 ปี หรือร่างกายทรุดหนักเกินไป</div></div>
+    <div class="tip" style="margin-top:10px">${ic("bulb")}<div class="sm">${rk?"⚔️ แรงค์: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ถึง 0 จะเข้าช่วงฟื้นฟู 6 เดือนและเสียคะแนน ชีวิตจบเมื่ออายุมากเท่านั้น ไม่มีย้อนเวลา ทุกหลอดขยับเพราะมีเหตุผลและบอกให้รู้ทุกเดือน เปิดธุรกิจ ซื้ออสังหา ดูแลคนรอบตัว ทำภารกิจ และดูบัญชีได้ทุกเดือน · แตะตัวละคร = ความรู้ใหม่ กดค้าง = คุยเรื่องชีวิตนี้ ":""}ปีหนึ่งมี 5–8 เหตุการณ์ แต่ละครั้งเวลาผ่านไป 1–3 เดือน ครบปีมีรายงานวันเกิดให้ดูว่าเติบโตด้านไหน เลือกให้ดี ได้คะแนนจากการตัดสินใจฉลาด เงินที่งอกเงย สุขภาพ ความสุข และความฝันที่เป็นจริง เลือกทางไหนก็ได้ ทั้งทางดีและทางพลาด พลาดแล้วชีวิตยังไปต่อได้ (มีคลินิกแก้หนี้ หมอ และคนที่รักช่วย) แต่ทุกการพลาดมีราคาที่ต้องจ่าย ชีวิตจบเมื่ออายุครบ 100 ปี หรือร่างกายทรุดหนักเกินไป</div></div>
     <button class="btn w acc" id="lpGo" style="margin-top:14px">เริ่มใช้ชีวิต</button>`,()=>{
     $("lpGo").onclick=()=>{ r.notes=[]; r.began=1; saveState(); lpTurn(); };
     if(!rk){ $("lpCard").onclick=e=>{ const b=e.target.closest("[data-e]"); if(b) lpEdit(r,b.dataset.e); };
@@ -9153,7 +9516,7 @@ setTimeout(()=>{ if(store&&ntfOn()&&ladList().length) stkLoad(); else if(store) 
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.42":"🇬🇧 แอปมีภาษาอังกฤษแล้ว! เลือกที่หน้า ฉัน → ตั้งค่า หรือแตะ 🌐 English ตอนเข้าสู่ระบบ ทุกหน้า เกมชีวิต บทเรียน และคำตอบของ AI เป็นภาษาอังกฤษ วันที่ใช้ปี ค.ศ. · ข่าวหุ้นภาษาไทยและชื่อบริษัทไทยยังเป็นภาษาไทยตามต้นฉบับ · วาวาเข้าใจคำสั่งที่พิมพ์เป็นภาษาไทย ปุ่มลัดในแชทใช้ได้ทั้งสองภาษา","13.41":"🇹🇭 ปุ่มทองคำเปิดราคาทองไทย 96.5% ของสมาคมค้าทองคำ (ขายออก รับซื้อคืน ส่วนต่าง เวลาประกาศ) พร้อมกราฟแท่งเทียนย้อนหลังจากสมาคมเอง ข่าว บทเรียน และวางไม้ช้อนเป็นเงินบาท ไม้ละ 50 บาทตามประกาศ นับเป็นเศษบาททองคำได้ · แตะไปดูทองคำโลกได้ในหน้าเดียวกัน · ปุ่ม ปิด ในหน้าตลาดกดปิดได้แล้ว","13.40":"🥇🛢️🪙 หน้าหุ้นเหลือแค่ 3 ปุ่ม ทองคำ น้ำมัน คริปโต พร้อมราคาล่าสุด แตะแล้วดูกราฟที่ขยับตามราคา (อัปเดตทุก 15 วินาที) ข่าว บทเรียน และวางไม้ช้อนได้เลย ทองกับน้ำมันเป็นแผนราคาตามราคาโลก ซื้อจริงผ่านกองทุน ETF หรือทองแท่ง","13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.43":"🧭 เกมเส้นทางชีวิตใกล้ชีวิตจริงขึ้น: ทุกเหตุการณ์มีป้าย 🟢 เรื่องจริง / 🟡 ดัดแปลงจากเรื่องจริง / ⚪ สถานการณ์สมมติ แตะดูแหล่งข่าวและกฎหมายที่ใช้ได้ · มีเรื่องจริงของสังคมไทย เช่น คลินิกแก้หนี้ ถูกเลิกจ้าง ค้ำประกัน แก๊งคอลเซ็นเตอร์ น้ำท่วมปี 54 · แตะตัวเลือกแล้วต้องกดยืนยันก่อน กดยกเลิกเลือกใหม่ได้ · หลังตัดสินใจมีการ์ดสอนว่าทำไมผลเป็นแบบนี้ ข้อดี ข้อเสีย ความเสี่ยง และทำอย่างไรในชีวิตจริง · ผลบางอย่างตามมาในอีกหลายเดือนหรือหลายปี · ผลเสี่ยงคิดจากสถานการณ์ของตัวละคร ไม่ใช่การสุ่ม · หนี้ ความเครียด หรือความเหงาไม่ทำให้ชีวิตจบอีกต่อไป แต่จะเข้าช่วงฟื้นฟูพร้อมทางช่วยเหลือจริง · แก้ตัวเลขให้ตรงกฎหมายปัจจุบัน: เงินว่างงานกรณีถูกเลิกจ้าง 60% และฐานค่าจ้างประกันสังคมสูงสุด 17,500 บาท","13.42":"🇬🇧 แอปมีภาษาอังกฤษแล้ว! เลือกที่หน้า ฉัน → ตั้งค่า หรือแตะ 🌐 English ตอนเข้าสู่ระบบ ทุกหน้า เกมชีวิต บทเรียน และคำตอบของ AI เป็นภาษาอังกฤษ วันที่ใช้ปี ค.ศ. · ข่าวหุ้นภาษาไทยและชื่อบริษัทไทยยังเป็นภาษาไทยตามต้นฉบับ · วาวาเข้าใจคำสั่งที่พิมพ์เป็นภาษาไทย ปุ่มลัดในแชทใช้ได้ทั้งสองภาษา","13.41":"🇹🇭 ปุ่มทองคำเปิดราคาทองไทย 96.5% ของสมาคมค้าทองคำ (ขายออก รับซื้อคืน ส่วนต่าง เวลาประกาศ) พร้อมกราฟแท่งเทียนย้อนหลังจากสมาคมเอง ข่าว บทเรียน และวางไม้ช้อนเป็นเงินบาท ไม้ละ 50 บาทตามประกาศ นับเป็นเศษบาททองคำได้ · แตะไปดูทองคำโลกได้ในหน้าเดียวกัน · ปุ่ม ปิด ในหน้าตลาดกดปิดได้แล้ว","13.40":"🥇🛢️🪙 หน้าหุ้นเหลือแค่ 3 ปุ่ม ทองคำ น้ำมัน คริปโต พร้อมราคาล่าสุด แตะแล้วดูกราฟที่ขยับตามราคา (อัปเดตทุก 15 วินาที) ข่าว บทเรียน และวางไม้ช้อนได้เลย ทองกับน้ำมันเป็นแผนราคาตามราคาโลก ซื้อจริงผ่านกองทุน ETF หรือทองแท่ง","13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
