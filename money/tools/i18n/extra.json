@@ -541,12 +541,17 @@
  "ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) จากเว็บทางการ": "US Federal Reserve (Fed) and European Central Bank (ECB), from their official sites",
  " · ทุกข่าวมีชื่อสำนักข่าวและลิงก์ต้นฉบับ · ดึงใหม่ทุก 5 นาที": " · every story has its publisher and a link to the original · refreshed every 5 minutes",
  "ดึงใหม่ทุก 5 นาที": "refreshed every 5 minutes",
- "✨ หน้าตาใหม่ทั้งแอป: ตัวอักษร ระยะห่าง มุมโค้ง และปุ่มเป็นมาตรฐานเดียวกันทุกหน้า อ่านภาษาไทยสบายตาขึ้น ปุ่มใหญ่กดง่ายขึ้น · หน้าหลักเรียงสิ่งสำคัญก่อน: เงินเดือนนี้ ทางลัด ขั้นต่อไป กระปุก รายการล่าสุด แล้วจึงแนะนำวันนี้ · หน้า ฉัน จัดกลุ่มใหม่ ตั้งค่าอยู่ใกล้มือ เหรียญย่อไว้ดูทั้งหมดได้ · บนคอมพิวเตอร์ เมนูย้ายไปด้านซ้าย หน้ากว้างขึ้น · ข้อความเด้งจะไม่บังหน้าที่กำลังกรอก": "✨ A fresh look across the app: type, spacing, corners and buttons follow one standard on every page, Thai text is easier to read and buttons are easier to tap · Home puts what matters first: this month's money, shortcuts, next step, buckets, recent items, then today's suggestion · The Me page is regrouped: settings are close at hand and badges fold away with a button to see them all · On a computer the menu moves to the left and pages get wider · Pop-up messages no longer cover what you are filling in",
  "แนะนำวันนี้": "Suggested today",
  "ย่อเหรียญ": "Show fewer badges",
  "ดูเหรียญทั้งหมด (": "See all badges (",
  "ช่วยเหลือและติดต่อ": "Help and contact",
  "บันทึกรายการ": "Add entry",
  "ค้นหาและหุ้นของฉัน": "Search and my stocks",
- "โหมดแรงค์": "Ranked mode"
+ "โหมดแรงค์": "Ranked mode",
+ "ฝึกความรู้การเงิน · คะแนนเกมแยกจากเงินจริง": "Practise money skills · game scores are separate from your real money",
+ "ดัชนีหุ้น": "Stock indices",
+ "ดอกเบี้ยและเงินเฟ้อ ข้อมูล ณ": "Rates and inflation, data as of",
+ "เทียบวันทำการก่อน": "vs previous trading day",
+ "ล่าสุด": "Latest",
+ "✨ หน้าตาใหม่ทั้งแอป: ตัวอักษร ระยะห่าง มุมโค้ง และปุ่มเป็นมาตรฐานเดียวกันทุกหน้า อ่านภาษาไทยสบายตาขึ้น ปุ่มใหญ่กดง่ายขึ้น · หน้าหลักเรียงสิ่งสำคัญก่อน: เงินเดือนนี้ ทางลัด ขั้นต่อไป กระปุก รายการล่าสุด แล้วจึงแนะนำวันนี้ · หน้า ฉัน จัดกลุ่มใหม่ ตั้งค่าอยู่ใกล้มือ เหรียญย่อไว้ดูทั้งหมดได้ · บนคอมพิวเตอร์ เมนูย้ายไปด้านซ้าย หน้ากว้างขึ้น · ข้อความเด้งจะไม่บังหน้าที่กำลังกรอก · ดัชนีหุ้น SET, S&P 500, Nasdaq และ Dow บนเว็บอัปเดตตามข้อมูลรายวัน บอกวันที่และแหล่งข้อมูล · หน้าหุ้นเหลือพี่ทุนตัวเดียว อ่านง่ายขึ้น": "✨ A fresh look across the app: type, spacing, corners and buttons follow one standard on every page, Thai text is easier to read and buttons are easier to tap · Home puts what matters first: this month's money, shortcuts, next step, buckets, recent items, then today's suggestion · The Me page is regrouped: settings are close at hand and badges fold away with a button to see them all · On a computer the menu moves to the left and pages get wider · Pop-up messages no longer cover what you are filling in · On the website, the SET, S&P 500, Nasdaq and Dow indices follow the daily data, with date and source · The stocks page now has just one Tun, easier to read"
 }
