@@ -1,0 +1,206 @@
+5526	tutoring online
+5527	repairing phones
+5528	A chance to start a side job:
+5529	You must invest about
+5530	baht up front and use time after work
+5531	Go all in, every evening and weekend
+5532	If it goes well, income rises every month
+5533	Nothing sells, stock piles up; you lose money and time
+5534	Start small first, using only 20%
+5535	Low risk; learn the market first
+5536	It didn't work, but you lost little and learned a lesson
+5537	Borrow money to go big right away
+5538	If it takes off, it really takes off
+5539	The business failed; only high-interest debt to repay remains
+5540	Don't; spend the time resting with family
+5541	Body and family get rest, but income doesn't grow
+5542	A parent is suddenly hospitalised
+5543	Treatment costs not covered by their scheme are about
+5544	baht; your siblings are struggling too
+5545	Pay it all yourself from what you have
+5546	Not enough money, you must borrow more, but your parent gets full treatment
+5547	Savings drop a lot, but your parent gets full treatment
+5548	Ask siblings to split it
+5549	Everyone shares the load, but you argue over who should pay how much
+5550	Switch to a public hospital under their scheme
+5551	Much cheaper, but long waits; your parent is uneasy
+5552	Their condition worsened while waiting; an emergency move back to a private hospital
+5553	Take a quick online loan to pay
+5554	Fast money, but very high interest
+5555	Your home floods
+5556	A fire next door spreads to your room
+5557	Your car is rear-ended and the other driver flees
+5558	A burglar breaks into your room
+5559	A storm wrecks the roof
+5560	Insurance may cover part of it
+5561	No insurance cover
+5562	Repair or replace right away
+5563	Life returns to normal fast, but a big sum is gone
+5564	Repair only what's needed, make do with old things
+5565	You save a lot, but life is harder for a while
+5566	Apply for state/district relief, then repair
+5567	Lots of paperwork; you get some help
+5568	Borrow from an informal lender to repair first
+5569	Money right away, but 5% interest a month
+5570	vehicle
+5571	A letter from the Revenue Department: incomplete tax filing
+5572	You forgot to declare side-job income; penalty and surcharge of about
+5573	baht. Left unpaid, the surcharge grows every month
+5574	File the extra and pay at once
+5575	Done quickly, nothing hanging over you. Next year record all income
+5576	Ask to pay the tax in instalments
+5577	Paid in parts without hurting cash flow, but you must remember the due dates
+5578	Stay quiet; they probably won't follow up
+5579	Nothing happens at first
+5580	The Revenue Department follows up; the surcharge has grown several times and your account is temporarily frozen
+5581	Stock markets worldwide fall
+5582	% within a few weeks
+5583	Your portfolio drops too. Every news channel says it will fall further
+5584	Sell everything, afraid of losing it all
+5585	Instant relief, but the loss becomes real
+5586	Hold to the plan, close the app and don't look
+5587	Painful for a while, but you didn't sell at the bottom
+5588	Use spare money to buy more while it's cheap
+5589	Good things at a discount; if the market recovers you gain a lot
+5590	Not enough emergency money; if something comes up you must sell at a loss
+5591	Borrow money to buy the dip heavily
+5592	If the market keeps falling it hurts twice
+5593	The market fell again; losses plus interest to pay
+5594	The company announces layoffs
+5595	Your name is on the list that may be laid off; you'd get legal severance if it happens
+5596	Quickly upskill and apply elsewhere first
+5597	Months of effort, but you got a more stable new job
+5598	Work harder so the boss notices
+5599	You survived this round, but you're exhausted
+5600	You were laid off anyway; severance paid, but you need a new job
+5601	Volunteer to leave and take a lump sum
+5602	A big severance payment, but you need a new job and income drops at first
+5603	Pretend not to know, prepare nothing
+5604	Anxious every day
+5605	You were laid off, with no job lined up; living off savings
+5606
+5607
+5608
+5609
+5610
+5611	Savings %save% baht
+5612	Results of your decision
+5613	You haven't allowed AI to help, so a random event is used instead
+5614	This path is illegal or risks cheating others; in the end you lose money and trust
+5615	Save more
+5616	You want to save but have no cash right now; start with a small amount next month
+5617	You're still young, so an adult helps keep it in a savings account
+5618	Invested, setting aside
+5619	baht; long term it has a chance to grow
+5620	You want to invest, but need spare money first. Try saving first
+5621
+5622	Helping out for extra pocket money; you gain money and skills
+5623	Earning more; monthly income grows, but a little more tiring
+5624
+5625	Invest in yourself; more skills
+5626	Spent
+5627	You talked to someone you trust; you feel lighter and gained good perspective
+5628	Looking after your health; your body gets stronger
+5629
+5630	You took out insurance; if the unexpected happens, someone helps pay
+5631	Kids can't borrow money yet. Save up to buy it yourself, or talk to an adult first
+5632	Bought on loan/instalments
+5633	baht; fun now, but debt with interest follows
+5634	baht; happier
+5635	but savings are thinner
+5636	Not enough cash to buy; save up first
+5637	Kids can't borrow money yet. Better talk to an adult
+5638	Received
+5639	baht, but it's a debt to repay with interest
+5640	baht; interest goes down
+5641	Stay calm for now; no money wasted
+5642	You tried what you had in mind. The result isn't clear yet, little lost or gained. Next time be more specific, e.g. save, invest, sell things, study more
+5643	Playing the Life Path game (character age
+5644	)
+5645	on the credit bureau blacklist
+5646	the instalment
+5647	baht is over 40% of income
+5648	not enough down payment (
+5649	🏦 The bank declined the loan because
+5650	Save and build income first, then try again
+5651	A grade-12 student preparing for university
+5652	Borrow from parents
+5653	Net worth
+5654	Income
+5655	/month · Expenses
+5656	Reputation
+5657	Event
+5658	Expenses/month
+5659	Sold investments
+5660	(making fee
+5661	Loan/instalments
+5662	(repay after)
+5663	Pay down debt
+5664	Income +
+5665	Expenses
+5666	Expenses +
+5667	Not enough money; must borrow from parents
+5668	Not enough money; must borrow
+5669	Got a business
+5670	Hopeful
+5671	🤒 Poor health, often sick
+5672	🌧️ Struggling emotionally
+5673	🥀 No friends
+5674	🏚️ Bankrupt
+5675	Tap to learn, press and hold to talk about this life
+5676	Tap = learn · Hold = talk
+5677	📈 Progress
+5678	Wawa is thinking up a new story for you…
+5679	AI is preparing 3 events ahead; next time will be faster
+5680	Rest, travel, reward yourself
+5681	Take family/friends out to eat
+5682	Exercise, get a health check
+5683	💵 Withdraw savings as cash
+5684	Withdraw anytime, no fee · Savings
+5685	🏦 Deposit cash into savings
+5686	Idle cash earns no interest · Cash
+5687	📉 Sell investments for cash
+5688	Sell anytime, 0.5% fee. Selling in a downturn makes the loss real · Invested
+5689	💳 Pay down debt with cash and savings
+5690	% a year · Max payment
+5691	💚 Self-care
+5692	Spend on health, happiness and loved ones; each once between events
+5693	Ranked mode: if any bar hits 0, life ends
+5694	⏸️ Skip next debt payment
+5695	Keep cash for now, but you pay collection fees and compounding interest; 3 missed payments means a credit bureau record, and a large debt gets taken to court · Overdue
+5696	✓ Skipping next payment (tap to cancel)
+5697	Skip next payment
+5698	🤝 Negotiate debt restructuring
+5699	Talk to the creditor before being sued: interest cut to at most 7%, longer term, lower instalments (once every 2 years). In real life contact the lending bank or the Debt Clinic
+5700	🤝 Negotiate
+5701	⚖️ Under enforcement: salary above 20,000 is garnished for the debt every month ·
+5702	🚫 Credit bureau blacklist: if short of money, you must borrow informally at about 60% a year ·
+5703	Move money anytime between events
+5704	🏦 Manage money
+5705	Withdraw savings
+5706	Deposit to savings
+5707	Sell investments
+5708	baht received as cash
+5709	All debts paid off!
+5710	Next debt payment will be skipped. Mind the legal consequences
+5711	Cancelled; next payment as normal
+5712	🤝 Negotiation succeeded: interest at most 7%, longer term, lower instalments. Past arrears stay on the credit bureau record
+5713	📉 Investment selling fee
+5714	🏦 Move money / pay down debt
+5715	Happy birthday
+5716	!
+5717	Birthday
+5718	This year's title
+5719	from
+5720	The past year
+5721	Good decisions
+5722	Prices rose this year (inflation)
+5723	1 plate of basil stir-fry rice
+5724	Investment portfolio
+5725	Year score (balanced life + security)
+5726	Live the next year →
+5727	See the lifetime progress chart
+5728	Every year has a report like this. See where you've grown
+5729	This year prices rose
+5730	%, but deposits earn about 1%, so savings buy less. Keep 6 months of emergency money and try investing the rest long term to beat inflation
+5731	This year money fell and you still have debt. Cut unnecessary spending, then pay off high-interest debt first

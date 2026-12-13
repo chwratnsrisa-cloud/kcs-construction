@@ -1,0 +1,220 @@
+6665	
+6666	
+6667	
+6668	
+6669	
+6670	
+6671	
+6672	
+6673	
+6674	
+6675	
+6676	
+6677	
+6678	
+6679	
+6680	
+6681	
+6682	Japanese stocks
+6683	
+6684	✓ Bought all
+6685	steps
+6686	🔄 First step
+6687	Ready to start
+6688	(wait for a pullback
+6689	Steps follow the price until you buy
+6690	Step
+6691	reached
+6692	Bought
+6693	steps
+6694	Indices and futures prices can't be bought directly. Tap to see options you can actually buy
+6695	No exchange rate yet for
+6696	to baht, so steps can't be split yet
+6697	⏳ Loading prices; then Tun will tell you the next step
+6698	Tap to enter a budget, and Tun will split it into ladder steps
+6699	Tap to view
+6700	Search e.g. ETH, silver, Brent oil, PTT
+6701	Search stocks, funds, indices, gold, oil or crypto
+6702	Gold, oil, crypto
+6703	Tap to see the chart, news and set a ladder · the search box finds other coins or stocks (
+6704	items)
+6705	Loading the full stock list…
+6706	Only popular stocks can be searched right now; the full list couldn't load yet
+6707	Offline; only popular stocks can be searched
+6708	Nothing in my list yet. Tap
+6709	gold, oil or crypto
+6710	then tap
+6711	＋ Add to my list
+6712	Tun will split it into 3–5 ladder steps
+6713	Use money from the investing jar you won't need for 5+ years · buying gradually beats going all in · a thinking tool, not buy/sell advice
+6714	Not found:
+6715	Try typing a ticker like PTT, NVDA, or a company name like Apple
+6716	(only popular stocks can be searched right now)
+6717	(offline; only popular stocks can be searched)
+6718	Gold
+6719	Thai gold price 96.5%
+6720	🇹🇭 Gold bar selling price
+6721	Gold Traders Association · baht per 1 baht-weight of gold (15.24 g) · data
+6722	Price from the Gold Traders Association announcement. The system fetches it about every 10 minutes on business days (this page checks every 15 seconds) · check the price at the gold shop before actually trading
+6723	🟢 Prices update automatically every
+6724	seconds while online
+6725	🟢 Price updated
+6726	Price updated
+6727	Crypto is barely delayed; stocks, gold and oil may be delayed up to about 15–30 minutes depending on the market
+6728	No data yet
+6729	View stock
+6730	Added
+6731	to my list
+6732	to my stocks
+6733	Removed
+6734	
+6735	New plan started. Steps follow the price until you buy the first step
+6736	1 month
+6737	3 months
+6738	6 months
+6739	Moving averages
+6740	Support/resistance
+6741	Latest
+6742	business days ago
+6743	weeks ago
+6744	Period
+6745	Closing prices from
+6746	(delayed, not real-time)
+6747	⚠️ The historical chart data for
+6748	doesn't match the latest price (maybe a stock split or data not yet updated), so it's hidden to avoid showing a wrong chart
+6749	📦 No historical chart yet for
+6750	The system is collecting data
+6751	(all done within about 1 day)
+6752	(once added to my stocks it will arrive in the next update)
+6753	Review
+6754	Support
+6755	Resistance
+6756	Overheated, heavy buying; beware of chasing the price
+6757	Heavily sold; may bounce, or keep falling if news is bad
+6758	Neutral
+6759	RSI of
+6760	just crossed up; upward momentum starting
+6761	upward momentum leading
+6762	just crossed down; downward momentum starting
+6763	downward momentum leading
+6764	MACD of
+6765	week
+6766	Helper lines
+6767	Compare with another stock
+6768	Compare with
+6769	Add another stock to my stocks first
+6770	Tap/drag on the chart to see the price for each
+6771	No chart yet for
+6772	Compared over this period
+6773	Support/resistance come from turning points of closing prices in this period. Reference points, not guaranteed prices
+6774	% from start of period)
+6775	Trading volume
+6776	📡 TradingView live price
+6777	Candle interval
+6778	Daily
+6779	Weekly
+6780	Monthly
+6781	from TradingView
+6782	Live price from TradingView (US stocks only). Check that the top-left says
+6783	If it's another one, tap 📡 again to go back to the app's chart
+6784	⏳ Loading candles for
+6785	🕯️ Candlestick charts work on the web
+6786	In the Claude link, view the chart of
+6787	under 📈 Price chart
+6788	Couldn't load the chart (network or storage)
+6789	Meanwhile see 📈 Price chart
+6790	📦 No candles yet for
+6791	The system is preparing them (all done within about 1 day). Meanwhile see 📈 Price chart
+6792	or tap 📡 TradingView live price
+6793	📦 Candles for
+6794	are too few to draw
+6795	⚠️ Candles for
+6796	don't match the latest price (maybe a stock split or data not yet updated), so they're hidden to avoid showing a wrong chart
+6797	Bollinger needs at least 20 candles
+6798	RSI needs at least 16 candles
+6799	MACD needs at least 35 candles
+6800	Volume
+6801	〰️ The pair of green lines = Bollinger Bands; price mostly stays within. Touching the top = rising harder than usual, touching the bottom = falling harder than usual (not a buy/sell signal)
+6802	This period has
+6803	candles; try daily or weekly
+6804	Candles
+6805	Daily (about 1 year back)
+6806	Weekly (about 2 years)
+6807	Monthly (built from weekly, about 2 years)
+6808	(delayed, not real-time) · drag left/right to scroll, pinch to zoom
+6809	Drawn with
+6810	on the TradingView website
+6811	as of
+6812	Press and hold to speak, release when done
+6813	Didn't hear anything. Press and hold and speak again, or type instead
+6814	The mic isn't available yet. Allow the mic in your browser, or type instead
+6815	Didn't hear anything. Please try again
+6816	Couldn't recognise it. Try again or type instead
+6817	🎙️ Listening… release to send (the browser converts speech to text)
+6818	The mic can't open on this page; please type instead
+6819	What is this index?
+6820	It's a combined score of many stocks in the
+6821	market
+6822	measured in
+6823	not money. If the index rises 1%, large stocks in the market overall rose about 1%. It shows the mood of the whole market
+6824	How to invest in the index
+6825	You can't buy the index itself, but you can buy funds that track it (index funds or ETFs): many stocks at once, usually low fees
+6826	Examples in the app:
+6827	When choosing a fund, also check the annual fee and fund size
+6828	Why indices go up and down
+6829	Indices rise when big companies earn more or people trust the economy, and fall when interest rates rise, the economy slows or there's bad news. Long term, major indices tend to grow with the economy, but some years they can fall 20–50%
+6830	What is this price?
+6831	Selling price of
+6832	announced by the Gold Traders Association, in baht per 1 baht-weight of gold (15.244 g). Thai gold shops mainly use this price
+6833	Shops buy back at
+6834	baht; the difference of
+6835	baht is the buyer's cost
+6836	Where does the Thai gold price come from?
+6837	The association takes the world gold price (dollars per ounce), multiplies by the baht rate, then adds the Thai market spread. When world gold rises or the baht weakens, Thai gold usually rises; if the baht strengthens, Thai gold may fall even if world gold is flat. The app doesn't calculate it; it uses only the figures the association announces
+6838	It's the front-month futures contract price, in units of
+6839	(1 unit =
+6840	Price in cents; 100 cents = 1 dollar
+6841	Contracts expire; most traders are companies that use the real goods, and speculators
+6842	How is world gold different from Thai gold?
+6843	World gold is priced in dollars per troy ounce (31.1 g, 99.99% gold). Thai gold is priced in baht per 1 baht-weight (15.24 g, 96.5% gold). The Gold Traders Association announces the Thai price itself based on the world price and the baht. If the baht weakens, Thai gold can rise even when world gold is flat
+6844	What makes energy prices move?
+6845	Prices rise when demand is high or producers cut output (e.g. OPEC), and fall when the economy slows or supply floods the market. War news can make prices jump in a day. World oil prices affect Thai fuel prices and inflation
+6846	What makes farm commodities move?
+6847	Weather, droughts, floods, harvest seasons and producer countries' export policies make prices swing hard with the seasons
+6848	Investing in this price indirectly
+6849	Most people invest through funds that hold the real goods or track the price
+6850	Funds using futures may return differently from this price because they must switch contracts every month (called rolling)
+6851	What is crypto?
+6852	Digital money with no central bank. The price comes purely from buyers and sellers, with no profit or dividend to value it against like stocks, so it moves with confidence and news
+6853	Buying and storing safely
+6854	Only buy through exchanges licensed by the SEC. Never transfer to strangers or groups promising sure profits (usually scammers). Always turn on two-factor authentication and never tell anyone your password
+6855	Tax in Thailand
+6856	Profit from selling crypto counts as taxable income. The rules change often; check the latest Revenue Department announcements before filing
+6857	Where is the price now?
+6858	of the 1-year low–high range (
+6859	above
+6860	below
+6861	the 200-day average (
+6862	How much does the price swing?
+6863	Swings about
+6864	Very volatile; it may rise or fall more than half in a year
+6865	Fairly volatile
+6866	Not very volatile
+6867	Compare large stocks at about 20–30% a year
+6868	When does it trade?
+6869	The currency matters too
+6870	This price is in
+6871	If the baht strengthens, the baht value falls even if the price doesn't change
+6872	Current rate
+6873	No exchange rate from the data source yet
+6874	Recent news
+6875	In the last 5 days there were
+6876	warning news items
+6877	Read the news card below. One big news item can make the price jump
+6878	Using a ladder with
+6879	A ladder sets the prices to buy gradually, without guessing the bottom
+6880	Gold pays no interest or dividends; profit comes only from price
+6881	Oil swings hard with the economy and production news, and may keep falling longer than you think
+6882	Use only part of your investment money, and buy through funds or legal channels
+6883	Using a ladder with crypto
+6884	Buying in steps avoids buying high all at once, but crypto can keep falling much longer and harder than stocks. Use only a small amount you can afford to lose entirely, and never borrow to invest

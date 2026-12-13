@@ -1,0 +1,365 @@
+851	Installments are more than you can pay; still short
+852	baht. Try asking the lender for lower installments, or a debt clinic
+853	It's late at night
+854	Good morning
+855	Good afternoon
+856	Good evening
+857	Extra
+858	left
+859	over budget
+860	jars
+861	Saved
+862	Not saved yet
+863	Spent
+864	more
+865	Complete
+866	over
+867	Wawa's question of the day
+868	Answer 1 question, under a minute
+869	Answer now
+870	No entries this month yet. When you spend, tap the green + button below
+871	days
+872	Days using the app in a row
+873	Start your streak today
+874	No spending today
+875	Recorded today
+876	Great job, you spent nothing today
+877	Start by entering your income
+878	on the card above; the app splits it into 6 jars right away
+879	Essentials are over budget
+880	Spend less or earn more. Don't take money from investments to cover it
+881	The fun jar is over budget
+882	Pause shopping for now and wait until next month
+883	You have debt
+884	baht, and auto-deduct is not on yet
+885	Pay off debt first, then invest
+886	Tap so the app takes money from the jars to pay the debt every month for you
+887	% costs more than a safe investment return, so the app moves the investing jar's money to pay the debt first. Once the debt is gone, the money goes back to investing by itself
+888	The app takes the installment from the jars every month. After you pay, tap the 💳 row to record it
+889	Next step: emergency fund
+890	Still short
+891	baht. Saving per month
+892	it will be complete in
+893	Emergency fund complete. Great job
+894	Now keep investing to reach your freedom number
+895	Received this month (
+896	Saved/transferred
+897	Still to save
+898	Transfer to save
+899	Transfer
+900	Scan
+901	Move
+902	Mark as saved
+903	Record spending myself (cash)
+904	Entries for
+905	No entries yet
+906	Kasikornbank
+907	SCB
+908	Krungthai
+909	Bangkok Bank
+910	Krungsri
+911	ttb
+912	GSB
+913	BAAC
+914	BAAC
+915	GH Bank
+916	UOB
+917	CIMB Thai
+918	Kiatnakin Phatra
+919	TISCO
+920	LH Bank
+921	Thai Credit
+922	ibank (in the Paotang app)
+923	Islamic Bank of Thailand
+924	ICBC (Thai)
+925	Paotang
+926	Pao
+927	TrueMoney
+928	ShopeePay
+929	Bank app
+930	Whenever you tap Transfer or Scan to pay, the app records the expense, then takes you to the bank app you chose. Amounts and account numbers are not sent anywhere
+931	Search, e.g. GSB, kplus
+932	Banks
+933	Wallets and money apps
+934	Other
+935	Other (custom)
+936	Other apps
+937	Enter a name and link yourself
+938	Not linked
+939	Don't link
+940	Record spending only
+941	Not found. Try another name, or choose
+942	App name
+943	e.g. my co-op's app
+944	App link (optional)
+945	e.g. app store link https://...
+946	Links starting with https:// work best. Without one, the app records the expense and you open the bank app yourself
+947	Use only for jar
+948	e.g. savings use MyMo, spending uses K PLUS
+949	The app takes you to the bank app page in
+950	then tap
+951	Open
+952	to go into the app
+953	The go-to-bank-app button works on phones. On a computer the app only records the expense
+954	Enter the app name first
+955	This link doesn't work. Try a link that starts with https://
+956	Linked
+957	to jar
+958	done
+959	Bank app unlinked
+960	Amount
+961	Which jar is the money from?
+962	Pay from which jar?
+963	Transfer to whom / for what (optional)
+964	Which shop (optional)
+965	e.g. Mom, rent, savings account
+966	e.g. chicken rice shop, 7-Eleven
+967	Transfer to savings/investing account · still to save
+968	Over this jar's budget
+969	baht (left
+970	This jar is empty. Try moving money in first
+971	This jar has left
+972	Left after paying
+973	Enter an amount first
+974	Amount is too large
+975	No bank app chosen yet
+976	After saving, the app opens this app's link
+977	After saving, the app takes you to
+978	Tap
+979	to go into the app
+980	Saved; open the app yourself
+981	Chosen; the app takes you there every time
+982	Change
+983	Choose
+984	Save, then go to
+985	Recorded!
+986	Save into
+987	Next step: in
+988	to go into
+989	Open app
+990	Open bank app
+991	Scan QR
+992	baht as usual
+993	(amount copied, just paste)
+994	Go to
+995	again
+996	Choose a bank app and next time the app takes you there
+997	Done
+998	Didn't
+999	pay
+1000	in the end; cancel this entry
+1001	Saved. Great job
+1002	Entry cancelled
+1003	Edit money move
+1004	Move money between jars
+1005	Move budget from one jar to another. The total stays the same; only the money's job changes
+1006	Move all that's left
+1007	From jar
+1008	To jar
+1009	Savings and investing are your future self's money. Move them out only when truly needed
+1010	Save changes
+1011	Delete this entry
+1012	Must save
+1013	Choose a different destination jar
+1014	Available to move
+1015	No money left to move
+1016	Edited
+1017	baht from
+1018	to
+1019	Tap again to confirm delete
+1020	Deleted
+1021	Edit entry
+1022	Expense
+1023	From which jar
+1024	Paid for what (optional)
+1025	Date
+1026	Where did it come from (optional)
+1027	e.g. bonus, pocket money from Grandma, selling things
+1028	e.g. lunch, rent
+1029	The app splits this money into
+1030	jars automatically
+1031	This jar still needs saving
+1032	This jar is already over
+1033	Choose date
+1034	Choose a date no later than today
+1035	Great! Extra money
+1036	baht, split into the jars
+1037	Saved, but this jar is over
+1038	Saved. This jar has left
+1039	Regular income
+1040	Salary, pocket money or other regular income. Used from this month on (earlier months don't change)
+1041	For one-off extra money such as a bonus, tap + and choose
+1042	About
+1043	baht per month
+1044	Income saved
+1045	Step 1 of 2
+1046	How much money do you get each month?
+1047	Hi! I'm Wawa
+1048	And the little pink piggy is Aom. We help give every baht a job. Your income doesn't need to be exact; you can change it later
+1049	Next
+1050	Step 2 of 2
+1051	Your money is split like this
+1052	Every time you get money, split it into
+1053	jars like this
+1054	When you spend, tap the
+1055	green button below and choose which jar you paid from. Use it every day and earn badges too
+1056	Get started
+1057	Shares %
+1058	Names · order · add
+1059	Standard formula
+1060	Beginner (not investing yet)
+1061	baht/month
+1062	Decrease
+1063	percent
+1064	Add
+1065	Move
+1066	up
+1067	down
+1068	Jar name
+1069	What it's for
+1070	What it's for, e.g. school fees, cat food
+1071	Confirm delete
+1072	Delete
+1073	Original name
+1074	Icon
+1075	Accumulates
+1076	Tap − or + to change. The total must be 100%
+1077	Tap a name to edit, ▲▼ to reorder. You can add your own jars too
+1078	＋ Add a new jar (
+1079	Total
+1080	(over
+1081	(short
+1082	Name every jar before saving
+1083	Shares don't add up to 100% yet. Go to the tab
+1084	Shares %
+1085	to adjust
+1086	Delete
+1087	Move
+1088	% to savings
+1089	Tap save to confirm
+1090	Jars saved
+1091	Emergency fund
+1092	times your monthly spending (
+1093	baht)
+1094	Ready for emergencies
+1095	Save per month
+1096	Complete in
+1097	Add money
+1098	Financial freedom number
+1099	Investments big enough that you can live without working
+1100	Free
+1101	Invest per month
+1102	Reached in
+1103	Add amount
+1104	My goals
+1105	Add goal
+1106	Aom helps you save! Set a goal, e.g. buy a bike, school fees, a trip to Japan
+1107	Done
+1108	Goal reached
+1109	Past the date you set; still short
+1110	baht to make it in time
+1111	Top up emergency fund
+1112	Investment balance
+1113	Add money:
+1114	Now you have
+1115	Add money
+1116	Withdraw
+1117	You will have
+1118	You can withdraw up to
+1119	Money added
+1120	Money withdrawn
+1121	Edit emergency fund
+1122	Essential spending per month
+1123	Suggested from income
+1124	Use this
+1125	How many months of savings do you want?
+1126	Target amount
+1127	Calculated = spending × number of months
+1128	Recalculate
+1129	Emergency money you have now
+1130	Save more per month
+1131	Suggested = savings jar
+1132	Edit freedom number
+1133	With this much invested, if you withdraw each year
+1134	%, the money keeps lasting
+1135	Withdraw per year
+1136	Usually 4% (= a year's spending × 25)
+1137	Calculate from spending
+1138	Investments you have now
+1139	Invest more per month
+1140	Expected return per year
+1141	Deposits ~1.5% · mixed funds ~4% · long-term stock funds ~7% (not guaranteed)
+1142	Edit goal
+1143	New goal
+1144	What do you want?
+1145	e.g. buy a bike, school fees
+1146	Money needed
+1147	Already have
+1148	Want it by (optional)
+1149	Or save per month (if no date)
+1150	Use money from jar
+1151	Delete this goal
+1152	Name the goal first
+1153	Enter the amount needed
+1154	Goal saved
+1155
+1156
+1157
+1158
+1159
+1160
+1161
+1162
+1163
+1164
+1165
+1166
+1167
+1168
+1169
+1170
+1171
+1172
+1173
+1174
+1175
+1176
+1177	hospital
+1178	electricity
+1179	food
+1180	mall
+1181	skytrain
+1182	life insurance
+1183	gold
+1184	construction
+1185	energy
+1186	airport
+1187	credit card
+1188	hotel
+1189	electronics
+1190	gas station
+1191	vitamins
+1192	rubber
+1193	Toyota stock
+1194
+1195	! What can I help with today? Just tell me, e.g.
+1196	My pleasure! Tell me anything anytime
+1197	Ladder alerts are already on. When the price falls to a step your phone will tell you (alerts start after you tick ✓ the first step). Turn off or test on the Stocks page
+1198	The Claude link can't send phone notifications because it runs inside another site's frame. Open the app at aom-t.github.io, add it to your home screen, then on the Stocks page tap Turn on alerts
+1199	On iPhone tap Share ⬆️ then Add to Home Screen first. Open the app from the icon, go to the Stocks page and tap Turn on alerts (iOS 16.4 or later)
+1200	Go to the Stocks page and tap 🔔 Turn on alerts. When the price falls to a ladder step your phone tells you right away (alerts start after you tick ✓ the first step)
+1201	Go back to the standard split
+1202	Invest 20%
+1203	Set
+1204	to
+1205	% isn't possible because the essentials jar must keep at least 30%. Try a smaller number
+1206	) Tap the button below and I'll load the price, ladder, financials and news
+1207	(I'll put in a budget of
+1208	baht)
+1209	) price
+1210	\nCompany health:
+1211	\nThings to watch:
+1212	\n5-day news: 🟢
+1213	\nTap the button below to see the ladder, 5-day news, cash flow, debts and checklist
+1214	My stocks are in the tab
+1215	below. Search a stock and tap ＋ to add; I'll split a ladder of 3–5 steps with financials and risks\nOr type a stock name, e.g.

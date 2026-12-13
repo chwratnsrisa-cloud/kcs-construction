@@ -1,0 +1,238 @@
+5732	Health dropped a lot this year. Money can't buy health back; try choices that take better care of yourself
+5733	This year you drifted from loved ones. Relationships are an important asset too
+5734	Excellent! Both money and skills grew this year. Keep this up and you'll become more and more free
+5735	Money grew this year. Try investing more in yourself so your income grows too
+5736	Every small choice adds up to a whole life. Take it one step at a time
+5737	You need at least 1 birthday before you can see the chart
+5738	My progress
+5739	Life #
+5740	Titles along the way
+5741	💰 Available now
+5742	(cash
+5743	📊 Market · Investment portfolio
+5744	💳 Use cash/savings to pay down debt
+5745	🏦 Manage money · Self-care: withdraw savings · sell investments · pay down debt · rest
+5746	Skip payment
+5747	New story by AI
+5748	Age-based event
+5749	✅ Known:
+5750	❔ Unknown:
+5751	⏳ You must decide this month · No answer is perfect
+5752	✏️ Choose my own way (type it)
+5753	e.g. offer to work for the money instead, or get friends to chip in together
+5754	Cancel
+5755	Let AI tell the outcome
+5756	See the result
+5757	Keep living →
+5758	Take a break, continue later
+5759	All debts paid off! No more interest
+5760	Your way:
+5761	Not as expected
+5762	A twist!
+5763	👔 New career:
+5764	No points this time. Next time choose more carefully
+5765	Result of the decision
+5766	This life has ended
+5767	Good decision!
+5768	Not as hoped
+5769	The result is in
+5770	Write briefly what you'll do, at least 4 characters
+5771	AI is working out the result…
+5772	Try rewriting a little, or choose from the options above
+5773	times (
+5774	A full 6-month emergency fund helps you get through the unexpected
+5775	No full 6-month emergency fund yet. Build this shield before risky investing
+5776	You sold stocks during a market drop. Long-term investing needs a steady mind
+5777	You once put over half your portfolio in crypto. Highly volatile assets should be only a small share you can afford to lose
+5778	Investments spread across many baskets: Thai stocks, global stocks, mixed funds and gold
+5779	You reached financial freedom. Amazing!
+5780	You were buried in debt and had to restructure
+5781	times, but you got back up. No one loses forever
+5782	You were seriously ill and hospitalised
+5783	times. Health is the foundation of everything
+5784	You went through emotional struggles
+5785	times. Rest, asking for help and talking to loved ones always help
+5786	High-interest debt is the biggest trap. Always pay off expensive debt first
+5787	Health is an asset you can't buy back
+5788	Habits that stayed with you all your life:
+5789	times) affect health more than you think
+5790	Moving your body and caring for yourself regularly (
+5791	times) keeps you strong for a long time
+5792	Got sick
+5793	times. Prevention is always cheaper than cure
+5794	There was a time no one wanted to be your friend. Relationships need watering every day, like a plant
+5795	Changed careers
+5796	times. New skills always open new doors
+5797	Over this life prices rose
+5798	% (basil stir-fry rice from 60 to
+5799	baht). Money that doesn't grow keeps losing value
+5800	Family and friends are the most important assets. Give them time even when work is busy
+5801	Don't forget the fun jar and time for loved ones
+5802	This life ended peacefully
+5803	Spirit exhausted
+5804	Left all alone
+5805	A long life
+5806	Custom life · not ranked
+5807	⚔️ Ranked ·
+5808	Total score
+5809	Whole family line
+5810	Best record
+5811	Ranked
+5812	Age reached
+5813	(started at
+5814	Multi-dimension life assessment · grade
+5815	average
+5816	/100 · assessment bonus +
+5817	points (included in the score) · not measured by money alone
+5818	Inheritance
+5819	Net assets after debts
+5820	Inheritance tax (5% above 100 million)
+5821	Family fights over the inheritance, hires lawyers (low relationships)
+5822	Share received by the next generation (split half with other heirs)
+5823	Lessons from this life
+5824	The path so far
+5825	📈 See lifetime progress
+5826	Passed to the next generation (inheritance
+5827	Life Path, age
+5828	points · How far can your life go?
+5829	Compete for rank in Ranked mode ⚔️
+5830	Your life has begun
+5831	Custom
+5832	Everyone starts equally from zero. Survive as long as you can. Go for it!
+5833	No one in the world has a life exactly like yours. Don't like something? Tap any field to change it
+5834	Hometown
+5835	Personality
+5836	Status
+5837	Pocket money/income per month
+5838	Expenses per month
+5839	Dream
+5840	Edit money and life stats
+5841	🎲 Reroll
+5842	✏️ Customise everything
+5843	Ranked life: you can reroll hometown, family and personality, but
+5844	age 20, skills 15, money 0
+5845	can't be customised; everyone starts equal
+5846	In this life you set the numbers yourself. Play and have fun as usual, but the score won't go on the leaderboard, to be fair to friends
+5847	⚔️ Ranked: 1 event = 1 month. There are 4 life bars: health, happiness, family/friends and security. Below 20 is a crisis; 0 ends the life at once. No revival, no going back. Every bar moves for a reason and you're told each month. Start a business, buy property, care for people around you, do missions and check your accounts every month · Tap the character = new knowledge, hold = talk about this life
+5848	A year has 5–8 events, each passing 1–3 months. At year end there's a birthday report showing where you grew. Choose well: you score for smart decisions, growing money, health, happiness and dreams come true. Any path is allowed, good or bad. After a mistake life goes on (debt clinics, doctors and loved ones help), but every mistake has a price. Life ends at age 100 or if your body fails badly
+5849	Start living
+5850	Ranked mode can't change numbers; everyone starts equal
+5851	YouTuber
+5852	Athlete
+5853	Doctor
+5854	Pilot
+5855	✏️ Type my own
+5856	Customise life
+5857	Choose anything
+5858	Where to be born, who to be, how much money, what to dream: set it yourself
+5859	🧒 Identity
+5860	Age (6–90)
+5861	Age changed; money and status will adjust to suit the new age. You can keep editing
+5862	Random hometown
+5863	e.g. Dad is a fisherman, Mom runs a papaya salad stall
+5864	e.g. loves drawing, curious
+5865	Status / occupation
+5866	Random occupation
+5867	Path after grade 12
+5868	💰 Money
+5869	Borrowed from parents/debt
+5870	Debt interest per year
+5871	🌟 Dream
+5872	e.g. take Mom on a beach trip
+5873	❤️ Life stats
+5874	You changed money or life stats yourself. Play and enjoy as usual, but this life's score won't go on the leaderboard, to be fair to friends
+5875	🎲 Reroll everything
+5876	Live this life
+5877	Left to save per month
+5878	Spending over income per month by
+5879	baht. Watch out for debt
+5880	Age must be between 6 and 90
+5881	Adjust money to suit age
+5882	years
+5883	Enter a number that isn't negative
+5884	Number too large; try a smaller one
+5885	Monthly expenses must be at least 300 baht
+5886	A dream must cost at least 1,000 baht
+5887	Debt interest at most 36% a year
+5888	Your custom life is ready
+5889	Tell your age and Wawa will create a random starting life. Every event is new; play without end
+5890	Starting age (6–90)
+5891	Life dream
+5892	Random for me
+5893	Split into 6 jars automatically
+5894	Every month save 15% and invest 10% automatically
+5895	Let AI create new events every turn
+5896	Truly unique stories. The first time, it will ask for permission
+5897	Start from my real money in the app
+5898	Use income
+5899	baht/month, savings
+5900	investments
+5901	baht; see what the future looks like
+5902	Create my life
+5903	Enter an age between 6 and 90
+5904	Estimate full-year personal income tax for salaried people. Fill in what you have; blanks count as 0
+5905	Monthly salary
+5906	Annual bonus
+5907	Annual social security contributions
+5908	See your payslip
+5909	Registered spouse with no income
+5910	Number of children
+5911	Parents you support
+5912	Life insurance premiums
+5913	Own health insurance premiums
+5914	Parents' health insurance premiums
+5915	RMF / provident fund / pension insurance
+5916	Home loan interest
+5917	General donations
+5918	Education/public hospital donations
+5919	Calculated with progressive tax rates and main allowance caps: 30,000 per child, 30,000 per parent (max 4). An estimate for planning; always check your real entitlements with the Revenue Department before filing
+5920	Annual income
+5921	Expense deduction
+5922	Total allowances
+5923	(social security estimated)
+5924	Net taxable income
+5925	Tax for the year
+5926	Monthly average
+5927	Top tax bracket
+5928	No tax due, but if income reaches the threshold you must still file
+5929	Another 10,000 baht of allowances would save about
+5930	Coffee, milk tea, food delivery or monthly apps: how much if you invested this money instead?
+5931	Per purchase
+5932	Per month
+5933	Per year
+5934	years, total paid
+5935	If invested instead
+5936	years, you'd have
+5937	Not forbidden, just know it, then decide yourself if it's worth it
+5938	Savings app · split money into 6 jars
+5939	Let's get good with money together at Aom-T
+5940	Couldn't create the image
+5941	Share your result
+5942	Score image
+5943	Press and hold the image to save, or use the button below
+5944	Share
+5945	Save image
+5946	Image saved
+5947	Press and hold the image to save instead
+5948	Wait a moment and try again
+5949	Can't save from this page. Press and hold the image to save instead
+5950	Aom-T is installed. Look for the icon on your screen
+5951	Open this site in Safari
+5952	Tap the Share button (square with an up arrow) at the bottom
+5953	Scroll to
+5954	Add to Home Screen
+5955	then tap
+5956	Add
+5957	Open this site in Chrome
+5958	Tap the ⋮ menu at top right
+5959	Install app
+5960	Add to Home screen
+5961	Open this site in Chrome or Edge
+5962	Click the install icon (screen with arrow) at the end of the address bar
+5963	Install
+5964	Install Aom-T on your device
+5965	A free app, no store download needed
+5966	Takes less than a minute
+5967	After installing, your data stays the same because it's on the same device, but remember to back it up to a file too
+5968	Got it
+5969

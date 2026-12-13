@@ -1,0 +1,271 @@
+1995	Not quite
+1996	Time's up!
+1997	Next question
+1998	See test result
+1999	See result
+2000	Great job, come back tomorrow for a new one
+2001	No worries, try again tomorrow
+2002	Passed!
+2003	Not passed yet
+2004	Perfect ten! Amazing
+2005	Great job. Want to try a harder level?
+2006	You need
+2007	or more right to pass, only
+2008	more. You can do it
+2009	New best score for this level
+2010	Share result
+2011	New set
+2012	Money knowledge test, level
+2013	Test passed!
+2014	Next time you'll pass!
+2015	Endless mode · out of hearts
+2016	right
+2017	New record!
+2018	Best record
+2019	Total answered
+2020	Most right in a row (combo)
+2021	Want to compete for rank? Try
+2022	ranked mode
+2023	on the Learn page
+2024	Play again
+2025	Endless mode, right answers
+2026	Top combo
+2027	Want to compete?
+2028	⚔️ Ranked mode · Quiz
+2029	Points up
+2030	Top rank reached!
+2031	Right answers
+2032	Your rank
+2033	Looking…
+2034	Go again
+2035	Ranked mode, rank
+2036	questions · come beat me!
+2037	Not enabled
+2038	Name hidden
+2039	No.
+2040	Child
+2041	Teen
+2042	Loading…
+2043	Only the app owner can open this, or it can't connect yet
+2044	Users via the Claude link who share stats
+2045	Google account
+2046	Can't read data from Google. Try again
+2047	Google sign-in cancelled
+2048	Google sign-in failed. Try again
+2049	You need internet first
+2050	Open it in a browser first
+2051	Google doesn't allow sign-in inside this app
+2052	Facebook / IG / TikTok don't allow Google sign-in. Tap ⋯ at the top right and choose
+2053	Open in browser
+2054	(Chrome or Safari), then tap Google again, or sign in with your username and password
+2055	Copy the link to open in a browser
+2056	Link copied
+2057	Unlink
+2058	Unlink failed. Try again
+2059	Signing in with Google…
+2060	Google sign-in isn't fully set up yet. Sign in with your username for now
+2061	Not linked yet. Sign in (or sign up) with your username this once and set a PIN; next time just tap Google
+2062	Enter 6-digit PIN
+2063	Enter the PIN you set when linking Google to open your account
+2064	Wrong PIN, tries left
+2065	times
+2066	Forgot PIN? Sign in with username instead
+2067	The PIN is 6 digits
+2068	Opening account…
+2069	Too many wrong PINs. Sign in with your username and password instead
+2070	Signed in with Google
+2071	The account password has changed. Sign in with the new password this time, then set a new PIN
+2072	Sign in with your username, then set a new PIN
+2073	Google unlinked
+2074	Link with Google
+2075	Sign in faster next time!
+2076	Link account @
+2077	with
+2078	On a new device just tap Google and enter the 6-digit PIN
+2079	This account's password
+2080	Set a 6-digit PIN (numbers)
+2081	Enter PIN again
+2082	Remember your PIN. PIN and Google work together; someone who knows only one can't open the account
+2083	Later
+2084	Link now
+2085	The two PINs don't match
+2086	This PIN is too easy to guess. Try other numbers
+2087	Linking…
+2088	Google linked. Next time tap Google and enter your PIN
+2089	Google sign-in isn't fully set up, or it timed out. Tap Google again
+2090	Sign in faster on a new device
+2091	Tap Google and enter the 6-digit PIN to open this account on any device (doesn't work in the Facebook / IG app; open in Chrome or Safari)
+2092	Relink / change PIN
+2093	💌 The developer replied. Tap Wawa to read
+2094	💌 This is a chat to
+2095	the app developer
+2096	directly (not Wawa). Send praise, report problems or ask for new features. The developer replies here, and Wawa tells you when there's an answer
+2097	Don't send passwords, account numbers or personal information
+2098	👩‍💻 Developer
+2099	Sending
+2100	💌 Message the developer
+2101	Message the developer on LINE or call
+2102	The on-device version of the app can't send messages in the app. Use LINE ID 0834317893 or call 083-431-7893
+2103	💚 Open LINE
+2104	📞 Call
+2105	Message the developer
+2106	Wawa delivers it straight to the developer
+2107	Sending as
+2108	Feature I want:
+2109	I like this:
+2110	This is hard to use:
+2111	Type a message to the developer
+2112	Message to the developer
+2113	Send to developer
+2114	You need internet first. Your message is still in the box
+2115	This looks like an account or card number. Are you sure? Tap send again if you meant it
+2116	You've sent the maximum today. You can send more tomorrow
+2117	The developer hasn't turned on web messages yet. Message on LINE 0834317893 for now
+2118	Send failed. Try again
+2119	Sent to the developer 💌 Wawa will tell you when there's an answer
+2120	Home 6 jars
+2121	History
+2122	Stocks page
+2123	Me page
+2124	Life Path ranked
+2125	Quiz
+2126	Quiz ranked
+2127	Open single stocks
+2128	Tap to learn single stocks
+2129	Turn on ladder alerts
+2130	📊 Overview
+2131	👥 People
+2132	🎮 Usage
+2133	💌 Chat
+2134	Live update every 20 seconds ·
+2135	No data yet. When people use the app and share stats, numbers show here
+2136	Create a new key pair? If you set one before, you must change both the secret key in GitHub and the public key on the web. People with alerts on must turn them on again
+2137	Use the app
+2138	people
+2139	View as table
+2140	No income entered
+2141	Under 5,000
+2142	60,000 and up
+2143	Spent up to half
+2144	Spent 51–90%
+2145	Spent 91–100%
+2146	Spent more than income
+2147	Accounts sharing stats
+2148	🟢 Online now
+2149	Used today
+2150	Used in 7 days
+2151	Used in 30 days
+2152	New this month
+2153	Returning users (30 days)
+2154	Gave a nickname
+2155	Daily users (last 14 days)
+2156	Tap a bar to see the number
+2157	Money overview
+2158	Monthly income (median)
+2159	Everyone's total monthly income (rounded)
+2160	Planned saving+investing, average
+2161	Spending this month vs income
+2162	Goal progress
+2163	Average streak
+2164	Have goals
+2165	Started investing
+2166	Custom jars
+2167	Monthly income
+2168	Spending this month
+2169	Age range
+2170	Not given
+2171	App version
+2172	Version
+2173	🔒 Only people who turn on
+2174	Money figures are rounded to ranges; no entries, no passwords
+2175	Download as a spreadsheet file (CSV)
+2176	🔔 Ladder alerts even when the app is closed (web)
+2177	✅ This site has alert keys. The stock update job on GitHub sends alerts every 10 minutes while markets are open (secrets VAPID_PRIVATE and AOMT_DEV must be set and supabase-push.sql run)
+2178	Right now alerts pop up while the app is open or just closed. For alerts even when closed: create keys below → put the secret key in a GitHub secret → give the public key to the assistant to add to the site
+2179	🔑 Create new alert keys
+2180	This device can't create keys. Try another browser
+2181	🔑 Alert keys
+2182	1) Secret key (never send it to anyone, including AI assistants)
+2183	GitHub → repo aom-t.github.io → Settings → Secrets and variables → Actions → New repository secret named
+2184	Paste this value
+2185	Secret key
+2186	Set another secret named
+2187	as the developer code (the same one used to open this page) and run
+2188	in the Supabase SQL Editor
+2189	2) Public key (OK to send to the assistant)
+2190	Put it in web/stats.json, field
+2191	Public key
+2192	This key pair was created on this device and sent nowhere. After you close this page you can't see the secret key again
+2193	people ·
+2194	Have played Life Path
+2195	Passed at least 1 level
+2196	Follow stocks
+2197	Have messaged the developer
+2198	🟢 What online people are doing
+2199	No one is online right now
+2200	Parts people used this month
+2201	Sorted by number of users · counts only version 13.33 and up
+2202	No data yet; waiting for people to update to the new version
+2203	Careers in Life Path ranked now
+2204	Streak
+2205	Average entries this month
+2206	entries · average days used in 30
+2207	days · Life Path total
+2208	rounds
+2209	Online
+2210	min ago
+2211	hr ago
+2212	No one matches this filter
+2213	Anonymous
+2214	Income ~
+2215	Streak
+2216	days · used
+2217	/30 days
+2218	items
+2219	Investing
+2220	Playing life
+2221	Career in game
+2222	Often uses:
+2223	Showing the latest 300 people. Download CSV to see all
+2224	All
+2225	Online
+2226	New this month
+2227	Gone 30 days
+2228	Search nickname, activity, age, version
+2229	Anonymous = turned off
+2230	or still on an old version (the username shows once they open the new version)
+2231	File saved
+2232	Table copied
+2233	Loading messages…
+2234	Turn on web messages
+2235	Run the file
+2236	in Supabase &gt; SQL Editor once (using the same developer code), then people on the web can message through Wawa
+2237	← All messages
+2238	You replied ·
+2239	Reply (Wawa will tell them)
+2240	Send reply
+2241	Reply sent
+2242	No one has messaged yet. When someone writes to the developer through Wawa, messages show here
+2243	You:
+2244	🔴 Unread · ✅ Replied · messages kept 180 days
+2245	People who signed up on aom-t.github.io don't show here
+2246	because they're stored elsewhere (the website's database), and the Claude link isn't allowed to fetch data from other sites
+2247	To see web users: open
+2248	and enter the developer code once. Next time there's a 🛠️ button on the Me page, and you can turn on alerts for new sign-ups
+2249	👋 All web accounts
+2250	New sign-ups in 24 hr
+2251	People who turned off stats sharing are counted here but not listed
+2252	🔔 Want phone alerts even when the app is closed? Run the file
+2253	in Supabase &gt; SQL Editor once (right now alerts only come while the app is open)
+2254	🔕 The browser blocks this site's notifications. Allow them in the browser's site settings (while the app is open it still alerts every minute)
+2255	🔕 Turn off new sign-up alerts
+2256	🔔 Alert me on new sign-ups
+2257	This phone will get alerts even when the app is closed (checks about every 10 minutes on weekdays)
+2258	The browser blocks notifications. Allow them in the browser's site settings
+2259	While the app is open it already alerts every minute. Tap this to get alerts even when closed
+2260	🎉 New sign-ups +
+2261	people · total
+2262	web accounts. Tap to open the dashboard
+2263	🎉 New sign-up
+2264	Tap to view
+2265	New sign-up alerts turned off

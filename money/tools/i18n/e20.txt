@@ -1,0 +1,248 @@
+5058	Money lost for nothing, and the shop keeps cheating others
+5059	Write a polite review to warn others
+5060	You helped others avoid the same thing
+5061	The school bank opens for deposits
+5062	The teacher invites you to open a school bank account, deposits every Wednesday. Savings now
+5063	Open an account, deposit a little every week
+5064	Regular deposits became a habit, with a little interest and your first passbook
+5065	Deposit just once
+5066	A good start, but regular deposits would show clearer growth
+5067	Don't deposit, keep it in your bag
+5068	Money close at hand slowly disappeared on snacks
+5069	Washing Dad's car
+5070	Watering plants all school break
+5071	Folding clothes every day
+5072	Helping Mom arrange the shop
+5073	Washing dishes after dinner
+5074	Chores for pay
+5075	Mom gives
+5076	pay of
+5077	Do it every day as promised
+5078	Your first self-earned money; you value money more
+5079	Do it sometimes
+5080	Only half the money, and Mom starts not to trust you
+5081	Do it and put half into the savings jar
+5082	Money to spend and money saved. Great job
+5083	The zoo
+5084	The science museum
+5085	Bang Saen beach
+5086	Scout camp
+5087	The astronomy learning centre
+5088	A field trip to
+5089	Travel cost
+5090	baht, plus money for souvenirs. You have
+5091	Go, with a 100-baht souvenir budget
+5092	You learned, had fun with friends, and stayed within budget
+5093	Go and buy souvenirs freely
+5094	Great fun, but lots of savings gone
+5095	Don't go, keep the money
+5096	Money saved, but you missed a good time with friends
+5097	Phum
+5098	Mind
+5099	Pan
+5100	Baitoey
+5101	A close friend's birthday
+5102	invites you to the birthday party. The gift you want to buy costs
+5103	Make a card and snacks yourself
+5104	Your friend is very touched; things made with heart are worth more than the price
+5105	Buy a gift within budget
+5106	Your friend is happy, and you stayed on budget
+5107	Borrow from another friend to buy something pricier
+5108	An expensive gift, but owing a friend feels awkward
+5109	University entrance exams (TCAS) are near
+5110	Fees for several exams total about
+5111	baht. Savings now
+5112	Apply only for faculties you really like
+5113	Less money spent and full focus on studying
+5114	Apply for every exam just in case
+5115	Reassuring, but lots of fees and exhausting
+5116	Don't prepare, wing it
+5117	Didn't pass the first round; you lose time and pay fees for a new round
+5118	A friend invites you to a famous tutoring course
+5119	baht; ask your parents or use your savings
+5120	Free online classes + study with friends
+5121	Similar knowledge for free, but you need self-discipline
+5122	Take the course like your friend
+5123	Real knowledge, but your parents pay a big sum
+5124	Don't study, games are better
+5125	Fun now, but exam scores drop
+5126	Koh Samet
+5127	Chiang Khan
+5128	Khao Yai
+5129	A grade-12 graduation trip to
+5130	The whole gang is going; cost
+5131	baht. Cash now
+5132	Go, using your savings
+5133	Good memories with friends, worth the money you saved on purpose
+5134	Suggest somewhere closer and cheaper
+5135	Half the friends agree; a fun trip on a small budget
+5136	Use your parents' card and pay them back later
+5137	Great fun, but you come back in debt before even starting university
+5138	You want a motorbike for school
+5139	A new one costs
+5140	baht, used about half price. Savings now
+5141	Get a licence first, then buy used; parents pay half
+5142	Legal, safe and debt-free, and you share the cost with your parents
+5143	Get a licence first, then buy used with cash
+5144	Legal, safe and debt-free
+5145	Have your parents finance a new one over 36 months and pay them back
+5146	A new bike, but part of your pocket money goes back to your parents every month, and they pay the interest
+5147	Finance a new one over 36 months
+5148	A new bike, but the loan interest is higher than you thought
+5149	Ride first, no licence yet
+5150	Stopped by police, fined, and your parents are very worried
+5151	Opening your own bank account
+5152	From age 15 you can open your own account and link PromptPay. Savings
+5153	baht. What will you do?
+5154	Open a savings account + set up an automatic savings transfer
+5155	Money is set aside every month without thinking, with interest too
+5156	Open it but link the game top-up app too
+5157	Too convenient; you end up paying often
+5158	Don't open yet, keep using cash
+5159	Not wrong, but you miss practice managing your own account
+5160	A K-pop group you love
+5161	Your favourite Thai artist
+5162	A music festival
+5163	A legendary rock band
+5164	Concert tickets for
+5165	go on sale.
+5166	Tickets
+5167	baht, sold out in 5 minutes. Money you can spend
+5168	Get cheap seats far back, using the fun jar
+5169	You saw the artist you love, within the planned budget
+5170	Buy resale tickets on social media at a high price
+5171	You transferred money and the seller vanished. Totally scammed
+5172	Don't go, watch the livestream at home
+5173	Money saved, but a little regret
+5174	Someone wants to pay you to do their homework
+5175	A younger student offers
+5176	baht per piece
+5177	Refuse, but offer to tutor instead
+5178	Honest tutoring income, and the younger student really improves
+5179	Take it, good money
+5180	Fast money, but if the teacher catches you, both lose marks
+5181	The teacher caught you! Marks cut and parents called in
+5182	snack reviews
+5183	teaching drawing
+5184	gaming
+5185	make-up
+5186	easy cooking
+5187	history stories
+5188	You want to be a creator doing
+5189	You need a mic and lights,
+5190	baht, or start with the phone you have
+5191	Start with your phone, post every week
+5192	Consistency brought followers and a small income
+5193	Buy the full kit before starting
+5194	All set up, but you burned out after a few clips
+5195	Don't, afraid of what people say
+5196	Nothing lost, but you never tried
+5197	Choosing a place to live near university
+5198	Campus dorm
+5199	baht/month, or a new condo
+5200	baht/month. Monthly income
+5201	Campus dorm, shared with a friend
+5202	Low cost, more friends, walk to class
+5203	New condo, living alone
+5204	Comfortable, but rent eats almost half your money
+5205	Stay with relatives, helping with chores
+5206	Very cheap, but a longer commute
+5207	An old friend invites you into direct sales
+5208	baht to buy stock, saying recruiting a team makes you rich fast
+5209	If income comes from recruiting more than real sales, beware of a Ponzi scheme
+5210	Try investing
+5211	The goods won't sell, your room is full, and you lost the friends you invited
+5212	Sold some to relatives, but only broke even
+5213	Ask to see company and product documents first
+5214	It isn't registered for direct sales with OCPB. You got away safely
+5215	a tech company
+5216	a big hotel
+5217	an ad agency
+5218	a startup
+5219	An internship at
+5220	allowance per month
+5221	baht. Hard work, but real learning
+5222	Give it your all, ask to learn in several departments
+5223	The boss was impressed and invited you back after graduation
+5224	Do just enough to pass
+5225	Passed the internship, but didn't gain much
+5226	Spend the allowance on fancy meals
+5227	The internship ended and so did the money; nothing saved
+5228	Your old laptop broke
+5229	The model you want
+5230	baht. Savings now
+5231	Buy a mid-range one that does the job
+5232	It runs smoothly; no paying for specs you don't use
+5233	Top model on 0% for 10 months
+5234	A powerful machine, but payments eat money every month
+5235	Repair the old one first
+5236	A small cost for another year of use; save up to buy later
+5237	A broker app lets you start investing from 1 baht. Savings
+5238	Invest in an index fund every month (DCA)
+5239	Money grows steadily without timing the market
+5240	Buy the stock a chat group says will go up
+5241	A lucky profit, but more gambling than investing
+5242	Study for 3 months first, then start
+5243	You understand the risk before investing. Very good
+5244	A shopping app pushes “buy now, pay later”
+5245	Buying
+5246	baht in 3 payments, no money needed now
+5247	Don't use it; buy when you really have the money
+5248	No growing debt; you spend what you have
+5249	Use it, only 3 payments
+5250	One payment was late; fines and high interest
+5251	Use it, with reminders to pay on time
+5252	No interest, but buying gets so easy you buy more
+5253	Your first salary arrives!
+5254	baht, the first in your life. How will you split it?
+5255	Split into 6 jars right away + give some to your parents
+5256	A systematic start to working life; your parents are very proud
+5257	Big celebration, buy things you've wanted for ages
+5258	Super happy, but short of money at month end
+5259	Save it all, not a baht spent
+5260	Savings grow, but you're too stressed to be happy
+5261	Social security is deducted from salary every month
+5262	5% of salary is deducted every month (with a cap). A friend says it's wasted money
+5263	Learn your benefits and use them fully
+5264	Free health checks and 900 baht of dental care a year, plus a pension in old age
+5265	Ignore it
+5266	You lost many benefits you should have had
+5267	Quit to freelance with no deductions
+5268	More freedom, but you must handle insurance and retirement yourself
+5269	Your first child is on the way
+5270	Birth costs and baby things
+5271	baht, and monthly costs will rise too. Savings
+5272	Use social security benefits + prepare a budget
+5273	You claim birth costs and child allowance; much less money spent
+5274	Give birth at a luxury private hospital
+5275	Peace of mind, but a big chunk of savings gone
+5276	Buy every baby item before the birth
+5277	The house is full of stuff; less than half gets used
+5278	Your child reaches school age
+5279	A state school per term
+5280	baht, or an international school per term
+5281	A good state school near home + time helping with homework yourself
+5282	Your child does well and is happy, and savings keep growing
+5283	International, for your child's future
+5284	Very high fees; you must cut retirement savings
+5285	A mid-range private school
+5286	Affordable costs
+5287	The company opens an early retirement scheme
+5288	Compensation of
+5289	baht if you leave now. Investments
+5290	Take the money, keep investing + small freelance work
+5291	A lump sum and ongoing income; a more flexible life
+5292	Keep working until 60
+5293	Stable income, retirement savings keep building
+5294	Take the money and open a restaurant right away
+5295	No experience; the restaurant failed within a year
+5296	Luckily the restaurant did well, but it's exhausting
+5297	Your child got into university
+5298	Tuition for 4 years about
+5299	baht. Savings
+5300	Let your child take a student loan for part, and help with living costs
+5301	Your child learns responsibility, and the parents' retirement money stays on track
+5302	Pay it all from retirement money
+5303	Your child is comfortable, but a big chunk of retirement money is gone
+5304	Borrow to pay tuition
+5305	Your child studies, but you have a big debt close to retirement

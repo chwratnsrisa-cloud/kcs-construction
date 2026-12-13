@@ -1,0 +1,272 @@
+2266	On! When there are new sign-ups this phone will get an alert
+2267	iPhone: tap Share › Add to Home Screen, then open from the icon first
+2268	The browser doesn't allow notifications
+2269	This site hasn't set up alert keys yet (see the ladder alerts card in the dashboard)
+2270	Run web/supabase-devnews.sql in Supabase first
+2271	Couldn't turn it on. Try again
+2272	Stats database not set up yet
+2273	Users on aom-t.github.io who share stats
+2274	All online accounts
+2275	accounts (including people with stats off)
+2276	Developer code is incorrect
+2277	Can't connect yet. Try again
+2278	Try again
+2279	Developer code
+2280	Open dashboard
+2281	Stats sending stopped and this account's stats deleted
+2282	Thanks for helping improve the app
+2283	The developer will see your nickname. Thank you
+2284	Name hidden from the developer
+2285	You're the new king!
+2286	You reached no. 1 in
+2287	and everyone sees your name on the throne
+2288	You've been dethroned!
+2289	took the throne of
+2290	Go win it back!
+2291	A new king has arrived!
+2292	Who can dethrone them?
+2293	Awesome
+2294	Take back the throne
+2295	Became king at no. 1
+2296	See the new king announcement
+2297	Money knowledge king
+2298	Life Path king
+2299	(you)
+2300	Highest age
+2301	Score
+2302	points · combo
+2303	Online ranked leaderboard
+2304	Ranked leaderboard on this device
+2305	The leaderboard works when you open the app on claude.ai
+2306	Loading ranks…
+2307	⚔️ Quiz
+2308	⚔️ Life Path
+2309	Couldn't load ranks. Tap
+2310	to try again
+2311	No one ranked yet
+2312	Play Life Path ranked and become the first king
+2313	Play quiz ranked and become the first king
+2314	Now
+2315	Life Path ranked: sorted by top score (all generations of the family)
+2316	Quiz ranked: sorted by top points. Faster answers and combos earn more
+2317	Your name is hidden from the leaderboard. Turn it on in the page
+2318	You can see ranks, but scores can't be sent from this page
+2319	Let's get good with money together!
+2320	Total right answers
+2321	questions · tests passed
+2322	times · questions of the day right
+2323	Question of the day
+2324	1 question a day; answering also counts as a day using the app
+2325	You got today's right. Great job
+2326	Answered today. Try again tomorrow
+2327	All topics
+2328	Best
+2329	Never taken
+2330	Passed
+2331	10 questions
+2332	Keep answering until you're out of hearts
+2333	You have 3 hearts; a wrong answer costs 1. The further you go, the harder it gets
+2334	Record
+2335	Combo
+2336	Play
+2337	Start
+2338	Tough knowledge, real competition, its own leaderboard. Whoever is no. 1 becomes king 👑
+2339	All hard questions,
+2340	seconds each, 2 hearts. Faster answers and combos earn more points
+2341	Go
+2342	The real tough mode: start at age 20, skill 15, money 0, no helpers. Prices rise fast and life energy drops easily. Run out of health, happiness or family/friends = you lose
+2343	Score · highest age
+2344	Continue
+2345	Tap again and the current life ends
+2346	Start a ranked life
+2347	My 1 year
+2348	Choose your money path for 12 months: bonuses, sales, scammers and emergencies
+2349	Best grade
+2350	Start game
+2351	Life no. #
+2352	A life like no other
+2353	This life has ended. See the summary and pass it on to the next generation
+2354	Generation
+2355	Enter an age, then live 5–8 events a year. Your character grows with the paths you choose. Play without end
+2356	Life
+2357	New life
+2358	See life summary
+2359	Start a new life
+2360	Tap again
+2361	Tap again and this life ends
+2362	Start a new life
+2363	Rank updated
+2364	Play Life Path with me in the Aom-T app. I scored
+2365	points. Whose life will go further?
+2366	Answer money questions against me in the Aom-T app. My record is
+2367	questions. Who will win?
+2368	Invite message copied
+2369	New graduate
+2370	Office worker
+2371	Team lead
+2372	Friends invite you to a fancy buffet
+2373	This meal is 1,200 baht and the whole group is going
+2374	Go, 1,200 baht
+2375	Delicious and happier, but 1,200 is gone
+2376	Suggest a cheaper place, 400 baht
+2377	You see your friends and save 800 baht. Smart
+2378	Skip this time
+2379	You save money but feel a bit lonely
+2380	Cracked phone screen!
+2381	You dropped your phone and the screen is too cracked to use well
+2382	Fix the screen, 2,500 baht
+2383	You used the emergency fund to fix it. That's what savings are for
+2384	Buy a new phone on credit, 18,000
+2385	New phone, but now there's debt at 16% a year
+2386	Keep using it for now
+2387	No money spent, but it's hard to use
+2388	Skills course
+2389	A 3,000 baht online course to get better at work
+2390	Sign up
+2391	You got good enough for a 6% raise! Knowledge is the best investment
+2392	Not now
+2393	Saved 3,000 but missed a chance to grow
+2394	Bonus!
+2395	The company pays a bonus of 1 month's salary
+2396	Spend it all on things you want
+2397	So much fun, but the bonus is all gone
+2398	Split: save, invest and spend a little
+2399	Happy and your money grows. Excellent
+2400	Pay off debt first, save the rest
+2401	No debt left; much more peace of mind
+2402	An offer to invest for 20% profit a month
+2403	An acquaintance says profit is guaranteed, no risk, minimum 10,000
+2404	Invest 10,000 baht
+2405	Two weeks later no one answers and all the money is gone. It was a Ponzi scheme
+2406	Don't invest; check with the SEC first
+2407	Correct! Guaranteed high returns are a scam sign
+2408	Sick and in hospital
+2409	Medical bill 8,000 baht
+2410	Pay the medical bill
+2411	Health insurance pays it all; no need to touch your savings
+2412	You're well again; the emergency fund paid the bill
+2413	11.11 sale
+2414	New shoes on sale for 2,000 baht (you already have 3 pairs)
+2415	Buy now
+2416	A 4th pair of shoes; the happiness doesn't last long
+2417	Put it in the cart, wait 24 hours
+2418	A day later you don't want it any more. Saved 2,000
+2419	A relative asks to borrow money
+2420	A relative asks to borrow 5,000 baht, saying they'll pay back next month
+2421	Lend 5,000
+2422	The relative pays it all back as promised. Lucky
+2423	Months later it still isn't back. Only lend what you can afford to lose
+2424	Give 1,000 to help (from the giving jar)
+2425	You helped without hurting yourself. Very good
+2426	Politely say no
+2427	No money lost, but you feel a little awkward
+2428	Provident fund
+2429	The company invites you to join: you save 3%, the company adds 3%
+2430	Join
+2431	Extra money from the company every month, plus a tax deduction
+2432	Don't join
+2433	A little more cash in hand, but you miss free contributions from the company
+2434	Stock market drops 15%
+2435	Every news channel says stocks fell, and your investments went down
+2436	Sell everything, afraid it falls more
+2437	Selling at a loss makes the loss real
+2438	Hold on and keep investing every month
+2439	Stay calm; markets usually recover in the long run
+2440	Instant loan app
+2441	Approved in 5 minutes, no credit check, but it asks for access to your phone contacts
+2442	Borrow 5,000 baht
+2443	You must pay back 9,000 within a few weeks, plus harsh debt collection. This is an illegal loan
+2444	Don't borrow
+2445	Safe! Apps that ask for your contacts are often illegal lenders
+2446	Weekend side job
+2447	Pays 3,000 baht, but you work 2 days off
+2448	Take the job
+2449	Extra 3,000; tiring but worth it
+2450	Rest
+2451	Fully rested, ready for next week's work
+2452	Tax refund
+2453	You filed taxes and used your deductions, and got 2,000 baht back
+2454	Put it into savings
+2455	Your emergency fund gets stronger
+2456	Celebrate with it
+2457	A little celebration is fine, nothing wrong
+2458	You want a new car
+2459	Installments of 6,000 baht a month for 5 years
+2460	Get the car
+2461	The new car is beautiful, but there's an extra expense every month
+2462	Keep the old car / public transport
+2463	6,000 baht a month left over
+2464	A friend's wedding invitation
+2465	A close friend is getting married this month
+2466	Give 1,000 in the envelope
+2467	Your friend is very happy
+2468	Give 500 in the envelope
+2469	Celebrate within your means; no one minds
+2470	Don't go
+2471	You save, but hurt your friend's feelings
+2472	Health insurance
+2473	Premium 6,000 baht a year, covers medical bills
+2474	Buy insurance
+2475	If you get sick you don't touch savings, plus a tax deduction
+2476	Don't buy
+2477	Save now, but if you get sick you pay it all yourself
+2478	SMS: account suspended
+2479	It asks you to tap a link and fill in details to verify yourself
+2480	Tap the link, fill in details
+2481	Money was transferred out of your account! Banks don't send links asking for details
+2482	Don't tap; call the bank yourself
+2483	Correct! This is a scam SMS
+2484	Mom's birthday
+2485	You want to take Mom out for her birthday
+2486	Her favourite restaurant, 1,500
+2487	Mom smiles all day; happiness like this is worth it
+2488	Cook at home, 400
+2489	Just as warm, and cheaper
+2490	Vehicle broke down
+2491	The motorbike broke down; repair 3,000 baht
+2492	Repair
+2493	The emergency fund paid for the repair; life goes on
+2494	My 1 year game
+2495	Aom invites you to play
+2496	Choose a character and how to use money, then decide month by month. See how much money is left at year end and how happy you are
+2497	Choose a character
+2498	How to use money
+2499	Split into 6 jars
+2500	Spend first, save what's left
+2501	Start the new year
+2502	Every month 15% to savings and 10% to investing automatically
+2503	Spend as you like first, save whatever is left
+2504	Cash
+2505	Month
+2506	of 12 ·
+2507	See year-end result
+2508	Splitting into 6 jars every month makes savings and investments grow without thinking
+2509	Spend first and save the rest usually leaves little. Try again with 6 jars and compare
+2510	You got scammed. Remember next time: guaranteed high profit and links in SMS are danger signs
+2511	You escaped the scammers. Great job
+2512	There were times you had to borrow. An emergency fund saves you from borrowing when something urgent happens
+2513	You invested in yourself and got a raise. Knowledge always pays
+2514	You had enough cash but still had debt. Pay off high-interest debt first to save a lot of interest
+2515	Selling stocks when the market fell made the loss real. Long-term investing needs a calm mind
+2516	Happiness was too low. Savings matter, but take care of your heart too
+2517	Year-end summary ·
+2518	Net worth
+2519	times monthly salary) · happiness
+2520	Lessons from this year
+2521	My 1 year game, grade
+2522	Money left
+2523	baht · want to compete?
+2524	Emergency savings
+2525	Giving/sharing
+2526	Fun spending
+2527	Monthly income
+2528	With the 6-jar formula, jar
+2529	%), how much?
+2530	Monthly spending
+2531	If you want an emergency fund of
+2532	months, how much do you need?
+2533	months =
+2534	An item priced
+2535	on sale
+2536	%, how much do you pay?
+2537	baht, left

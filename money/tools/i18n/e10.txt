@@ -1,0 +1,331 @@
+2538	Buying milk tea every day at
+2539	every day
+2540	1 month (30 days)
+2541	1 year (365 days)
+2542	how much money is spent?
+2543	days =
+2544	baht. Small money adds up to a big sum
+2545	You want something priced
+2546	Saving per month
+2547	how many months must you save?
+2548	Deposit
+2549	% a year. About how much interest after 1 year (before tax)?
+2550	At 16% interest a year, about how much interest per month?
+2551	baht per month, so paying the minimum makes the debt fall very slowly
+2552	If inflation is
+2553	% a year, about what will it cost in 1 year?
+2554	baht. Money just sitting there buys less
+2555	Small pack
+2556	grams, price
+2557	baht; big pack
+2558	baht. Which is cheaper per gram?
+2559	Big pack
+2560	Same price
+2561	Depends on the brand
+2562	baht/gram · big pack
+2563	baht/gram. The big pack isn't always cheaper
+2564	every month for
+2565	years. How much principal do you put in (not counting returns)?
+2566	baht. With compound returns it would be even more
+2567	Net income (after expenses and deductions)
+2568	a year. About how much tax?
+2569	Tax brackets: the first 150,000 is exempt, then 5%, 10%, 15%... step by step, for a total of
+2570	baht, not the top rate times the whole amount
+2571	Spending per year
+2572	By the 4% rule, how much do you need invested to be financially free?
+2573	baht; withdraw 4% a year for a long time
+2574	Return
+2575	% a year compounded. About how many years for money to double (rule of 72)?
+2576	At a return of
+2577	% a year compounded, how much in total after 2 years?
+2578	baht. Year two's interest is also earned on year one's interest
+2579	Extra deduction of
+2580	For someone in the top bracket of
+2581	%, about how much tax is saved?
+2582	Deduction
+2583	baht. High earners benefit more from deductions
+2584	Installment purchase
+2585	flat-rate interest
+2586	% a year for
+2587	months. How much interest in total?
+2588	/12 years =
+2589	baht. Flat-rate interest is really more expensive than it looks
+2590	for the year, minus 50% expenses (max 100,000), personal allowance 60,000 and social security 9,000. How much tax?
+2591	Income
+2592	Bracket calculation gives
+2593	Budget
+2594	ladder split 20% / 30% / 50%, buying at prices
+2595	baht. What is the average cost per share?
+2596	Shares bought
+2597	shares. Budget divided by total shares =
+2598	baht. The lower steps hold more money, pulling the cost down
+2599	Bought a US stock when 1 dollar =
+2600	baht; the stock price
+2601	%, then sold when 1 dollar =
+2602	baht. Profit/loss in baht is what %?
+2603	Exchange rates can change the result a lot
+2604	%, then an extra coupon of
+2605	% off the reduced price. How many % off in total?
+2606	Actually paid
+2607	of the full price, so the discount is
+2608	% a year; this month you pay
+2609	About how much debt is left at month end?
+2610	This month's interest
+2611	baht; paying
+2612	so the principal falls by only
+2613	Investment return
+2614	% a year, inflation
+2615	% a year. About what % is the real return (buying more for real)?
+2616	Real return ≈
+2617	%. Inflation eats returns every year
+2618	Personal loan
+2619	Car loan
+2620	Student loan (SLF)
+2621	Home loan
+2622	You have one lump sum to pay down debt. What should you pay first to pay the least total interest?
+2623	Split evenly across all
+2624	Pay the highest-interest debt first (
+2625	%), called the avalanche method; you pay the least interest
+2626	in
+2627	US stock (15% dividend tax)
+2628	Thai stock (10% dividend tax)
+2629	dividend
+2630	% a year. What is the net dividend per year?
+2631	Tax withheld
+2632	% left
+2633	Deposits
+2634	Funds
+2635	Car (sellable)
+2636	Car loan
+2637	Card debt
+2638	What is the net worth?
+2639	Assets
+2640	− debts
+2641	The stock fell
+2642	%. How many % must it rise to get back to the original price?
+2643	% must be multiplied by
+2644	times = rise
+2645	Big losses are harder to recover from than you think
+2646	Primary school age
+2647	Secondary school age
+2648	University age
+2649	Early career
+2650	Building a family
+2651	Preparing to retire
+2652	Retirement
+2653	University
+2654	Vocational (Vocational / High Vocational Cert.)
+2655	Work after grade 12
+2656	Trading / own business
+2657	Electrician
+2658	Mechanic
+2659	Air-con technician
+2660	Welder
+2661	Nursing assistant
+2662	Computer technician
+2663	Online seller
+2664	Grocery store owner
+2665	Made-to-order food seller
+2666	Dessert seller
+2667	Opens a phone repair shop
+2668	Convenience store staff
+2669	Factory worker
+2670	Food delivery rider
+2671	Waiter
+2672	Salesperson
+2673	Technician's assistant
+2674	Nurse
+2675	Technician
+2676	Programmer
+2677	Teacher
+2678	Graphic designer
+2679	Barista
+2680	Accountant
+2681	Barber
+2682	Restaurant owner
+2683	Engineer
+2684	Store manager
+2685	Modern farmer
+2686	Tutor
+2687	Hired driver
+2688	Marketer
+2689	Phone repair shop owner
+2690	Department manager
+2691	Small business owner
+2692	Senior civil servant
+2693	Craftsperson
+2694	Independent consultant
+2695	Fruit orchard owner
+2696	Chiang Mai
+2697	Chiang Rai
+2698	Nan
+2699	Lampang
+2700	Phitsanulok
+2701	Khon Kaen
+2702	Udon Thani
+2703	Ubon Ratchathani
+2704	Nakhon Ratchasima
+2705	Buriram
+2706	Roi Et
+2707	Bangkok
+2708	Nonthaburi
+2709	Pathum Thani
+2710	Ayutthaya
+2711	Suphan Buri
+2712	Kanchanaburi
+2713	Chonburi
+2714	Rayong
+2715	Chanthaburi
+2716	Trat
+2717	Phetchaburi
+2718	Hua Hin
+2719	Surat Thani
+2720	Nakhon Si Thammarat
+2721	Phuket
+2722	Krabi
+2723	Songkhla
+2724	Trang
+2725	Chumphon
+2726	Parents are market traders
+2727	Rice farming family
+2728	Parents are factory workers
+2729	Dad is a civil servant, Mom sells online
+2730	Lives with Grandma, who raised them since childhood
+2731	Rubber farming family
+2732	Parents have a small business
+2733	Eldest of 4 siblings
+2734	Only child of a family that gets by
+2735	Parents work abroad and send money home
+2736	Family runs a car repair shop
+2737	A very hardworking single mom
+2738	Good at saving
+2739	Loves shopping
+2740	Eager to learn
+2741	Health-conscious
+2742	Easy to get along with
+2743	Kind and eager to please
+2744	Likes trying new things
+2745	Impatient, decides fast
+2746	A thinker and planner
+2747	Business-minded
+2748	Loves to travel
+2749	Stays up late on the phone
+2750	Own a home
+2751	A Japan trip with family
+2752	Open a small café
+2753	Retire comfortably before 55
+2754	Buy a first car
+2755	Study abroad
+2756	Build a house for parents
+2757	First million
+2758	Open my own online shop
+2759	Buy land for a farm
+2760	Primary student
+2761	Secondary student
+2762	University student
+2763	Student with a part-time job
+2764	Intern
+2765	Retiree
+2766	Inherited from the parents' generation
+2767	baht. Use it well
+2768	Start from your real numbers in the app and see what the future looks like if you keep living this way
+2769	⚔️ Ranked mode, the real tough one: start at age 20, skill 15, not a single baht, no auto jars, no AI. Prices rise fast and life energy drops very easily
+2770	💀 There are 4 life bars: health, happiness, family/friends and security. If any hits 0 = you lose immediately, life over, no revival. Below 20 is a crisis
+2771	📅 1 event = 1 month · start a business, buy property, care for people around you, do missions and check your accounts every month
+2772	Play ranked Life Path
+2773	Little one
+2774	Youngster
+2775	Uni life
+2776	Professional
+2777	Senior
+2778	Seasoned
+2779	Debt fighter
+2780	Saver
+2781	Crowd favourite
+2782	Fit type
+2783	Cheerful type
+2784	More debt than assets
+2785	Started saving
+2786	More secure
+2787	Wealthy
+2788	Financially free
+2789
+2790
+2791
+2792
+2793
+2794
+2795
+2796	Eats sweet and fatty food often
+2797	Drinks often
+2798	Smokes
+2799	Works hard, rests little
+2800	Rides/drives riskily
+2801	Exercises often
+2802	Flu
+2803	A weak period, easy to catch infections
+2804	Rest and drink plenty of water. A yearly flu jab helps
+2805	Dengue fever
+2806	Bitten by an Aedes mosquito
+2807	Turn containers over, drain standing water, cover water jars to break the mosquito cycle
+2808	Painful tooth decay
+2809	Eating sweets often and not brushing well
+2810	Brush twice a day and get a dental check every 6 months (children can get free dental care)
+2811	Stomach disease
+2812	Eating at irregular times and stress
+2813	Eat on time, cut back on very spicy food and coffee
+2814	Office syndrome, neck and back pain
+2815	Sitting at work for long without moving
+2816	Stand and stretch every hour, exercise regularly
+2817	Diabetes
+2818	Eating lots of sugar and starch regularly
+2819	Cut sugar, milk tea and soft drinks, and check blood sugar yearly
+2820	High blood pressure
+2821	Salty food and built-up stress
+2822	Cut salt and stress, exercise, check blood pressure often
+2823	Fatty liver
+2824	Drinking alcohol and eating fatty food often
+2825	Cut beer and spirits and fried food; the liver can slowly recover
+2826	Bronchitis
+2827	Cigarette smoke harms the lungs
+2828	You can quit smoking anytime. Call the free quit line 1600
+2829	Vehicle crash
+2830	Risky riding/driving on the road
+2831	Wear a helmet, buckle up, don't speed, don't drink and drive
+2832	Knee pain
+2833	Joints wear with age
+2834	Control weight, do gentle exercise such as swimming or walking
+2835	Sick with
+2836	Unwell, can't do anything
+2837	🤒 Sick with
+2838	because
+2839	Medical bill
+2840	(insurance helps pay)
+2841	(the 30-baht gold card helps a lot)
+2842	Prevention:
+2843	Passed away peacefully at age
+2844	A long life. Thais live about 76-80 years on average; every year is a gift
+2845	Liver disease
+2846	Frequent drinking quietly harms the liver until it's too late
+2847	Lung disease
+2848	Cigarette smoke builds up in the lungs bit by bit over many years
+2849	Road accident
+2850	Thai roads are among the world's most dangerous. Helmets, seat belts and not speeding save lives
+2851	Heart disease and diabetes
+2852	Sweet, fatty, salty food every day builds up until the heart can't cope
+2853	The heart worked too hard
+2854	Hard work, little rest, stress built up over many years
+2855	A disease found too late
+2856	A yearly health check might have found and treated it in time
+2857	The body couldn't go on · passed away from
+2858	This life ended at age
+2859	. Next life, try taking better care of your body
+2860	In real life, if you feel this heavy, don't fight alone. Talk to someone you trust, or call the mental health hotline 1323, free, 24 hours
+2861	Heart attack from debt stress · passed away at age
+2862	Debt, court summons and creditors calling every day meant years of sleepless nights until the heart gave out. Debt can be fixed if you start negotiating early
+2863	Worked until the body collapsed · passed away at age
+2864	Working nonstop, little rest, never rewarding yourself; stress built up until the heart stopped. Work matters, but life matters more
+2865	Chronic loneliness wore the body down · passed away at age
+2866	Living alone with no one to talk to for a long time. Chronic loneliness is as harmful to the body as smoking
+2867	Stress built up until the body couldn't go on · passed away at age
+2868	Never resting the mind, never doing what you love; happiness slowly ran out until the body broke down

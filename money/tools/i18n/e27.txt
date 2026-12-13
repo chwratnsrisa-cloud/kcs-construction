@@ -1,0 +1,165 @@
+6500	A patient Thai buffalo ploughs the field one row at a time. Investing is the same: build up little by little
+6501	Bull and bear
+6502	A rising market is called a Bull because a bull thrusts its horns up; a falling one a Bear because a bear swipes down. Markets alternating up and down is normal
+6503	Cash flow
+6504	Profit on paper can fool you, but cash is hard to fake. Check the 💵 cash flow card: if cash from the business is about the same as profit, the profit is real
+6505	Free cash flow = money the business earns minus expansion spending. What's left is money that can really pay dividends or debt
+6506	A company's assets come from 2 sources: borrowed money (debt) and owners' money (equity). The bigger the owners' share, the better it survives a crisis
+6507	A company with more cash than loans is like a person with more savings than card debt: hard to topple
+6508	Banks normally have high debt, because our deposits are the bank's debt. Look at bad loans and profit instead of the debt ratio
+6509	News
+6510	Good news is usually already in the price by the time we read it. Don't chase a price spike from news; buying the dip step by step calmly is better
+6511	Red news doesn't mean you must sell. Read whether it hurts the business long term or is just a one-day market swing
+6512	Checklist
+6513	Before buying, see the 📋 checklist on the stock page. ⚠️ items are things to understand first, not a ban on buying
+6514	Buying the dip in steps beats going all in. If the price keeps falling, lower steps pull your average cost down
+6515	Ladder steps follow the price until you buy the first step. Once you tap ✓, the remaining steps lock and don't run away when the price falls
+6516	Only buy the dip in companies that are still good. If the price fell because the business really got worse, buying more is pouring money into a problem
+6517	Review point
+6518	Price breaking the review point = stop buying the dip, then read the news and financials first. Not a reason to rush to sell or add money
+6519	DCA means buying the same amount every month with no timing. High price buys fewer shares, low price buys more. Good for beginners
+6520	Start first
+6521	Have 3–6 months of emergency money before investing, so you won't have to sell stocks in a downturn because you need cash
+6522	Invest money you won't need for 5+ years. Stocks swing hard short term but have time to recover long term
+6523	Don't
+6524	Don't borrow to trade stocks. If the price falls, you pay both interest and the loss
+6525	Anyone guaranteeing high monthly profits is a scammer. Check the licensed list in the SEC Check First app before transferring money
+6526	Stock-pumping LINE groups get everyone to buy together, then whoever spread the news sells first; late buyers get stuck at the top
+6527	Thai market
+6528	The Thai stock market opens on business days, morning 10:00–12:30 and afternoon 14:30–16:30, approximately
+6529	US market
+6530	The US market opens 9:30–16:00 New York time, which is 21:30–04:00 Thai time; 1 hour earlier in summer
+6531	Most Thai stocks have a minimum of 100 shares (1 lot); fewer must be bought on the odd-lot board
+6532	Thai stocks can rise or fall at most 30% a day, called the Ceiling and the Floor
+6533	Buy Thai stocks today and money is debited 2 business days later (T+2); US stocks use T+1
+6534	Many apps let you buy fractional US shares, e.g. 0.1 share, so you can start with little money
+6535	A DR is a depositary receipt for a foreign stock, bought in baht on the Thai market in Thai hours, but its price still depends on the parent stock and the currency
+6536	If you buy US stocks and the baht strengthens, your profit in baht shrinks even if the dollar share price is unchanged
+6537	Thai stock dividends have 10% withholding tax taken before reaching your account
+6538	US stock dividends for Thais are usually taxed about 15% after filling in the W-8BEN form with the broker app
+6539	XD is the date from which buyers don't get that round's dividend. The price usually drops by about the dividend that day, so buying only for the dividend gives no edge
+6540	Individuals pay no tax on gains from selling Thai stocks on the exchange, but foreign income brought into Thailand may be taxed. Check the latest rules first
+6541	RMF and ThaiESG funds give tax deductions, but you must hold them under the conditions. Check the latest year's conditions before buying
+6542	Reading the numbers
+6543	P/E is share price divided by earnings per share: how many years of earnings you're paying. Comparing within the same industry is better than across sectors
+6544	A high, steady ROE means the company uses shareholders' money to make profit well
+6545	With a very high debt to equity (D/E), a company struggles when interest rates rise or the economy weakens
+6546	Revenue grows but profit doesn't: check whether costs are soaring
+6547	Consistently positive operating cash flow beats paper profit alone
+6548	An unusually high dividend may be because the share price crashed. Check whether earnings can still cover the dividend
+6549	Hold stocks in several industries; if one breaks, the whole portfolio doesn't break with it
+6550	An index fund or ETF buys hundreds of stocks at once with low fees; good as the core of a portfolio
+6551	Fees
+6552	Fund fees of 1.5% vs 0.2% a year look like a small difference, but over 30 years it's hundreds of thousands
+6553	Stay calm
+6554	A 10% market drop happens almost every 1–2 years. It's normal for stock markets, not always a signal to sell
+6555	Don't check prices every minute; the more you look, the more you want to trade on emotion. Set ladder steps and let me alert you instead
+6556	Fear of missing out (FOMO) makes you buy high; fear of loss makes you sell low. Having a plan in advance helps a lot
+6557	Good habits
+6558	Write down why you bought each stock. If that reason disappears, then think about selling
+6559	Review your portfolio 1–2 times a year and rebalance back to plan. No need to do it daily
+6560	Read Thai companies' annual reports (Form 56-1 One Report) to learn how they make money
+6561	Invest in businesses you can explain to a friend in 1 minute. If you can't, you may not understand it well enough yet
+6562	News saying
+6563	brokers recommend
+6564	is an opinion, not a promise. Check the financials and price yourself before deciding
+6565	Quarterly results often make prices swing hard; buying the dip in small steps then is safer
+6566	A stock with an SP sign is suspended from trading, usually for something important. Read the company's announcements first
+6567	Compounding
+6568	Reinvest the dividends you get and money compounds much faster. This is the power of compound interest
+6569	The truth
+6570	Past returns don't guarantee the future. Every investment has risk
+6571	A very low-priced stock (penny stock) isn't necessarily cheap; it often swings hard and is easily manipulated
+6572	A stock that falls 50% must rise 100% to get back. Avoiding big losses matters more than big gains
+6573	Charts
+6574	Charts show the past, not the future. Use charts for timing and financial statements for company quality
+6575	The 200-day average shows the big trend: price above the line is usually an uptrend, below usually a downtrend
+6576	📈 The price chart in the app is drawn from that stock's own closing prices. Turn on moving averages, RSI, MACD, support and resistance, or compare with another stock. Tap and drag on the chart to see each day's price
+6577	Kids can invest too
+6578	Kids can open a fund or stock account with a parent's supervision, starting with saved pocket money
+6579	Once you're good at investing, don't forget to share. Helping others makes happiness compound just like money
+6580	DCA calculator
+6581	years, at an average return of
+6582	% a year, you'd have about
+6583	baht (money put in
+6584	). Hypothetical numbers, not guaranteed
+6585	Rule of 72
+6586	% a year, money doubles in about
+6587	years (72 divided by the percentage)
+6588	Ladder calculator
+6589	Budget 10,000 split into 3 steps 20/30/50% at prices
+6590	the average cost will be
+6591	below the first step
+6592	Recovery
+6593	A stock down
+6594	% must rise
+6595	% to get back to even. The deeper it falls, the harder to recover. Spread your risk
+6596	Dividend calculator
+6597	baht, dividend
+6598	% a year: Thai stocks net about
+6599	baht (after 10%), US stocks about
+6600	baht (after 15%)
+6601	% fee
+6602	but at
+6603	the difference is
+6604	Buy US stocks at
+6605	baht/dollar, the stock rises
+6606	%, but sell at
+6607	baht: real profit in baht
+6608	P/E calculator
+6609	Share price
+6610	baht, earnings per share
+6611	baht, P/E =
+6612	times: like paying for
+6613	years of earnings (if earnings stay the same)
+6614	stocks of equal size; if one falls
+6615	%, the portfolio drops only
+6616	%. With just one stock, the portfolio drops
+6617	% in full
+6618	Start early
+6619	%: start at age
+6620	and by 60 you'd have about
+6621	but start at age
+6622	and you'd have about
+6623	Time is the greatest power
+6624	Your stock
+6625	the price fell to step
+6626	Read the news and financials before buying, then tap ✓ in the app too
+6627	It broke the review point. Pause buying and check for bad news or falling profit
+6628	No budget yet. Tap a stock and enter a budget, and I'll split it into ladder steps
+6629	First step now
+6630	Steps are following the price. After buying the first step, remember to tap ✓ and the steps will lock
+6631	There's news to watch in the last 5 days
+6632	news items. Tap the stock and read the 📰 news card before the next step
+6633	News in the last 5 days is mostly positive (
+6634	items). Stay calm, don't chase the price; buy by the steps
+6635	moved sharply
+6636	%. Recent news may matter; tap to see headlines in the app
+6637	The Thai stock market is open; prices in the app update automatically
+6638	The US market is open; US stocks in your list can move all night
+6639	The market is closed: a good time to read financials and news instead of watching prices
+6640	Thai gold price, Gold Traders Association · baht
+6641	Thai market stock
+6642	Thai market DR
+6643	US market stock
+6644	US market ETF
+6645	Index
+6646	Futures price
+6647	Foreign market
+6648	
+6649	
+6650	
+6651	
+6652	
+6653	
+6654	
+6655	
+6656	
+6657	
+6658	
+6659	
+6660	
+6661	
+6662	
+6663	
+6664	

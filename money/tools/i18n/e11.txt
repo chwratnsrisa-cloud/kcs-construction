@@ -1,0 +1,218 @@
+2869	Collapsed alone in a room after heavy drinking · passed away at age
+2870	No one dropped by, no one called to check; by the time anyone knew, it was too late. Friends and family are the ones who can save us in an emergency
+2871	Seriously ill in old age with no one to care · passed away at age
+2872	No children or friends to take them to a doctor, and they got worse day by day. Good relationships are life insurance bought with time
+2873	Seriously ill with no one to take them to hospital · passed away at age
+2874	When things got bad there was no one to call, and no one knew they were sick. Always give time to loved ones; one day we need each other
+2875	Lived alone until the last day · passed away at age
+2876	Drifted away from family and friends until no one was left. Money can't buy people who truly love you. Always share your time with them
+2877	The court ordered the debt paid; enforcement proceedings
+2878	Ashamed; the family learned about the case
+2879	Stressed by the lawsuit
+2880	⚖️ The court ordered the debt paid
+2881	Creditors seized savings and investments
+2882	No savings to seize yet, but the debt is still all there
+2883	and garnished the part of the salary above 20,000 baht every month
+2884	Now blacklisted with the credit bureau
+2885	✅ Paid part of the debt; not counted as overdue yet
+2886	Missed a debt payment; chased for payment
+2887	Debt caused fights at home
+2888	📵 Didn't pay this installment (overdue
+2889	installments). Collection fee
+2890	baht; interest keeps running and adds to the principal
+2891	⚠️ One more missed installment and the creditor can sue
+2892	📨 Got a demand letter from the creditor (under the Debt Collection Act, no threats, no public shaming). You can still negotiate debt restructuring with the 🏦 button
+2893	Debt over 500,000; creditors watching closely
+2894	🚫 Overdue more than 90 days, now on the credit bureau blacklist. Banks won't lend; if money runs short you must turn to illegal lenders with brutal interest
+2895	⚖️ Broke the court mediation agreement; the creditor can enforce immediately
+2896	✅ Back to paying on time; collection fees stop
+2897
+2898
+2899
+2900
+2901
+2902
+2903
+2904
+2905
+2906
+2907
+2908
+2909
+2910
+2911
+2912
+2913
+2914
+2915
+2916
+2917
+2918
+2919
+2920
+2921
+2922
+2923
+2924	The setting of this story
+2925	Thai stocks
+2926	World stocks
+2927	Crypto
+2928	Currencies
+2929	Interest·inflation
+2930	SET index
+2931	points
+2932	Close 4 Dec. Investors watch Thai politics and the Fed meeting
+2933	S&P 500 (US)
+2934	Close 4 Dec. Chip and AI stocks fell
+2935	Nasdaq (US tech stocks)
+2936	Close 4 Dec.
+2937	Gold bar 96.5% (sell)
+2938	Gold Traders Association price, updated several times a day
+2939	World gold (spot)
+2940	dollars/ounce
+2941	3 Dec. Thai gold prices depend on this price and the baht
+2942	Bitcoin (BTC)
+2943	dollars
+2944	About 62% below the 126,000-dollar peak; extreme fear in the market
+2945	Ethereum (ETH)
+2946	4 Dec.
+2947	1 US dollar
+2948	Mid-market rate 6 Dec. Banks buy and sell slightly differently
+2949	100 yen
+2950	BOT policy rate
+2951	Set by the Monetary Policy Committee (MPC)
+2952	Savings deposit
+2953	Big banks, e.g. SCB
+2954	12-month fixed deposit
+2955	Thai inflation (year on year)
+2956	October 2026 figure. Prices are rising faster than deposit interest
+2957	7 Dec 2026
+2958	Thai stocks (SET index)
+2959	Gold bar 96.5%
+2960	Bitcoin
+2961	US stocks (S&P 500)
+2962	Bitcoin around 48,000 dollars, more than half below its peak. Extreme fear in crypto, yet it bounced almost 10% in one day
+2963	Gold bars sell at about 60,600 baht per baht-weight. The Gold Traders Association adjusts the price dozens of times a day
+2964	SET index closed at 1,467 points. The market uses the Uptick Rule to control short selling until 30 Dec.
+2965	US stocks fell with chip and AI stocks. Everyone is watching the Fed's rate meeting on 9 Dec.
+2966	The baht is around 34 per dollar. A weak baht makes imports and fuel more expensive
+2967	Thai policy rate 1.00%, but October inflation was 3.9%, so savings deposits at 0.25% can't keep up with prices
+2968
+2969	just now
+2970	min ago
+2971	hr ago
+2972	days ago
+2973	Live price
+2974	(CoinGecko) change in 24 hr
+2975	Mid rate
+2976	Banks buy and sell slightly differently
+2977	Thai gold prices depend on this price and the baht
+2978	Gold Traders Association, announced
+2979	vs previous day
+2980	Buy Thai stocks through a broker account, or SET50/SET100 index funds from a few hundred baht
+2981	Profit from selling shares on the exchange is tax-free for individuals, but dividends have 10% tax withheld
+2982	Buying the same amount every month (DCA) means no need to guess market timing
+2983	The easiest way to invest in world stocks is foreign equity mutual funds in a bank app or asset management company
+2984	Returns depend on both the stock price and the currency. A stronger baht lowers your profit in baht
+2985	News on Fed interest rates and tech/AI stocks moves world markets a lot
+2986	Gold bars in Thailand are traded by the
+2987	baht-weight
+2988	1 baht-weight of gold weighs about 15.2 grams
+2989	Gold jewellery has a making charge and sells back for less than you paid. For investing, gold bars or gold savings are better value
+2990	Thai gold prices depend on world gold and the baht. When the baht is weak, Thai gold usually gets more expensive
+2991	Trade crypto only through providers licensed by the SEC
+2992	Prices swing hard and can halve in a year. Put in only money you can afford to lose, a small part of your portfolio
+2993	Anyone guaranteeing high monthly profits or asking you to recruit members is a scammer
+2994	The baht rate tells how many baht 1 dollar buys. A higher number = weaker baht
+2995	Weak baht: imports, fuel and foreign trips cost more, but exporters get more baht
+2996	When you actually exchange, you get the bank's buy/sell rate, slightly different from the mid rate
+2997	The policy rate is set by the Bank of Thailand's MPC and affects deposit and loan rates
+2998	If inflation is higher than deposit interest, money in the bank buys less
+2999	If total deposit interest exceeds 20,000 baht a year, the bank withholds 15% tax
+3000	How can you simply buy the whole Thai stock market with little money?
+3001	Buy a SET50 or SET100 index fund
+3002	Buy the stock that rose most yesterday
+3003	Give money to a friend who's good at stocks
+3004	Index funds spread across many companies and start from a few hundred baht
+3005	Is profit from selling shares on the Thai stock exchange (individuals) taxed?
+3006	Tax-free
+3007	15%
+3008	35%
+3009	Capital gains are exempt, but dividends have 10% tax withheld
+3010	What is DCA?
+3011	Investing the same amount regularly
+3012	Buying only on good news
+3013	Borrowing a big sum to invest
+3014	DCA averages the price; no need to guess market timing
+3015	You invest in a US stock fund and the baht strengthens. What happens?
+3016	Your profit in baht goes down
+3017	Profit always goes up
+3018	No effect at all
+3019	Dollars convert back into fewer baht. This is currency risk
+3020	Why does news of the Fed's rate meeting matter to stock markets worldwide?
+3021	US interest rates affect capital and currencies worldwide
+3022	The Fed owns the Thai stock market
+3023	It doesn't matter, it's just news
+3024	When US rates rise, money often flows back to the US, so stocks and currencies elsewhere swing
+3025	About how many grams is 1 baht-weight of gold?
+3026	About 15.2 grams
+3027	1 gram
+3028	100 grams
+3029	A 1 baht-weight gold bar weighs about 15.24 grams
+3030	You buy a gold necklace and sell it back right away. How much do you get?
+3031	Less than you paid, because of the making charge
+3032	More than you paid
+3033	Exactly the same
+3034	The making charge is the labour cost; shops don't buy this part back
+3035	If the baht weakens, what usually happens to the gold price in Thailand?
+3036	Goes up
+3037	Goes down
+3038	Doesn't change
+3039	Gold is traded in dollars worldwide, so a weak baht means paying more baht
+3040	Which channel should you use to buy crypto legally in Thailand?
+3041	A provider licensed by the SEC
+3042	A LINE group that guarantees profit
+3043	Transfer to a stranger to buy for you
+3044	Check the list of licensed providers on the SEC website
+3045	A crypto trading bot guarantees 30% profit every month. What should you do?
+3046	Don't invest; it's a scam sign
+3047	Put in all your money now
+3048	Get friends to join
+3049	No real investment guarantees profits that high
+3050	How much should you put into crypto?
+3051	A small part you can afford to lose entirely
+3052	All your savings
+3053	A high-interest loan
+3054	Prices can halve in a year; use only money you can afford to lose
+3055	The rate changed from 33 to 35 baht per dollar. What does it mean?
+3056	The baht weakened
+3057	The baht strengthened
+3058	The dollar got cheaper
+3059	It takes more baht to buy 1 dollar, so the baht is weaker
+3060	Who benefits when the baht weakens?
+3061	Exporters selling goods abroad
+3062	People about to travel to Japan
+3063	People buying imported goods
+3064	They sell for dollars and convert back into more baht
+3065	Inflation is 3% but deposits pay 0.25%. What happens to our deposits?
+3066	They buy less every year
+3067	We get rich fast
+3068	No effect
+3069	Prices rise faster than interest, so the real value of money falls
+3070	Who sets Thailand's policy interest rate?
+3071	The Monetary Policy Committee (MPC)
+3072	Gold shops
+3073	The Bank of Thailand's MPC meets to set the policy rate
+3074	What happens if total deposit interest exceeds 20,000 baht a year?
+3075	15% tax is withheld
+3076	You get double interest
+3077	The account is closed
+3078	Savings interest up to 20,000 baht a year in total is tax-free
+3079	Mixed fund
+3080	Mixes stocks and bonds, moves less; good for beginners
+3081	Thai stocks / SET index fund
+3082	Pays dividends, but has been sluggish lately with politics and the economy
+3083	World stock fund
+3084	Spread across famous companies worldwide; also has currency risk
+3085	Gold savings
+3086	A safe haven when the world is in turmoil, but no interest or dividends

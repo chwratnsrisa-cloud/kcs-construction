@@ -1,0 +1,248 @@
+4561	A good thing at a low price, but it must be money you truly don't need
+4562	Sell the world stock fund, afraid it falls more
+4563	Selling when the market falls makes the loss real, and you may miss the recovery
+4564	Move the money from stocks into gold
+4565	Gold helps spread risk, but switching back and forth with the news usually gets bad prices
+4566	A new set of trading cards
+4567	A favourite doll
+4568	A transforming robot
+4569	Glitter slime
+4570	Cartoon gel pens
+4571	A mystery character box
+4572	Colourful sports shoes
+4573	You want
+4574	Everyone in class has one. Price
+4575	Buy now with pocket money
+4576	Happy to get it, but bored in a few days, and the money is gone
+4577	Wait 7 days; if you still want it, then buy
+4578	After 7 days you don't want it that much any more. Saved the whole sum
+4579	Buy a used one from an older kid at half price
+4580	The same thing at half the price. Smart
+4581	Birthday
+4582	Chinese New Year
+4583	Came first in the exam
+4584	Helped Grandma sell things all school break
+4585	Relatives visited
+4586	Won a drawing contest
+4587	Got extra money from
+4588	You got
+4589	baht. What will you do?
+4590	Spend it all on snacks and toys
+4591	Fun for a few days, then the money is all gone
+4592	Save half, spend half
+4593	Happiness and savings both. That's the jar principle
+4594	Put it all in the piggy bank
+4595	The piggy bank got much heavier; savings grew right away
+4596	A rare character outfit
+4597	In-game gems
+4598	A gacha for a new character
+4599	A season pass
+4600	A mobile game urges you to top up
+4601	A deal to buy
+4602	baht, 2 hours left
+4603	Top up now, afraid to miss it
+4604	You got in-game items, but real money is gone. Games are designed to rush you
+4605	Don't top up; playing free is fun too
+4606	No money spent, and you saw through the marketing trick. Great job
+4607	Secretly use your parents' card to top up
+4608	Your parents saw the card bill and were very angry; you must pay it back from your piggy bank
+4609	Shaved ice
+4610	Khanom khrok
+4611	Handmade bracelets
+4612	Cartoon drawings
+4613	Fruit smoothies
+4614	Self-designed stickers
+4615	The school fair has a market
+4616	You want to try selling
+4617	You need to invest in supplies
+4618	Try selling
+4619	Sold really well! Profit, and practice as a little trader
+4620	It rained that day and few people came; a small loss, but a lesson in trading
+4621	Help a friend sell instead
+4622	A small wage and a lesson, with no risk
+4623	Don't sell, just enjoy the fair
+4624	Fun, but it cost quite a bit of pocket money
+4625	In front of the library
+4626	In the canteen
+4627	Next to the football field
+4628	On the school bus
+4629	Found a dropped wallet
+4630	Found a wallet
+4631	Inside is
+4632	baht and a student card
+4633	Give it to the teacher to find the owner
+4634	The owner is very grateful and the teacher praised you at assembly. Honesty is worth more than money
+4635	Keep the money
+4636	You got money, but feel uneasy
+4637	A friend saw, the whole class knows; you must give it back and lose trust
+4638	You want a new phone model
+4639	baht. The old one still works but is slower
+4640	0% for 10 months on your parents' card
+4641	New phone, but pocket money disappears every month until it hurts
+4642	Save up and buy it yourself first
+4643	It takes months, but you're very proud to buy it with your own money
+4644	Buy the previous model, used in good condition
+4645	Works almost as well at half the price
+4646	A café near home
+4647	Tutoring younger kids
+4648	Packing for an online shop
+4649	Graduation photos
+4650	A convenience store
+4651	Helping at the neighbour aunt's shop
+4652	There's a part-time job at
+4653	on days off, paying in total about
+4654	baht per term
+4655	Take it
+4656	Extra money and experience; tiring but worth it
+4657	Only during school breaks
+4658	Half the money, and still full time for study
+4659	Don't take it, focus on studies
+4660	Grades improve and study skills get stronger
+4661	Entrance exam for a famous school
+4662	Maths competition
+4663	English study scholarship
+4664	Scholarship exam for further study
+4665	National robot competition
+4666	With good preparation you may win a prize or a scholarship
+4667	Tutor hard every day
+4668	Great results! You got a scholarship too
+4669	Missed by a hair, but the knowledge stays with you
+4670	Study a reasonable amount, with time to rest
+4671	No big prize, but health and knowledge are both good
+4672	You rested, but missed a chance to train yourself
+4673	Student loan (SLF)
+4674	Borrow tuition of about per year
+4675	baht, repaid gradually after graduating
+4676	Borrow only what you need, for real tuition
+4677	Study without hiccups and no payments while studying. Repayment starts 2 years after graduation at only 1% a year
+4678	Borrow the maximum and spend the extra on things
+4679	Comfortable while studying, but you graduate with a big debt
+4680	Don't borrow; work your way through school
+4681	Exhausting, but you graduate debt-free
+4682	The bank offers a credit card
+4683	Limit
+4684	baht, with points and 0% installments at some shops
+4685	Sign up and max out the limit on things you want
+4686	Fun when swiping, a headache when the bill comes; card interest is 16% a year
+4687	Sign up, spend only what you can pay in full each month
+4688	Points and a good credit history with no interest at all
+4689	Don't sign up yet
+4690	Safety first; nothing wrong with that
+4691	A rival company
+4692	A fast-growing startup
+4693	A foreign company
+4694	A company in your home province
+4695	Got a new job offer from
+4696	Salary up
+4697	%, but the work is harder and you must adapt again
+4698	Change jobs now
+4699	Income rises right away, but the start is exhausting
+4700	The new job isn't as promised; you have to put up with it for now
+4701	Use the offer to negotiate with your current job
+4702	Your current job raised your salary somewhat; you stay somewhere familiar
+4703	Stay, focus on a balanced life
+4704	Same income, but time for family and health
+4705	Excel and data analysis
+4706	English for work
+4707	Programming
+4708	Online marketing
+4709	Electrical and air-con technician
+4710	Using AI at work
+4711	Accounting for business owners
+4712	Course
+4713	Fee
+4714	baht; you need to study in the evenings for 2 months
+4715	Enrol and really work at it
+4716	You used the new knowledge to do great work and got a raise! Knowledge is the best investment
+4717	Learn free from YouTube instead
+4718	You learned a fair amount; with discipline you can go far
+4719	Next year
+4720	Money saved, but the world changes fast
+4721	A bonus of
+4722	months!
+4723	You got a lump sum of
+4724	baht. A whole year of hard work paid off
+4725	Big celebration, buy things you want
+4726	Very happy, but the bonus is gone in a month
+4727	Split: save 40%, invest 30%, spend 30%
+4728	Happy and your money grows. This is the jar formula
+4729	Pay off debt first
+4730	Invest it all long term
+4731	Debt dropped sharply; the interest saved is like profit
+4732	Money works for you, growing with compounding over the long run
+4733	A crypto trading bot with 30% profit a month
+4734	An online gold farm paying dividends daily
+4735	An acquaintance's high-interest rotating savings group
+4736	Special members-only bonds
+4737	An investing app guaranteed by a celebrity in ads
+4738	Get paid instantly for liking product reviews
+4739	Someone invites you to
+4740	saying profit is guaranteed, no risk, minimum
+4741	baht. Some friends have really been paid
+4742	Invest now, afraid to miss out
+4743	At first a little profit; after you put in more, no one can be reached. This is a Ponzi scheme
+4744	Check the name with the SEC (1207) first
+4745	The company isn't listed! A guaranteed high return is a clear scam sign
+4746	Refuse, and warn your friends
+4747	You saved your friends from being scammed; everyone is grateful
+4748	Your parcel is held at customs
+4749	Your account is linked to money laundering
+4750	The electricity authority will refund your bill
+4751	The bank asks you to verify yourself through a link
+4752	You qualify for a 0% loan
+4753	Your grandchild had an accident; transfer money urgently
+4754	A strange call/message:
+4755	asking you to tap a link or transfer money now
+4756	Do as told
+4757	Money was transferred out of your account,
+4758	baht! Real agencies never ask you to transfer money or tap links like this
+4759	Hang up, then call the agency yourself
+4760	It really was a scammer. Report to the 1441 hotline. You're safe!
+4761	Short of money, an instant loan app pops up
+4762	You must repay almost double within weeks, plus harsh collection. Interest above 15% a year is illegal
+4763	Ask to delay bills and cut spending for a while
+4764	A bit hard, but you get through without an illegal loan
+4765	Ask a bank about a formal loan
+4766	Much cheaper interest, and legal
+4767	Appendicitis
+4768	Fell and cracked a bone
+4769	Back pain from sitting long
+4770	Food poisoning
+4771	Flu that spread to the lungs
+4772
+4773	Thai children get free treatment with the gold card. Parents can take you to a doctor, but tell them first
+4774	Tell your parents right away and see a doctor
+4775	Treated in time and recovered fast; the gold card means almost no cost
+4776	Use your own savings to help with the fare to the hospital
+4777	Your parents are proud you help the family
+4778	Tell no one, afraid your parents will spend money
+4779	It got worse and you missed days of school. Telling an adult is the right thing
+4780	Luckily it got better by itself, but that was very risky. Tell an adult next time
+4781	baht. Lucky you have health insurance
+4782	Medical bill about
+4783	Go to hospital and get fully treated
+4784	Insurance pays almost all; you pay only
+4785	Recovered; the emergency fund paid the bill
+4786	Use the gold card/social security, wait in the queue
+4787	Not much money, but you take days off to wait in queues
+4788	Buy medicine yourself, don't want to spend
+4789	It got worse and needed longer treatment
+4790	Luckily it got better by itself, but that was very risky
+4791	An agent offers health insurance
+4792	Premium per year
+4793	baht, covers medical bills, and is tax-deductible
+4794	Buy, after reading all the terms
+4795	When sick you don't touch savings, plus up to 25,000 baht tax deduction
+4796	Buy it bundled with an expensive savings policy
+4797	Good cover, but the premium is so high it hurts your savings
+4798	Don't buy yet
+4799	The stock market fell
+4800	Every channel says crisis; your investments fell with the market
+4801	Selling when the market falls makes the loss real, and you miss the recovery
+4802	Hold on, keep investing monthly as planned
+4803	A calm mind wins! The market soon recovered
+4804	Use spare money to buy more while cheap
+4805	The market kept falling for a long while; you need more patience than you thought
+4806	A cousin
+4807	A coworker
+4808	An old school friend

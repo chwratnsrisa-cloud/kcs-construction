@@ -1,0 +1,230 @@
+3924	Rush to withdraw all savings and hold cash
+3925	Fake news. You lost interest and time, and holding cash is riskier
+3926	Partly true; you withdrew just before the system closed temporarily
+3927	Buy that stock
+3928	It was a pump and dump; the price soared then crashed before you could sell
+3929	The news really came out and the price rose, but buying on insider news may be illegal
+3930	The stock fell 70% within a week; almost all the money is gone
+3931	The price really rose, but the SEC is investigating insider trading. No peace of mind
+3932	Pay a deposit of
+3933	baht to reserve the land
+3934	There was no real road project; the broker vanished with the deposit
+3935	The road really came and land nearby rose, but you need another sum to complete the transfer
+3936	Scammed; no real project, deposit lost
+3937	The seller broke the contract; you must sue for the deposit, losing months
+3938	Check official sources first (
+3939	the central bank
+3940	the SEC and the stock exchange
+3941	the Royal Gazette and the Highways Department
+3942	No real information found; it's fake news. Saved by checking first
+3943	Partly true but still unclear; you can decide with information
+3944	Share it in the group so everyone knows
+3945	The fake news spread far; people were harmed by believing it, and some blamed you
+3946	Many thanked you, but some panicked too much
+3947	Ignore it, stick to the plan
+3948	Lost nothing
+3949	and the news really was fake
+3950	but you missed one important piece of information
+3951	The news came from a LINE group and acquaintances
+3952	True or fake?
+3953	Who benefits if people believe it?
+3954	A flood of one-star reviews for
+3955	overnight
+3956	poaches the best staff of
+3957	cuts prices to fight
+3958	More than 40 harsh reviews in one night, many from brand-new accounts
+3959	offers 30% more salary; the staff member has resigned
+3960	Some regular customers are going to that shop
+3961	Cut prices to fight
+3962	Customers came back, but profit per item is much thinner
+3963	Raise salary to keep them
+3964	Kept them; costs up, and the team feels valued
+3965	Reply to every review politely, with evidence
+3966	Many real customers spoke up for you; your reputation slowly recovers
+3967	Gather evidence, report to police / sue for defamation
+3968	Lawyer fees and time spent
+3969	Found that
+3970	hired the writers. The court ordered removal and an apology
+3971	but you couldn't find who did it
+3972	Raise quality, don't join a price war
+3973	Spent on improvements; customers who like quality stay
+3974	Talk to
+3975	directly
+3976	Talked like adults
+3977	learned they were about to go under, so they agreed to stop undercutting
+3978	Partial agreement
+3979	Talked directly
+3980	The talk went nowhere; they filmed it and posted that you came to threaten them
+3981	Do nothing, wait it out
+3982	No money lost, but
+3983	the team is short-staffed and work is slow
+3984	some customers are gone
+3985	Happened to
+3986	The shop's reputation now
+3987	Who is behind it?
+3988	Will customers come back?
+3989	Staff member
+3990	whispers that sales and the cash drawer don't match
+3991	says they've seen this many times, but don't know if it's a mistake or embezzlement
+3992	Hire an auditor to check in detail (
+3993	Found real embezzlement; fixed the system and let the person go
+3994	No fraud found, just wrong change; you got a better system
+3995	Install a POS system and cameras
+3996	The new system made the numbers clear, and the fraud stopped by itself
+3997	The money matches and work is easier
+3998	Call a staff meeting, announce you'll catch them
+3999	The cheat got scared and stopped, but the shop's mood is bad
+4000	Everyone feels accused; someone quit
+4001	Do nothing; probably a small mistake
+4002	Money keeps leaking every month without you knowing
+4003	Nothing happened
+4004	Sales and cash didn't match several times
+4005	Real fraud or just mistakes?
+4006	Who is involved?
+4007	An investor that
+4008	recommended
+4009	An investor from Bangkok
+4010	wants to buy 30% of
+4011	offering
+4012	baht, and wants a say in decisions about new branches
+4013	Sell 30%, take the lump sum
+4014	Cash to expand or keep, but future profit must be shared 30%
+4015	Negotiate for 20% more
+4016	Negotiated with information
+4017	The investor pulled out; the deal fell through
+4018	Ask for a loan instead of selling shares
+4019	Keep ownership, but you have debt to repay
+4020	Decline, keep 100% ownership
+4021	All profit is ours, but growth is slower
+4022	Offer
+4023	baht for 30%
+4024	The business is now worth about
+4025	Will the investor help or control us?
+4026	Is this price fair?
+4027	Someone is selling the lease of
+4028	baht, with regular customers and existing staff. The owner says they're moving abroad
+4029	Buy now, customers included
+4030	Got a business that already has customers
+4031	but just learned of unpaid supplier debt you must take on
+4032	Ask to see 12 months of accounts and debt papers first
+4033	Checked thoroughly
+4034	Found hidden debt and negotiated the price down
+4035	Everything is in order
+4036	While you were checking, someone else bought it first
+4037	Haggle 30% off
+4038	Hard bargaining
+4039	The owner refused and sold to someone else
+4040	No risk, money intact
+4041	Has regular customers and existing staff
+4042	What are the real sales?
+4043	Any unpaid debts or hidden problems?
+4044	Tenant
+4045	owes 3 months' rent (
+4046	says they just lost their job and asks for time, but the neighbour says they still often buy new things
+4047	Give them 2 months
+4048	Kind; the tenant is touched
+4049	After 2 months they still haven't paid; you have to ask them to leave anyway, losing almost half a year's rent
+4050	Make a written repayment agreement
+4051	Got paid back in installments, with clear evidence
+4052	End the contract legally and find a new tenant
+4053	The room is empty for a while, but the problem is solved
+4054	Change the locks and remove their things yourself
+4055	Illegal; the tenant reported you and you must pay damages
+4056	Rent owed
+4057	Did they really lose their job?
+4058	If you sue, how much will you get back?
+4059	A three-day long weekend
+4060	The quietest month of the year at work
+4061	Songkran, when everyone goes home
+4062	Year end with a small bonus
+4063	Calm period:
+4064	Nothing pressing; a good moment to choose which side to recharge
+4065	Take the family on a short trip (
+4066	A car full of laughter and good memories
+4067	Take an online course to upskill
+4068	A bit tiring, but a new skill that earns money
+4069	Rest properly: enough sleep, light exercise
+4070	Body and mind fully recharged
+4071	Plan the whole year's finances seriously
+4072	You see the big picture and where money leaks
+4073	Nothing urgent right now
+4074	A storm; the whole city loses power for 3 days
+4075	A fire in the building next to work; the area is closed for 2 weeks
+4076	Flu spreads at work
+4077	Spend money to fix it right away (
+4078	Life gets back on track fast
+4079	The shop stays open without a hitch
+4080	Save money, put up with it
+4081	Money saved, but days of hardship
+4082	The shop must close temporarily; sales lost
+4083	Help neighbours and people around you too
+4084	More tiring, but you gain friendship and respect
+4085	Claim insurance as entitled
+4086	Insurance pays most; you pay only a small part
+4087	An unexpected event with costs, and more things following one after another
+4088	Damage about
+4089	How many days will it drag on?
+4090	Will anything else follow?
+4091	A headhunter invites you to work at
+4092	Same position, but offering about
+4093	% more salary. They say you must answer this month; your current workplace doesn't know
+4094	Ask for the offer in writing first
+4095	A real job offer is under the career button; answer within 2 months
+4096	Take the offer to your boss to ask for a raise
+4097	The boss raised your salary to keep you
+4098	The boss is unhappy and sees you as disloyal; the workplace is tense for months
+4099	Thank them but decline; stay committed to your job
+4100	Nothing changes; peace of mind
+4101	First ask people who worked there what it's like
+4102	You learned that company has very high turnover. Good thing you asked
+4103	Salary up about
+4104	What is the new company really like?
+4105	If you tell the boss, how will they feel?
+4106	The company starts using automation and AI in your work
+4107	Many tasks you used to do will be done by the system. The boss says those who adapt will run new work, those who don't may be cut
+4108	Take a course on the new tools (
+4109	You learned it before others, and the boss noticed
+4110	Volunteer to lead the system change project
+4111	Much more work, but your reputation in the company improves
+4112	The project ran late and you were criticised several times
+4113	Work as before, wait and see
+4114	Easy for now, but your position is riskier
+4115	Learn free from online videos at night
+4116	Slower but free; a bit tiring
+4117	Which jobs disappear first?
+4118	Will the company really cut staff?
+4119	Your body starts sending signals: can't sleep, headaches every day
+4120	Months of nonstop hard work
+4121	plus a side job after work
+4122	The doctor says it's burnout
+4123	Take a week of leave, phone off
+4124	You come back much fresher; work can wait
+4125	Ask the boss to lighten your work for a while
+4126	The boss understands and shares some work with others
+4127	The boss doesn't understand, saying everyone is tired
+4128	Stop the side job first, let the body rest
+4129	Side income gone, but you get your sleep back
+4130	Push through, it'll pass
+4131	Performance is still good, but your body gets worse
+4132	Collapsed and spent 3 days in hospital
+4133	Burnout
+4134	What happens if you push on?
+4135	A coworker made a mistake; the client lost about
+4136	They beg you to tell the boss it was a system error, not theirs
+4137	Help find a fix, then let them tell the boss themselves
+4138	Your coworker owned up, and the boss praised the quick fix
+4139	Cover it up as asked
+4140	Your coworker is very grateful
+4141	The boss checked back and found the truth; you were blamed too
+4142	Tell the boss the truth
+4143	Right, but that coworker no longer talks to you
+4144	Stay out of it, let them handle it
+4145	No trouble, but you feel bad inside
+4146	Damage
+4147	If it's covered up, will anyone find out?
+4148	Someone offers to pay you to open a bank account for them
+4149	They say just open an account and send the passbook and PIN, nothing else. A friend says it's easy money
+4150	Take the job, easy money
+4151	Got a lump sum
+4152	The account was used to receive scam money. Police summoned you; you face a mule account case and must pay lawyer fees and damages
+4153	Refuse, and warn your friend this is a mule account

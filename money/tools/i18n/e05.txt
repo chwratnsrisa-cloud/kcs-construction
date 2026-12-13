@@ -1,0 +1,280 @@
+1216
+1217
+1218
+1219
+1220
+1221
+1222
+1223
+1224	Something I want
+1225
+1226	Interesting! About how much does it cost? Type a number, e.g. 3000, or 3000 in 6 months
+1227	No debts recorded right now
+1228	Delete debt entry
+1229	baht, delete it all?\nMoney already taken to pay the debt goes back into the jars. You can undo
+1230
+1231	No recently deleted debt. To record a new one, just tell me, e.g.
+1232
+1233	Debt entry restored, balance
+1234	No debts recorded yet. If you have one, tell me, e.g.
+1235	This month you recorded a debt payment of
+1236	baht; debt left
+1237	baht. Great job!
+1238	\n🎉 That pays off the whole debt! The money goes back into the jars as before
+1239	\nAfter paying, debt left is about
+1240	baht (including this month's interest)
+1241
+1242	baht, what is this for? Tap a choice below or type it to me
+1243	Paid for food
+1244	Salary
+1245	Want to buy something
+1246
+1247	Right now it's split like this\n
+1248	\nMoney in
+1249	\nTo change it, type e.g.
+1250
+1251
+1252
+1253	Income now
+1254	To change it, type e.g.
+1255
+1256	You haven't told me your income yet. Type e.g.
+1257
+1258
+1259	and I'll split the jars for you
+1260
+1261	I can help with lots of things. Just type, no settings needed\n• Record spending:
+1262
+1263	\n• Money in:
+1264
+1265
+1266	\n• Set income:
+1267	\n• Set a goal:
+1268
+1269	\n• Adjust jars:
+1270
+1271	\n• Ladder alerts: type
+1272
+1273	or go to the Stocks page and tap 🔔\n• Message the developer:
+1274
+1275
+1276	\n• Stocks (Thai and US):
+1277
+1278	\n• Ask:
+1279
+1280
+1281	\nType
+1282	if I get something wrong
+1283	That number is too big. Try again
+1284	Extra income +
+1285	Yay! Extra money
+1286	baht; I split it into the jars
+1287	Great job! Saved into
+1288	baht
+1289	Recorded
+1290	baht in jar
+1291	This jar is over by
+1292	baht. Go a little carefully
+1293	Tell me your income too, so I can say how much is left
+1294	\n(If the jar is wrong, type
+1295	then tell me again, e.g.
+1296
+1297	That number looks odd. Try telling me again
+1298	(per month ~
+1299	Set income to
+1300	right?\nI'll split it:
+1301	That's a huge goal! Try a number no more than 100 million
+1302	You already have lots of goals. Delete ones you don't use first
+1303	Goal
+1304	baht ·
+1305	Set goal
+1306	baht\n
+1307	\n(If you want it sooner, tell me the time too, e.g.
+1308
+1309	New split:
+1310	right? I'll shift the other jars so the total stays 100%\n
+1311	The other jars are low. Shifting
+1312	can't go up. Try lowering essential spending first
+1313	5% more (to
+1314	Pay per month
+1315	Portfolio arranged 💳 This month taken to pay debt
+1316	(still short
+1317	\nHome and jars are updated. When you actually pay, type
+1318
+1319	anytime
+1320	Record debt
+1321	Interest
+1322	% per year
+1323	Total interest
+1324	Paying this is less than the interest, so the debt won't go down. You need to pay more
+1325	\nTell me how much you pay per month too, e.g.
+1326
+1327	\nIf you know the interest, add e.g.
+1328	\n(No interest given, so I used
+1329	% per year, the legal ceiling. If that's wrong, tell me again, e.g.
+1330
+1331	\nCredit card minimum payment is about 8% of the balance =
+1332	baht, but paying in full means no interest at all
+1333	\nOnce saved, the app takes installments from the jars automatically (investing first, then fun, self-growth, giving; it never touches essentials and always keeps half the savings)
+1334	Emergency fund you have
+1335	baht, right? The goal is
+1336	Complete. Excellent!
+1337	I don't know your income yet. Tell me first, e.g.
+1338	over by
+1339	This month you can still spend
+1340	\nRemaining
+1341	days; you can spend about per day
+1342	\n💳 Taken to pay debt
+1343	baht (
+1344	✓ Paid
+1345	No entries this month yet. Try telling me, e.g.
+1346	and I'll record it
+1347	This month's summary\n• Money in
+1348	baht\n• Spent
+1349	(most:
+1350	\n• Saved/invested
+1351	Great spending, saving on plan!
+1352	You've spent a lot. Try slowing down on non-essentials
+1353	Tell me your income first, then I'll work out when you'll be financially free
+1354	Financial freedom = having investments of
+1355	baht, with returns that cover your costs every month\nIf you invest per month
+1356	baht at a return of
+1357	% per year, you reach it in
+1358	\nWant it sooner? Type
+1359
+1360	No goals yet. Try typing e.g.
+1361	Your goals\n
+1362	No debts recorded yet. If you have one, type e.g.
+1363
+1364	Paying less than the interest; you need to pay more
+1365	\nHigh-interest debt should be paid off before investing
+1366	Tell me your income first and I'll work out the emergency fund you should have
+1367	Emergency fund complete
+1368	baht. Great job! Next, focus on investing
+1369	Your emergency fund should be
+1370	months). You now have
+1371	baht\nSave per month
+1372	\nIf you already have some, type
+1373
+1374	Start by telling me your income, e.g.
+1375	and I'll split the money into jars for you
+1376	Most important right now: debt at
+1377	% interest is higher than investment returns. Pay the debt first; you gain the interest you no longer pay
+1378	You've overspent this month. Pause non-essentials for 1 week and record every payment to see where the money goes
+1379	Tips about
+1380
+1381	\n(I can't adjust this number. Try telling me clearly, e.g.
+1382	Didn't work. Try again
+1383	Nothing to undo yet
+1384	Undone:
+1385	\nTell me again anytime
+1386	Can't undo. Try editing on the entries page instead
+1387	OK, change it
+1388	No
+1389	✓ Done
+1390	Undo
+1391	Undone
+1392	Not changed
+1393	💌 Read the message from the developer
+1394	What can you do?
+1395
+1396
+1397
+1398
+1399
+1400
+1401	My life status
+1402	What should I do next?
+1403	Risks right now
+1404	My debts
+1405	Business and property
+1406	People around me
+1407	▶️ Back to the game
+1408	How much is left this month?
+1409
+1410	Save more
+1411	Give me advice
+1412	This month's summary
+1413	Open stocks
+1414	Open my stocks
+1415	Wawa is typing
+1416	💌 Chat with the developer is open. Type your story; the developer replies there, and I'll tell you when there's an answer
+1417	Report a problem:
+1418
+1419	I don't understand yet. Try typing short like this\n
+1420
+1421
+1422	🌱 Ask about life in the game. I answer from your character's real status right now, e.g.
+1423
+1424
+1425	Chatting doesn't change anything in the game. Tap ▶️ to go back and play
+1426	🐃 Did Tun send you to ask about stocks? Type a stock name, e.g.
+1427	I'll tell you the price, the company's health, and split a ladder for you
+1428	! I'm Wawa, your money helper 💚\nType to me like talking to a friend, e.g.
+1429	I'll record it and adjust the jars, no settings needed
+1430	Chat with Wawa
+1431	You can always chat with Wawa
+1432	Type, e.g. กินข้าว 60
+1433	Type a message to Wawa
+1434	Press and hold to talk, release to send
+1435	Send
+1436	OK, no change. Tell me again anytime
+1437	You can always chat with Wawa ·
+1438	Chat with Wawa, money helper
+1439	Save
+1440	Extra income
+1441	Spent vs budget
+1442	No entries this month yet
+1443	Tap the + button below to record
+1444	Aom-T app version
+1445	\nDevice:
+1446	\nScreen:
+1447	(dark mode)
+1448	\nTime:
+1449	Copied. Paste it in the chat when messaging the developer
+1450	Age
+1451	Not set
+1452	(custom)
+1453	(standard)
+1454	After Transfer/Scan, go to this app
+1455	Not chosen · choose one and the app takes you there when transferring
+1456	Set per jar
+1457	Linked with
+1458	· next time tap the Google button and enter your PIN
+1459	Link it to sign in fast on a new device: just tap Google and enter a 6-digit PIN
+1460	The developer sees the name
+1461	and a rounded overview of your money
+1462	Step by step, easy to understand · read
+1463	Your level
+1464	badges to level
+1465	Top level reached
+1466	Stored on this device
+1467	If you change devices or clear the browser, the data won't follow
+1468	Data is in your account
+1469	Sign in from any device and find the same data
+1470	Your data is locked with your password; no one else can open it
+1471	No one else can see your data
+1472	Earned on
+1473	Not yet. Give it a try
+1474	The friends are back in place
+1475	Name hidden from the leaderboard
+1476	Name shown on the leaderboard
+1477	Display name
+1478	📷 Choose a photo from the gallery
+1479	Remove photo
+1480	Or choose an emoji
+1481
+1482	Background colour
+1483	Colour
+1484	Motto (optional)
+1485	e.g. Save a little each day, a little more free each day
+1486	Birth year A.D. (optional)
+1487	e.g. 2012
+1488	Your photo is stored only in your account. On the leaderboard others see only your name and emoji, never your photo, motto, birth year or money data
+1489	Preparing the photo…
+1490	The photo is too big. Try another one
+1491	Can't open this photo. Try another one (JPG or PNG)
+1492
+1493	Birth year must be between
+1494	and
+1495	(Buddhist Era year is fine too)

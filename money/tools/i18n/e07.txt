@@ -1,0 +1,235 @@
+1760	The debt ends sooner
+1761	No interest
+1762	What's left unpaid gets interest every month. Paying in full is best
+1763	Interest on all savings accounts combined is tax-free if the year's total is no more than how much?
+1764	5,000 baht
+1765	20,000 baht
+1766	100,000 baht
+1767	Above 20,000 baht the bank withholds 15% tax
+1768	What percent withholding tax is taken from ordinary fixed-deposit interest?
+1769	Except tax-free fixed deposit accounts that meet the conditions
+1770	What percent withholding tax is taken from Thai stock dividends?
+1771	10% withheld; you may choose not to include it in your tax calculation
+1772	A paper personal income tax return must be filed by which date of the next year?
+1773	31 March
+1774	31 December
+1775	1 January
+1776	Filing online usually gets a little extra time
+1777	Which tax form does someone with only salary income use?
+1778	P.N.D.91
+1779	P.N.D.90
+1780	P.N.D.50
+1781	P.N.D.90 is for several kinds of income, P.N.D.50 is for companies
+1782	What is a taxpayer's personal allowance?
+1783	30,000 baht
+1784	60,000 baht
+1785	Everyone gets a personal allowance of 60,000 baht
+1786	What tax rate applies to the first 150,000 baht of net income?
+1787	Exempt
+1788	The first bracket, 0–150,000 baht, is tax-free
+1789	How much expense can be deducted from salary income?
+1790	50%, but no more than 100,000 baht
+1791	30%, no more than 60,000 baht
+1792	None
+1793	Income types 40(1) and 40(2) combined: 50%, no more than 100,000
+1794	Above how many baht must a loan have written evidence signed by the borrower to be enforceable in court?
+1795	2,000 baht
+1796	10,000 baht
+1797	50,000 baht
+1798	Under the Civil and Commercial Code, section 653
+1799	For loans between ordinary people, interest must not exceed what percent a year?
+1800	More than 15% a year is illegal
+1801	What is a warning sign of a “Ponzi scheme”?
+1802	Focus on recruiting new members, unrealistically high returns
+1803	Licensed, with risks clearly disclosed
+1804	Reasonable returns that go up and down with the market
+1805	New people's money pays old people, and in the end it collapses
+1806	Rule of 72: at 6% a year, about how many years for money to double?
+1807	6 years
+1808	12 years
+1809	24 years
+1810	72 ÷ 6 = 12 years
+1811	The Deposit Protection Agency protects deposits up to how much per depositor per bank?
+1812	1 million baht
+1813	5 million baht
+1814	Unlimited
+1815	Deposits above this should be spread across several banks
+1816	Which is “good debt”?
+1817	A well-planned student or business loan
+1818	Paying off a new phone model every year
+1819	Charging a trip to a credit card
+1820	Good debt helps create income or value in the future
+1821	Salary 20,000 baht. What is essentials at 55%?
+1822	11,000 baht
+1823	12,500 baht
+1824	20,000 × 55% = 11,000 baht
+1825	What is a mutual fund?
+1826	Money pooled from many people, managed by professionals
+1827	A fixed deposit
+1828	Borrowing money
+1829	You can start investing with a small amount, and it spreads the risk for you
+1830	Someone calls claiming to be police, says your account is linked to a case and tells you to transfer money for checking. What should you do?
+1831	Hang up, then call the real agency yourself
+1832	Transfer the money right away
+1833	Give your account number and OTP
+1834	Real officers never ask you to transfer money for checking
+1835	Who is a social security insured person under “Section 33”?
+1836	An employee working at a company
+1837	A self-employed person who signs up themselves
+1838	A government official
+1839	Section 39 is a former employee, Section 40 is self-employed
+1840	Can social security contributions be used as a tax deduction?
+1841	Yes, the amount actually paid
+1842	Yes, double
+1843	Check the amount on your payslip
+1844	What is the maximum tax deduction for home loan interest?
+1845	300,000 baht
+1846	Deduct the interest actually paid, up to 100,000 baht
+1847	Where can you check your own credit information?
+1848	National Credit Bureau
+1849	Revenue Department
+1850	Stock Exchange
+1851	A good repayment record makes borrowing easier and interest cheaper
+1852	Which is a “fixed expense”?
+1853	Room rent
+1854	Snacks
+1855	Movies
+1856	The same every month, so you can plan ahead
+1857	What kind of investing is DCA?
+1858	Investing the same amount regularly every period
+1859	Investing one lump sum once
+1860	Trading every day
+1861	It averages your cost; no need to guess market timing
+1862	For freelance work, what percent withholding tax does the client usually take?
+1863	Keep the withholding tax certificate for when you file taxes
+1864	You have credit card debt at 16% interest. What should you do first?
+1865	Pay off the debt before investing
+1866	Invest heavily in stocks
+1867	Charge more shopping to the card
+1868	Paying off high-interest debt is like a sure 16% return
+1869	If your spending money isn't enough, what should you do?
+1870	Take money out of investments
+1871	Spend less, or earn more
+1872	Keep borrowing from others
+1873	Don't take money from investments to cover it
+1874	Net income 400,000 baht. How much tax?
+1875	17,500 baht
+1876	40,000 baht
+1877	First 150,000 exempt + 150,000 × 5% + 100,000 × 10% = 17,500
+1878	Net income 300,000 baht. How much tax?
+1879	0 baht
+1880	7,500 baht
+1881	15,000 baht
+1882	Salary 30,000 baht (360,000 a year), after expenses and the personal allowance, no other deductions. How much tax?
+1883	2,500 baht
+1884	What is the top personal income tax rate?
+1885	35% on net income above 5 million baht
+1886	Net income 600,000 baht. What rate does the top part pay?
+1887	The 500,001–750,000 baht bracket pays 15%
+1888	In the 10% bracket, an extra 10,000 baht deduction saves about how much tax?
+1889	10,000 × 10% = 1,000 baht. The higher your bracket, the more you save
+1890	What is the maximum deduction for life insurance premiums (policy of 10 years or more)?
+1891	25,000 baht
+1892	500,000 baht
+1893	and combined with your own health insurance premiums, no more than 100,000
+1894	What is the maximum deduction for your own health insurance premiums?
+1895	Combined with life insurance, no more than 100,000 baht
+1896	What is the maximum deduction for your parents' health insurance premiums?
+1897	Father and mother combined, no more than 15,000 baht
+1898	The parent support deduction (age 60+, income no more than 30,000 baht a year) is how much per person?
+1899	Up to 4 people, including a non-earning spouse's parents
+1900	How long must an RMF be held to sell without breaking the conditions?
+1901	At least 5 years and age 55
+1902	1 year
+1903	10 years and age 60
+1904	Breaking the conditions means paying back the tax you saved
+1905	What is the combined limit for retirement deductions (e.g. RMF, provident fund, pension insurance)?
+1906	200,000 baht
+1907	1,000,000 baht
+1908	Each one has its own ceiling too
+1909	What is the maximum deduction for general donations?
+1910	10% of income after expenses and allowances
+1911	Only to organisations named by law
+1912	Donations for education or state hospitals as specified can be deducted how many times?
+1913	2 times (no more than 10% in total)
+1914	3 times
+1915	Deduct 2 times what you actually paid, within the 10% ceiling
+1916	What is the deduction for the first child?
+1917	The 2nd child onward born from 2018 gets 60,000 each
+1918	What is the deduction for a spouse with no income?
+1919	You must be legally registered as married
+1920	If a lender charges more interest than the law allows, what is the legal result?
+1921	The interest is void; only the principal can be claimed
+1922	They can charge as in the contract
+1923	It drops to 15% automatically
+1924	and it may be an offence under the usury law
+1925	Under the 2021 Civil Code amendment, what is default interest (when none was agreed)?
+1926	5% per year
+1927	7.5% per year
+1928	15% per year
+1929	The legal rate 3% plus 2% = 5% per year
+1930	Regulated personal loans may charge interest plus fees of no more than how much?
+1931	16% per year
+1932	25% per year
+1933	36% per year
+1934	Credit cards 16%, personal loans 25%
+1935	Invest 1,000 baht a month at 0% return for 10 years. How much will you have?
+1936	12,000 baht
+1937	120,000 baht
+1938	1,000 × 120 months = 120,000 baht. With returns it would be more
+1939	At 9% a year, about how many years for money to double (rule of 72)?
+1940	4 years
+1941	8 years
+1942	9 years
+1943	72 ÷ 9 = 8 years
+1944	Inflation 3%, deposit interest 1%. What is the real return roughly?
+1945	1% − 3% = −2%; money buys less
+1946	When do you get the social security old-age pension?
+1947	Age 55 or older, with 180 months of contributions
+1948	Age 60, with 12 months paid
+1949	As soon as you resign
+1950	With less than 180 months, you get a one-off lump sum
+1951	Income from selling online is which type of income?
+1952	40(8) income from trading
+1953	40(1) salary
+1954	No tax needed
+1955	Income from selling things must be included in your tax return
+1956	A business must register for VAT when yearly revenue exceeds how much?
+1957	1.8 million baht
+1958	Revenue above 1.8 million baht a year must register for VAT
+1959	Borrow 100,000 baht at 12% a year on a reducing balance. About how much interest in the first month?
+1960	100,000 × 12% ÷ 12 = 1,000 baht
+1961	How is profit from selling shares on the Thai stock exchange (individuals) taxed?
+1962	But dividends still have 10% tax withheld
+1963	Which is a legal way to plan taxes?
+1964	Use the deductions the law allows
+1965	Not reporting some income
+1966	Using fake receipts
+1967	Illegal tax evasion brings surcharges and fines
+1968	Which best lowers the risk of an investment portfolio?
+1969	Spread across several assets and hold long term
+1970	Put everything in one stock
+1971	Buy on rumours
+1972	Spreading risk and time are an investor's friends
+1973	Why have health insurance before investing seriously?
+1974	It stops a big medical bill from wiping out your savings
+1975	Because it returns more than stocks
+1976	It isn't needed at all
+1977	Insurance transfers risk; it is not an investment
+1978	Bronze
+1979	Silver
+1980	Gold
+1981	Platinum
+1982	Diamond
+1983	Master
+1984	Grandmaster
+1985	Take the money knowledge quiz
+1986	Play ranked mode, answer questions
+1987	Level test
+1988	questions
+1989	right
+1990	⚔️ Ranked
+1991	points
+1992	Question of the day ·
+1993	Correct! +
+1994	Correct!

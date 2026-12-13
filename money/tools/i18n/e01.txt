@@ -1,0 +1,167 @@
+225	Several debts? Another way is to pay off the most expensive interest first; that saves the most interest
+226	0% installments are not free money. Pay late even once and you may get fines and back-dated interest
+227	A flat interest rate really costs almost twice the number you see
+228	Do not take a new loan to pay an old one unless the interest is really lower
+229	Drowning in debt? Consult a debt clinic or call 1213, the Financial Consumer Protection Center
+230	All debt payments together should not exceed 1 in 3 of your monthly income
+231	Pay every installment on time. A good credit record makes a future home loan easier
+232	Buy now, pay later
+233	is still debt. Use it only when you can really pay
+234	Investing regularly every month (DCA) beats waiting for the perfect moment
+235	Do not put all your eggs in one basket; spreading your investments lowers risk
+236	Rule of 72: divide 72 by the yearly return to see in how many years money doubles
+237	Compound interest takes time. The earlier you start, the bigger the edge
+238	High return means high risk. Nothing is free in investing
+239	Anyone who guarantees high monthly returns? Watch out for a Ponzi scheme
+240	A 1% a year difference in fund fees can grow to hundreds of thousands over 20 years
+241	Market drops are normal. If you invest for the long term, do not sell in a panic
+242	Invest only in what you understand. If you cannot explain it to a friend, do not put money in yet
+243	Low-fee index funds are a good starting point for beginners
+244	Check companies and people inviting you to invest on the SEC website before transferring money
+245	Investing in yourself, such as learning new skills, often gives the highest return
+246	Freedom
+247	The 4% rule: with investments worth 25 times your yearly spending, you can withdraw for a very long time
+248	The less you spend, the closer financial freedom is, because you need a smaller pot
+249	Several sources of income make life more secure, not depending on one salary
+250	Financial freedom is not being the richest; it is having enough to choose your own life
+251	Tax
+252	The first 150,000 baht of net income each year is tax-free
+253	Income tax is stepped: moving into a new bracket does not raise the tax on all your income
+254	Everyone gets a 60,000-baht personal allowance
+255	Social security contributions actually paid can be deducted from tax
+256	Life insurance premiums for 10-year-plus policies are deductible up to 100,000 baht
+257	Your own health insurance premiums are deductible up to 25,000 baht (up to 100,000 combined with life insurance)
+258	Your parents' health insurance premiums are deductible up to 15,000 baht
+259	Each child gives a 30,000-baht allowance
+260	Home loan interest is deductible up to 100,000 baht a year
+261	RMF and SSF funds are tax-deductible, but you must hold them as required or pay the tax back
+262	Donations to education or some public hospitals are deductible at 2 times the amount
+263	File last year's income tax by the end of March; filing online often gives extra time
+264	Keep receipts and certificates so you can claim every allowance
+265	Too much tax withheld? File your return and claim a refund
+266	High earners gain more from allowances because they are in higher brackets
+267	Law
+268	For informal loans, the law forbids interest above 15% a year
+269	Before signing a contract, read every page. Never sign blank paper
+270	If you guarantee someone's loan and they do not pay, you must pay instead. Think hard before signing
+271	Got something not as advertised? Complain to the OCPB hotline 1166
+272	Scammed online? Tell your bank to freeze the account at once and call hotline 1441
+273	Pay must not be below the minimum wage, and employers must pay overtime as the law says
+274	Laid off without doing anything wrong? You are entitled to severance pay based on years worked
+275	Never lend anyone your bank account. Mule accounts are illegal and can mean prison
+276	Writing a will keeps your family from fighting over your property
+277	Money dangers
+278	Banks never send SMS links asking for your password or OTP
+279	Someone calls claiming to be police and asks you to transfer money for checking? Hang up at once
+280	Never tell anyone your OTP, even someone claiming to be bank staff
+281	Online jobs that ask you to transfer money before you get paid are scams
+282	Do not install apps from links strangers send. Fake apps can drain your money
+283	An online love you have never met asks to borrow money? Beware of romance scammers
+284	Insurance
+285	Health insurance stops a big hospital bill from wiping out a lifetime of savings
+286	Use your social security in full: a free check-up once a year and dental care up to 900 baht a year
+287	Buy insurance to cover risk, not to make a profit
+288	Every vehicle must have compulsory insurance, which helps pay treatment after an accident
+289	Retirement
+290	Start saving for retirement at 25 and you need far less each month than starting at 40
+291	If you have a provident fund, contribute fully, because your employer adds to it
+292	People aged 60 and over can register for an allowance of 600–1,000 baht a month
+293	Freelancers can join Social Security Section 40 or the National Savings Fund to have money in retirement
+294	Family
+295	Teach children 3 jars from a young age: spend, save, share
+296	Talking about money at home is normal and helps everyone plan together
+297	Give pocket money weekly so children practise planning their own spending
+298	Heart
+299	Giving or sharing within your means keeps your heart kind and shows the value of money
+300	Money can buy time. Spend it on things that give you more time with people you love
+301	Do not compare your life with social media; most people post only their best days
+302	Health is an asset you cannot buy back. Sleep enough, eat well, exercise
+303	App
+304	Try the Life Path game on the Learn page to see how today's choices reach age 100
+305	Answer the daily question every day and your money knowledge grows bit by bit
+306	Set goals on the Goals page and the app tells you how much to save each month
+307	Drag Wawa from beside your name to any corner. Tap lightly for tips, press and hold to chat and let her record money. Mute sounds on the Me page
+308	App home page
+309	What is this app?
+310	Hi! I am Wawa, and the little pink piggy is Aom. We will look after your money together
+311	Every time you get money, the app splits it into
+312	jars
+313	6 of them for you
+314	Each jar has its own job, such as essentials, savings, investing and fun
+315	When you spend, write it down and the app shows how much each jar has left
+316	Do it every day until it becomes a habit, and you will have enough to spend, money saved, and more over time
+317	No need to be good at maths; the app does it all, you just tap and choose
+318	The 6 jars
+319	Every baht has a job! Let's see what each jar does
+320	Want jars of your own? Tap
+321	Adjust jars
+322	then go to the tab
+323	Name · Order · Add
+324	Rename, write what it is for, press ▲▼ to reorder, or add up to 4 new jars, e.g. Cat food, School fees
+325	Essentials 55%: food, transport, rent, things you really need
+326	Savings/emergency 15%: kept for urgent needs (while you have no emergency fund yet, the app saves 25%)
+327	Investing 10%: let money work for you and grow
+328	Self-improvement 10%: books, courses, practising skills
+329	Fun 5%: things you want, snacks, toys, no guilt
+330	Giving/sharing 5%: helping others
+331	On Home, tap any jar to see its details and advice
+332	Want to change the shares? Tap
+333	Adjust shares
+334	next to the 6 jars heading
+335	A jar's colour bar shows how much is used. A red bar means you have gone over
+336	See my jars
+337	Income button below the big number
+338	Add income
+339	The app first needs to know how much money you get before it can split it into jars
+340	On Home, tap
+341	Income ... baht
+342	below the big number
+343	Enter the amount you get, such as pocket money or salary
+344	Choose whether it is
+345	per day
+346	per week
+347	or
+348	per month
+349	Tap save and the app splits it into the 6 jars at once
+350	Get 50 baht pocket money a day? Choose
+351	and enter 50; no need to multiply
+352	Add income now
+353	Green + button at the bottom
+354	Choose the jar you spent from
+355	Record when you spend
+356	Record every time you spend to know where the money goes. It takes only 5 seconds
+357	Tap the round green + in the middle at the bottom
+358	Type the amount spent
+359	Choose a jar, e.g. for food choose
+360	Essentials
+361	for snacks choose
+362	Fun
+363	You can add a name, e.g.
+364	Lunch
+365	then tap save
+366	Made a mistake? Tap
+367	See all
+368	under Recent entries, then tap that entry to edit or delete
+369	Put money into savings or investments? Record it with + and choose the savings or investing jar; the app counts it as
+370	saved
+371	Try your first entry
+372	Extra income button
+373	Got extra money
+374	Got a red envelope, a bonus or sold something? Record it too and the app splits it into jars
+375	Tap the green +
+376	at the top choose
+377	Extra income
+378	instead of
+379	Expense
+380	Enter the amount and a name, e.g.
+381	Chinese New Year red envelope
+382	Tap save and the money is split into the 6 jars by their shares
+383	Extra money is a good chance to top up savings. Try to keep at least half
+384	Record extra money
+385	Streak card
+386	Streak
+387	Use the app every day and the flame grows brighter. Let's build a good habit
+388	Any day you record an entry counts as 1 day in a row
+389	On days you spend nothing at all, tap
+390	on the flame card and it counts too
+391	The 7 green dots are the last 7 days; a full dot means you did it that day

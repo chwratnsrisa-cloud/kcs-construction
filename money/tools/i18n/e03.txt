@@ -1,0 +1,292 @@
+559	A good password is long, hard to guess, and not your birthday
+560	Go to settings
+561	Choose a bank app
+562	Transfer, Scan to pay, Move money buttons
+563	Enter the amount and choose a jar
+564	Transfer, scan, move money
+565	Pay through your bank app and still know how much each jar has left
+566	Go to the Me page and tap
+567	Linked bank apps
+568	Choose the app you use, e.g. K PLUS
+569	On Home, tap
+570	Transfer
+571	Scan to pay
+572	Enter the amount and choose a jar
+573	Tap save: the app records the expense, then opens your bank app
+574	In the bank app, transfer or scan as usual. The amount is already copied; just paste it
+575	Want to move budget, e.g. from fun to essentials? Tap
+576	Move money
+577	Tapped by mistake or did not transfer in the end? Tap
+578	Cancel this entry
+579	right away
+580	Try a transfer
+581	Tap lightly for tips, press and hold to chat
+582	Chat with Wawa, Aom and Tun
+583	Little friends on screen: tap lightly for endless new tips, press and hold to chat, drag them anywhere
+584	Tap Wawa (or Aom on the Goals page) lightly and she shares a new money tip every time: tips,
+585	topics, and stories from your own money, never ending
+586	Press and hold the character for half a second; a coloured ring runs around, and when it is full the chat opens (or tap Wawa's button at the top) to type, e.g.
+587	Lunch 60
+588	Salary 20000
+589	How much is left this month?
+590	Wawa records it and adjusts the jars for you
+591	On the Stocks page there is Tun, a buffalo in a suit, your investing helper. Tap lightly for investing tips with a moo~, press and hold to ask about stocks
+592	Touch a character and drag at once to place it in any corner. Drag it back near its spot and it goes home
+593	Don't want sounds? Turn them off on the Me page
+594	Character sounds
+595	Wawa got something wrong? Type
+596	Undo
+597	anytime. For big things Wawa always asks first
+598	Go chat with Wawa
+599	All lessons done. Great job!
+600	One topic at a time, 1 minute each
+601	Read
+602	of
+603	topics
+604	New
+605	✓ Read
+606	Not read yet
+607	Has pictures
+608	Read the lesson
+609	Example picture:
+610	Tip
+611	All topics
+612	Next topic →
+613	Done 🎉
+614	You finished every topic. Great job!
+615	How to use the app: next topic
+616	New here? Let's learn the app
+617	Hide
+618	Hidden. Open it again from the Learn or Me page
+619	First step
+620	Record your first entry
+621	On a roll
+622	Use the app 3 days in a row
+623	Full week
+624	7 days in a row
+625	Iron discipline
+626	30 days in a row
+627	Saving day
+628	Have a day with no spending
+629	Kind heart
+630	Record giving/sharing
+631	Quick learner
+632	Invest in yourself
+633	Dreamer
+634	Set your first goal
+635	Made it real
+636	Goal reached
+637	Shielded
+638	Emergency fund at 25%
+639	Full shield
+640	Emergency fund goal reached
+641	Investor
+642	Start having investments
+643	Truly knows
+644	Pass the 10-question quiz at any level
+645	Top of the class
+646	Pass the medium level
+647	Grandmaster
+648	Pass the hard level
+649	Unstoppable
+650	20 right in endless mode
+651	Combo 10
+652	10 right answers in a row
+653	Every day
+654	Daily question right 7 days
+655	Planner
+656	Grade A in My 1-year game
+657	Long life
+658	Life Path: 10 years in one life
+659	Pass it on
+660	Life Path: leave an inheritance to the next generation
+661	A wealthy hundred years
+662	Life Path: live to 100
+663	Budget master
+664	End a month within budget
+665	Earning more
+666	Record extra income
+667	Rising star
+668	Collect 10 badges
+669	Beginner saver
+670	Little-by-little saver
+671	Keen saver
+672	Money pro
+673	Freedom master
+674	January
+675	February
+676	March
+677	April
+678	May
+679	June
+680	July
+681	August
+682	September
+683	October
+684	November
+685	December
+686	Jan
+687	Feb
+688	Mar
+689	Apr
+690	May
+691	Jun
+692	Jul
+693	Aug
+694	Sep
+695	Oct
+696	Nov
+697	Dec
+698	Sun
+699	Mon
+700	Tue
+701	Wed
+702	Thu
+703	Fri
+704	Sat
+705	Over 100 years
+706	Right now
+707	years
+708	months
+709
+710	Aom
+711	Tun
+712	Wawa
+713	your own
+714	This month you can still spend
+715	baht, an average per day of
+716	baht. Spending less is fine; whatever is left becomes extra savings
+717	Jar
+718	is over budget. Try pausing non-essentials for 1 week
+719	Recording money for
+720	days in a row. Great job! People who record regularly save more
+721	Your goal
+722	% done ·
+723	Your emergency fund
+724	should be
+725	baht; you now have
+726	baht. Top it up a little every month
+727	Your debt
+728	Debt at
+729	% interest: paying it off fast is like earning
+730	% with no risk
+731	Knowledge
+732	Let me do the maths
+733	Save per day
+734	baht; after
+735	years you have
+736	baht, just by dropping coins in a jar every day, no need to be rich first
+737	Buying a drink at
+738	baht each,
+739	cups a week, in a year is
+740	baht. Cut it by half and you can save
+741	baht. Split by the standard shares: spending
+742	fun
+743	sharing
+744	Compound interest
+745	Save per month
+746	years at a return of
+747	% a year gives about
+748	baht, while the money you actually put in is only
+749	Inflation
+750	% a year: money
+751	baht kept under the pillow, after
+752	years buys only as much as
+753	baht today, so money should grow a little
+754	Credit card balance
+755	baht, interest
+756	% a year: paying only the interest, about per month
+757	baht, and the principal never shrinks. Pay off high-interest debt before you start investing
+758	Tun · investing helper
+759	Hello! Tap me lightly for a new investing tip every time, never ending · Press and hold me to chat 💬
+760	Tap lightly for a new money tip every time, never ending · Press and hold to chat 💬
+761	Tip no.
+762	Tap again to hear more · Press and hold to chat 💬
+763	Tap for a tip
+764	About money
+765	Press and hold to chat
+766	New badge
+767	Badges
+768	and
+769	Level now:
+770	Excellent
+771	Record income and spending
+772	Saving
+773	Not saved. Tap to try again
+774	Saved
+775	Trying to save again
+776	Email
+777	Each account's data is locked with its owner's password; no one else can open it. Sign in from any device and find the same data · The developer sees your nickname and a rounded overview of your money (never your entries or password). Turn it off on the Me page
+778	Online account: sign up once and find the same data from any link, app or device (Facebook, IG, LINE, Chrome, Safari). Your data is locked with your password before it is uploaded; no one can open it · The developer sees your nickname and a rounded overview of your money (never your entries or password). Turn it off on the Me page
+779	Data is stored on the server; sign in from any device and find the same data. No one else can see your data
+780	Accounts and money entries are stored on this device, never uploaded. The developer sees your nickname and a rounded overview of your money (never your entries or password); turn it off on the Me page · Move devices with the Back up and restore menu
+781	Data is stored on this device only, never uploaded. Several people can use one device. Move devices with the Back up and restore menu
+782	For now accounts are stored on this device only. Several people can use one device; each sees only their own data
+783	Opened inside the Facebook / IG / LINE app
+784	Your account will stay only in this app. Tap ⋯ and choose
+785	Open in browser
+786	(Chrome/Safari) to use the same account every time
+787	Sign up and start
+788	Enter your email first, then tap Forgot password
+789	A link to set a new password has been sent to your email
+790	Your data is locked with your password; if you forget it, the old data cannot be opened. Try passwords you used before, or sign up a new account with another name
+791	Email or password is incorrect
+792	This email is already registered. Try signing in
+793	Email not confirmed yet. Open your email and tap the confirmation link first
+794	Too many tries. Wait a moment and try again
+795	Cannot connect. Check the internet and try again
+796	This link has not been given permission to save data. Contact the app owner
+797	Device storage is full. Clear some browser data and try again
+798	Could not complete. Try again
+799	Enter a valid email
+800	Username: English letters, numbers, . _ - , 3–30 characters
+801	Password must be at least 6 characters
+802	The two passwords do not match
+803	Checking…
+804	This username is taken. Try another, or tap
+805	Sign in
+806	You need internet to sign up. Try again when online
+807	This name has an old account on this device. Tap
+808	with the old password and it will be moved online for you
+809	Incorrect password
+810	Internet is needed the first time to move this account online
+811	No internet yet, and this device has never signed in to this account. Try again when online
+812	Username not found. Check the spelling, or tap
+813	Sign up
+814	Moving the account online…
+815	Account moved online. Sign in from any device and find this data
+816	Could not load the account system. Check the internet and refresh
+817	Signed up! Open your email, tap the confirmation link, then come back and sign in
+818	Set a new password
+819	New password
+820	Save
+821	New password set
+822	Connecting…
+823	This link only allows viewing, so the account is stored on this device only. To sign in from other devices, ask the app owner to add permission
+824	Loading your data…
+825	Cannot connect to the database. Try again
+826	Cannot connect yet; showing the latest data on this device
+827	No internet yet. Keep using the app as normal; data uploads by itself when online
+828	Data is stored in this browser. Back it up as a file so it is not lost
+829	Back up now
+830	Could not load this month's entries
+831	Found data from an older version of the app on this device. Move it into this account?
+832	Move data into this account
+833	Data moved
+834	Close
+835	See Home with 6 jars
+836	See savings goals
+837	See income and spending history
+838	Learn, play games
+839	See my stocks, ladders, markets today
+840	On the Me page
+841	Pay debt
+842	Auto-deduct is off · Tap to turn on
+843	Deduct from
+844	No deduction this month
+845	Paid
+846	Not paid yet
+847	Debt balance
+848	Interest
+849	Paid off in
+850	Paying this much won't reduce the debt

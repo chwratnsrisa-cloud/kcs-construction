@@ -1,0 +1,255 @@
+3087	Crypto (Bitcoin)
+3088	Swings hard and can halve in a year. Use only money you can afford to lose, and buy only through SEC-licensed apps
+3089	🛡️ Safety first
+3090	Moves little, grows slowly. Good for money needed in 1–3 years
+3091	⚖️ Balanced
+3092	Spread across baskets; when one falls, another helps hold up
+3093	🚀 Growth first
+3094	For money you won't use for 10+ years. Stay calm when markets fall
+3095	🎢 Risk-taker
+3096	Very high risk, may halve in a year. Not recommended
+3097	per unit
+3098	Good market, investments grew
+3099	Volatile market, investments fell
+3100	baht. Stay calm
+3101	₿ Bitcoin
+3102	soared
+3103	fell
+3104	% in a few months. Crypto always swings like this
+3105	Price chart
+3106	Latest point
+3107	Low
+3108	High
+3109	🟢 Updated
+3110	🟢 Crypto, world gold, currencies updated
+3111	Others, data as of
+3112	Data as of
+3113	Tap a category to see prices, news and knowledge
+3114	Markets
+3115	My portfolio
+3116	Back to life
+3117	🟢 Auto-updates
+3118	🟢 Some prices update live
+3119	See the date under each price
+3120	Live prices are in gold, crypto and currencies
+3121	Switch to plan
+3122	No price yet
+3123	📰 Latest news
+3124	💡 Know before you invest
+3125	Knowledge in this category shows up as questions in
+3126	Right answers earn skill and points
+3127	Real prices change all day. Before actually trading, check your bank app, broker or the Gold Traders Association · Anyone guaranteeing high profit is a scammer
+3128	📊 My in-game portfolio
+3129	Total investments
+3130	In-game price
+3131	Since the start of this life
+3132	Choose an investment plan
+3133	Plan changed. All investments and new money follow this plan (changing plans costs a 0.3% fee)
+3134	This life has ended
+3135	You can choose your own investment plan from age 15. For now, practise saving
+3136	Market quiz
+3137	Not right. The answer is
+3138	💼 Income from work
+3139	🧾 Living costs
+3140	🏦 Provident fund (employer contribution)
+3141	📈 Savings interest and investment prices
+3142	Debt more than a year's income; pressure every day
+3143	💳 Interest, collection fees, debt charges
+3144	💼 Salary above 20,000 baht garnished and sent to creditors
+3145	baht in this period, until paid in full
+3146	⚖️ Sued for bankruptcy (debt over 1 million baht). All assets seized, salary garnished, banned from travelling abroad and some jobs. You wait 3 years to be discharged
+3147	🕊️ Discharged from bankruptcy. Remaining debt is cleared; start a new life with an expensive lesson
+3148	✅ The court-ordered debt is fully paid; no more salary garnishment
+3149	✅ The overdue record is gone from the credit bureau (kept 3 years). You can borrow from banks again
+3150	⚖️ Enforcement, seizure, bankruptcy
+3151
+3152	Started repaying the student loan, per month
+3153	baht. Interest is only 1% a year. Pay on time for the students after you
+3154	Student loan fully repaid! Great job
+3155	Home/car loan paid off! More money left each month right away
+3156	Home/car payments are more than half of income
+3157	🏠 Home/car/student loan interest
+3158	Not enough money; tighten the belt
+3159	Money ran short and you had to borrow, so you tightened your belt and cut spending
+3160	🔁 Emergency sale of investments (with a fee)
+3161	(money worries make it worse)
+3162	The body recovers naturally
+3163	The body is tired from age and work
+3164	The mind slowly recovers
+3165	Tired from daily life
+3166	Relationships recover slowly
+3167	Everyone's busy; relationships fade if not cared for
+3168	Children and grandchildren send help each month,
+3169	baht. Good relationships are wealth in old age
+3170	👨‍👩‍👧 Help from children and grandchildren
+3171	❤️ Health
+3172	Rest, eat well, exercise
+3173	😊 Happiness
+3174	Reward yourself sometimes, rest your mind, do what you love
+3175	👨‍👩‍👧 Family/friends
+3176	Give time to loved ones
+3177	🛡️ Security
+3178	Build savings, reduce debt, negotiate debt
+3179	At 0 you lose immediately!
+3180	⚠️ Debt is starting to pile up. Left alone you may go bankrupt. Cut spending or earn more quickly
+3181	⚠️ Savings will last less than 2 years. Try cutting costs or earning a little extra
+3182	💪 Recovered! The body is strong again. Keep looking after it
+3183	☀️ Your heart is bright again. Thank yourself for not giving up, and the people who stood by you
+3184	🤝 Friends and people around you are coming back. Relationships can always be repaired bit by bit
+3185	⚠️ Health is very bad. If the health bar runs out, life may end. Choose the path that cares for your health first
+3186	⚠️ Little happiness left. Don't forget to rest and spend time with loved ones
+3187	⛽ Next year fuel and food get more expensive; inflation may reach
+3188	%. Plan your spending with a buffer
+3189	Started secondary school! Pocket money goes up to, per month,
+3190	Scholarship student
+3191	Started university; now you manage money yourself, per month
+3192	Started working! As a
+3193	baht. The higher your skill, the more your income grows
+3194	Graduated! Got a job as a
+3195	baht (higher skill brings a higher salary)
+3196	Entering the family years; costs start rising. Plan well
+3197	Age 51 now; time to speed up retirement savings
+3198	Retired! Income drops to, per month,
+3199	baht (social security pension + elderly allowance). The rest must come from your savings
+3200	and the provident fund you built up
+3201	Emergency fund of 6 months complete
+3202	Debt free
+3203	Net worth reached 1 million baht
+3204	Net worth reached 10 million baht
+3205	Financial freedom! Investments can support you now
+3206	Master-level skill
+3207	First job in the chosen path
+3208	First promotion
+3209	Changed career successfully
+3210	Reached the top position of the career
+3211	Several income streams (3 or more)
+3212	Own a house/condo
+3213	Built or bought your own business
+3214	Hired your first employee
+3215	Expanded the business
+3216	Truly retired early; income from assets is enough
+3217	🌟 The dream
+3218	came true! +100 points
+3219	New dream:
+3220	Live to age
+3221	🏥 Seriously ill and in hospital, but you survived! Medical bill
+3222	Family cared for you until you were well
+3223	Your body has warned you. Next time the health bar runs out, life may end
+3224	🌧️ Lately you can't cope and don't want to do anything, so work and study got worse. Anyone can feel this, and you don't have to go through it alone
+3225	(Child helpline 1387, free)
+3226	(Mental health hotline 1323, free, 24 hr)
+3227	🥀 Right now no one is around. Friends are gone and family has drifted away; no one to ask for advice or help in hard times. But broken bridges can be rebuilt
+3228	🏠 Retirement money ran out. You moved in with your children, cut costs a lot and negotiated the remaining debt. Lesson: start saving for retirement while still working
+3229	⚖️ Debt piled up beyond paying, so you went to the debt clinic and sold assets to pay it down. Interest cut to 4% over a long term. Hard, but you can still start again
+3230	⚖️ Sued for bankruptcy; assets were sold to pay debts and life starts from zero. Remaining debt was restructured. No debt is too big to start again
+3231	Reached 100 years with grace
+3232	A long and secure life. Amazing!
+3233
+3234	Economic boom
+3235	Normal economy
+3236	Economic slowdown
+3237	Economic crisis
+3238	Exports grow, tourism is busy, companies are hiring
+3239	People spend confidently; shops sell well nationwide
+3240	The economy grows normally, about 2-3% a year
+3241	The job market is steady, prices rise slowly
+3242	Many businesses' sales are falling; people start tightening belts
+3243	Companies slow hiring; bad debts start rising
+3244	The stock market crashes, many businesses close, more people lose jobs
+3245	Banks tighten lending; people nationwide are short of cash
+3246	Online shop
+3247	Phone and air-con repair shop
+3248	Made-to-order food shop
+3249	Café
+3250	Minimart
+3251	Small contracting company
+3252	Empty land upcountry
+3253	Condo near the skytrain
+3254	Suburban townhome
+3255	Shophouse
+3256	Small seaside resort
+3257	New detached house
+3258	Namfon
+3259	Kong
+3260	Maprang
+3261	Tham
+3262	Baibua
+3263	Ek
+3264	Palm
+3265	Kwan
+3266	Toon
+3267	Nan
+3268	Phop
+3269	Gift
+3270
+3271	Bow
+3272	Pan
+3273	Phet
+3274	Som
+3275	Nice
+3276	Tonkhao
+3277	June
+3278	Kind
+3279	Jealous
+3280	Ambitious
+3281	Anxious
+3282	Honest
+3283	Cunning
+3284	Hot-headed
+3285	Careful
+3286	Eager to please
+3287	Optimistic
+3288	Mom
+3289	wants to see their child secure
+3290	wants a small house to live in when old
+3291	wants to pay off all debt before retiring
+3292	secretly has an illegal loan never told to anyone
+3293	has a chronic illness but hides it so the children won't worry
+3294	secretly saved a lump sum for the child without telling
+3295	Sibling
+3296	wants to open their own shop
+3297	wants to study further
+3298	wants to marry and have a family
+3299	lost their job months ago but pretends to go to work every day
+3300	is addicted to online gambling
+3301	is about to marry and hopes we'll help with the dowry
+3302	wants to be rich before 35
+3303	wants to own a business
+3304	wants to move abroad for work
+3305	is planning to open a business competing with us
+3306	is drowning in gambling debt
+3307	quietly recommends good customers and jobs to us
+3308	The person you're dating
+3309	wants a home of their own
+3310	wants to travel around the world
+3311	wants two children
+3312	has a big credit card debt they're afraid to mention
+3313	is secretly saving to build a future together
+3314	is secretly talking to someone else
+3315	Rival
+3316	wants to be number one in the area
+3317	wants to open branches across the province
+3318	hires people to write fake reviews attacking rivals
+3319	business is about to collapse, drowning in debt
+3320	secretly poaches other people's best staff
+3321	Mentor
+3322	wants to pass knowledge to the next generation
+3323	wants talented people to invest with
+3324	went bankrupt before and got back up
+3325	knows many real investors
+3326	was once involved in a Ponzi scheme
+3327	Village market
+3328	Downtown office district
+3329	In front of the university
+3330	Soi entrance near the skytrain
+3331	Saturday walking street
+3332	Industrial estate
+3333	Chiang Mai city
+3334	Hua Hin beachfront
+3335	Old riverside community
+3336	New suburban mall
+3337	Managing business and people
+3338	Harder for the shop to be cheated; a few more customers
+3339	Marketing
+3340	Ads brought in more customers
+3341	Finance and investing

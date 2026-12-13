@@ -1,0 +1,249 @@
+4809	The kid next door
+4810	baht, saying they'll definitely repay next month
+4811	Lend the full amount
+4812	Paid back in full as promised; trust grows stronger
+4813	Months later still not repaid. Only lend what you can afford to lose
+4814	Help only what you can lose, giving a small amount free
+4815	You helped without hurting yourself. This is the sharing jar
+4816	A friend asks you to guarantee a loan
+4817	The friend will borrow
+4818	baht for a car and asks you to sign as guarantor
+4819	Sign as guarantor
+4820	Under civil law the guarantor must pay if the borrower doesn't
+4821	The friend stopped paying and the bank chased you instead; you took on a big debt
+4822	Decline and explain honestly
+4823	Your friend is a little disappointed, but you protected your future
+4824	Help your friend plan their finances instead
+4825	Your friend chose a cheaper car with no guarantor needed. Good for both
+4826	A relative
+4827	A high-school friend
+4828	A wedding invitation from
+4829	The wedding is at a hotel and you need to travel upcountry
+4830	Attend, envelope of
+4831	Your friend is very happy and you see lots of old friends
+4832	Send an envelope of
+4833	baht without going
+4834	Don't go and don't give
+4835	Money saved, but the relationship drifts a bit
+4836	Dad needs knee surgery
+4837	Mom wants to fix the house roof
+4838	Grandma is ill and needs care
+4839	Your parents want a beach trip together
+4840	It needs about
+4841	Help fully
+4842	A warm family; your parents are very proud of you
+4843	Help with half, split with siblings
+4844	The burden is shared fairly; everyone helps
+4845	Can't help right now
+4846	Understandable, but you don't feel great
+4847	A brand-new sedan
+4848	A new pickup
+4849	An electric car (EV)
+4850	A used car in good condition
+4851	baht, about 5 years of payments
+4852	Small down payment, 84 installments
+4853	The car right away, but very high total interest
+4854	25% down, 48 installments
+4855	A sensible car with a manageable burden
+4856	Keep using public transport / the old car
+4857	Money left every month to keep investing
+4858	A suburban townhouse
+4859	A detached house in an estate
+4860	A used house needing renovation
+4861	Deciding on
+4862	baht. Payments shouldn't exceed a third of income
+4863	Borrow to buy, 10% down
+4864	Your own home, very proud, but 30 years of payments
+4865	Keep renting, save a bigger down payment
+4866	Flexible with no big debt; a bigger down payment cuts interest a lot
+4867	Choose one twice the budget, payments over half of income
+4868	A beautiful house, but money runs out every month and you're stressed
+4869	A small café
+4870	Selling online
+4871	A som tam stall at the soi entrance
+4872	Made-to-order cakes
+4873	A mobile grocery truck
+4874	Growing organic vegetables for restaurants
+4875	You want to open
+4876	It needs an investment of
+4877	Quit to do it full time
+4878	The business is doing well! Income went up
+4879	Fewer customers than expected; you had to close and look for a job again
+4880	Start as a side job to test the market
+4881	Low risk, side income and real learning
+4882	Not ready; save and learn first
+4883	Safe, preparing step by step
+4884	Time to file income tax
+4885	Yearly income about
+4886	baht. File by the end of March (online until early April)
+4887	File on time and buy ThaiESG/RMF
+4888	baht for deductions
+4889	Long-term investing, and tax saved of about
+4890	Income isn't high enough for much tax, but you've started long-term investing
+4891	File on time as normal
+4892	Legal, no fines
+4893	Don't file, thinking no one will know
+4894	tax due. Not filing brings fines and a 1.5% monthly surcharge
+4895	The Revenue Department sent a letter; you must pay back taxes plus fines
+4896	The company invites you to join the provident fund
+4897	You save 3%, the company adds 3% every month
+4898	Free company contributions every month, plus a tax deduction
+4899	Don't join, want the full cash
+4900	A little more cash in hand, but you miss free money from the company
+4901	The company restructures and lays off staff
+4902	You've worked there
+4903	years. Labour law sets severance of
+4904	Take the severance, register as unemployed with social security, then find a new job
+4905	You got unemployment benefit of 50% of wages and a new job within months
+4906	Use the severance to start a small business
+4907	Your own boss now! But income is uncertain
+4908	The business didn't survive; you had to look for a job again
+4909	Sign for less than the law requires to avoid trouble
+4910	You gave up your rights for nothing. You can contact the Department of Labour Protection and Welfare (1546)
+4911	A new gym opens near home
+4912	A friend invites you to a mini marathon
+4913	A clinic offers a yearly health check
+4914	A badminton club wants members
+4915	An online yoga class
+4916	Lately you get tired more easily
+4917	Sign up
+4918	Your body is clearly stronger. Health is wealth
+4919	Exercise free in the park
+4920	No money spent, and your health improved
+4921	Later, too busy
+4922	Your body starts sending warning signs
+4923	A friend invites you to gamble online / buy lots of lottery tickets
+4924	saying they have a sure formula and this draw will make them rich
+4925	Bet
+4926	Lost it all. Gambling is designed so the house always wins, and online gambling is illegal
+4927	A small win! But don't expect to be this lucky every time
+4928	Buy one legal lottery ticket for fun
+4929	A tiny cost, a bit of fun, no hope of riches
+4930	Don't play, save the money instead
+4931	Savings grow more surely than gambling
+4932	Japan
+4933	Korea
+4934	Krabi beaches
+4935	Europe
+4936	Vietnam
+4937	You want to visit
+4938	This trip costs about
+4939	Go, pay from savings
+4940	A great trip! Fully recharged
+4941	Go with the fun jar you saved, or wait until it's complete
+4942	A worry-free trip that doesn't touch savings
+4943	Pay with a credit card over 10 months
+4944	A fun trip, but you come back with debt
+4945	Your child starts school
+4946	Your child wants extra tutoring
+4947	Your child wants a tablet
+4948	Your child is going to a camp abroad
+4949	Go all out for your child
+4950	Your child is thrilled, but savings dropped quite a bit
+4951	Choose good value and teach your child about money too
+4952	Your child gets what's needed and learns the value of money
+4953	Let your child save up half themselves
+4954	Your child learns saving discipline from a young age
+4955	Moving to a new dorm/rental
+4956	You must pay a deposit of
+4957	baht and sign a 1-year lease
+4958	Read the contract first and photograph the room's condition
+4959	When moving out you got the full deposit back. Dorms with 5+ rooms must return it within 7 days by OCPB rules
+4960	Sign without reading
+4961	When moving out, the deposit was cut, claiming room damage
+4962	Find a cheaper room farther away
+4963	Rent saved, but more travel time
+4964	Prices are up across the market
+4965	The power bill spikes in the hot season
+4966	Fuel prices keep rising
+4967	Rent goes up this year
+4968	Monthly costs rise about 6% (this is inflation)
+4969	Cook yourself, cut luxuries
+4970	Costs dropped even more than they rose
+4971	Earn extra income
+4972	Income keeps up with inflation, but free time shrinks
+4973	Live as before
+4974	Less money saved each month
+4975	The boss offers a promotion
+4976	Salary up 15%, but you'll lead a team with more responsibility
+4977	Accept the position
+4978	Career growth and more income, but stress comes too
+4979	Ask for time to learn to lead first
+4980	More training, and the position in the next round
+4981	Decline, you like your current work
+4982	A balanced life, but income doesn't grow
+4983	Floods in the North
+4984	A hospital short of equipment
+4985	A hill school short of books
+4986	A foundation for stray animals
+4987	The temple near home repairing its hall
+4988	accepting donations
+4989	Donate what you can. Some donations are tax-deductible
+4990	Donate
+4991	baht from the sharing jar
+4992	You helped others and feel great. Keep the receipt for the tax deduction
+4993	Go and volunteer
+4994	No money, but you helped with time and energy
+4995	Pass this time
+4996	That's fine; you can help next time
+4997	A grandchild asks for money for a phone
+4998	Your child asks to borrow a house down payment
+4999	A retired friend invites you to invest in a rental condo
+5000	Your child invites you to move in with them
+5001	This involves about
+5002	Give what they ask
+5003	The family is happy, but retirement money must last many more years
+5004	Help partly, and talk about the family's money plan
+5005	The family understands each other better and retirement money stays secure
+5006	Decline, keep it for old age
+5007	Financially secure, but family members feel a little hurt
+5008	A check-up finds high blood pressure
+5009	The doctor recommends cataract surgery
+5010	Your knees start hurting when walking
+5011	Treating it now is better than leaving it
+5012	Get treatment and change habits seriously
+5013	Health improved a lot; you enjoy retirement fully
+5014	Use public health benefits and take extra care yourself
+5015	Cheap and effective, just wait in queues
+5016	Leave it for now
+5017	It slowly got worse
+5018	Inherited a small plot of land
+5019	Sold old things from the house
+5020	Won an outstanding employee award
+5021	Celebrate and reward yourself
+5022	Lots of fun, and the lump sum is gone
+5023	Complete the emergency fund first
+5024	Your financial shield is stronger; you sleep well
+5025	Invest long term in an index fund
+5026	Money works for you with low fees and spread risk
+5027	Debt is getting so heavy you can't sleep
+5028	You now owe
+5029	baht at
+5030	% a year. How will you handle it?
+5031	Go to the debt clinic, consolidate and cut interest
+5032	Longer terms and much lower interest; the debt is really shrinking
+5033	Sell unused things and pay down debt
+5034	A lump sum for the debt, and a tidier home too
+5035	Borrow from a new lender to pay the old one
+5036	The debt didn't go anywhere, it just moved, and the new interest isn't cheaper
+5037	Savings are running low
+5038	Spending per month
+5039	baht but income is only
+5040	baht. You need a new life plan
+5041	Move to a smaller home with lower costs
+5042	Costs fell a lot; life is simpler but more secure
+5043	Take small jobs you're good at, e.g. teaching or selling snacks
+5044	Extra income, using your knowledge, and less lonely
+5045	Live as before, deal with it later
+5046	Savings keep falling
+5047	Wireless earbuds
+5048	An air fryer
+5049	A designer bag
+5050	Running shoes
+5051	Cosmetics
+5052	bought online wasn't as pictured
+5053	You paid
+5054	baht but got a low-quality fake
+5055	Report it to the platform for a refund and complain to OCPB 1166
+5056	Refunded! Consumers have the right to products as advertised
+5057	Forget it, don't want the hassle

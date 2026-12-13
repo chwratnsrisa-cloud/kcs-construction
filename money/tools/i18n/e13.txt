@@ -1,0 +1,321 @@
+3342	Read the accounts of a business before buying
+3343	Negotiation
+3344	Property bought cheaper; business price haggling succeeds more often
+3345	Less chance of being sued, and lower damages
+3346	Health and fitness
+3347	Health drops more slowly after hard work
+3348	Skill
+3349	rose to level
+3350	from real experience
+3351	Sold
+3352	to someone else; this chance is gone
+3353	is moving abroad
+3354	must go back to care for parents upcountry
+3355	wants to retire
+3356	partners are fighting
+3357	says they're tired
+3358	has health problems
+3359	is selling the lease of
+3360	price
+3361	baht, claiming monthly profit of
+3362	See it under the business button (3 months to decide)
+3363	🔍 Check result:
+3364	Real customers are far fewer than claimed
+3365	Real customers are a little fewer than claimed
+3366	Regular customers are more loyal than expected
+3367	Numbers close to what was claimed
+3368	Real profit is probably about
+3369	/month
+3370	· ⚠️ Some staff are embezzling money. If you buy, let them go before taking over
+3371	Found unpaid debts of
+3372	baht; the seller agreed to deduct it from the price
+3373	💰 You can read the accounts:
+3374	Profit figures look too high; be careful
+3375	Figures look reasonable
+3376	but you don't know about debts and staff yet
+3377	Reason for selling:
+3378	Must decide within
+3379	Asking price
+3380	Monthly profit claimed by the seller
+3381	Staff included · shop reputation
+3382	✅ Known: price, location, staff · ❓ Not known yet:
+3383	Fully checked
+3384	real customers, unpaid debts and staff
+3385	🔍 Hire an audit
+3386	🤝 Haggle
+3387	✅ Buy
+3388	🙅 Pass
+3389	You let this chance go. Sometimes not buying is a good decision
+3390	Not enough money for the audit
+3391	🔍 Accounts, stock and customers checked. See the results on the card
+3392	🤝 Haggling worked, from
+3393	was unhappy about the haggling and won't sell to you now
+3394	The seller won't lower the price; same price
+3395	You already have 3 businesses
+3396	Not enough cash and savings; you need
+3397	🔑 Took over
+3398	from
+3399	with existing customers and staff
+3400	· 😱 Just found unpaid supplier debts of
+3401	baht the seller didn't mention; you must pay them
+3402	Skills grow from real practice: running the shop yourself, marketing, investing, haggling or facing legal matters · You can take a course once a month; it costs money and energy, and the better you are, the slower you grow
+3403	Helps with:
+3404	🏋️ Hire a trainer
+3405	📚 Take a course
+3406	You already studied this month. Let your body rest first
+3407	🧠 6 skill areas
+3408	Not enough money; you need
+3409	Trained with a trainer
+3410	Tired from courses after work
+3411	📚 Study and training costs
+3412	up to
+3413	Business and management
+3414	Company
+3415	Trainee
+3416	Junior staff
+3417	Senior staff
+3418	Team lead
+3419	Manager
+3420	Executive
+3421	Finance and accounting
+3422	Assistant accountant
+3423	Financial analyst
+3424	Finance manager
+3425	Finance director
+3426	Technology and software
+3427	Trainee developer
+3428	Software developer
+3429	Senior developer
+3430	Tech lead
+3431	Technology executive
+3432	Medicine and health
+3433	Nursing licence
+3434	Registered nurse
+3435	Senior nurse
+3436	Head nurse
+3437	Lawyer's licence
+3438	Law firm
+3439	Law clerk
+3440	Lawyer
+3441	Senior lawyer
+3442	Law firm partner
+3443	Marketing and media
+3444	Agency
+3445	Marketing assistant
+3446	Brand manager
+3447	Marketing director
+3448	Sales (with commission)
+3449	Sales representative
+3450	Sales team lead
+3451	Sales manager
+3452	Trades and construction
+3453	Partnership
+3454	Site supervisor
+3455	Subcontractor
+3456	Civil service
+3457	Civil service entrance exam
+3458	Government agency
+3459	Temporary employee
+3460	Civil servant, practitioner level
+3461	Civil servant, professional level
+3462	Senior professional level
+3463	Director
+3464	Freelance and independent work
+3465	New freelancer
+3466	Freelancer with regular clients
+3467	Well-known freelancer
+3468	Studio owner
+3469	Fahsai
+3470	Daonuea
+3471	Rung Arun
+3472	Thung Thong
+3473	Sainam
+3474	Mankhong Di
+3475	Baimai Khiao
+3476	Sila Kaeo
+3477	Naphawat
+3478	Than Thong
+3479	Saeng Chao
+3480	Phupha
+3481	Evening food delivery rider
+3482	Weekend tutoring
+3483	Night-time freelance work
+3484	Making online content
+3485	Working for yourself
+3486	Start work
+3487	Retire from work
+3488	📨 Got a job offer from
+3489	! See the career button (answer within 2 months)
+3490	📭 You applied but no one has replied yet. Train your skills and apply again
+3491	Doing
+3492	after work
+3493	Family time lost to the side job
+3494	Enjoying a side job you like
+3495	Tired from the side job
+3496	Unemployed for
+3497	No regular income
+3498	💼 Yearly raise
+3499	% to
+3500	💼 Performance didn't meet the bar this year; no raise
+3501	📨 Your boss offers a promotion to
+3502	Accept with the career button within 2 months
+3503	📨 The promotion offer expired; the position went to a coworker
+3504	Laid off from
+3505	Unemployed (job hunting)
+3506	Restructuring: you were laid off! You got legal severance pay
+3507	and 6 months of social security unemployment benefit
+3508	Go to the career button to apply for a new job
+3509	Laid off
+3510	Suddenly lost the job
+3511	Started the path
+3512	! First position:
+3513	The boss offered it
+3514	Already at the top position of this path
+3515	You just asked
+3516	months ago; wait another
+3517	Not yet: you need experience in this position of
+3518	months (now
+3519	You must pass
+3520	first
+3521	Asked for a promotion
+3522	Promotion request failed
+3523	❌ Not promoted yet. The boss says
+3524	isn't enough for the position
+3525	Performance isn't outstanding enough yet
+3526	No open positions right now
+3527	You can ask again in 6 months
+3528	You can negotiate salary once a year; wait another
+3529	🤝 Negotiation worked! Salary up
+3530	😬 The boss was unhappy you asked for a raise while performance was weak
+3531	The boss wants to see more results first; no raise yet
+3532	Application sent; results next month
+3533	📨 Applied for the path
+3534	; results come out next month
+3535	(interview travel costs
+3536	(no money for travel, so the interview was online)
+3537	Not enough money to change jobs
+3538	Started a new job
+3539	The new job has a 3-month probation
+3540	✅ Moved to
+3541	, position
+3542	(3-month probation)
+3543	You can take the exam every 6 months; wait another
+3544	Not enough money for study and exam fees
+3545	Studied hard for the exam
+3546	🎓 Passed
+3547	! You can ask for a promotion in this path
+3548	📝 Failed
+3549	Train more and try again in 6 months
+3550	Stopped the side job; more time to rest
+3551	Started
+3552	Income starts next month, but you'll be tired with less family time
+3553	Resigned from
+3554	Unemployed
+3555	Resigned; no severance pay
+3556	Got social security unemployment benefit of 30% for 3 months
+3557	If your income from assets is enough, this is freedom. If not, find a job fast
+3558	Promoted
+3559	Promoted to
+3560	🎉 Promoted to
+3561	! Salary
+3562	⭐ Best fit for you
+3563	Option 2
+3564	🚀 Highest growth
+3565	🎲 High risk
+3566	🛡️ Most secure
+3567	Based on your skills, education and the current market (
+3568	). Figures are in-game estimates, not guaranteed
+3569	Fit for you
+3570	Start → top
+3571	Path:
+3572	Fastest to the top in about
+3573	years (with good performance)
+3574	Security · risk of being replaced by technology
+3575	High
+3576	Low
+3577	Key skill:
+3578	Total skill
+3579	(now
+3580	before step 2
+3581	Income goes up and down with sales
+3582	Income is uncertain; depends on clients and the economy
+3583	Choose this path
+3584	Idle for
+3585	Last salary
+3586	Social security unemployment benefit
+3587	Commission
+3588	(varies with work)
+3589	Time at this company · in this position
+3590	Performance
+3591	Next step
+3592	(must stay
+3593	months)
+3594	Top of this path
+3595	Layoff risk
+3596	(probation left
+3597	✅ Passed
+3598	Key skill of this path
+3599	/100 · performance depends on skill, health, happiness and time not taken by other work
+3600	✅ Accept
+3601	Answer within
+3602	Effects: 3-month probation (higher layoff risk than usual) · seniority restarts, so future severance is lower · moving costs about
+3603	Change path: start a new ladder; old skills partly carry over
+3604	✅ Take this job
+3605	Job decision
+3606	⬆️ Ask for a promotion
+3607	💬 Negotiate salary
+3608	🚪 Resign
+3609	Apply for jobs
+3610	(results next month)
+3611	Results come next month. Your chances depend on skill, reputation, the economy and technology
+3612	Same path
+3613	Side jobs
+3614	More money, but it takes time and energy, and your main job performance drops too. One at a time
+3615	✓ (tap to stop)
+3616	Income grows slowly
+3617	Work history
+3618	💼 My career
+3619	Tap again: resigning yourself means no severance pay
+3620	Tap again to confirm
+3621	💼 Career (exam fees, applications, job moves)
+3622	🔁 Trading/fees during the month
+3623	🏛️ The government gives cost-of-living aid to low-income people
+3624	Received aid of
+3625	baht (registered as eligible)
+3626	🏛️ The government raises VAT from 7% to 8%
+3627	Monthly costs rise about 1% and shop costs go up
+3628	🏛️ Minimum wage raised nationwide
+3629	Staff wages in businesses rise 4%
+3630	Income up 4% ·
+3631	🏛️ The central bank caps personal loan interest at 25%
+3632	Your formal debt interest drops to no more than 25% a year (illegal loans not affected)
+3633	🤖 AI changes how many jobs work
+3634	Part of your work was replaced; income down 3% · online shops sell better · upskilling helps
+3635	Highly skilled people use AI to work faster · online shops sell better
+3636	⛽ Trade war and oil prices soar
+3637	Travel and food cost more right away; inflation is higher this year
+3638	✈️ Foreign tourists are back in force
+3639	Cafés, restaurants and resorts sell better for these 3 months
+3640	🌧️ Major floods in many provinces
+3641	Many roads cut off; vegetable prices rise
+3642	Your
+3643	was damaged. The shop must close for repairs for days; this month's sales are lost
+3644	😷 A new epidemic wave; authorities ask people not to gather
+3645	New epidemic wave
+3646	Walk-in shops can barely sell; online shops still get by. The economy slows
+3647	🚆 The government approves a new skytrain line
+3648	Property near the line rises. If you own a condo, townhome or land, its price goes up 5%
+3649	⛈️ Economic crisis!
+3650	Your investment portfolio fell
+3651	Protect your cash for now, but it's also a chance for those who are prepared
+3652	Buy assets in the crisis: purchase property or a business within 6 months
+3653	🏦 MPC
+3654	policy rate to
+3655	%. Home and business loan interest
+3656	(now about
+3657	% a year)
+3658	Look after
+3659	yourself every day
+3660	Family time lost to
+3661	Sales of
+3662	look odd. Try auditing the accounts within 3 months

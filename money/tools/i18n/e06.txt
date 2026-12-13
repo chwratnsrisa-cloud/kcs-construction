@@ -1,0 +1,264 @@
+1496	Profile saved
+1497	Started using the app on
+1498	days in a row
+1499	Days using the app
+1500	badges ·
+1501	Questions answered right
+1502	Highest life score
+1503	Age reached in the game
+1504	Share my card
+1505	badges · used the app
+1506	days in a row with Aom-T
+1507	Current password
+1508	New password (at least 6 characters)
+1509	Confirm new password
+1510	The new password must be at least 6 characters
+1511	The two new passwords do not match
+1512	Changing, don't close this page…
+1513	Current password is incorrect
+1514	Password changed. Link Google again on the Me page
+1515	Password changed
+1516	Never backed up
+1517	Last backup
+1518	today
+1519	days ago
+1520	Data is stored in this device's browser. If you clear the browser or change devices, the data is lost. Back up to a file every month
+1521	Keep a copy of your data in case you change devices or want to go back
+1522	Download backup file
+1523	Save as file
+1524	Copy as text
+1525	Restore data
+1526	Choose a backup file, or paste the copied text. All data in this account will be replaced
+1527	Or paste backup text here
+1528	Backup file saved
+1529	Can't save the file. Use the copy button instead
+1530	Data copied. Paste it into a note or email to keep
+1531	Press and hold the text, then copy it to keep
+1532	This text is not app backup data
+1533	No data found in this file
+1534	Restore (
+1535	backed up on
+1536	File is too large
+1537	Tap again to replace the data
+1538	Data restored
+1539	Saving and signing out…
+1540	Delete this account
+1541	Once deleted it cannot be recovered
+1542	All income, entries, goals and badges of
+1543	will be gone
+1544	Delete account and all data
+1545	Delete failed. Try again
+1546	Account deleted
+1547	🗑️ Cancel / delete this debt
+1548	Total debt
+1549	Interest per year
+1550	e.g. credit card 16
+1551	Leave blank = the app works it out
+1552	Auto-deduct from jars
+1553	Every month the app moves money to pay the debt in this order: investing → fun → self-growth → giving → half of savings. It never touches essentials (food, rent, travel) and always keeps half of savings
+1554	Tap again to confirm delete (jars go back to normal)
+1555	Debt deleted · deleted by mistake? Type in chat
+1556
+1557	Enter the debt amount and the app works out installments and takes them from the jars for you
+1558	✅ Debt paid this month
+1559	Balance
+1560	↩︎ Undo record
+1561	This month pay
+1562	Auto-deduct is off
+1563	Installments are more than you can pay; short
+1564	Try asking the lender for lower installments, or the debt clinic (Bank of Thailand)
+1565	Minimum
+1566	High interest, so all the investing jar's money goes to pay extra; the debt ends much sooner
+1567	✅ This month's installment paid
+1568	Recorded; debt left
+1569	🎉 Debt free! From now on the money goes back into the jars as before
+1570	Cancelled
+1571	Enter the debt amount to see when it ends
+1572	Turn on auto-deduct, or enter what you pay per month
+1573	because it's less than the interest; you need to pay more than
+1574	Debt paid off in
+1575	If the investing jar's
+1576	baht helps pay, the debt ends in
+1577	Interest saved
+1578	Return per year
+1579	Duration
+1580	Money you put in
+1581	Growth earned
+1582	Total
+1583	Calculated with steady compounding. Real returns go up and down; returns are not guaranteed
+1584	Whatever money you get, split it into 6 parts. Every baht has its job
+1585	Example
+1586	Income 50,000
+1587	Income 30,000
+1588	Real beginner
+1589	Saving 15% + investing 10% may be too much. Build an emergency fund of 3–6 times your spending first (use the split
+1590	Beginner
+1591	), then start investing
+1592
+1593
+1594
+1595
+1596	Saving
+1597	Managing money
+1598	Tax deductions
+1599	Debt
+1600	Easy
+1601	Medium
+1602	Hard
+1603	You get 100 baht pocket money. With the 15% savings jar formula, how much should you save?
+1604	5 baht
+1605	15 baht
+1606	50 baht
+1607	100 × 15% = 15 baht
+1608	What does “save before you spend” mean?
+1609	Set savings aside as soon as you get money
+1610	Spend it all first, save what's left
+1611	Save only in months with money left over
+1612	Get money, save right away, and you won't spend it all by accident
+1613	Which is an “essential” expense?
+1614	Food, travel, housing
+1615	The latest new game
+1616	A 5th pair of shoes
+1617	Essentials are things you can't live without
+1618	Before buying something you want, what should you do?
+1619	Wait a while and ask yourself if you need it
+1620	Buy it now before it sells out
+1621	Borrow money from a friend to buy it
+1622	Wait 24 hours; if you still want it and have the budget, then buy
+1623	When should you use an emergency fund?
+1624	For urgent things, e.g. illness, losing a job
+1625	When things are on sale
+1626	When you want a trip
+1627	An emergency fund is only for the unexpected
+1628	Deposit 1,000 baht at 1% interest a year. How much interest after 1 year?
+1629	1 baht
+1630	10 baht
+1631	100 baht
+1632	1,000 × 1% = 10 baht
+1633	What does recording income and spending help with?
+1634	Knowing where your money goes
+1635	Getting more money right away
+1636	Nothing at all
+1637	You see where money leaks and can fix it at the source
+1638	You get an SMS asking you to tap a link to confirm your bank account. What should you do?
+1639	Don't tap; contact the bank yourself on its official number
+1640	Tap it because it looks real
+1641	Forward it to a friend to check
+1642	Banks don't send links asking for your details by SMS
+1643	Who should you tell your OTP code to?
+1644	No one at all
+1645	The bank officer who calls you
+1646	A close friend
+1647	An OTP is the key to your account. Never tell anyone
+1648	You borrowed 500 baht from a friend. What should you do?
+1649	Pay it back as promised
+1650	Pretend to forget
+1651	Ask to borrow more
+1652	Keep your word, keep your credit, keep your friend
+1653	What is “compound interest”?
+1654	Interest earned that also earns interest
+1655	A fine for paying late
+1656	Interest charged only once
+1657	Interest grows interest; the longer, the bigger
+1658	Which is a “want”, not a need?
+1659	The 3rd milk tea of the day
+1660	Electricity bill
+1661	Lunch
+1662	Wants are fine, but they should stay within the fun jar's budget
+1663	Save 10 baht a day for 1 year (365 days). How much do you get?
+1664	365 baht
+1665	1,000 baht
+1666	3,650 baht
+1667	10 × 365 = 3,650 baht
+1668	What is the VAT rate collected in Thailand now?
+1669	The VAT actually collected is 7%
+1670	Someone invites you to invest: “30% profit a month, guaranteed, no risk”. What should you think?
+1671	It is probably a scam
+1672	Invest right away
+1673	Get your family in too
+1674	Unrealistically high and guaranteed returns are a danger sign
+1675	How are risk and return related?
+1676	High returns usually come with high risk
+1677	High returns have no risk
+1678	They are not related at all
+1679	Want a lot, and you must accept a lot of ups and downs
+1680	Something is 50% off but you don't need it. What happens if you buy it?
+1681	You spend money for nothing
+1682	You save 50%
+1683	You make a profit
+1684	Don't buy it and save 100%
+1685	What does a good savings goal look like?
+1686	Clear, with an amount and a time
+1687	Just wanting to be rich
+1688	No need to set one
+1689	e.g. save 6,000 baht within 6 months to buy a bike
+1690	What is a credit card?
+1691	Borrowing money to spend first, which you must pay back
+1692	Free money from the bank
+1693	A deposit card
+1694	Not paying in full brings high interest
+1695	Under Thai law, at what age do people become legal adults?
+1696	18 years
+1697	20 full years
+1698	25 years
+1699	You become a legal adult at 20 full years, or when legally married
+1700	What does the government use the taxes we pay for?
+1701	Building roads, schools, hospitals
+1702	Giving it to rich people
+1703	Nothing
+1704	Taxes are money everyone puts in to develop the country
+1705	Which way helps you save most regularly?
+1706	Set up an automatic savings transfer every month
+1707	Save only when you remember
+1708	Wait until you're rich to save
+1709	Let a system do the work; no need to remember
+1710	You have 300 baht and spend 120 baht. How much is left?
+1711	180 baht
+1712	200 baht
+1713	220 baht
+1714	300 − 120 = 180 baht
+1715	What does “don't put all your eggs in one basket” mean?
+1716	Spread the risk
+1717	Buy lots of eggs at once
+1718	Keep all your money in one place
+1719	Invest in several things; if one fails, you still have others
+1720	A loan app asks for access to all the contacts on your phone. What should you do?
+1721	Be careful, it may be an illegal loan
+1722	Accept because it's convenient
+1723	Recommend it to friends
+1724	Illegal loan apps often use your contacts to shame you into paying
+1725	What does “inflation” cause?
+1726	The same money buys less
+1727	Things get cheaper
+1728	Money in the account grows by itself
+1729	Prices keep rising, so your money needs to grow too
+1730	What is the 5% “giving/sharing” jar for?
+1731	Buying snacks
+1732	Paying rent
+1733	Giving helps you see the value of money
+1734	Buying something you don't need on 0% for 10 months. What's the problem?
+1735	It becomes a committed expense for many months
+1736	No problem because it's 0%
+1737	You get it for free
+1738	0% isn't free; next month's pay is already taken
+1739	In the 6-jar formula, what does essentials 55% mean?
+1740	Spend no more than 55%; spending less is even better
+1741	You must spend the full 55%
+1742	Spend any percentage you like
+1743	55% is a ceiling, not a target
+1744	Which jar is for buying books or taking courses?
+1745	Self-growth 10%: investing in your own brain
+1746	How does the 50/30/20 rule split money?
+1747	Needs 50, wants 30, save/invest 20
+1748	Save 50, spend 30, give 20
+1749	Invest 50, needs 30, fun 20
+1750	Another popular rule; it can be used with the 6 jars
+1751	How many times your monthly spending should an emergency fund be?
+1752	1 time
+1753	3–6 times
+1754	24 times
+1755	If your job isn't stable, have more than 6 times
+1756	What is the maximum credit card interest per year in Thailand?
+1757	The ceiling set by the Bank of Thailand is 16% a year
+1758	What happens if you pay only the “minimum” on your credit card every month?
+1759	The debt lasts long and you pay a lot of interest

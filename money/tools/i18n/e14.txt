@@ -1,0 +1,261 @@
+3663	Losses delayed staff salaries (time no.
+3664	🚪 Staff member
+3665	quit over late pay. Work is delayed and customers start complaining
+3666	📣 Customer complaint about
+3667	you must pay damages of
+3668	baht; the shop's reputation suffers
+3669	Losses in a row
+3670	🔑 The tenant of
+3671	moved out; you need a new tenant
+3672	🤝 Found a new tenant for
+3673	rent per month
+3674	🏁 Paid off
+3675	! The rent is now all ours
+3676	🏢 Rent, upkeep, land tax, property interest
+3677	🏡 The house on the land is built! Appraised value
+3678	baht. You can sell it or rent it out
+3679	🏢 Property prices changed
+3680	Loss of
+3681	Grieving as
+3682	passed away
+3683	left savings of
+3684	baht (inheritance; the first heirs are the children)
+3685	Just learned that Mom had an illegal loan. By law, heirs are liable only up to the inheritance received, so you don't pay from your own money
+3686	is often sick now and sees a doctor regularly
+3687	got married
+3688	to someone else; your relationship with them is over
+3689	An ex married someone else
+3690	succeeded; income is much better
+3691	became a scarier rival
+3692	business collapsed with big debts
+3693	some of their customers came to your shop
+3694	may come to ask for help
+3695	moved far away for work; you'll see each other less
+3696	moved far away
+3697	is seriously ill and needs a long recovery
+3698	is teaching a free course for young people; you can drop by
+3699	opened a new branch near your shop
+3700	People close to you still love and care for you
+3701	People close to you are drifting away
+3702	Have savings for
+3703	Debt payments
+3704	% of income
+3705	Overdue debt
+3706	installments
+3707	Have a job and regular income
+3708	Have a court summons
+3709	Under enforcement
+3710	Bankrupt
+3711	On the credit bureau blacklist
+3712	Have an illegal loan with brutal interest
+3713	No income
+3714	Negative cash
+3715	Passive income
+3716	% of spending
+3717	Insured
+3718	Have a provident fund
+3719	Business losing money continuously
+3720	business(es)
+3721	People ready to help in hard times
+3722	More burden than protection
+3723	Finances are tighter
+3724	Too ill to do much
+3725	🩺 Health crisis. You can work less; income drops by about
+3726	baht a month, and you get sick much more easily
+3727	Burned out, snapping at people around you
+3728	🔥 Burned out: frequent mistakes at work, skills decline
+3729	Income lost about
+3730	No one to lean on
+3731	No one helps in hard times
+3732	🥀 No one to lean on. You fight problems alone, and family sends no help
+3733	Can't sleep for money worries
+3734	Life is insecure
+3735	🛡️ Security crisis: late fees pile up and you can't sleep. At 0 your life collapses · cut spending, earn more, negotiate debt with the bank button
+3736	Build a 6-month emergency fund
+3737	Own income-producing assets (a business or rental property)
+3738	Passive income ≥ monthly spending (financial freedom)
+3739	Build a legacy: 10 million wealth and a warm family (60+)
+3740	No overdue debt for 24 months in a row while having debt
+3741	Own 3 businesses at once
+3742	Total net rent over 20,000 baht a month
+3743	Age 60 with every bar still above 50
+3744	Someone who trusts you completely (bond 90+)
+3745	Get through an economic crisis without missing a single installment
+3746	Add savings+investments of
+3747	baht within 6 months
+3748	Raise health to
+3749	within 4 months
+3750	Raise family/friends to
+3751	Cut monthly spending below
+3752	baht within 3 months
+3753	Train skill to
+3754	within 6 months
+3755	Cut personal debt below
+3756	🎯 Mission complete:
+3757	🧭 Next main mission:
+3758	Secret mission ·
+3759	Health
+3760	Family/friends
+3761	Security
+3762	Emergency! Bring
+3763	back above 35 within 3 months
+3764	📋 New side mission:
+3765	⌛ Mission expired:
+3766	(the chance has passed)
+3767	🏛️ Economy, government policy and markets
+3768	💼 Side jobs, severance, social security unemployment benefit
+3769	💼 Choose your career path with the button
+3770	Career
+3771	The app analyses which path fits you
+3772	🏪 Business profit/loss (your share)
+3773	👪 Inheritance and matters of people around you
+3774	Haven't given time to family/friends for
+3775	Haven't rested or done what you love for
+3776	Haven't exercised or had a check-up for
+3777	Can't sleep because of overdue debt
+3778	No income; worried every day
+3779	⚠️ Effects of the crisis (income lost/fees)
+3780	📊 5-month summary: net worth
+3781	Income/month
+3782	Job:
+3783	Body and mind recover naturally
+3784	Tiredness from age and the month's duties
+3785	🤒 Medical bills and other monthly matters
+3786	🔨 The Legal Execution Department auctioned assets and businesses for
+3787	baht (below market price) to pay the debts
+3788	fix the house roof
+3789	Grandma's medicine
+3790	pay a grandchild's school fees
+3791	keep the shop's cash flowing
+3792	calls asking for money
+3793	Mom says it's for
+3794	her voice sounds more worried than usual
+3795	Transfer the whole sum
+3796	Mom is very grateful
+3797	but a few months later Mom asks again. The money went to illegal loan interest
+3798	it was really used as she said
+3799	Sent Mom money
+3800	Ask Mom directly if something is bothering her
+3801	A long talk
+3802	Mom cries and admits to an illegal loan. Now you know the real problem and can help negotiate it
+3803	Mom says it's nothing, she's just tired. You hug for a long time
+3804	Talked with Mom about what worries her
+3805	Pay the shop/person directly instead of transferring
+3806	The money reaches the right person
+3807	Mom is uncomfortable because the money wasn't for that
+3808	In the end the debt comes out
+3809	Mom says you're careful
+3810	Say money is tight right now, can't help
+3811	You keep the money, but Mom goes quiet for days
+3812	Turned Mom down when she asked for money
+3813	Mom asks for
+3814	says it's for
+3815	Is the reason true?
+3816	Is Mom hiding something?
+3817	invites you to open
+3818	together at
+3819	Half each,
+3820	baht each, splitting profit 50/50. The friend says this location has lots of foot traffic
+3821	Agree, half each
+3822	You own half of a business
+3823	Opened a shop together
+3824	Three months later the friend vanished with the shop's cash
+3825	You just learned the friend has a serious gambling problem
+3826	and opened a competing shop next door
+3827	Betrayed over the shop
+3828	Ask to see the business plan and check the friend's finances first
+3829	Takes several weeks
+3830	You find the friend has debts and things unsaid, so you pull out in time
+3831	The plan really looks good, but the moment passed; the friend asked someone else
+3832	Put in money as a lender with a contract, not as a partner
+3833	A clear contract; you earn interest if the shop does well
+3834	Lent money to open a shop, with a contract
+3835	The shop failed and the friend repaid only part, but with a contract you can sue for some
+3836	Decline, not ready for business
+3837	No money at risk; the friend is disappointed but understands
+3838	The friend asks for half each,
+3839	Location:
+3840	Does the friend have debts or things unsaid?
+3841	How many real customers does this location have?
+3842	asks,
+3843	Shall we get married?
+3844	A wedding both families expect costs about
+3845	baht (including dowry and reception)
+3846	Marry now, full celebration
+3847	One of the happiest days of your life
+3848	After the wedding you learn your spouse has big card debt; you must pay it together
+3849	Got married
+3850	Less than a year in, you discover your spouse is cheating; you separate, losing heart and money
+3851	Register first, a small ceremony, save money for the future
+3852	Saved a lot
+3853	Your spouse shows a secret savings account; this money becomes your shared fund
+3854	Some elders grumble a little
+3855	Registered the marriage; small but warm
+3856	Talk money openly before deciding
+3857	An open talk about debts, savings and goals
+3858	Learned about the card debt before the wedding; you plan to pay it off together
+3859	Many answers don't match; you start to feel something is off
+3860	The more you talk, the surer you are it can work
+3861	Ask to wait 2-3 years until finances are stable
+3862	A good reason, but your partner is hurt
+3863	Asked to postpone the wedding
+3864	Your partner can't wait and decides to break up
+3865	Wedding cost about
+3866	Your partner's real finances
+3867	Both families' expectations
+3868	asks to borrow
+3869	says it's for the dowry
+3870	says it's for a course to find a new job
+3871	Lend it with a simple contract, small monthly repayments
+3872	Helped in an organised way
+3873	Lent money with a contract
+3874	The money went to gambling sites and not a baht came back. You just learned about the gambling addiction
+3875	Paid back only half, then went quiet
+3876	Pay the course fee directly to the school
+3877	The money really goes where it should
+3878	Your sibling feels awkward and admits to gambling. You take them to the 1323 hotline
+3879	Don't give money, but help find a part-time job
+3880	Spent several days helping
+3881	Your sibling admits they've been jobless for months, and got a new job thanks to you
+3882	Your sibling got a side job
+3883	Helped find a job
+3884	Decline, tell them to ask the parents
+3885	No money lost, but the family talks about it for days
+3886	asks to borrow
+3887	What is it really for?
+3888	Will it be paid back?
+3889	invites you to a course and investor group
+3890	Course fee
+3891	baht. They say people in the group are ready to invest in young people's businesses
+3892	Take the course
+3893	Gained knowledge
+3894	and met real investors; someone is interested in funding you if you start a business
+3895	but the group starts pushing guaranteed-return investments; it sounds like a Ponzi scheme
+3896	New network
+3897	Took the course
+3898	Ask to hear about the mentor's past mistakes
+3899	Talked all night
+3900	The mentor tells of going bankrupt by borrowing to expand too fast. A priceless lesson
+3901	Many good insights
+3902	Listened to experience
+3903	Check the group name and licence first
+3904	Check with the SEC and ask people who joined
+3905	Found old news of Ponzi involvement, so you didn't join
+3906	The information checks out, but this round is full
+3907	Don't join, keep the money
+3908	No money lost, but you missed a networking chance
+3909	Is the investor group real?
+3910	What is the instructor's background?
+3911	A bank
+3912	The savings co-op near home
+3913	A popular loan app
+3914	The neighbouring district
+3915	The eastern suburbs
+3916	Near the new airport
+3917	Rumour in a LINE group:
+3918	is about to collapse
+3919	Rumour: a small stock will win a big contract and its price will triple
+3920	Rumour: the government will build a big road through
+3921	Someone shares photos of people queuing to withdraw money, saying withdraw before it's too late
+3922	A friend in the group says an insider confirmed it; buy before the news comes out
+3923	A broker calls offering land at a special price; a deposit is needed this week

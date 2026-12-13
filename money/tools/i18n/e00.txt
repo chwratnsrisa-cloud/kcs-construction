@@ -1,0 +1,225 @@
+0	Aom-T savings app: split money into 6 jars, track spending, set goals, collect badges, a private account for each person
+1	Aom-T logo
+2	Opening Aom-T…
+3	Sign in
+4	A fun savings app for every age
+5	Split money into 6 jars so every baht has a job
+6	Sign in with Google
+7	or use a username
+8	Sign up
+9	Name the app calls you
+10	e.g. Ton, Mom, Mew
+11	Username
+12	English letters or numbers, e.g. ton123
+13	Password
+14	At least 6 characters
+15	Show password
+16	Confirm password
+17	Keep your password safe. Your data is locked with it; if you forget it, the data cannot be opened
+18	📊 To improve the app, the developer sees your nickname and an overview of use (money rounded to ranges, never your entries or password). Turn it off anytime on the Me page
+19	Remember sign-in on this device
+20	Forgot password
+21	Ready
+22	My account
+23	Hello
+24	You can always chat with Wawa. Press and hold her 👉
+25	Tap lightly for a new tip every time, never ending
+26	Drag anywhere
+27	Previous month
+28	Next month
+29	Money left to use this month
+30	baht
+31	Income 0 baht
+32	Per day
+33	Spent
+34	Saved + invested
+35	Transfer
+36	Scan to pay
+37	Move money
+38	6 jars
+39	Adjust jars
+40	Recent entries
+41	See all
+42	Goals
+43	Tap
+44	Edit
+45	Every field can be changed
+46	Back
+47	Entries
+48	Tap an entry to edit or delete
+49	Learn
+50	Quizzes, rankings and games: get better with money every day
+51	10-question quiz
+52	Random questions, no repeats. Pass with
+53	8 or more
+54	(more than 7) to pass
+55	Endless mode
+56	⚔️ Ranked mode
+57	Hard
+58	Ranking
+59	Invite friends
+60	Refresh
+61	Life Path
+62	Endless
+63	1-year game (short)
+64	Calculators
+65	Income tax calculator
+66	Enter salary and deductions to see the tax right away
+67	If I stop paying for this
+68	One coffee a day: how much if invested instead?
+69	Debt payoff plan
+70	Work out when the debt will be gone
+71	Money that grows
+72	Invest a little each month: how much later?
+73	6 rules of financial freedom
+74	2-minute read to understand every jar
+75	Tax and legal information is general knowledge and may change with government announcements. Check with the official agency before deciding
+76	My stocks
+77	Ladders, live charts, financials, risk news
+78	Ask Tun anything. Press and hold him 👉
+79	Tap lightly for a new investing tip every time, never ending
+80	📈 Search and my stocks
+81	Ladder
+82	Markets today
+83	Updates automatically
+84	Stock data from Yahoo Finance and live charts from TradingView may be delayed or inaccurate · The ladder is a thinking tool, not buy or sell advice
+85	My finances
+86	Income
+87	Jar shares
+88	How to use the app
+89	All entries
+90	Look back, edit or delete entries
+91	Contact the developer
+92	Which part should be updated next? Just tell me!
+93	💬 Chat with the developer through Wawa: praise, report a problem or suggest an idea. The developer replies right in the app
+94	Call 083-431-7893
+95	Aom-T app developer
+96	Call
+97	Phone number
+98	Copy
+99	Add as a friend and say hi
+100	Open LINE
+101	LINE ID
+102	Copy device info for reporting a problem
+103	App version and device, to attach when you contact the developer. None of your money data
+104	Settings
+105	Appearance
+106	Follow device
+107	Light
+108	Dark
+109	Linked bank apps
+110	Character sounds
+111	Tap Wawa or Aom for tips. Drag them to any corner of the screen
+112	Put characters back
+113	Move the characters back next to your name
+114	Show my name in rankings
+115	Others see your display name and quiz score, never your money data
+116	Send stats to help the developer
+117	Numbers rounded to ranges, no entries, no password. Turning it off deletes your stats at once
+118	The developer sees my nickname
+119	The developer knows who is using the app, to care for it and build what you need
+120	Developer dashboard
+121	Number of users and money overview (only the app owner sees it)
+122	Account
+123	Edit profile
+124	Name, profile picture, motto and birth year
+125	Change password
+126	Install the app on this device
+127	An Aom-T icon on your home screen: opens fast, works without internet
+128	Back up and restore data
+129	Save as a file, move to another device
+130	Sign out / switch account
+131	Delete this account and all its data
+132	Aom-T version
+133	Numbers in the app are planning calculations, not investment advice
+134	Main menu
+135	Home
+136	Add entry
+137	Stocks
+138	Me
+139	Essential expenses
+140	Essentials
+141	Food, rent, transport, water and power
+142	55% is the ceiling, not a target to spend in full. Spending less is even better. If you go over, cut costs or earn more; never pull money from investments to cover it
+143	Giving / sharing
+144	Giving
+145	Donate, help others
+146	Giving shows the value of money. When money is tight, give your time or effort instead
+147	Self-improvement
+148	Books, courses, practising skills
+149	Knowledge is an investment no one can steal. The better you get, the more your income can grow
+150	Savings / emergency
+151	Savings
+152	Kept for urgent needs
+153	First save 3–6 times your monthly spending. Once full, use it for long-term savings or retirement
+154	Investing
+155	Funds, dividend stocks, bonds
+156	Buy things that produce cash flow. Never spend it. If you have high-interest debt, use this jar to pay it off first
+157	Shopping / fun
+158	Fun
+159	Things you want, trips, snacks
+160	Reward yourself now and then so you can keep going. Spend it without guilt, just stay within this jar
+161	Extra income
+162	Bonus, extra pocket money, selling things
+163	A jar that builds up for this goal only. Put money in every month and do not take it out before it is time
+164	A budget for this purpose only. Use it freely within the budget; if you often go over, adjust the shares
+165	New jar
+166	per day
+167	per week
+168	per month
+169	/* [topic, tip] short tips, no repeats, rotating each time Home opens */
+170	Saving
+171	Money comes in, split it into jars right away, before you spend it by accident
+172	A ladder splits the money for a stock into several steps. Buy more only when the price falls to a step, so the average cost is lower than buying all at once
+173	Before buying a falling stock, ask yourself:
+174	is the price down because the whole market fell, or does the company have a real problem?
+175	If it is the second, stop buying for now
+176	High ROE means the company is good at turning shareholders' money into profit. 15% or more is very good. Check debt too, to see it did not borrow a lot
+177	P/E tells how many baht we pay for 1 baht of profit. Lower is cheaper, but if it is low because profit is shrinking, it is not really cheap
+178	A stock that pays more dividends than it earns (payout above 100%) may have to cut dividends later
+179	Do not put more than about 1 in 5 of all your investment money into one stock. If one fails, you can still carry on
+180	Save first, then spend; not spend first and save what is left, because usually nothing is left
+181	Set an automatic transfer to savings on payday so you never forget
+182	Keep every 10-baht coin you get as change. In a year it can add up to several thousand baht
+183	Name your savings account after your dream, e.g.
+184	Japan trip
+185	and you will want to withdraw less
+186	Save 50 baht a day and in a year you have 18,250 baht. Small starts can grow
+187	Whenever you get a raise, add half of the raise to your savings at once
+188	Savings account interest from all banks combined up to 20,000 baht a year is tax-free
+189	Deposits are protected by the Deposit Protection Agency up to 1 million baht per person per bank
+190	Digital deposit accounts often pay more interest than ordinary savings accounts. Compare them
+191	52-week challenge: save 10 baht in week 1, 20 baht in week 2… and you have 13,780 baht by the end of the year
+192	Emergency
+193	An emergency fund should be 3–6 times your monthly spending
+194	Keep the emergency fund in an account that is easy to withdraw from, but not the one you spend from every day
+195	Do not put the emergency fund into risky investments: on the day you need it, the market may be falling
+196	Used the emergency fund? Fill it back up before starting other goals
+197	No emergency fund yet? Start with a small goal of 1 month, then grow it
+198	Spending
+199	Before buying something you want, wait 24 hours. If you still want it, then buy
+200	Write down every baht for just 30 days and you will see where the money leaks
+201	A 60-baht coffee every day is 21,900 baht a year
+202	Bring lunch from home 2 days a week to save several hundred a month
+203	Cancel monthly subscriptions you do not use; that money comes back every month
+204	Compare the price per unit before buying. The big pack is not always cheaper
+205	Write a list before going to the supermarket, and do not go hungry, so you overbuy less
+206	Try thinking of prices as
+207	hours of work
+208	A 1,000-baht item may equal a full day of work
+209	Remove saved cards from shopping apps. Making paying a little harder cuts impulse buys
+210	50% off something you do not need is still spending 50%
+211	Ask yourself before buying: do I really need it, or just want it?
+212	Turn off promotion notifications from shopping apps. What you do not see, you do not want
+213	Buy good second-hand items: the same use for half the price
+214	Set a weekly budget instead of a monthly one; it is easier to control
+215	Cut water and power bills: set the air-con to 26°C, unplug what you do not use
+216	Reward yourself sometimes; the fun jar is for that, no guilt needed
+217	On days you spend nothing, tap
+218	No spending today
+219	to keep your streak going
+220	Debt
+221	Pay off high-interest debt as fast as possible; it is like a guaranteed return
+222	Paying only the credit card minimum makes the debt shrink very slowly, because most of the money goes to interest
+223	Credit cards can charge up to 16% a year. Pay in full every month and you pay no interest at all
+224	Several debts? Try paying off the smallest first to stay motivated

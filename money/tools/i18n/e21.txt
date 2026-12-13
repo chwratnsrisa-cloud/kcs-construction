@@ -1,0 +1,220 @@
+5306	Register for the elderly allowance
+5307	The state pays 600–1,000 baht a month by age band; you must register at the district office or local council
+5308	Go and register
+5309	Extra money every month for life
+5310	Don't go, too much hassle
+5311	You missed money that was your right
+5312	Your children ask about a will
+5313	Total assets
+5314	baht; no will written yet
+5315	Write a clear will with 2 witnesses
+5316	No family fights later; everyone is at ease
+5317	Not yet, deal with it later
+5318	Nothing lost now, but there may be family trouble in future
+5319	Give all assets to your children now
+5320	The children are happy, but you lack money in old age
+5321	Your child asks you to help raise the grandchild
+5322	Your child offers a care fee of
+5323	Help, and save the money for the grandchild
+5324	Close to your grandchild, happy, and savings for the grandchild too
+5325	Help without taking money
+5326	A warm family, but a bit tiring
+5327	Refuse, you want to rest
+5328	You rest, but your child must hire an expensive nanny
+5329	The seniors' club invites you to join
+5330	Stick dancing, singing and phone lessons; membership 200 baht a year
+5331	Join every week
+5332	Stronger, new friends, and wise to phone scammers
+5333	Better to stay home and watch TV
+5334	Comfortable, but lonely and physically weaker
+5335	A court summons arrives at home
+5336	A creditor sues to collect a debt of
+5337	baht, after missing
+5338	payments. The court sets a mediation date. If you don't attend, the court can rule in your absence; then the creditor can seize assets and garnish your salary
+5339	Attend court and ask for mediation to restructure the debt
+5340	The court helps negotiate: interest cut to about 5%, longer repayment; you must pay 10% first and never miss again, or enforcement starts at once
+5341	Sell investments and withdraw all savings to clear the debt
+5342	Selling when forced may get a poor price, but the debt drops at once
+5343	Debt fully cleared
+5344	Some debt still remains
+5345	Ask family to pay part
+5346	Family covers about 40%, but relations are strained and you owe them a favour
+5347	Skip court, pretend not to know
+5348	The court rules in your absence; court fees, savings and investments seized, salary garnished, and a credit bureau record
+5349	I can't cope lately
+5350	You don't want to go to school or play with anyone, and feel tired without doing anything. What should you do?
+5351	You wake up not wanting to do anything, have no energy for work, can't sleep, and have felt drained for a long time. What should you do?
+5352	Tell a parent or teacher you trust
+5353	Talk to someone you trust
+5354	You let it out; someone hugs you and stays by you. You feel much lighter
+5355	Talk to the school counsellor
+5356	See a doctor or psychologist (covered by your health scheme)
+5357	The counsellor listens and helps find a way; better day by day
+5358	The doctor listens and plans care for your mind; covered by the gold card or social security. Your energy slowly returns
+5359	Call the Child Line 1387 (free)
+5360	Call the mental health hotline 1323 (free, 24 hours)
+5361	An expert listens without judging and gives good advice; you feel calmer
+5362	Keep it to yourself and push on
+5363	Emotional exhaustion doesn't go away by itself; the more you hold it, the heavier it gets. Try telling someone. It's nothing to be ashamed of
+5364	Nobody wants to be friends
+5365	Friends don't invite you anywhere, family hardly talks to you, and no one helps when there's a problem. How do you start over?
+5366	Apologise to people you hurt
+5367	You owned your mistakes; many forgave you and started talking again
+5368	Join a club or play sports with friends
+5369	Volunteer or join a club
+5370	You met new friends who like the same things, and helped others too
+5371	Call your family and invite them to eat together
+5372	Everyone was glad to hear from you; the best meal in a year
+5373	Being alone is fine, no one needed
+5374	Comfortable in a way, but no one helps when bad things happen, and loneliness slowly eats at you
+5375	You finished grade 12. Which way now?
+5376	Every path can lead to your dream; none is wrong. Each has upsides and trade-offs
+5377	University for 4 years (student loan possible, 1% interest)
+5378	Knowledge and a degree; you start work a bit later, but starting pay is higher
+5379	Vocational diploma, working at the same time
+5380	Real skills and a job sooner; skilled technicians earn very well
+5381	Start working now, help the family
+5382	Money sooner and help at home; keep training your skills and income can grow
+5383	Run your own trade
+5384	Free and challenging; income rises and falls with effort and skill
+5385	Start work at 23
+5386	Highest starting income
+5387	Work from age 18
+5388	Income right away
+5389	Start at minimum wage
+5390	Freedom
+5391	Income goes up and down
+5392	Ton
+5393	May
+5394	Boss
+5395	Fon
+5396	Golf
+5397	Mint
+5398	Jay
+5399	Por
+5400	Noon
+5401	Beam
+5402	Bank
+5403	Khaohom
+5404	Fah
+5405	Oat
+5406	Prae
+5407	Captain
+5408	Namwan
+5409	Phai
+5410	An ex
+5411	A friend from an online game
+5412	A senior who once helped us
+5413	Mom's surgery
+5414	3 months of overdue rent
+5415	capital to open a coffee shop
+5416	paying off an informal loan
+5417	the child's school fees
+5418	repairing the vehicle used for work
+5419	) asks to borrow
+5420	saying it's needed for
+5421	promising to repay within
+5422	You helped fully; the relationship grew closer and you were repaid as promised
+5423	The due date passed with no repayment; messages read but unanswered. Lost both money and a friend
+5424	Give what you can afford to lose (
+5425	baht), no need to repay
+5426	You helped without hurting yourself, and no debt hangs between you
+5427	Say no directly but politely
+5428	You kept your money, but
+5429	felt hurt and drifted away for a while
+5430	Help find other ways, like a formal loan or a side job
+5431	Spent several days helping think it through
+5432	A more lasting solution, but it took a lot out of you
+5433	a pickup truck
+5434	a condo
+5435	a delivery motorbike
+5436	a first house
+5437	A relative asks you to be a loan guarantor
+5438	Loan amount
+5439	baht. If the borrower stops paying, the bank can collect from the guarantor under the contract
+5440	Sign as guarantor; family must help family
+5441	The relative is very touched
+5442	Two years later the borrower stops paying; the bank sends the demand to you and you must take on the remaining debt
+5443	Refuse, explaining it's a rule you set for yourself
+5444	No risk from a debt you didn't create, but some relatives speak badly of you
+5445	Guarantee only if the borrower takes loan insurance and shows payment slips monthly
+5446	You negotiated lower risk, but must keep checking constantly
+5447	Despite the care, the borrower still stopped paying, but the insurance covered most of it
+5448	invites you to invest, guaranteeing profit of
+5449	% every month
+5450	recommends an index fund averaging returns of
+5451	Shows slips of profit transfers; everyone in the group really got paid. This round closes tonight
+5452	The fund is registered with the SEC and has low fees, but nothing is guaranteed; some years are negative
+5453	Put in
+5454	baht, don't want to miss out
+5455	The first month's payout really came; very happy
+5456	In the third month the system shut down and fled; all money gone. It was a Ponzi scheme, paying old members with new members' money
+5457	Check the name in the SEC Check First app first
+5458	No licensed name found. A narrow escape from fraud
+5459	Put in a little, then recruit others for commission
+5460	Commission for a few days, then the system collapsed. The people you recruited are furious; some filed police reports
+5461	The police call you in as a recruiter; you must hire a lawyer
+5462	Warn friends it's probably a Ponzi scheme
+5463	Some believe you, some say you're jealous, but you feel good for warning them
+5464	Invest gradually,
+5465	baht every quarter
+5466	Buying gradually without rushing is safer than going all in at once
+5467	Invest a lump sum
+5468	Lots of fund units, but if the market falls now it hurts badly
+5469	Not yet; build the emergency fund first
+5470	Correct: the emergency fund comes before investing
+5471	A bit too cautious; idle money gets eaten by inflation every year
+5472	you must work 12 hours a day
+5473	you must move to another province, away from family
+5474	you must commute 4 hours a day
+5475	it's a year-to-year contract with no social security
+5476	A new job offer with a higher salary
+5477	but
+5478	You must answer this week
+5479	Accept; money first
+5480	Income rises, but life changes a lot
+5481	Negotiate hybrid work (some days at home)
+5482	The company partly agrees; more money and less tiring
+5483	The company refuses and withdraws the offer; you stay where you are
+5484	Decline, stay put
+5485	Life stays the same, but you know your market value is higher; ask for a raise next year
+5486	Use this offer to ask for a raise at your current job
+5487	Your boss sees your value and gives you some raise
+5488	Your boss dislikes the pressure; the workplace mood gets worse
+5489	chest tightness when climbing stairs
+5490	frequent afternoon headaches
+5491	a cough lasting 3 weeks
+5492	a lump felt in the neck
+5493	unintended weight loss
+5494	stomach pain after every meal
+5495	Your body sends a signal:
+5496	A full hospital check-up costs about
+5497	(after insurance)
+5498	but work is very busy
+5499	Take leave and get fully checked
+5500	The cause was found early and treated in time
+5501	An early-stage illness was found; months of treatment ahead, but the doctor says you came just in time
+5502	Use the gold card/social security and queue at a public hospital
+5503	Much cheaper, but weeks of waiting and many days of leave
+5504	While waiting, symptoms worsened and you had to go to the emergency room
+5505	Buy medicine yourself, it'll pass
+5506	Saves time; symptoms improve for a while
+5507	Symptoms return worse; hospitalised, and the bill is many times the cost of an early check-up
+5508	Ignore it, work comes first
+5509	Work done on time, but health problems build up
+5510	You collapsed at work; the doctor says it would have been much easier to treat earlier
+5511	The landlord raises the rent
+5512	You must decide this month; places nearby are pricier too
+5513	Pay more, stay put
+5514	Same convenience, but monthly costs are permanently higher
+5515	Move farther away for cheaper rent
+5516	You save money, but commute longer, get more tired and pay moving costs
+5517	Find a roommate to split the rent
+5518	Costs drop a lot, but privacy is gone
+5519	The roommate paid late and disappeared; you had to cover it
+5520	Move back to your parents' home
+5521	Cheapest of all and you care for your parents, but it's far from work and less freedom
+5522	selling snacks online
+5523	doing graphic design jobs
+5524	selling secondhand items on livestream
+5525	selling at a car-boot market

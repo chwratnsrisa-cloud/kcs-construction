@@ -1,0 +1,252 @@
+4154	No money, but safe; your friend stopped doing it
+4155	Refuse, then report to the 1441 hotline
+4156	The cyber police thank you for helping break the scam chain
+4157	What will someone use this account for?
+4158	Time to file the yearly income tax
+4159	This year your income reaches the filing threshold. With all deductions filled in, e.g. social security, life insurance and tax-saving funds, you may get back about
+4160	File online yourself with all deductions
+4161	The tax refund arrives in your account within weeks
+4162	Hire an accountant to file (
+4163	No headache, full refund
+4164	Don't file, can't be bothered
+4165	Easy for now
+4166	The Revenue Department sent a letter; you must pay back taxes with a surcharge
+4167	Refund about
+4168	What deductions did you forget?
+4169	Crisis
+4170	📵 Overdue debt
+4171	close to being sued
+4172	📜 Court summons
+4173	⚖️ Under enforcement
+4174	🚫 Credit bureau blacklist
+4175	🔎 High-watch debt (over 500,000)
+4176	⛈️ Economic crisis
+4177	losing money
+4178	late salaries
+4179	no tenant
+4180	… left
+4181	🛡️ Security is falling (heading to
+4182	Profit
+4183	📅 Month
+4184	of this life ·
+4185	Policy rate
+4186	Why the bars changed this month
+4187	💰 Money · business · property
+4188	Job
+4189	Job income/month
+4190	Living costs/month
+4191	Passive income/month
+4192	All debt payments/month
+4193	Net worth (including businesses and property)
+4194	🛡️ This month's system check: accounts match, no odd numbers found
+4195	🛠️ This month's system check: fixed odd numbers in
+4196	places
+4197	Career
+4198	Choose a career
+4199	Business
+4200	Property
+4201	Missions
+4202	under enforcement
+4203	reputation and record not good enough yet
+4204	🏦 The bank won't lend:
+4205	🏦 The bank won't lend: all debt payments would exceed 60% of income
+4206	!
+4207	Borrowed
+4208	baht, paying per month
+4209	The first months have few customers; you need to build a reputation first
+4210	Staff is full
+4211	Not enough money for recruiting
+4212	Hired more staff (recruiting cost
+4213	), wages per month
+4214	No staff left
+4215	Laid off 1 person with legal severance pay
+4216	Marketing level
+4217	ads per month
+4218	baht; more customers know the shop
+4219	Stopped marketing; money saved, but fewer new customers
+4220	Back to running the shop yourself; you save the manager's salary but use your own time and energy
+4221	Hired a manager, salary
+4222	You have time left, but must check the accounts sometimes
+4223	Fully expanded
+4224	Expanded to size
+4225	, spending
+4226	Remember to hire enough staff (
+4227	people)
+4228	🔍 Found embezzlement! The person was let go and a new system set up. The lost money can't be recovered
+4229	🔍 Accounts checked; the numbers match, nothing unusual
+4230	Sold 20% for
+4231	baht. From now on profit must be shared with the investor
+4232	Paid off the business loan
+4233	Sold equipment for
+4234	paid staff severance
+4235	and paid off the loan
+4236	Cash+savings
+4237	baht · up to 3 businesses · running it yourself is tiring but builds reputation; a manager frees your time but you must check the accounts
+4238	Size
+4239	Ownership
+4240	Last month's sales
+4241	Net profit after tax (whole shop)
+4242	Cash actually into your pocket
+4243	Customer demand / shop capacity
+4244	(you run it)
+4245	Shop reputation · rival pressure
+4246	Business value (estimated)
+4247	Business loan
+4248	% · payment
+4249	➕ Hire
+4250	➖ Lay off
+4251	📣 Marketing
+4252	🙋 Run it yourself
+4253	👔 Hire a manager
+4254	🏗️ Expand
+4255	🔍 Audit
+4256	🤝 Sell 20%
+4257	🏷️ Sell ~
+4258	🚪 Close the business
+4259	Start a new business
+4260	Capital
+4261	baht · can sell up to about
+4262	/month · cost of goods
+4263	% · rent
+4264	💵 Use your own money
+4265	🏦 Borrow 70% (
+4266	% · 5 years)
+4267	🏪 My businesses
+4268	🏷️ Business takeover / audit fees
+4269	🏪 Business investment/changes
+4270	baht (after transfer fees and taxes of about 3.3%)
+4271	Paid off the loan
+4272	Not enough money for construction; you need
+4273	🏗️ Started building a house on the land; about 6 months. Meanwhile unfinished work is valued at only 80% of construction cost
+4274	baht (including transfer fees)
+4275	Bought
+4276	looking for a tenant
+4277	🏦 The bank won't lend: payments of
+4278	baht would push debt payments over 40% of income
+4279	Not enough for the down payment; you need
+4280	baht (down payment + transfer fees)
+4281	, paying per month
+4282	baht; floating interest follows the policy rate
+4283	baht · home loan interest now
+4284	% a year (floating) · banks allow total payments up to 40% of income
+4285	Market price now
+4286	🏗️ Building a house
+4287	done in
+4288	Debt left · payment
+4289	Resort income
+4290	Use
+4291	follows the tourist season
+4292	Has a tenant
+4293	Empty, looking
+4294	Empty land (higher tax than land in use)
+4295	Holding profit (after interest, upkeep, tax)
+4296	Net cash after principal payments
+4297	🏗️ Build a house to sell
+4298	Buy property
+4299	(can haggle down
+4300	with negotiation skill)
+4301	Transfer fees about 3% ·
+4302	Income depends on tourists
+4303	Rent about
+4304	No rent; price rises long term
+4305	💵 Buy with cash
+4306	🏦 Down payment
+4307	Borrow
+4308	🏢 Property
+4309	🏢 Property trades (transfer fees/gains)
+4310	💰 Thriving
+4311	📉 Struggling with money
+4312	🤒 Sick
+4313	🧳 Drifted apart
+4314	🕯️ Passed away
+4315	Everyone has their own life and goals, and some things they haven't told you yet. Your bond depends on what you do, and they remember
+4316	Bond
+4317	🎯 Wants
+4318
+4319	🔓 Secret:
+4320	🔒 There's something you don't know yet
+4321	Remembers:
+4322	🍜 Invite to a meal
+4323	📚 Ask for advice
+4324	🔎 Look into them
+4325	👥 People around you
+4326	Not enough money
+4327	Had a meal together at age
+4328	Talked with
+4329	bond grew
+4330	advises:
+4331	Don't borrow to expand faster than your cash flow
+4332	Check the shop's accounts every month, even if you trust people
+4333	Cash reserves are a business's oxygen
+4334	Price isn't the only weapon; quality brings customers back
+4335	🔓 Found out:
+4336	Nothing found yet; try again next time
+4337	(and they started to notice being looked into; the bond dropped)
+4338	👥 Spending on people around you
+4339	Side
+4340	Opportunity
+4341	🎯 Missions
+4342	🧭 Main missions
+4343	All main missions complete. Amazing!
+4344	In progress
+4345	None yet. New missions come with the situation; some arrive without warning, and some chances vanish forever if missed
+4346	🔒 Secret missions
+4347	Discovered
+4348	revealed only when completed
+4349	Past
+4350	📒 Life accounts
+4351	Every baht of change in net worth has a source. Money never appears or disappears by itself
+4352	This month
+4353	Net worth, start of month → now
+4354	Last month
+4355	Ledger
+4356	💵 Cash
+4357	🏦 Deposits/savings (withdraw anytime)
+4358	📈 Investments (sell anytime at market price)
+4359	(your share)
+4360	💳 Personal debt (
+4361	%/year)
+4362	🏠 Home/car loan (
+4363	🎓 Student loan (1%)
+4364	🏦 Loan for
+4365	Net worth
+4366	🛡️ Latest system check: accounts match, no odd numbers found
+4367	🛠️ Latest system check: fixed odd numbers in
+4368	💰 Wealth
+4369	🌊 Passive income
+4370	🧠 Skills
+4371	⭐ Reputation
+4372	💼 Career and work
+4373	🏗️ What you built
+4374	⏳ Long life
+4375	🧭 Decisions
+4376	Financial collapse · passed away at age
+4377	Drowning in debt, not enough income, no savings; pressure built every month until body and mind gave out. In real life debt problems always have a way out: negotiate with creditors, the debt clinic, court mediation, and the mental health hotline 1323, free, 24 hours
+4378	Money
+4379	Pay yourself first: when salary arrives, set savings aside first, then spend the rest
+4380	An emergency fund should be 3-6 months of spending, kept where you can withdraw it right away
+4381	Sleeping 7-8 hours helps you make better money decisions; sleep-deprived people tend to overbuy
+4382	Mind
+4383	When stressed, breathe in slowly for 4 seconds, hold 4, release 4; your mind calms down
+4384	Relationships need regular care. A weekly meal together is more powerful than an expensive yearly gift
+4385	Creditors may chase debts only 08:00-20:00 on weekdays, and must not threaten or shame you (Debt Collection Act)
+4386	Getting past customers to buy again is 5 times easier than finding new ones. Look after those who already bought
+4387	Planning
+4388	Set clear goals: amount + date, e.g. 30,000 baht in 10 months = 3,000 a month
+4389	Profit isn't cash. A profitable shop can still fail if money is stuck in stock or receivables
+4390	Break-even = fixed costs ÷ gross margin. With rent+wages of 50,000 and a 50% gross margin, you must sell 100,000 a month
+4391	Spread risk: don't put all your eggs in one basket. Thai stocks, world stocks, bonds and gold don't move together
+4392	DCA means investing the same amount every month without guessing timing; you average prices high and low
+4393	Guaranteeing someone's loan = being ready to pay all of it for them. If you aren't ready to lose that money, don't sign
+4394	Negotiation
+4395	To negotiate well, know your own fallback option first (BATNA). Without alternatives you can't negotiate
+4396	Information
+4397	Rumours that rush you to decide are often traps. Always check official sources first, e.g. the SEC, the central bank
+4398	Economy
+4399	Policy rate up = borrowing costs more and floating home loans get heavier, but deposits earn more
+4400	150 minutes of exercise a week greatly lowers the risk of heart disease and diabetes, and medical bills drop too
+4401	When taking over a business, always do due diligence: past accounts, real stock, unpaid supplier debts, the lease, and watch real customers for several days. Sellers usually show their best month
+4402	Haggle with reasons, e.g. market prices of similar things or weaknesses you found. Asking for a discount with no reason may make the other side not want to sell
+4403	Building a house to sell on your own land: profit comes from the sale price minus (land + construction), but money is tied up for months. If the economy slumps when it's done, it may not sell at a good price
+4404	With a salary above about 26,000 baht a month (over the yearly threshold) you must file taxes every year by the end of March. With all deductions you may get money back; not filing may bring back surcharges
+4405	Burnout: tired even with enough sleep, irritable, work getting worse. Rest properly and talk to your boss about workload; better than pushing on until you're seriously ill

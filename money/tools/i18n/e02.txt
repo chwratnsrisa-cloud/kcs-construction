@@ -1,0 +1,167 @@
+392	3, 7 and 30 days in a row earn badges
+393	Missed a day? That's fine; you can always start counting again
+394	Go to the streak card
+395	Set goal button
+396	Set a goal
+397	Want something? Make it a goal and the app tells you how much to save each month
+398	Tap the menu
+399	Goals
+400	at the bottom
+401	Under
+402	My goals
+403	tap
+404	Set my first goal
+405	(next time tap
+406	Add goal
+407	on the right)
+408	Enter a name, e.g.
+409	New bike
+410	the price, and the date you want it
+411	The app works out how much to save each month
+412	Whenever you save money, tap to add it to the goal and the bar fills up
+413	Small goals you reach motivate you more than big goals you cannot manage
+414	Go set a goal
+415	Edit numbers button
+416	Emergency fund and freedom
+417	The Goals page has 2 very important shields
+418	Emergency fund: money set aside for when you are sick, something breaks or you lose your job. Keep 3–6 times your monthly spending
+419	Financial freedom: enough invested money that it can support you
+420	Tap
+421	Edit
+422	enter what you already have and the app tells you how many months to the goal
+423	Build a full emergency fund first, then invest in things with risk
+424	See my shields
+425	Month arrows
+426	Look back
+427	Want to know what you spent on last month? It's easy to see
+428	On Home, tap the ‹ › arrows next to the month name to see earlier months
+429	or tap
+430	under Recent entries
+431	you will see a chart of which jars you spend most from
+432	Tap an entry to edit or delete it
+433	Compare this month with last month. If you spent less, great job!
+434	See all entries
+435	Daily question and 10-question quiz
+436	Quiz
+437	On the page
+438	Learn
+439	there are money questions to train your brain: easy, medium and hard
+440	Daily question: 1 a day, under a minute
+441	10-question quiz: choose a level, 8 or more right to pass
+442	Endless mode: 3 hearts, a wrong answer loses a heart, right answers in a row build a combo
+443	After answering you see why it is right or wrong
+444	Wrong answers are fine. Read the explanation and you will remember next time
+445	Go to the quiz
+446	My stocks page and Tun
+447	Stocks now have their own page. Tap the tab
+448	Stocks
+449	at the bottom to see ladders, live charts, and let Tun teach you
+450	Tap the tab
+451	at the bottom and type a stock name in search, e.g. PTT, CPALL, NVDA, VOO, then add it
+452	Enter the budget you want to invest and Tun splits it into a 3–5 step ladder. As the price moves, steps not yet bought follow the price; for a step you bought, tap
+453	Bought
+454	and its price is locked
+455	Live charts in the web app show prices right away: US stocks nearly real time, Thai stocks about 15 minutes late
+456	Prices in the card update by themselves about every 10 minutes while the market is open; when it is closed, the app says so
+457	Tun is a buffalo in a suit, your investing helper (ทุน means capital and sounds like
+458	Tui
+459	a Thai buffalo name). Tap lightly for a new investing lesson every time, no repeats, never ending, with a moo~
+460	Press and hold Tun until the ring fills (half a second) and chat opens with stock buttons, e.g.
+461	PTT stock
+462	NVDA stock 5000
+463	When the price reaches a step, the app reminds you, but real buying and selling happens in your own broker app
+464	Tap a stock and scroll down: 📰 5-day news summarised as how many good and how many to watch, day by day, with a live news button · 💵 Cash flow: is the profit real cash? · 🏦 Assets, debts and equity: is the debt heavy? · 📋 Checklist before deciding
+465	A ladder keeps you from spending everything at once, but it is not investment advice. Stocks can always rise or fall; use only money you can leave invested
+466	Go to stocks
+467	New life button
+468	Life Path game
+469	Live a life from childhood to age 100. Every choice really matters
+470	On the page
+471	Start a new life
+472	in the Life Path card
+473	Enter a starting age, choose a dream, then tap create life
+474	Don't like the start? Tap to edit any field: hometown, family, habits, job, money, dream and life energy, or tap
+475	🎲 Reroll
+476	For each event choose the path you think is best. The coloured tags under each choice show how much you pay or get
+477	Your character grows every year; on each birthday a report shows where you got better
+478	Every event plays as a cartoon scene. After choosing you see the result: falling coins, floating hearts or rain clouds. Your character wears clothes for their job and changes them with a new job
+479	The button
+480	📊 Markets
+481	has sections: Thai stocks, world stocks, gold, crypto, currencies, interest rates. Real prices update automatically several times a day. The in-game market starts from real prices, you can choose 4 investment plans, and there will be
+482	Market quiz
+483	from real news to answer
+484	Things get pricier each year with Thailand's real inflation; see the price of a basil rice plate in the birthday report. Money left sitting buys less
+485	Health below half means getting sick often, and illnesses depend on your habits. If the health bar runs out, the life may end. When your heart can't cope or no one is around, there is always a way to ask for help and come back
+486	At 17 you choose a path: university, vocational school, work right away, or trade. Every path can reach your dream
+487	A wrong choice is fine; life goes on, but there is a price to pay. With debt, tap
+488	Pay down debt
+489	you can
+490	Pause
+491	and come back to play anytime
+492	Choose in balance: money, health, happiness and family matter equally
+493	Play the life game
+494	Badges on the Me page
+495	Badges and levels
+496	Do good things to earn badges. More badges, higher level
+497	See all badges on the page
+498	Me
+499	Badges with a padlock are not earned yet. Tap to see what to do
+500	A new badge comes with fireworks
+501	As you collect more badges, your level goes from
+502	Beginner saver
+503	all the way to the top level
+504	Tap a locked badge to see how easy the next one is
+505	See my badges
+506	Invite friends button
+507	Rankings
+508	Compete with friends who use the app, without anyone seeing your money
+509	Scroll down to the rankings
+510	There are 2 kinds:
+511	Quiz
+512	and
+513	Life Path
+514	tap to switch
+515	Invite friends
+516	to send friends a link to compete
+517	Don't want anyone to see your name? Turn it off on the page
+518	Show my name in rankings
+519	The rankings keep only names, emojis and scores, no money data at all
+520	See rankings
+521	Life Path ranked mode
+522	The truly hard mode: no event ever repeats, and every decision has real-life effects
+523	Start at 20 with no money at all. Skills: 15. Events are created fresh every time, never repeating earlier lives. 1 event = 1 month
+524	There are 4 bars: health, happiness, family/friends and security. Below 20 is a crisis; any bar at 0 ends the life, and how it ends depends on how you lived. Tap
+525	Why the bars changed this month
+526	to see the reasons every month
+527	Tap 💼 to choose a career first: the app analyses which paths fit, grow fast, are risky or stable. Promotions do not come by time alone: ask for one, negotiate salary, take licence exams, apply elsewhere, take side work or quit, and you may be laid off (with legal severance)
+528	Bottom buttons: 🏪 start a business, hire staff, hire a manager, audit the books · 🏢 buy land, condos, rent them out · 👥 care for people around you (they remember what you do) · 🎯 missions · 📒 life ledger shows where every baht came from · 🧠 6 skills that grow by actually doing
+529	Some months someone offers a business for sale, telling only the price and the profit they claim. Real customers, unpaid debts and cheats in the shop are only found by paying for an audit. You can haggle, but they may not sell · Land you bought can have a house built and sold, taking 6 months
+530	Tap the character lightly for new knowledge, no repeats, getting harder as you go. Press and hold to chat about this life (chatting changes nothing in the game)
+531	🏦 Manage money · Look after yourself
+532	Withdraw savings, sell investments, pay down debt or ask to postpone payments anytime, and once between events you can spend on rest, take the family out to eat, or exercise
+533	Debts charge real interest. Paying less than half an installment counts as overdue. 2 overdue installments bring a demand letter, and you can still negotiate a restructure. 3 overdue go on the credit bureau and risk a lawsuit. The bigger the debt, or above 500,000 baht, the higher the chance of a court summons
+534	At court you can choose: mediation, sell assets to pay, ask family for help, or not go, which means your savings and investments are seized and your salary garnished
+535	Debt above 1 million one year after judgment may lead to a 3-year bankruptcy suit. On the credit bureau you cannot borrow from banks and must rely on loan sharks
+536	Spend less than you earn, keep a reserve, do not borrow beyond your means, and care for your heart and the people you love, to make it to old age
+537	Play ranked mode
+538	Name at the top of the Me page
+539	My profile
+540	Make your profile yours: add a picture, an emoji or a motto
+541	Tap the name at the top, then tap
+542	Edit profile
+543	📷 Choose a photo from the gallery
+544	to use your own picture, or pick an emoji you like
+545	Choose a background colour, add a motto and birth year
+546	Tap save and the picture changes across the app
+547	Enter your birth year and the Life Path game fills in your age
+548	Change password button
+549	Keep your data safe
+550	Money data is private. Let's look after it well
+551	Your data is locked with your password; no one else can open it
+552	Never tell anyone your password, and remember it well, because if you forget it the old data cannot be opened
+553	Change your password on the page
+554	Change password
+555	Back up data
+556	keep a copy just in case
+557	On someone else's device, don't forget to tap
+558	Sign out

@@ -1,0 +1,325 @@
+6175	
+6176	
+6177	
+6178	
+6179	
+6180	
+6181	
+6182	
+6183	
+6184	
+6185	
+6186	
+6187	
+6188	
+6189	
+6190	
+6191	
+6192	
+6193	
+6194	
+6195	
+6196	
+6197	
+6198	
+6199	
+6200	
+6201	
+6202	
+6203	
+6204	
+6205	
+6206	
+6207	
+6208	
+6209	
+6210	
+6211	
+6212	
+6213	
+6214	
+6215	
+6216	
+6217	
+6218	
+6219	
+6220	
+6221	
+6222	
+6223	
+6224	
+6225	
+6226	
+6227	
+6228	
+6229	
+6230	
+6231	
+6232	
+6233	
+6234	
+6235	
+6236	
+6237	
+6238	
+6239	
+6240	
+6241	
+6242	
+6243	
+6244	
+6245	
+6246	
+6247	
+6248	
+6249	
+6250	
+6251	
+6252	
+6253	
+6254	
+6255	
+6256	
+6257	
+6258	
+6259	
+6260	
+6261	
+6262	Materials and chemicals
+6263	Telecom and mobile
+6264	Retail, travel, discretionary
+6265	Food and staples
+6266	Banking and finance
+6267	Hospitals and health
+6268	Industrials and transport
+6269	Real estate
+6270	Technology and electronics
+6271	Power and utilities
+6272	Stock page on the SET website
+6273	Price announcement on the Gold Traders Association website
+6274	Page
+6275	on Yahoo Finance
+6276	Stock page on Yahoo Finance
+6277	DR page on the SET website
+6278	Thai gold
+6279	Thailand
+6280	Stock Exchange of Thailand (SET)
+6281	USA
+6282	Tokyo Stock Exchange (TSE)
+6283	Japanese stocks normally trade in lots of 100 shares (some brokers allow fractions)
+6284	China
+6285	Shanghai Stock Exchange (SSE)
+6286	Mainland Chinese shares (A-shares) trade in lots of 100, and foreigners find it hard to buy directly; usually via funds or ETFs
+6287	Shenzhen Stock Exchange (SZSE)
+6288	Hong Kong
+6289	Hong Kong Exchange (HKEX)
+6290	Hong Kong shares trade in board lots; lot size differs by company
+6291	South Korea
+6292	Korea Exchange (KRX)
+6293	Taiwan
+6294	Taiwan Stock Exchange (TWSE)
+6295	Taiwanese stocks normally trade in lots of 1,000 shares (some brokers allow fractions)
+6296	India
+6297	National Stock Exchange of India (NSE)
+6298	Ordinary foreigners can't buy Indian shares directly; usually via funds or ETFs
+6299	UK
+6300	London Stock Exchange (LSE)
+6301	Germany
+6302	Frankfurt Exchange (XETRA)
+6303	France
+6304	Euronext Paris
+6305	Netherlands
+6306	Euronext Amsterdam
+6307	Switzerland
+6308	SIX Swiss Exchange
+6309	Australia
+6310	Australian Securities Exchange (ASX)
+6311	Canada
+6312	Toronto Stock Exchange (TSX)
+6313	Singapore
+6314	Singapore Exchange (SGX)
+6315	Global market
+6316	Futures market (front-month contract)
+6317	Worldwide
+6318	Crypto market
+6319	Gold Traders Association
+6320	troy ounce (31.1 g)
+6321	pound (0.45 kg)
+6322	tonne (1,000 kg)
+6323	barrel (159 litres)
+6324	million BTU (MMBtu)
+6325	bushel (about 25 kg)
+6326	bushel (about 27 kg)
+6327	100 pounds (45 kg)
+6328	baht-weight of gold (gold bar 15.244 g)
+6329	Thai gold 96.5%
+6330	Oil
+6331	WTI crude oil
+6332	baht-weight of gold
+6333	ounce
+6334	barrel
+6335	yen
+6336	yuan
+6337	Hong Kong dollar
+6338	won
+6339	Taiwan dollar
+6340	rupee
+6341	pound
+6342	pence
+6343	euro
+6344	Swiss franc
+6345	Australian dollar
+6346	Canadian dollar
+6347	Singapore dollar
+6348	cent (dollar)
+6349	South African cent
+6350	agora
+6351	baht · Yahoo Finance rate
+6352	Previous 1-year low; buyers stepped in here before
+6353	Previous 3-month low; buyers stepped in here before
+6354	50-day moving average
+6355	200-day moving average
+6356	1-year low
+6357	The price rose faster than usual; wait for a small pullback before starting
+6358	Latest price; you can start the first step
+6359	Spacing based on this asset's price volatility
+6360	Buy the first step at this price
+6361	Net profit margin
+6362	Of every 100 in sales,
+6363	is left as profit
+6364	The company is losing money
+6365	ROE: how good at making profit
+6366	Of every 100 of shareholders' money,
+6367	it makes a profit of
+6368	per year
+6369	very good
+6370	rather low
+6371	Debt to equity (D/E)
+6372	times
+6373	per 100 of capital
+6374	High debt; rising interest rates would hurt
+6375	P/E: price vs earnings
+6376	No earnings to compare
+6377	If earnings stay the same, it takes about
+6378	years for profits to equal the price paid
+6379	considered not expensive
+6380	considered expensive (fast-growing stocks can be pricier)
+6381	P/BV: price vs net assets
+6382	The price is below the company's net assets (maybe cheap, or the market is worried about something)
+6383	to buy net assets of 1
+6384	Dividend per year
+6385	Buy 10,000 baht and get dividends of about
+6386	baht a year (
+6387	US tax of 15% withheld before it reaches your account
+6388	The home country may withhold tax before it reaches your account; rates differ by country
+6389	before 10% tax
+6390	Dividend exceeds earnings
+6391	It pays more dividend than it earns; the dividend may fall in future
+6392	Revenue vs last year
+6393	selling more
+6394	selling less
+6395	steady
+6396	Profit vs last year
+6397	profit growing
+6398	profit shrinking
+6399	Liquidity
+6400	Debt due within 1 year exceeds working capital
+6401	Enough working capital to pay short-term debt
+6402	Free cash flow
+6403	Cash left after investment spending
+6404	More cash flowing out than in
+6405	Price volatility
+6406	(approx.)
+6407	Big price swings; keep a steady mind
+6408	Price doesn't swing much
+6409	moderate swings
+6410	Price trend
+6411	Uptrend
+6412	Downtrend
+6413	Price is above the 200-day average
+6414	Price is below the 200-day average; beware of buying the dip too early
+6415	Trading liquidity
+6416	/day
+6417	million baht)
+6418	Thinly traded; the price may jump, harder to sell than large stocks
+6419	Average analyst target price
+6420	firms (
+6421	from now). Just an opinion, not a promise
+6422	Price near its 1-year low; the market may be worried about something. Read the news before buying the dip
+6423	Warning news
+6424	News lately; read below before deciding
+6425	Price near its 1-year high; beware of buying high. Buying gradually beats buying all at once
+6426	Healthy
+6427	Fair
+6428	Caution
+6429	High risk
+6430	World gold
+6431	fell to step
+6432	(step
+6433	set at
+6434	). Read the news and financials before deciding. After buying, tap ✓ in the app
+6435	). Read the news and financials before deciding
+6436	🔔 Ladder alerts on
+6437	When the price falls to a step, Tun will pop up here
+6438	🔔 Alerts on
+6439	Ladder alerts off
+6440	On iPhone / iPad you must add the app to the Home Screen first
+6441	1) Open this app in Safari
+6442	2) Tap the Share button
+6443	then choose
+6444	Add to Home Screen
+6445	3) Open Aom-T from the Home Screen icon, then turn on alerts again
+6446	Requires iOS 16.4 or later
+6447	This page can't show phone notifications
+6448	The app opened via a Claude link sits inside another site's frame, so the device won't allow notifications
+6449	Open the app on the web
+6450	and add it to the Home screen to get alerts (the web account is separate from the Claude link; add your stocks on the web too)
+6451	Your device has blocked notifications for this app
+6452	Enable it in browser settings → Site settings → Notifications → allow Aom-T, then come back and turn it on again
+6453	If installed as an app: phone Settings → Apps → Aom-T → Notifications
+6454	This browser can't show notifications yet
+6455	Try Chrome (Android) or Safari (iPhone added to the Home Screen)
+6456	Open aom-t.github.io
+6457	Watching
+6458	stocks
+6459	will start alerting after you tap ✓ on the first step
+6460	Alerts start after you tap ✓ on the first step (lower steps lock their prices and wait for the price to come down)
+6461	Pops up even when the app is closed (checked every 10 minutes while the market is open)
+6462	Pops up when the app is open or just closed, and the device checks periodically
+6463	Pops up when the app is open or just closed · adding it to the Home screen checks more often
+6464	Ladder alerts on
+6465	Have your phone alert you when the price reaches a ladder step
+6466	When the price reaches a step, your phone alerts you at once; no need to keep checking
+6467	🔔 Test
+6468	Turn off alerts
+6469	🔔 Turn on alerts
+6470	🥄 Test ladder alert
+6471	This is how it looks when the price reaches your step
+6472	Test alert sent; check the top of your screen
+6473	Couldn't show it; check that your device allows notifications
+6474	Trades 24 hours a day, every day, no holidays
+6475	Trades almost 24 hours, Monday–Friday (1-hour daily break)
+6476	Prices are announced several times a day, mostly during daytime, following world gold and the baht. On days with no new announcement the price stays the same
+6477	Open Mon–Fri
+6478	local time
+6479	excluding holidays
+6480	Start by searching for a company you know well, tap ＋ to add it to my stocks, then enter a budget, and I'll split it into ladder steps
+6481	It has broken the review point. Pause buying and read the news and financials carefully
+6482	🥄 There are
+6483	steps the price has reached (
+6484	). Tap a stock to see
+6485	🔄 Ladder steps of stocks not yet bought follow the price every time it moves
+6486	Stay calm and wait for the price to reach the next step. No need to watch the screen all day
+6487	Tun's summary
+6488	Stocks in the list
+6489	Planned budget
+6490	Bought by step
+6491	🇹🇭 Thai market
+6492	Open
+6493	🇺🇸 US market
+6494	🟢 Live price
+6495	Prices delayed about 15–30 minutes
+6496	Thailand Mon–Fri 10:00–12:30 and 14:30–16:30 · US 21:30–04:00 (summer 20:30–03:00) · excluding holidays
+6497	
+6498	
+6499	
