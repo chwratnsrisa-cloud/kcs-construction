@@ -3,7 +3,7 @@
 # Needs two GitHub secrets: VAPID_PRIVATE (the private push key made in the app's developer page) and
 # AOMT_DEV (the developer code). Without them it does nothing. The site address, public key and the
 # public database key come from tools/push.json, written by build.py.
-import json, os, sys, glob, urllib.request
+import json, os, sys, glob, time, urllib.request
 
 def rpc(cf, fn, body):
     req = urllib.request.Request(cf["url"].rstrip("/") + "/rest/v1/rpc/" + fn, data=json.dumps(body).encode(), method="POST",
@@ -21,7 +21,17 @@ def hit(x, p):
         if isinstance(z, list) and len(z) == 2 and z[0] > 0 and p <= float(z[1]) * 1.002 and z[0] > k: k = z[0]
     return k
 
-def plan(rows, Q):
+def news_msg(x, al, NW):
+    """the newest red story (last 6 hours) this phone has not heard yet; the app adds a "#news" entry when red alerts are on"""
+    red = [n for n in (NW or {}).get("it") or [] if isinstance(n, dict) and n.get("lv") == 3 and n.get("id")
+           and int(n.get("at") or 0) > time.time() - 6 * 3600]
+    if not red: return None
+    n = max(red, key=lambda n: n["at"])
+    if al.get("#news") == n["id"] or x.get("al") == n["id"]: return None
+    return ("#news", n["id"], {"t": ("🔴 ข่าวสำคัญ: " + str(n.get("t") or ""))[:120],
+        "b": (str(n.get("s") or "") + " · แตะเพื่ออ่านสรุปและผลกระทบในแอป (สีแดง = ข่าวสำคัญ ไม่ใช่สัญญาณซื้อขาย)")[:300], "s": "#news", "key": n["id"]})
+
+def plan(rows, Q, NW=None):
     """-> [(th, sub, [(stock, key, message)])] for every phone with something new to hear"""
     out = []
     for r in rows:
@@ -30,7 +40,12 @@ def plan(rows, Q):
         said = []
         for x in r.get("lad") or []:
             if not isinstance(x, dict): continue
-            s = str(x.get("s") or ""); q = Q.get(s)
+            s = str(x.get("s") or "")
+            if s == "#news":
+                m = news_msg(x, al, NW)
+                if m: said.append(m)
+                continue
+            q = Q.get(s)
             if not s or not isinstance(q, list) or not q: continue
             try: p = float(q[0])
             except Exception: continue
@@ -60,8 +75,10 @@ def main():
         try: Q.update((json.load(open(f)) or {}).get("q") or {})
         except Exception: pass
     rows = rpc(cf, "aomt_push_all", {"p_key": dev}) or []
+    try: NW = json.load(open(os.path.join(D, "news.json"), encoding="utf-8"))
+    except Exception: NW = None
     sent = gone = bad = 0
-    for th, sub, said in plan(rows, Q):
+    for th, sub, said in plan(rows, Q, NW):
         al = {}
         for s, key, msg in said:
             try:

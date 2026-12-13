@@ -244,7 +244,23 @@ label.f{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;height:68px}
+.nav .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);align-items:center;height:68px}
+.nav button{position:relative}
+.nwf{margin:10px -16px 0;padding:0 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}.nwf::-webkit-scrollbar{display:none}.nwf .chip{flex:0 0 auto;white-space:nowrap}.nwseg{margin:10px 0 0;display:flex;overflow-x:auto;scrollbar-width:none}.nwseg button{flex:1 0 auto;white-space:nowrap;font-size:12.5px}
+.nwstat p+p{margin-top:4px}.nwcnt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.nwcnt span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft,rgba(127,127,127,.12))}
+.nwtopl{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}.nwtopl li{padding-left:22px;position:relative}.nwtopl li::before{content:"🔴";position:absolute;left:0;top:1px;font-size:12px}.nwtopl .link{text-align:left;font-weight:600;line-height:1.45}
+.nwc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px 18px;margin-bottom:10px;overflow:hidden;cursor:pointer}
+.nwc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px}.nwc.lv3::before{background:#e5484d}.nwc.lv2::before{background:#f5b100}.nwc.lv1::before{background:#30a46c}
+.nwc.open{cursor:auto}.nwtop{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.nwlv{font-size:11.5px;font-weight:700}.nwc.lv3 .nwlv{color:#e5484d}.nwc.lv2 .nwlv{color:#b07d00}.nwc.lv1 .nwlv{color:#2b8a5b}
+.nwim,.nwen{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}.nwen{font-weight:700}
+.nwt{font-size:15.5px;line-height:1.45;margin:0 0 4px}.nwmeta{margin-bottom:6px}.nwsum{color:var(--ink);opacity:.85}.nwmore{margin-top:6px;font-size:12.5px}
+.nwd{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.nwdl dt{font-size:12px;font-weight:700;margin-top:10px;color:var(--mute)}.nwdl dd{margin:3px 0 0;font-size:13.5px;line-height:1.55}.nwdl ul{margin:0 0 0 18px}
+.nwai{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:12px;padding:10px 12px;margin:8px 0}.nwd .acts{margin-top:12px}
+.nbdg{position:absolute;top:9px;left:calc(50% + 6px);min-width:8px;height:8px;border-radius:5px;background:var(--bad);box-shadow:0 0 0 2px var(--bg)}
+.nav button{white-space:nowrap}
+@media(max-width:390px){.nav button{font-size:10.5px}}
+@media(max-width:350px){.nav button{font-size:9.5px;letter-spacing:-.2px}}
 .nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mute);height:100%;justify-content:center}
 .nav button.on{color:var(--ink);font-weight:600}
 .nav button.on .ic{stroke-width:2.3}
@@ -642,6 +658,7 @@ html.i18n-wait body{visibility:hidden}
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
   <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3v9h9"/><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5.5A2.5 2.5 0 0 1 6.5 3H20v14H6.5A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
   <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
@@ -764,7 +781,7 @@ html.i18n-wait body{visibility:hidden}
 
   <!-- LEARN -->
   <section class="page" id="p-learn">
-    <div class="top"><div class="grow"><h1>เรียนรู้</h1><p class="sm mute">ทายคำถาม แข่งอันดับ เล่นเกม เก่งเรื่องเงินทุกวัน</p></div></div>
+    <div class="top"><div class="grow"><h1>เกม</h1><p class="sm mute">ทายคำถาม แข่งอันดับ เส้นทางชีวิต เกมเงิน 1 ปี · ความคืบหน้าเกมเก็บแยกจากเงินและพอร์ตลงทุน</p></div></div>
     <div id="lHero"></div>
     <div id="lGuide"></div>
     <div id="lDaily" style="margin-top:12px"></div>
@@ -784,15 +801,20 @@ html.i18n-wait body{visibility:hidden}
     <div class="card" id="lLife"></div>
     <div class="sec"><h2>เกม 1 ปี (เล่นสั้น)</h2></div>
     <div class="card" id="lSim"></div>
-    <div class="sec"><h2>เครื่องมือคำนวณ</h2></div>
-    <div class="list">
-      <button class="li" data-tool="tax"><span class="jic"><svg class="ic"><use href="#i-calc"/></svg></span><span class="mid"><b>คำนวณภาษีเงินได้</b><p>ใส่เงินเดือนและค่าลดหย่อน รู้ทันทีว่าต้องจ่ายเท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-tool="latte"><span class="jic"><svg class="ic"><use href="#i-cup"/></svg></span><span class="mid"><b>ถ้าเลิกจ่ายสิ่งนี้</b><p>ค่ากาแฟวันละแก้ว ถ้าเก็บไว้ลงทุนจะได้เท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-tool="debt"><span class="jic"><svg class="ic"><use href="#i-card"/></svg></span><span class="mid"><b>แผนปลดหนี้</b><p>คำนวณว่าหนี้จะหมดเมื่อไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-tool="grow"><span class="jic"><svg class="ic"><use href="#i-invest"/></svg></span><span class="mid"><b>เงินงอกเงย</b><p>ลงทุนเดือนละนิด อนาคตได้เท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-      <button class="li" data-tool="rules"><span class="jic"><svg class="ic"><use href="#i-book"/></svg></span><span class="mid"><b>สูตร 6 ข้อ อิสรภาพการเงิน</b><p>อ่าน 2 นาที เข้าใจทุกกระปุก</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
-    </div>
-    <p class="xs mute" style="text-align:center;margin:22px 0 8px">ข้อมูลภาษีและกฎหมายเป็นความรู้ทั่วไป อาจเปลี่ยนตามประกาศของรัฐ ตรวจสอบกับหน่วยงานทางการก่อนตัดสินใจ</p>
+  </section>
+
+  <!-- NEWS -->
+  <section class="page" id="p-news">
+    <div class="top"><div class="grow"><h1>ข่าวหุ้นประจำวัน</h1><p class="sm mute">ข่าวจริงจากสำนักข่าว จัดระดับความสำคัญ 3 สี · เวลาไทย</p></div></div>
+    <div id="nwStat"></div>
+    <div id="nwSum"></div>
+    <div class="chips nwf" id="nwLv"></div>
+    <div class="chips nwf" id="nwCat"></div>
+    <div class="seg nwseg" id="nwSes"></div>
+    <div id="nwList"></div>
+    <div class="sec"><h2>การแจ้งเตือนข่าว</h2></div>
+    <div class="list" id="nwSet"></div>
+    <p class="xs mute" style="text-align:center;margin:22px 0 8px" id="nwFoot"></p>
   </section>
 
   <!-- STOCKS -->
@@ -826,6 +848,15 @@ html.i18n-wait body{visibility:hidden}
       <div class="li"><span class="jic gemo">💚</span><span class="mid"><b>LINE ID: 0834317893</b><p>เพิ่มเพื่อนแล้วทักได้เลย</p><span class="devb"><a class="btn soft sm" href="https://line.me/ti/p/~0834317893" target="_blank" rel="noopener noreferrer">เปิด LINE</a><button class="btn soft sm" type="button" data-copy="0834317893" data-what="ไอดีไลน์">คัดลอก</button></span></span></div>
       <button class="li" type="button" id="devInfo"><span class="jic gemo">📋</span><span class="mid"><b>คัดลอกข้อมูลเครื่องสำหรับแจ้งปัญหา</b><p>รุ่นแอปและเครื่องที่ใช้ แนบไปตอนทักหาผู้พัฒนา ไม่มีข้อมูลเงินของคุณ</p></span><svg class="ic chev"><use href="#i-copy"/></svg></button>
     </div>
+    <div class="sec"><h2>เครื่องมือคำนวณ</h2></div>
+    <div class="list">
+      <button class="li" data-tool="tax"><span class="jic"><svg class="ic"><use href="#i-calc"/></svg></span><span class="mid"><b>คำนวณภาษีเงินได้</b><p>ใส่เงินเดือนและค่าลดหย่อน รู้ทันทีว่าต้องจ่ายเท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="latte"><span class="jic"><svg class="ic"><use href="#i-cup"/></svg></span><span class="mid"><b>ถ้าเลิกจ่ายสิ่งนี้</b><p>ค่ากาแฟวันละแก้ว ถ้าเก็บไว้ลงทุนจะได้เท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="debt"><span class="jic"><svg class="ic"><use href="#i-card"/></svg></span><span class="mid"><b>แผนปลดหนี้</b><p>คำนวณว่าหนี้จะหมดเมื่อไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="grow"><span class="jic"><svg class="ic"><use href="#i-invest"/></svg></span><span class="mid"><b>เงินงอกเงย</b><p>ลงทุนเดือนละนิด อนาคตได้เท่าไร</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+      <button class="li" data-tool="rules"><span class="jic"><svg class="ic"><use href="#i-book"/></svg></span><span class="mid"><b>สูตร 6 ข้อ อิสรภาพการเงิน</b><p>อ่าน 2 นาที เข้าใจทุกกระปุก</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+    </div>
+    <p class="xs mute" style="text-align:center;margin:10px 0 4px">ข้อมูลภาษีและกฎหมายเป็นความรู้ทั่วไป อาจเปลี่ยนตามประกาศของรัฐ ตรวจสอบกับหน่วยงานทางการก่อนตัดสินใจ</p>
     <div class="sec"><h2>ตั้งค่า</h2></div>
     <div class="list">
       <div class="li"><span class="jic"><svg class="ic"><use href="#i-moon"/></svg></span><span class="mid"><b>หน้าตา</b></span></div>
@@ -856,9 +887,10 @@ html.i18n-wait body{visibility:hidden}
 <nav class="nav" id="nav" aria-label="เมนูหลัก"><div class="in2">
   <button data-tab="home" class="on"><svg class="ic"><use href="#i-home"/></svg>หน้าหลัก</button>
   <button data-tab="goals"><svg class="ic"><use href="#i-goal"/></svg>เป้าหมาย</button>
-  <button id="fab" aria-label="บันทึกรายการ"><span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span></button>
   <button data-tab="stk"><svg class="ic"><use href="#i-invest"/></svg>หุ้น</button>
-  <button data-tab="learn"><svg class="ic"><use href="#i-game"/></svg>เรียนรู้</button>
+  <button id="fab" aria-label="บันทึกรายการ"><span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+  <button data-tab="news"><svg class="ic"><use href="#i-news"/></svg>ข่าว<i class="nbdg" id="newsBdg" hidden></i></button>
+  <button data-tab="learn"><svg class="ic"><use href="#i-game"/></svg>เกม</button>
   <button data-tab="me"><svg class="ic"><use href="#i-user"/></svg>ฉัน</button>
 </div></nav>
 
@@ -1122,7 +1154,7 @@ const TIPS = [
   ["ใจ","เงินซื้อเวลาได้ ใช้เงินกับสิ่งที่ช่วยให้มีเวลากับคนที่รักมากขึ้น"],
   ["ใจ","อย่าเทียบชีวิตตัวเองกับโซเชียล คนส่วนใหญ่โพสต์แค่วันที่ดีที่สุด"],
   ["ใจ","สุขภาพคือทรัพย์สินที่ซื้อคืนไม่ได้ นอนพอ กินดี ออกกำลังกาย"],
-  ["แอป","ลองเล่นเกมเส้นทางชีวิตในหน้า เรียนรู้ ดูว่าการตัดสินใจวันนี้ส่งผลถึงอายุ 100 อย่างไร"],
+  ["แอป","ลองเล่นเกมเส้นทางชีวิตในหน้า เกม ดูว่าการตัดสินใจวันนี้ส่งผลถึงอายุ 100 อย่างไร"],
   ["แอป","ตอบคำถามประจำวันทุกวัน ความรู้การเงินจะเพิ่มขึ้นทีละนิด"],
   ["แอป","ตั้งเป้าหมายในหน้า เป้าหมาย แอปจะบอกว่าต้องเก็บเดือนละเท่าไร"],
   ["แอป","ลากน้องวาวาข้างชื่อไปวางมุมไหนของจอก็ได้ แตะเบา ๆ ฟังความรู้ กดค้างเพื่อคุยให้ช่วยจดเงิน ปิดเสียงได้ที่หน้า ฉัน"]
@@ -1161,20 +1193,20 @@ const GUIDE=[
  {id:"hist",pics:[[0,"hist","ลูกศรเปลี่ยนเดือน"]],e:"📋",t:"ดูย้อนหลัง",who:"wawa",intro:"อยากรู้ว่าเดือนที่แล้วใช้เงินไปกับอะไร ดูได้ง่าย ๆ",
   steps:["หน้าหลัก กดลูกศร ‹ › ข้างชื่อเดือน เพื่อดูเดือนก่อน ๆ","หรือกด \"ดูทั้งหมด\" ที่รายการล่าสุด","จะเห็นกราฟว่าใช้กับกระปุกไหนมากที่สุด","แตะรายการเพื่อแก้หรือลบ"],
   tip:"ลองเทียบเดือนนี้กับเดือนก่อน ถ้าใช้น้อยลง เก่งมาก!",go:{l:"ดูรายการทั้งหมด",f:()=>go("hist")}},
- {id:"quiz",pics:[[0,"quiz","คำถามประจำวันและสอบ 10 ข้อ"]],e:"🧠",t:"ทายคำถาม",who:"aom",intro:"ในหน้า \"เรียนรู้\" มีคำถามเรื่องเงินให้ฝึกสมอง ทั้งง่าย กลาง และยาก",
+ {id:"quiz",pics:[[0,"quiz","คำถามประจำวันและสอบ 10 ข้อ"]],e:"🧠",t:"ทายคำถาม",who:"aom",intro:"ในหน้า \"เกม\" มีคำถามเรื่องเงินให้ฝึกสมอง ทั้งง่าย กลาง และยาก",
   steps:["คำถามประจำวัน: วันละ 1 ข้อ ใช้เวลาไม่ถึงนาที","สอบความรู้ 10 ข้อ: เลือกระดับ ตอบถูก 8 ข้อขึ้นไปถือว่าผ่าน","โหมดไม่สิ้นสุด: มีหัวใจ 3 ดวง ตอบผิดเสียหัวใจ ตอบถูกติดกันได้คอมโบ","ตอบแล้วจะมีคำอธิบายว่าทำไมถูก ทำไมผิด"],
   tip:"ตอบผิดไม่เป็นไร อ่านคำอธิบายแล้วครั้งหน้าจะจำได้",go:{l:"ไปทายคำถาม",f:()=>go("learn")}},
  {id:"stk",nu:1,e:"📈",t:"หน้าหุ้นของฉัน และพี่ทุน",who:"wawa",intro:"หน้าหุ้นแยกออกมาแล้ว กดแท็บ \"หุ้น\" ด้านล่าง ดูไม้ช้อน กราฟสด และให้พี่ทุนช่วยสอน",
    steps:["กดแท็บ \"หุ้น\" ด้านล่าง พิมพ์ชื่อหุ้นในช่องค้นหา เช่น PTT, CPALL, NVDA, VOO แล้วกดใส่","ใส่งบที่อยากลงทุน พี่ทุนแบ่งไม้ช้อน 3–5 ไม้ให้ ราคาขยับ ไม้ที่ยังไม่ซื้อจะเลื่อนตามราคาเอง ไม้ที่ซื้อแล้วกด \"ซื้อแล้ว\" ราคาจะล็อกไว้","กราฟสดในแอปเว็บ ดูราคาได้ทันที หุ้นอเมริกาเกือบเรียลไทม์ หุ้นไทยช้าประมาณ 15 นาที","ราคาในการ์ดอัปเดตเองทุกประมาณ 10 นาทีช่วงตลาดเปิด ตลาดปิดจะบอกให้รู้","พี่ทุน ควายใส่สูท ผู้ช่วยลงทุน (ทุน = เงินทุน และพ้องกับ \"ทุย\" ชื่อควายไทย) แตะเบา ๆ ได้ความรู้ลงทุนเรื่องใหม่ทุกครั้ง ไม่ซ้ำ ไม่มีวันหมด พร้อมเสียงร้องมอ~","กดค้างที่ตัวพี่ทุนจนวงรอบตัวเต็ม (ครึ่งวินาที) แชตจะเปิดพร้อมปุ่มถามหุ้น เช่น \"หุ้น PTT\" \"หุ้น NVDA 5000\"","ถึงราคาไม้ไหน แอปเตือนให้ แต่การซื้อขายจริงทำในแอปโบรกเกอร์ของเราเอง","แตะหุ้นแล้วเลื่อนลง: 📰 ข่าว 5 วันสรุปให้ว่าข่าวดีกี่ข่าว ควรระวังกี่ข่าว รายวัน พร้อมปุ่มข่าวสดตอนนี้ · 💵 กระแสเงินสด ดูว่ากำไรเป็นเงินจริงไหม · 🏦 ทรัพย์สิน หนี้สิน และทุน ดูว่าหนี้หนักไหม · 📋 เช็กลิสต์ก่อนตัดสินใจ"],
    tip:"ไม้ช้อนช่วยไม่ให้ซื้อหมดตัวทีเดียว แต่ไม่ใช่คำแนะนำการลงทุน หุ้นขึ้นลงได้เสมอ ใช้เงินเย็นเท่านั้น",go:{l:"ไปหน้าหุ้น",f:()=>{ closeSheet(); go("stk"); }}},
  {id:"life",pics:[[0,"life","ปุ่มเริ่มชีวิตใหม่"]],e:"🧬",t:"เกมเส้นทางชีวิต",who:"wawa",intro:"ลองใช้ชีวิตตั้งแต่เด็กจนอายุ 100 ปี ทุกการตัดสินใจมีผลจริง",
-  steps:["หน้า \"เรียนรู้\" กด \"เริ่มชีวิตใหม่\" ในการ์ดเส้นทางชีวิต","ใส่อายุเริ่มต้น เลือกความฝัน แล้วกดสร้างชีวิต","ไม่ชอบจุดเริ่มต้น? แตะแก้ได้ทุกช่อง ทั้งบ้านเกิด ครอบครัว นิสัย อาชีพ เงิน ความฝัน และพลังชีวิต หรือกด \"🎲 สุ่มใหม่\"","แต่ละเหตุการณ์ให้เลือกทางที่คิดว่าดีที่สุด ป้ายสีใต้ตัวเลือกบอกว่าจ่ายหรือได้เงินเท่าไร","ตัวละครจะโตขึ้นทุกปี ครบวันเกิดมีรายงานว่าเราเก่งขึ้นด้านไหน","ทุกเหตุการณ์เล่นเป็นฉากการ์ตูน เลือกแล้วจะเห็นผลเป็นภาพ เหรียญร่วง หัวใจลอย หรือเมฆฝน ตัวละครใส่ชุดตามอาชีพ และเปลี่ยนชุดเมื่อเปลี่ยนงาน","ปุ่ม \"📊 ตลาด\" แยกหมวด หุ้นไทย หุ้นโลก ทองคำ คริปโต ค่าเงิน ดอกเบี้ย ราคาจริงอัปเดตอัตโนมัติวันละหลายรอบ ตลาดในเกมเริ่มจากราคาจริง เลือกแผนลงทุนได้ 4 แบบ และจะมี \"ควิซตลาด\" จากข่าวจริงให้ตอบ","ของแพงขึ้นทุกปีตามเงินเฟ้อจริงของไทย ดูราคาข้าวกะเพราในรายงานวันเกิด เงินที่เก็บเฉย ๆ จะซื้อของได้น้อยลง","สุขภาพต่ำกว่าครึ่งจะป่วยบ่อย โรคขึ้นกับนิสัยที่เลือกมา ถ้าหลอดสุขภาพหมด ชีวิตอาจจบลง ส่วนช่วงใจไม่ไหวหรือไม่มีใครคบ จะมีทางให้ขอความช่วยเหลือและกลับมาได้เสมอ","อายุ 17 จะได้เลือกทางชีวิต: เรียนมหาลัย สายอาชีพ ทำงานเลย หรือค้าขาย ทุกทางไปถึงความฝันได้","เลือกพลาดก็ไม่เป็นไร ชีวิตยังไปต่อได้ แต่จะมีราคาที่ต้องจ่าย มีหนี้แล้วกดปุ่ม \"โปะหนี้\" ได้","กด \"พักก่อน\" แล้วกลับมาเล่นต่อได้ทุกเมื่อ"],
+  steps:["หน้า \"เกม\" กด \"เริ่มชีวิตใหม่\" ในการ์ดเส้นทางชีวิต","ใส่อายุเริ่มต้น เลือกความฝัน แล้วกดสร้างชีวิต","ไม่ชอบจุดเริ่มต้น? แตะแก้ได้ทุกช่อง ทั้งบ้านเกิด ครอบครัว นิสัย อาชีพ เงิน ความฝัน และพลังชีวิต หรือกด \"🎲 สุ่มใหม่\"","แต่ละเหตุการณ์ให้เลือกทางที่คิดว่าดีที่สุด ป้ายสีใต้ตัวเลือกบอกว่าจ่ายหรือได้เงินเท่าไร","ตัวละครจะโตขึ้นทุกปี ครบวันเกิดมีรายงานว่าเราเก่งขึ้นด้านไหน","ทุกเหตุการณ์เล่นเป็นฉากการ์ตูน เลือกแล้วจะเห็นผลเป็นภาพ เหรียญร่วง หัวใจลอย หรือเมฆฝน ตัวละครใส่ชุดตามอาชีพ และเปลี่ยนชุดเมื่อเปลี่ยนงาน","ปุ่ม \"📊 ตลาด\" แยกหมวด หุ้นไทย หุ้นโลก ทองคำ คริปโต ค่าเงิน ดอกเบี้ย ราคาจริงอัปเดตอัตโนมัติวันละหลายรอบ ตลาดในเกมเริ่มจากราคาจริง เลือกแผนลงทุนได้ 4 แบบ และจะมี \"ควิซตลาด\" จากข่าวจริงให้ตอบ","ของแพงขึ้นทุกปีตามเงินเฟ้อจริงของไทย ดูราคาข้าวกะเพราในรายงานวันเกิด เงินที่เก็บเฉย ๆ จะซื้อของได้น้อยลง","สุขภาพต่ำกว่าครึ่งจะป่วยบ่อย โรคขึ้นกับนิสัยที่เลือกมา ถ้าหลอดสุขภาพหมด ชีวิตอาจจบลง ส่วนช่วงใจไม่ไหวหรือไม่มีใครคบ จะมีทางให้ขอความช่วยเหลือและกลับมาได้เสมอ","อายุ 17 จะได้เลือกทางชีวิต: เรียนมหาลัย สายอาชีพ ทำงานเลย หรือค้าขาย ทุกทางไปถึงความฝันได้","เลือกพลาดก็ไม่เป็นไร ชีวิตยังไปต่อได้ แต่จะมีราคาที่ต้องจ่าย มีหนี้แล้วกดปุ่ม \"โปะหนี้\" ได้","กด \"พักก่อน\" แล้วกลับมาเล่นต่อได้ทุกเมื่อ"],
   tip:"เลือกให้สมดุล: เงิน สุขภาพ ความสุข และครอบครัวสำคัญเท่ากัน",go:{l:"เล่นเกมชีวิต",f:()=>{ go("learn"); lpStart(); }}},
  {id:"badge",pics:[[0,"badge","เหรียญรางวัลในหน้า ฉัน"]],e:"🏅",t:"เหรียญและระดับ",who:"aom",intro:"ทำสิ่งดี ๆ ได้เหรียญ เหรียญเยอะระดับก็สูงขึ้น",
   steps:["ดูเหรียญทั้งหมดในหน้า \"ฉัน\"","เหรียญที่มีแม่กุญแจคือยังไม่ได้ แตะเพื่อดูว่าต้องทำอะไร","ได้เหรียญใหม่ จะมีพลุฉลองให้","เหรียญครบมากขึ้น ระดับเปลี่ยนจาก \"มือใหม่หัดออม\" ไปจนถึงระดับสูงสุด"],
   tip:"ลองแตะเหรียญที่ยังล็อกอยู่ ดูว่าเหรียญถัดไปทำได้ง่ายแค่ไหน",go:{l:"ดูเหรียญของฉัน",f:()=>go("me")}},
  {id:"rank",pics:[[2,"rank","ปุ่มชวนเพื่อน"]],e:"🏆",t:"ตารางอันดับ",who:"wawa",intro:"แข่งกับเพื่อน ๆ ที่ใช้แอปเดียวกัน แบบไม่มีใครเห็นเงินของเรา",
-  steps:["หน้า \"เรียนรู้\" เลื่อนลงไปที่ตารางอันดับ","มี 2 แบบ: \"ตอบคำถาม\" กับ \"เส้นทางชีวิต\" กดสลับได้","กด \"ชวนเพื่อน\" เพื่อส่งลิงก์ให้เพื่อนมาแข่งกัน","ไม่อยากให้ใครเห็นชื่อ ปิดได้ที่หน้า \"ฉัน\" > \"แสดงชื่อในตารางอันดับ\""],
+  steps:["หน้า \"เกม\" เลื่อนลงไปที่ตารางอันดับ","มี 2 แบบ: \"ตอบคำถาม\" กับ \"เส้นทางชีวิต\" กดสลับได้","กด \"ชวนเพื่อน\" เพื่อส่งลิงก์ให้เพื่อนมาแข่งกัน","ไม่อยากให้ใครเห็นชื่อ ปิดได้ที่หน้า \"ฉัน\" > \"แสดงชื่อในตารางอันดับ\""],
   tip:"ตารางเก็บแค่ชื่อ อีโมจิ และคะแนน ไม่มีข้อมูลเงินเลย",go:{l:"ดูตารางอันดับ",f:()=>go("learn")}},
  {id:"lrank",nu:1,e:"⚔️",t:"เส้นทางชีวิตโหมดแรงค์",who:"wawa",intro:"โหมดโหดของจริง เหตุการณ์ไม่ซ้ำเลยสักครั้ง ทุกการตัดสินใจมีผลแบบชีวิตจริง",
    steps:["เริ่มอายุ 20 ไม่มีเงินสักบาท ทักษะ 15 เหตุการณ์สร้างใหม่ทุกครั้ง ไม่ซ้ำกับชีวิตก่อน ๆ 1 เหตุการณ์ = 1 เดือน","มี 4 หลอด: สุขภาพ ความสุข ครอบครัว/เพื่อน และความมั่นคง ต่ำกว่า 20 คือวิกฤต ตัวไหนเหลือ 0 จะเข้าช่วงฟื้นฟูพร้อมทางช่วยเหลือจริงและเสียคะแนน หนี้หรือความเครียดไม่ทำให้ชีวิตจบ กด \"ทำไมหลอดเปลี่ยนเดือนนี้\" ดูเหตุผลได้ทุกเดือน","กด 💼 เลือกอาชีพก่อน: แอปวิเคราะห์ให้ว่าสายไหนเหมาะ เติบโตสูง เสี่ยง หรือมั่นคง ตำแหน่งไม่ขึ้นเองตามเวลา ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออกเอง และอาจโดนเลิกจ้างได้ (ได้ค่าชดเชยตามกฎหมาย)","ปุ่มแถวล่าง: 🏪 เปิดธุรกิจ จ้างคน จ้างผู้จัดการ ตรวจบัญชี · 🏢 ซื้อที่ดิน คอนโด ปล่อยเช่า · 👥 ดูแลคนรอบตัว (เขาจำสิ่งที่เราทำ) · 🎯 ภารกิจ · 📒 บัญชีชีวิตบอกที่มาของทุกบาท · 🧠 ทักษะ 6 ด้าน โตจากการลงมือทำจริง","บางเดือนจะมีคนประกาศเซ้งกิจการ บอกแค่ราคากับกำไรที่เขาอ้าง ลูกค้าจริง หนี้ค้าง และคนโกงในร้านต้องจ้างตรวจสอบก่อนถึงจะรู้ ต่อราคาได้แต่อาจทำให้เขาไม่ขาย · ที่ดินที่ซื้อไว้สร้างบ้านขายได้ ใช้เวลา 6 เดือน","แตะตัวละครเบา ๆ ได้ความรู้ใหม่ไม่ซ้ำ ยิ่งแตะยิ่งยากขึ้น กดค้างเพื่อคุยถามเรื่องชีวิตนี้ (คุยแล้วไม่เปลี่ยนอะไรในเกม)","ปุ่ม \"🏦 จัดการเงิน · ดูแลตัวเอง\" ถอนเงินออม ขายเงินลงทุน โปะหนี้ หรือขอเลื่อนจ่ายได้ตลอด และใช้เงินพักผ่อน พาครอบครัวไปกินข้าว หรือออกกำลังกายได้อย่างละครั้งระหว่างเหตุการณ์","หนี้มีดอกเบี้ยจริง จ่ายไม่ถึงครึ่งงวดนับว่าค้าง ค้าง 2 งวดได้หนังสือทวงถาม ยังเจรจาปรับโครงสร้างหนี้ได้ ค้าง 3 งวดติดเครดิตบูโร และเสี่ยงโดนฟ้อง ยิ่งหนี้ก้อนใหญ่หรือเกิน 500,000 บาท ยิ่งโอกาสโดนหมายศาลสูง","ที่ศาลเลือกได้: ไกล่เกลี่ย ขายทรัพย์สินโปะ ขอครอบครัวช่วย หรือไม่ไป ซึ่งจะโดนยึดเงินออม เงินลงทุน และอายัดเงินเดือน","หนี้เกิน 1 ล้านหลังคำพิพากษา 1 ปี อาจถูกฟ้องล้มละลาย 3 ปี ติดเครดิตบูโรแล้วกู้ในระบบไม่ได้ ต้องพึ่งเงินกู้ดอกโหด"],
@@ -1223,7 +1255,7 @@ function guideCard(where){
 }
 function guideBind(where){
   const c=$("gCard_"+where); if(!c) return;
-  c.onclick=e=>{ if(e.target.closest("#gOff")){ S.guideOff=true; saveState(); renderAll(); toast("ซ่อนแล้ว เปิดดูได้ที่หน้า เรียนรู้ หรือ ฉัน"); return; }
+  c.onclick=e=>{ if(e.target.closest("#gOff")){ S.guideOff=true; saveState(); renderAll(); toast("ซ่อนแล้ว เปิดดูได้ที่หน้า เกม หรือ ฉัน"); return; }
     const nx=GUIDE.find(x=>!S.guide[x.id]); nx&&where==="home"?guideOpen(nx.id):guideList(); };
 }
 /* show a different tip every visit: random order, never the same until all were seen (per device) */
@@ -2043,7 +2075,7 @@ function changed(month){ if(month) saveMonth(month); saveState(); renderAll(); c
 
 /* ================== NAV ================== */
 let tab="home";
-const ACTN={home:"ดูหน้าหลัก 6 กระปุก",goals:"ดูเป้าหมายการออม",hist:"ดูประวัติรายรับรายจ่าย",learn:"เรียนรู้ เล่นเกม",stk:"ดูหุ้นของฉัน ไม้ช้อน ตลาดวันนี้",me:"อยู่หน้า ฉัน"};
+const ACTN={home:"ดูหน้าหลัก 6 กระปุก",goals:"ดูเป้าหมายการออม",hist:"ดูประวัติรายรับรายจ่าย",learn:"เล่นเกม",news:"อ่านข่าวหุ้นประจำวัน",stk:"ดูหุ้นของฉัน ไม้ช้อน ตลาดวันนี้",me:"อยู่หน้า ฉัน"};
 function go(t){ if(t==="home"&&tab!=="home") nextTip(); tab=t; if(ACTN[t]){ act(ACTN[t]); fuHit(t); } document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
   document.querySelectorAll(".nav [data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); sayHide(); window.scrollTo(0,0); renderAll(); palsPlace(); }
 $("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) go(b.dataset.tab); });
@@ -3141,7 +3173,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.43";
+const APPV="13.44";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -3733,7 +3765,7 @@ async function finishEndless(R){
     ${R.newBest?`<span class="tag good" style="font-size:14px">สถิติใหม่!</span>`:`<p class="sm mute">สถิติดีที่สุด ${E.best} ข้อ</p>`}
   </div>
   <div class="card" style="margin-top:14px"><div class="kv"><span>ตอบทั้งหมด</span><b>${R.answered} ข้อ</b></div><div class="kv"><span>ถูกติดกันมากสุด (คอมโบ)</span><b>${R.bestC} ข้อ</b></div></div>
-  <p class="xs mute" style="margin-top:10px;text-align:center">อยากชิงอันดับ? ลอง <b>โหมดแรงค์</b> ในหน้าเรียนรู้</p>
+  <p class="xs mute" style="margin-top:10px;text-align:center">อยากชิงอันดับ? ลอง <b>โหมดแรงค์</b> ในหน้าเกม</p>
   <div class="acts"><button class="btn soft" id="rShare">${ic("share")} แชร์ผล</button><button class="btn" id="rAgain">เล่นอีกครั้ง</button></div>`,()=>{
     $("rAgain").onclick=()=>quizRun("endless");
     $("rShare").onclick=()=>shareCard({mood:"cheer",kicker:"โหมดไม่สิ้นสุด ตอบถูก",big:R.score+" ข้อ",sub:"คอมโบสูงสุด "+R.bestC+" · มาแข่งกันไหม?"});
@@ -4011,7 +4043,7 @@ async function msgOpen(pre){
 /* how often each part of the app is used this month (counts only, for the developer's usage chart) */
 let fuSaveT=0;
 function fuHit(k){ if(!S) return; const m=curM(); if(!S.fu||S.fu.m!==m) S.fu={m,c:{}}; S.fu.c[k]=Math.min(9999,(S.fu.c[k]|0)+1); if(Date.now()-fuSaveT>60e3&&store){ fuSaveT=Date.now(); saveState(); } }
-const FUN={home:"หน้าหลัก 6 กระปุก",goals:"เป้าหมาย",hist:"ประวัติ",learn:"เรียนรู้",stk:"หน้าหุ้น",me:"หน้าฉัน",chat:"คุยกับวาวา",msg:"ทักผู้พัฒนา",life:"เกมเส้นทางชีวิต",rlife:"แรงค์เส้นทางชีวิต",quiz:"แบบทดสอบ",rquiz:"แรงค์ตอบคำถาม",stk1:"เปิดดูหุ้นรายตัว",learn1:"แตะเรียนรู้หุ้นรายตัว",ntf:"เปิดแจ้งเตือนไม้ช้อน",add:"บันทึกรายการ"};
+const FUN={home:"หน้าหลัก 6 กระปุก",goals:"เป้าหมาย",hist:"ประวัติ",learn:"เกม",news:"ข่าวหุ้นประจำวัน",stk:"หน้าหุ้น",me:"หน้าฉัน",chat:"คุยกับวาวา",msg:"ทักผู้พัฒนา",life:"เกมเส้นทางชีวิต",rlife:"แรงค์เส้นทางชีวิต",quiz:"แบบทดสอบ",rquiz:"แรงค์ตอบคำถาม",stk1:"เปิดดูหุ้นรายตัว",learn1:"แตะเรียนรู้หุ้นรายตัว",ntf:"เปิดแจ้งเตือนไม้ช้อน",add:"บันทึกรายการ"};
 function stDays(){ /* which of the last 14 days the app was used, as bits (bit 0 = today) */
   const set=new Set(S.days||[]); let b=0; for(let i=0;i<14;i++) if(set.has(addDays(today(),-i))) b|=1<<i; return b; }
 
@@ -4420,8 +4452,162 @@ $("lbInvite").addEventListener("click",async()=>{
   try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
   try{ await navigator.clipboard.writeText(t); toast("คัดลอกข้อความชวนเพื่อนแล้ว"); }catch(e){ toast(t); }
 });
-$("p-learn").addEventListener("click",e=>{ const b=e.target.closest("[data-tool]"); if(!b) return;
+$("p-me").addEventListener("click",e=>{ const b=e.target.closest("[data-tool]"); if(!b) return;
   ({tax:taxSheet,debt:debtSheet,grow:growSheet,latte:latteSheet,rules:rulesSheet})[b.dataset.tool](); });
+
+/* ================== NEWS: ข่าวหุ้นประจำวัน ==================
+   news.json from the data job (tools/news.py): real headlines with publisher, time and link, ranked by importance.
+   Colour = importance only (never buy/sell). Impact (pos/neg/neu/unk) is a separate tag. Times in Thai time. */
+const NWC={us:"หุ้นสหรัฐฯ",th:"หุ้นไทย",eu:"หุ้นยุโรป",asia:"หุ้นเอเชีย",gold:"ทองคำ",etf:"กองทุน ETF",macro:"เศรษฐกิจโลก",tech:"เทคโนโลยีและ AI",ind:"อุตสาหกรรมต่าง ๆ"};
+const NWL={3:["🔴","ข่าวสำคัญ ควรรู้"],2:["🟡","สำคัญปานกลาง"],1:["🟢","ข่าวทั่วไป"]};
+const NWI={pos:["▲","ผลเชิงบวก"],neg:["▼","ผลเชิงลบ"],neu:["●","เป็นกลาง"],unk:["?","ยังประเมินไม่ได้"]};
+const NWS={mkt:"ตลาดโดยรวม",ind:"ทั้งอุตสาหกรรม",co:"เฉพาะบริษัทที่เกี่ยวข้อง"};
+const NWE={
+  rate:["อัตราดอกเบี้ย","ตลาดหุ้นและค่าเงินมักแกว่งแรงในวันประกาศ","ดอกเบี้ยสูงทำให้กู้เงินแพงขึ้น กำไรบริษัทและราคาหุ้นมักถูกกดดัน ดอกเบี้ยต่ำให้ผลกลับกัน"],
+  crisis:["วิกฤตหรือเศรษฐกิจถดถอย","นักลงทุนมักขายสินทรัพย์เสี่ยง ย้ายไปถือเงินสด พันธบัตร หรือทองคำ","ถ้าถดถอยจริง กำไรบริษัทลดลงหลายไตรมาส ตลาดอาจใช้เวลานานกว่าจะฟื้น"],
+  halt:["ล้มละลาย เพิกถอน หรือหยุดซื้อขาย","หุ้นตัวนั้นอาจซื้อขายไม่ได้หรือราคาร่วงแรง","ผู้ถือหุ้นอาจได้เงินคืนน้อยหรือไม่ได้เลย เพราะเจ้าหนี้ได้ก่อน"],
+  trade:["ภาษีการค้า สงคราม หรือการคว่ำบาตร","หุ้นส่งออกและราคาสินค้าโภคภัณฑ์มักแกว่งแรง","ห่วงโซ่การผลิตอาจย้ายฐาน ต้นทุนสินค้าเปลี่ยน กระทบกำไรหลายอุตสาหกรรม"],
+  mna:["ควบรวมหรือซื้อกิจการ","หุ้นบริษัทที่ถูกซื้อมักขยับเข้าหาราคาเสนอซื้อ","ผลขึ้นกับว่ารวมกันแล้วทำกำไรได้จริงไหม และใช้เงินกู้มากแค่ไหน"],
+  macro:["ตัวเลขเศรษฐกิจ","ถ้าตัวเลขต่างจากที่คาด ตลาดหุ้นและค่าเงินขยับเร็ว","ตัวเลขช่วยบอกทิศทางดอกเบี้ยและกำไรบริษัทในอนาคต"],
+  earn:["ผลประกอบการ","ราคาหุ้นมักตอบสนองทันทีเมื่อตัวเลขต่างจากที่นักวิเคราะห์คาด","แนวโน้มกำไรหลายไตรมาสสำคัญกว่าตัวเลขไตรมาสเดียว"],
+  mgmt:["เปลี่ยนผู้บริหาร","ราคาอาจแกว่งระหว่างที่ตลาดรอดูทิศทางใหม่","ผลจริงขึ้นกับฝีมือและแผนของผู้บริหารคนใหม่"],
+  expand:["ขยายธุรกิจหรือลงทุนเพิ่ม","ช่วงแรกใช้เงินมาก กำไรอาจยังไม่เพิ่ม","ถ้าสำเร็จ รายได้และกำไรโตในอนาคต ถ้าไม่สำเร็จกลายเป็นภาระหนี้"],
+  analyst:["นักวิเคราะห์ปรับมุมมอง","ราคามักขยับตามในวันนั้น","เป็นความเห็น ไม่ใช่ข้อเท็จจริง ควรดูพื้นฐานบริษัทประกอบ"],
+  payout:["ปันผลหรือซื้อหุ้นคืน","หุ้นมักขยับก่อนวันขึ้นเครื่องหมาย XD","ปันผลสม่ำเสมอสะท้อนเงินสดดี แต่ต้องดูว่าจ่ายไหวต่อเนื่องไหม"],
+  ipo:["หุ้นเข้าตลาดใหม่ (IPO)","ราคาช่วงแรกมักแกว่งแรงมาก","ต้องดูผลประกอบการหลังเข้าตลาดหลายไตรมาส"],
+  pr:["ประชาสัมพันธ์หรือกิจกรรมบริษัท","แทบไม่มีผลต่อราคาหุ้น","ช่วยภาพลักษณ์และความยั่งยืน (ESG) ในระยะยาว"],
+  gen:["ความเคลื่อนไหวทั่วไป","ขึ้นกับรายละเอียดในข่าว อ่านต้นฉบับประกอบ","สรุปผลระยะยาวจากหัวข่าวอย่างเดียวไม่ได้"]};
+const NWK="aomt-news";
+let NWD=null, NWA=0, NWERR="", NWP=null, nwLvF=0, nwCatF="", nwSesF="sum", nwOpen="", nwAI={};
+function nwSt(){ if(!S.news||typeof S.news!=="object") S.news={seen:Math.floor(Date.now()/1000)-6*3600,red:1,yel:0,grn:0,push:0}; return S.news; }
+const nwAlertLv=st=>[st.red&&3,st.yel&&2,st.grn&&1].filter(Boolean);
+const nwHM=t=>new Date(t*1000).toLocaleTimeString(EN?"en-GB":"th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"});
+const nwDay=t=>new Date(t*1000+7*3600e3).toISOString().slice(0,10);
+const nwWhen=t=>{ const d=new Date(t*1000); return d.toLocaleDateString(EN?"en-GB":"th-TH",{timeZone:"Asia/Bangkok",day:"numeric",month:"short",year:"numeric"})+" "+nwHM(t)+" น."; };
+const nwMin=t=>{ const h=+new Date(t*1000+7*3600e3).toISOString().slice(11,13), m=+new Date(t*1000+7*3600e3).toISOString().slice(14,16); return h*60+m; };
+/* sessions follow the Thai stock market (SET 10:00–16:30, Thai time) */
+const nwSes=t=>{ const m=nwMin(t); return m<600?"pre":m<990?"open":"post"; };
+async function newsLoad(force){
+  if(NWP) return NWP;
+  if(!NWD){ const c=lsGet(NWK); if(c&&Array.isArray(c.it)) NWD=c; }
+  if(!force&&NWA&&Date.now()-NWA<5*60e3) return NWD;
+  NWP=(async()=>{
+    try{ const r=await withTimeout(fetch(SXB+"news.json",{cache:"no-cache"}),12000); if(!r.ok) throw new Error("HTTP "+r.status);
+      const d=await r.json(); if(!d||!Array.isArray(d.it)) throw new Error("bad");
+      d.it=d.it.filter(x=>x&&x.id&&x.t&&/^https:\/\//.test(x.u||"")&&x.at>0&&[1,2,3].includes(x.lv));
+      NWD=d; NWERR=""; lsSet(NWK,d);
+    }catch(e){ NWERR=String(e&&e.message||e).slice(0,80); }
+    NWA=Date.now(); NWP=null; nwBadge(); return NWD; })();
+  return NWP;
+}
+/* red news the person has not seen yet: a dot on the ข่าว tab and a toast, when they asked for red alerts */
+function nwBadge(){
+  const b=$("newsBdg"); if(!b||!S||!NWD) return; const st=nwSt();
+  const lvs=nwAlertLv(st), nw=NWD.it.filter(x=>lvs.includes(x.lv)&&x.at>st.seen);
+  b.hidden=!(nw.length&&tab!=="news");
+  if(nw.length&&tab!=="news"&&nw[0].id!==st.told){ st.told=nw[0].id; saveState(); const r=nw.filter(x=>x.lv===3).length;
+    toast((r?"🔴 ข่าวสำคัญใหม่ "+r+" ข่าว":"📰 ข่าวใหม่ "+nw.length+" ข่าว")+" · แตะแท็บ ข่าว เพื่ออ่าน"); }
+}
+function nwFilter(){
+  if(!NWD) return [];
+  const td=nwDay(Date.now()/1000);
+  let L=NWD.it.filter(x=>(!nwLvF||x.lv===nwLvF)&&(!nwCatF||(x.c||[]).includes(nwCatF)));
+  if(nwSesF!=="all") L=L.filter(x=>nwDay(x.at)===td&&(nwSesF==="sum"||nwSes(x.at)===nwSesF));
+  if(nwSesF==="sum") L=L.slice().sort((a,b)=>b.lv-a.lv||b.at-a.at);
+  return L;
+}
+function nwTk(k){ const s=String(k); return s.endsWith(".US")?s.slice(0,-3):s; }
+function newsCard(x){
+  const lv=NWL[x.lv], im=NWI[x.im]||NWI.unk, ev=NWE[x.ev]||NWE.gen, open=nwOpen===x.id, tk=(x.tk||[]);
+  const sum=`ข่าว${ev[0]} · กระทบ${NWS[x.sc]||NWS.co}${tk.length?" · เกี่ยวกับ "+tk.map(nwTk).join(", "):""} · รายงานโดย ${x.s}`;
+  const ai=nwAI[x.id];
+  return `<article class="nwc lv${x.lv}${open?" open":""}" data-nid="${esc(x.id)}">
+    <div class="nwtop"><span class="nwlv">${lv[0]} ${lv[1]}</span><span class="nwim im-${esc(x.im||"unk")}" title="ผลกระทบ แยกจากสีความสำคัญ">${im[0]} ${im[1]}</span>${x.en?`<span class="nwen" translate="no">EN</span>`:""}</div>
+    <h3 class="nwt"${x.en?` lang="en" translate="no"`:""}>${esc(x.t)}</h3>
+    <p class="xs mute nwmeta">${esc(x.s)} · ${nwWhen(x.at)} · ${(x.c||[]).map(c=>esc(NWC[c]||c)).join(", ")}</p>
+    <p class="sm nwsum">${esc(sum)}</p>
+    ${open?`<div class="nwd">
+      ${x.en?`<p class="xs mute">หัวข่าวต้นฉบับเป็นภาษาอังกฤษ ${ai?"":(!WEB&&window.claude?"แตะ ✨ ด้านล่างเพื่อให้ AI แปลและอธิบายจากหัวข่าว":"ระบบยังไม่มีบริการแปลบนเว็บ แสดงต้นฉบับเพื่อไม่ให้ความหมายผิด")}</p>`:""}
+      ${ai?`<div class="nwai"><b>✨ AI แปลและอธิบาย (จากหัวข่าวเท่านั้น)</b><p class="sm">${esc(ai)}</p></div>`:""}
+      <dl class="nwdl">
+        <dt>สรุปข่าว</dt><dd>${esc(sum)}</dd>
+        <dt>เกิดอะไรขึ้น</dt><dd>หัวข่าว: “${esc(x.t)}” · แหล่งข่าวให้มาเฉพาะหัวข่าว รายละเอียดทั้งหมดอ่านได้ที่ต้นฉบับ</dd>
+        <dt>ทำไมข่าวนี้จึงสำคัญ</dt><dd><ul>${(x.why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul></dd>
+        <dt>หุ้นหรือบริษัทที่เกี่ยวข้อง</dt><dd>${tk.length?tk.map(k=>`<button type="button" class="chip" data-ntk="${esc(k)}">${esc(nwTk(k))}</button>`).join(" "):"หัวข่าวไม่ได้ระบุชื่อหุ้น"}</dd>
+        <dt>ผลกระทบต่อตลาด</dt><dd>ขอบเขต: ${esc(NWS[x.sc]||NWS.co)} · ทิศทาง: ${im[0]} ${im[1]}<br><span class="xs mute">สีบอกระดับความสำคัญเท่านั้น ไม่ใช่สัญญาณซื้อหรือขาย</span></dd>
+        <dt>ผลระยะสั้นและระยะยาว</dt><dd>ระยะสั้น: ${esc(ev[1])}<br>ระยะยาว: ${esc(ev[2])}<br><span class="xs mute">เป็นความรู้ทั่วไปของข่าวประเภท “${esc(ev[0])}” ไม่ใช่การคาดการณ์ของข่าวนี้</span></dd>
+        <dt>แหล่งที่มา</dt><dd>${esc(x.s)} (รวบรวมผ่าน Google News)</dd>
+        <dt>วันและเวลาเผยแพร่</dt><dd>${nwWhen(x.at)} (เวลาไทย)</dd>
+      </dl>
+      <div class="acts"><a class="btn acc" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">อ่านต้นฉบับ ↗</a>${!ai&&!WEB&&window.claude?`<button type="button" class="btn soft" data-nai="${esc(x.id)}">✨ ให้ AI ${x.en?"แปลและ":""}อธิบาย</button>`:""}</div>
+    </div>`:`<button type="button" class="link nwmore">ดูรายละเอียด ผลกระทบ และลิงก์ต้นฉบับ</button>`}
+  </article>`;
+}
+function renderNews(){
+  if(!S) return; const st=nwSt(); act&&act("อ่านข่าวหุ้นประจำวัน");
+  if(!NWP&&(!NWA||Date.now()-NWA>5*60e3)) newsLoad().then(()=>{ if(tab==="news") renderNews(); });
+  const D=NWD, src=(D&&D.src)||{}, gn=src.gn||{}, ms=src.ms||{n:"Morningstar",wait:1};
+  const at=D&&D.at?Math.floor(Date.parse(D.at)/1000):0;
+  $("nwStat").innerHTML=`<div class="card nwstat">
+    <p class="xs"><b>${D?(NWERR||gn.ok===false?"⚠️":"🟢")+" อัปเดตล่าสุด "+(at?nwWhen(at):"–"):"⏳ กำลังโหลดข่าว…"}</b>${NWERR&&D?` · ดึงรอบนี้ไม่ได้ แสดงชุดล่าสุดที่มี`:""}${gn.ok===false&&gn.err?` · แหล่งข่าวขัดข้อง: ${esc(gn.err)}`:""}</p>
+    <p class="xs mute">แหล่งข่าวตอนนี้: ${esc(gn.n||"Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)")} · ทุกข่าวมีชื่อสำนักข่าวและลิงก์ต้นฉบับ</p>
+    <p class="xs"><span class="tag ${ms.ok?"acc":""}">Morningstar</span> ${ms.ok?"เชื่อมต่อแล้ว":"⏳ รอเชื่อมต่อ · "+esc(ms.err||"รอสัญญาการใช้ข้อมูลและกุญแจ API")}</p></div>`;
+  if(!D){ $("nwSum").innerHTML=""; $("nwList").innerHTML=`<div class="card"><p class="sm mute">${NWERR?"ยังโหลดข่าวไม่ได้ ("+esc(NWERR)+") ลองใหม่อีกครั้ง":"กำลังโหลดข่าว…"}</p>${NWERR?`<button class="btn w" id="nwRetry" style="margin-top:10px">ลองใหม่</button>`:""}</div>`;
+    const rb=$("nwRetry"); if(rb) rb.onclick=()=>{ NWA=0; newsLoad(true).then(renderNews); }; nwSetDraw(); return; }
+  const td=nwDay(Date.now()/1000), T=D.it.filter(x=>nwDay(x.at)===td), c={3:0,2:0,1:0}; T.forEach(x=>c[x.lv]++);
+  const top=T.filter(x=>x.lv===3).slice(0,3);
+  $("nwSum").innerHTML=`<div class="card nwsumc"><h3>📋 สรุปข่าววันนี้ <span class="xs mute">${new Date().toLocaleDateString(EN?"en-GB":"th-TH",{timeZone:"Asia/Bangkok",weekday:"long",day:"numeric",month:"long"})}</span></h3>
+    <div class="nwcnt"><span class="lv3">🔴 ${c[3]} ข่าวสำคัญ</span><span class="lv2">🟡 ${c[2]} ปานกลาง</span><span class="lv1">🟢 ${c[1]} ทั่วไป</span></div>
+    ${top.length?`<ul class="nwtopl">${top.map(x=>`<li><button type="button" class="link" data-nid2="${esc(x.id)}">${esc(x.t)}</button> <span class="xs mute">${esc(x.s)} · ${nwHM(x.at)}</span></li>`).join("")}</ul>`:`<p class="xs mute">วันนี้ยังไม่มีข่าวสีแดง</p>`}
+    ${c[2]?`<p class="xs" style="margin-top:6px">🟡 ข่าวสำคัญปานกลางวันนี้ ${c[2]} ข่าว รวมอยู่ในรายการด้านล่าง ถัดจากข่าวสีแดง</p>`:""}</div>`;
+  const chip=(k,v,on,l)=>`<button type="button" class="chip${on?" on":""}" data-${k}="${v}">${l}</button>`;
+  $("nwLv").innerHTML=chip("nlv",0,!nwLvF,"ทั้งหมด")+[3,2,1].map(l=>chip("nlv",l,nwLvF===l,NWL[l][0]+" "+["","สีเขียว","สีเหลือง","สีแดง"][l])).join("");
+  $("nwCat").innerHTML=chip("ncat","",!nwCatF,"ทุกหมวด")+Object.keys(NWC).map(k=>chip("ncat",k,nwCatF===k,NWC[k])).join("");
+  $("nwSes").innerHTML=[["sum","สรุปวันนี้"],["pre","ก่อนตลาดเปิด"],["open","ระหว่างตลาดเปิด"],["post","หลังตลาดปิด"],["all","3 วันล่าสุด"]].map(([k,l])=>`<button type="button" data-nses="${k}" class="${nwSesF===k?"on":""}">${l}</button>`).join("");
+  const L=nwFilter();
+  const hint={sum:"ข่าววันนี้ เรียงข่าวสำคัญที่สุดก่อน",pre:"ข่าววันนี้ก่อน 10:00 น. (ก่อนตลาดหุ้นไทยเปิด) รวมข่าวตลาดสหรัฐฯ เมื่อคืน",open:"ข่าววันนี้ 10:00–16:30 น. ระหว่างตลาดหุ้นไทยเปิด",post:"ข่าววันนี้หลัง 16:30 น. ตลาดหุ้นไทยปิดแล้ว ตลาดสหรัฐฯ เปิด 21:30 น. (ฤดูหนาว)",all:"ข่าวทั้งหมด 3 วันล่าสุด เรียงตามเวลา"}[nwSesF];
+  $("nwList").innerHTML=`<p class="xs mute" style="margin:10px 2px 8px">${hint} · ${L.length} ข่าว</p>`+(L.length?L.slice(0,120).map(newsCard).join(""):`<div class="card"><p class="sm mute">ไม่มีข่าวตามตัวกรองนี้ ลองเลือก “3 วันล่าสุด” หรือหมวดอื่น</p></div>`);
+  $("nwFoot").textContent="ข่าวรวบรวมอัตโนมัติจากสำนักข่าว ระดับสีจัดด้วยเกณฑ์ 7 ข้อ (ความรุนแรง ขนาดบริษัท อุตสาหกรรม ตลาดโดยรวม ความต่างจากที่คาด ระยะเวลา ความน่าเชื่อถือของแหล่ง) เป็นข้อมูลประกอบ ไม่ใช่คำแนะนำการลงทุน";
+  nwSetDraw();
+  if(D.it.length&&D.it[0].at>st.seen){ st.seen=Math.max(...D.it.map(x=>x.at)); saveState(); }
+  const b=$("newsBdg"); if(b) b.hidden=true;
+}
+function nwSetDraw(){
+  const st=nwSt(), row=(k,t,d)=>`<label class="li" style="cursor:pointer"><span class="mid"><b>${t}</b><p>${d}</p></span><input type="checkbox" class="sw" data-nset="${k}"${st[k]?" checked":""}></label>`;
+  $("nwSet").innerHTML=row("red","🔴 เตือนเมื่อมีข่าวสำคัญใหม่","จุดแดงที่แท็บ ข่าว และข้อความเด้งในแอป")
+    +row("yel","🟡 เตือนข่าวสีเหลืองด้วย","ปกติรวมไว้ในสรุปข่าววันนี้ ไม่เด้งเตือน")
+    +row("grn","🟢 เตือนข่าวสีเขียวด้วย","ปกติไม่แจ้ง เพราะผลกระทบน้อย")
+    +(WEB?row("push","📲 เด้งเตือนบนมือถือเมื่อมีข่าวแดง","ทำงานแม้ปิดแอป (ต้องอนุญาตการแจ้งเตือน)"):"");
+}
+$("p-news").addEventListener("click",e=>{
+  const t=e.target;
+  const tk=t.closest("[data-ntk]"); if(tk){ go("stk"); setTimeout(()=>stkOpen(tk.dataset.ntk),150); return; }
+  const ai=t.closest("[data-nai]"); if(ai){ nwExplain(ai.dataset.nai,ai); return; }
+  const lv=t.closest("[data-nlv]"); if(lv){ nwLvF=+lv.dataset.nlv; return renderNews(); }
+  const ca=t.closest("[data-ncat]"); if(ca){ nwCatF=ca.dataset.ncat; return renderNews(); }
+  const se=t.closest("[data-nses]"); if(se){ nwSesF=se.dataset.nses; return renderNews(); }
+  const j=t.closest("[data-nid2]"); if(j){ nwOpen=j.dataset.nid2; nwSesF="sum"; nwLvF=0; nwCatF=""; renderNews(); const c=document.querySelector(`.nwc[data-nid="${CSS.escape(nwOpen)}"]`); if(c) c.scrollIntoView({block:"start",behavior:"smooth"}); return; }
+  if(t.closest("a,input,label")) return;
+  const c=t.closest(".nwc"); if(c&&(t.closest(".nwmore")||!c.classList.contains("open")||t.closest(".nwt"))){ nwOpen=nwOpen===c.dataset.nid?"":c.dataset.nid; renderNews(); }
+});
+$("p-news").addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.nset; if(!k) return; const st=nwSt();
+  st[k]=e.target.checked?1:0; saveState();
+  if(k==="push"&&st.push&&!ntfOn()) ntfAsk(); else if(k==="push") ladSync(true);
+  toast(e.target.checked?"เปิดแล้ว":"ปิดแล้ว"); });
+async function nwExplain(id,btn){
+  const x=NWD&&NWD.it.find(y=>y.id===id); if(!x) return; const sm=await getSample(); if(!sm){ toast("AI ใช้ได้เมื่อเปิดแอปบน claude.ai"); return; }
+  btn.disabled=true; btn.textContent="✨ กำลังอ่าน…";
+  const prompt=`A Thai investing app shows a news headline. ${x.en?"Translate it into natural Thai, then explain":"Explain"} in 2-3 short, simple Thai sentences what it says and why investors might care.
+Use ONLY the headline below. Do not add facts, numbers, names, dates or events that are not in it. If the headline is unclear, say so. No advice to buy or sell. Plain text only.
+Headline: ${JSON.stringify(x.t)}
+Publisher: ${JSON.stringify(x.s)}`;
+  try{ const a=await withTimeout(sm(prompt,{modelTier:"quick"}),25000); const t=String(a&&a.text||a||"").trim().slice(0,600);
+    if(t){ nwAI[id]=t; nwOpen=id; } else toast("AI ตอบไม่ได้ ลองใหม่อีกครั้ง"); }catch(e){ toast("AI ตอบไม่ได้ ลองใหม่อีกครั้ง"); }
+  renderNews();
+}
+function newsGo(n){ if(!store||!S){ if((n||0)<40) setTimeout(()=>newsGo((n||0)+1),500); return; } if($("modal").classList.contains("on")) closeSheet(); go("news"); }
+(function nwBoot(n){ if(typeof store!=="undefined"&&store&&S) newsLoad(); else if((n||0)<120) setTimeout(()=>nwBoot((n||0)+1),1000); })();
+setInterval(()=>{ if(S&&!document.hidden) newsLoad(tab==="news").then(()=>{ if(tab==="news") renderNews(); }); },10*60e3);
 
 /* ================== SIMULATION: 1 year of money ================== */
 const SIM_P=[{n:"เด็กจบใหม่",s:15000},{n:"พนักงานออฟฟิศ",s:25000},{n:"หัวหน้างาน",s:45000}];
@@ -8112,7 +8298,7 @@ async function shareCard(o){
   });
 }
 
-function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderGoals(); if(tab==="hist") renderHist(); if(tab==="learn") renderLearn(); if(tab==="stk") renderStk(); if(tab==="me") renderMe(); }
+function renderAll(){ if(!store) return; renderHome(); if(tab==="goals") renderGoals(); if(tab==="hist") renderHist(); if(tab==="learn") renderLearn(); if(tab==="news") renderNews(); if(tab==="stk") renderStk(); if(tab==="me") renderMe(); }
 window.addEventListener("pageshow",()=>{ if(store) renderAll(); });
 $("loadPal").innerHTML=wawa("happy",90); $("authPal").innerHTML=wawa("happy",84);
 if(!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){ this.rect(x,y,w,h); };
@@ -8557,6 +8743,7 @@ async function ntfShow(title,body,tag,s){
 }
 /* open one of my stocks (from a notification) */
 function stkGoTo(s,n){
+  if(s==="#news") return newsGo();
   s=stkSym(s); if(!s) return;
   if(!store||!S||!S.stk){ if((n||0)<40) setTimeout(()=>stkGoTo(s,(n||0)+1),500); return; }
   if($("modal").classList.contains("on")) closeSheet();
@@ -8568,6 +8755,7 @@ function ladList(){
   stkMine().forEach(m=>{ if(!(m.b>0)||!m.g.some(Boolean)) return; const P=stkPlanM(m); if(!P) return;
     const lv=P.rows.map((r,i)=>[i,r.v]).filter(z=>z[0]>0&&!m.g[z[0]]); if(!lv.length) return;
     out.push({s:m.s,d:stkD(m.s),u:stkU(m.s),k:P.rows.map(r=>r.v).join(","),lv,al:S.stk.al[m.s]||""}); });
+  if(S.news&&S.news.push&&S.news.red) out.unshift({s:"#news",d:"ข่าว",u:"",k:"r",lv:[],al:S.stk.al["#news"]||""});
   return out.slice(0,30);
 }
 const ladWait=()=>stkMine().filter(m=>m.b>0&&!m.g.some(Boolean)).length;
@@ -9516,7 +9704,7 @@ setTimeout(()=>{ if(store&&ntfOn()&&ladList().length) stkLoad(); else if(store) 
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.43":"🧭 เกมเส้นทางชีวิตใกล้ชีวิตจริงขึ้น: ทุกเหตุการณ์มีป้าย 🟢 เรื่องจริง / 🟡 ดัดแปลงจากเรื่องจริง / ⚪ สถานการณ์สมมติ แตะดูแหล่งข่าวและกฎหมายที่ใช้ได้ · มีเรื่องจริงของสังคมไทย เช่น คลินิกแก้หนี้ ถูกเลิกจ้าง ค้ำประกัน แก๊งคอลเซ็นเตอร์ น้ำท่วมปี 54 · แตะตัวเลือกแล้วต้องกดยืนยันก่อน กดยกเลิกเลือกใหม่ได้ · หลังตัดสินใจมีการ์ดสอนว่าทำไมผลเป็นแบบนี้ ข้อดี ข้อเสีย ความเสี่ยง และทำอย่างไรในชีวิตจริง · ผลบางอย่างตามมาในอีกหลายเดือนหรือหลายปี · ผลเสี่ยงคิดจากสถานการณ์ของตัวละคร ไม่ใช่การสุ่ม · หนี้ ความเครียด หรือความเหงาไม่ทำให้ชีวิตจบอีกต่อไป แต่จะเข้าช่วงฟื้นฟูพร้อมทางช่วยเหลือจริง · แก้ตัวเลขให้ตรงกฎหมายปัจจุบัน: เงินว่างงานกรณีถูกเลิกจ้าง 60% และฐานค่าจ้างประกันสังคมสูงสุด 17,500 บาท","13.42":"🇬🇧 แอปมีภาษาอังกฤษแล้ว! เลือกที่หน้า ฉัน → ตั้งค่า หรือแตะ 🌐 English ตอนเข้าสู่ระบบ ทุกหน้า เกมชีวิต บทเรียน และคำตอบของ AI เป็นภาษาอังกฤษ วันที่ใช้ปี ค.ศ. · ข่าวหุ้นภาษาไทยและชื่อบริษัทไทยยังเป็นภาษาไทยตามต้นฉบับ · วาวาเข้าใจคำสั่งที่พิมพ์เป็นภาษาไทย ปุ่มลัดในแชทใช้ได้ทั้งสองภาษา","13.41":"🇹🇭 ปุ่มทองคำเปิดราคาทองไทย 96.5% ของสมาคมค้าทองคำ (ขายออก รับซื้อคืน ส่วนต่าง เวลาประกาศ) พร้อมกราฟแท่งเทียนย้อนหลังจากสมาคมเอง ข่าว บทเรียน และวางไม้ช้อนเป็นเงินบาท ไม้ละ 50 บาทตามประกาศ นับเป็นเศษบาททองคำได้ · แตะไปดูทองคำโลกได้ในหน้าเดียวกัน · ปุ่ม ปิด ในหน้าตลาดกดปิดได้แล้ว","13.40":"🥇🛢️🪙 หน้าหุ้นเหลือแค่ 3 ปุ่ม ทองคำ น้ำมัน คริปโต พร้อมราคาล่าสุด แตะแล้วดูกราฟที่ขยับตามราคา (อัปเดตทุก 15 วินาที) ข่าว บทเรียน และวางไม้ช้อนได้เลย ทองกับน้ำมันเป็นแผนราคาตามราคาโลก ซื้อจริงผ่านกองทุน ETF หรือทองแท่ง","13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.44":"📰 แอปแยกเป็น 2 ส่วนชัดเจน: แท็บ <b>ข่าว</b> กับแท็บ <b>เกม</b> · หน้า ข่าวหุ้นประจำวัน รวมข่าวจริงจากสำนักข่าว ทุกข่าวมีชื่อสำนักข่าว เวลาไทย และลิงก์ต้นฉบับ · จัดระดับความสำคัญ 3 สี 🔴 สำคัญ ควรรู้ 🟡 ปานกลาง 🟢 ทั่วไป สีบอกความสำคัญเท่านั้น ไม่ใช่สัญญาณซื้อขาย ผลบวกหรือลบแสดงแยก · กรองตามสี หุ้นสหรัฐฯ ไทย ยุโรป เอเชีย ทองคำ ETF เศรษฐกิจโลก เทคโนโลยีและ AI อุตสาหกรรม · แบ่งข่าวก่อนตลาดเปิด ระหว่างตลาดเปิด หลังตลาดปิด และสรุปวันนี้ · ข่าวแดงใหม่มีจุดแดงเตือน ปรับการแจ้งเตือนเองได้ · Morningstar รอเชื่อมต่อเมื่อได้สัญญาและกุญแจ API · เกมทั้งหมดอยู่ในแท็บ เกม ส่วนเครื่องคำนวณย้ายไปหน้า ฉัน","13.43":"🧭 เกมเส้นทางชีวิตใกล้ชีวิตจริงขึ้น: ทุกเหตุการณ์มีป้าย 🟢 เรื่องจริง / 🟡 ดัดแปลงจากเรื่องจริง / ⚪ สถานการณ์สมมติ แตะดูแหล่งข่าวและกฎหมายที่ใช้ได้ · มีเรื่องจริงของสังคมไทย เช่น คลินิกแก้หนี้ ถูกเลิกจ้าง ค้ำประกัน แก๊งคอลเซ็นเตอร์ น้ำท่วมปี 54 · แตะตัวเลือกแล้วต้องกดยืนยันก่อน กดยกเลิกเลือกใหม่ได้ · หลังตัดสินใจมีการ์ดสอนว่าทำไมผลเป็นแบบนี้ ข้อดี ข้อเสีย ความเสี่ยง และทำอย่างไรในชีวิตจริง · ผลบางอย่างตามมาในอีกหลายเดือนหรือหลายปี · ผลเสี่ยงคิดจากสถานการณ์ของตัวละคร ไม่ใช่การสุ่ม · หนี้ ความเครียด หรือความเหงาไม่ทำให้ชีวิตจบอีกต่อไป แต่จะเข้าช่วงฟื้นฟูพร้อมทางช่วยเหลือจริง · แก้ตัวเลขให้ตรงกฎหมายปัจจุบัน: เงินว่างงานกรณีถูกเลิกจ้าง 60% และฐานค่าจ้างประกันสังคมสูงสุด 17,500 บาท","13.42":"🇬🇧 แอปมีภาษาอังกฤษแล้ว! เลือกที่หน้า ฉัน → ตั้งค่า หรือแตะ 🌐 English ตอนเข้าสู่ระบบ ทุกหน้า เกมชีวิต บทเรียน และคำตอบของ AI เป็นภาษาอังกฤษ วันที่ใช้ปี ค.ศ. · ข่าวหุ้นภาษาไทยและชื่อบริษัทไทยยังเป็นภาษาไทยตามต้นฉบับ · วาวาเข้าใจคำสั่งที่พิมพ์เป็นภาษาไทย ปุ่มลัดในแชทใช้ได้ทั้งสองภาษา","13.41":"🇹🇭 ปุ่มทองคำเปิดราคาทองไทย 96.5% ของสมาคมค้าทองคำ (ขายออก รับซื้อคืน ส่วนต่าง เวลาประกาศ) พร้อมกราฟแท่งเทียนย้อนหลังจากสมาคมเอง ข่าว บทเรียน และวางไม้ช้อนเป็นเงินบาท ไม้ละ 50 บาทตามประกาศ นับเป็นเศษบาททองคำได้ · แตะไปดูทองคำโลกได้ในหน้าเดียวกัน · ปุ่ม ปิด ในหน้าตลาดกดปิดได้แล้ว","13.40":"🥇🛢️🪙 หน้าหุ้นเหลือแค่ 3 ปุ่ม ทองคำ น้ำมัน คริปโต พร้อมราคาล่าสุด แตะแล้วดูกราฟที่ขยับตามราคา (อัปเดตทุก 15 วินาที) ข่าว บทเรียน และวางไม้ช้อนได้เลย ทองกับน้ำมันเป็นแผนราคาตามราคาโลก ซื้อจริงผ่านกองทุน ETF หรือทองแท่ง","13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);

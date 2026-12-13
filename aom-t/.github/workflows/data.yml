@@ -26,6 +26,11 @@ jobs:
             || (mkdir -p data && git -C data init -q && git -C data remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
       - name: prices, charts, financials and news
         run: python3 tools/stx.py data --deep 160
+      - name: daily stock news (real headlines, red / yellow / green importance; Morningstar waits for its licence key)
+        continue-on-error: true
+        env:
+          MORNINGSTAR_KEY: ${{ secrets.MORNINGSTAR_KEY }}
+        run: python3 tools/news.py data
       - name: publish (replaces the previous data commit)
         run: |
           cd data
