@@ -28,7 +28,7 @@ function ladHit(x,p){ let k=-1; (x.lv||[]).forEach(z=>{ if(Array.isArray(z)&&z[0
 async function ladCheck(){
   const D=await ladGet(); if(!D||!D.on||!Array.isArray(D.it)||!D.it.length) return;
   try{ if(self.Notification&&self.Notification.permission!=="granted") return; }catch(e){}
-  const Q={}, B=[...new Set(D.it.map(x=>hb(String(x.s))%32))];
+  const Q={}, B=[...new Set(D.it.filter(x=>!String(x.s).startsWith("#")).map(x=>hb(String(x.s))%32))];
   await Promise.all(B.map(async b=>{ try{ const r=await fetch(SXB+"q/"+String(b).padStart(2,"0")+".json",{cache:"no-cache"}); if(r.ok){ const d=await r.json(); if(d&&d.q) Object.assign(Q,d.q); } }catch(e){} }));
   if(!D.al||typeof D.al!=="object") D.al={}; let ch=false;
   for(const x of D.it){
