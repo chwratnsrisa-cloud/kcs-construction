@@ -72,6 +72,7 @@ svg .room{stroke:none;cursor:move}
 svg .room.open{fill-opacity:.7}
 svg .roomline{fill:none;stroke:#7b8db8;stroke-width:1;stroke-dasharray:6 4}
 svg .wall{fill:#1b2233}
+svg .fx{fill:#fff;stroke:#1b2233;stroke-width:1.2;cursor:move}svg .fx.bar{fill:#d9b48a}svg ellipse.fx{fill:#8a5a35}svg .fxt{fill:#3a2a1a;font-size:.18px}
 svg .col{fill:#e5484d;stroke:#1b2233;stroke-width:1;cursor:move}
 svg .sym{fill:none;stroke:#1b2233;stroke-width:1.2}
 svg .win{fill:#fff;stroke:#1b2233;stroke-width:1.2}
@@ -110,6 +111,7 @@ svg .bad{fill:none;stroke:#e5484d;stroke-width:3}
  <span class="sep"></span>
  <button id="bRoom">+ ห้อง</button>
  <button id="bCol">+ เสา</button>
+ <button id="bFix">+ เคาน์เตอร์</button>
  <button id="bIO">นำเข้า / ส่งออก</button>
 </nav>
 <main id="app">
@@ -150,10 +152,11 @@ svg .bad{fill:none;stroke:#e5484d;stroke-width:3}
 <script>
 {
 const $=s=>document.querySelector(s);
-const KEY='kcs-house-plan-v1';
+const KEY='kcs-house-plan-v2';
 const TYPES={bed:['ห้องนอน','#dbe5ff'],bath:['ห้องน้ำ','#c8edf9'],living:['นั่งเล่น/โถง','#fff0c2'],dining:['ทานข้าว','#ffe0b3'],kitchen:['ครัว','#ffd3c0'],laundry:['ซักล้าง','#d3f2df'],hall:['ทางเดิน','#e9edf5'],open:['ระเบียง/ลาน (ไม่มีผนัง)','#dcebcd'],other:['อื่นๆ','#efe8dc']};
 const KIND={door:'ประตูบานเปิด',sliding:'ประตูบานเลื่อน',window:'หน้าต่าง',open:'ช่องเปิดโล่ง'};
 const SIDES=['top','bottom','left','right'];
+const FIXK={bar:'เคาน์เตอร์บาร์',counter:'เคาน์เตอร์ครัว',stool:'เก้าอี้บาร์',other:'เฟอร์นิเจอร์อื่นๆ'};
 const SIDE_TH={top:'ผนังบน',bottom:'ผนังล่าง',left:'ผนังซ้าย',right:'ผนังขวา'};
 const r3=v=>Math.round(v*1000)/1000;
 const f2=v=>(+v).toFixed(2);
@@ -170,10 +173,9 @@ function sketch(){
   R('r3','ห้องน้ำ 2','bath',6,0,2,2),
   R('r4','ทางเดิน','hall',4,2,2,2),
   R('r5','ห้องซักล้าง','laundry',6,2,2,2),
-  R('r6','โถงนั่งเล่น','living',0,4,5.5,4),
-  R('r7','ครัว','kitchen',5.5,4,2.5,4),
+  R('r6','โถงนั่งเล่น','living',0,4,8,4),
   R('r8','ระเบียง','open',0,8,3,3),
-  R('r9','ห้องทานข้าว','dining',3,8,5,3),
+  R('r9','ครัว + บาร์','kitchen',3,8,5,3,{ly:0.15}),
   R('r10','ทางเดิน','hall',3,11,1.5,8,{ly:0}),
   R('r11','ห้องนอน 2','bed',4.5,11,3.5,4,{lx:-0.75,ly:-0.5}),
   R('r12','ห้องนอน 3','bed',4.5,15,3.5,4,{lx:-0.75,ly:0.6}),
@@ -190,9 +192,7 @@ function sketch(){
   O('r5','left','door',0.5,0.8),
   O('r6','left','door',1.0,1.2),
   O('r6','bottom','sliding',0.4,2.2),
-  O('r6','bottom','open',3.4,1.6),
-  O('r7','left','open',0.8,1.2),
-  O('r7','bottom','door',0.8,0.9,{out:true}),
+  O('r6','bottom','open',3.2,4.1,{head:2.4}),
   O('r9','left','sliding',0.5,2.0),
   O('r9','bottom','open',0.1,1.3),
   O('r11','left','door',2.9,0.9,{flip:true}),
@@ -205,8 +205,8 @@ function sketch(){
   O('r3','top','window',0.6,0.8,{sill:1.6}),
   O('r5','right','window',0.6,0.8,{sill:1.2}),
   O('r6','left','window',2.6,1.2),
-  O('r7','right','window',1.2,1.6,{sill:1.1}),
-  O('r9','right','window',0.7,1.6),
+  O('r6','right','window',1.2,1.6),
+  O('r9','right','window',0.7,1.6,{sill:1.1}),
   O('r10','bottom','window',0.3,0.9),
   O('r11','right','window',0.4,1.6),
   O('r12','right','window',2.4,1.2),
@@ -216,11 +216,13 @@ function sketch(){
  ];
  const C=[[0,0],[4,0],[8,0],[0,4],[4,4],[8,4],[0,8],[3,8],[8,8],[3,11],[8,11],[3,15],[8,15],[3,19],[8,19]];
  const cols=C.map(([x,y],i)=>({id:'c'+(i+1),x:x+ox,y:y+oy}));
- return {v:1,name:'บ้านชั้นเดียว 3 ห้องนอน',lot:{w:12,d:21},set:{H:2.7,t:0.15,fl:0.45,snap:0.05,col:0.2,rate:13000},rooms,ops,cols};
+ const F=(name,kind,x,y,w,d,h)=>({id:uid('f'),name,kind,x:x+ox,y:y+oy,w,d,h});
+ const fix=[F('เคาน์เตอร์บาร์','bar',3.6,8.1,3,0.5,1.05),F('เคาน์เตอร์ซิงก์','counter',7.3,8.1,0.6,2.3,0.85),F('เคาน์เตอร์เตา','counter',5,10.4,2.9,0.5,0.85),...[3.9,4.9,5.9].map(x=>F('เก้าอี้บาร์','stool',x,7.45,0.4,0.4,0.75))];
+ return {v:2,fix,name:'บ้านชั้นเดียว 3 ห้องนอน',lot:{w:12,d:21},set:{H:2.7,t:0.15,fl:0.45,snap:0.05,col:0.2,rate:13000},rooms,ops,cols,fix};
 }
 
 let M; try{M=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!M||!M.rooms)M=sketch();
+if(!M||!M.rooms)M=sketch();M.fix=M.fix||[];
 let sel=null, undoS=[], redoS=[], drag=null, pend=null;
 const view={tx:40,ty:40,s:30};
 const opt={grid:true,dims:true,roof:false,cut:false,lbl:true};
@@ -269,9 +271,9 @@ function snap(){undoS.push(JSON.stringify(M));if(undoS.length>120)undoS.shift();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}dirty3=true;sched3()}
 function undo(){if(!undoS.length)return;redoS.push(JSON.stringify(M));M=JSON.parse(undoS.pop());fixSel();all()}
 function redo(){if(!redoS.length)return;undoS.push(JSON.stringify(M));M=JSON.parse(redoS.pop());fixSel();all()}
-function fixSel(){if(!sel)return;const L={r:M.rooms,o:M.ops,c:M.cols}[sel.k];if(!L.some(i=>i.id===sel.id))sel=null}
+function fixSel(){if(!sel)return;const L={r:M.rooms,o:M.ops,c:M.cols,f:M.fix}[sel.k];if(!L.some(i=>i.id===sel.id))sel=null}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
-function item(){if(!sel)return null;return ({r:M.rooms,o:M.ops,c:M.cols})[sel.k].find(i=>i.id===sel.id)}
+function item(){if(!sel)return null;return ({r:M.rooms,o:M.ops,c:M.cols,f:M.fix})[sel.k].find(i=>i.id===sel.id)}
 
 /* ---------- 2D plan ---------- */
 const svg=$('#svg'),G=$('#g');
@@ -290,6 +292,10 @@ function draw2d(){
  if(opt.grid){for(let x=1;x<L.w;x++)h.push(`<line class=grid vector-effect=non-scaling-stroke x1=${x} y1=0 x2=${x} y2=${L.d} />`);for(let y=1;y<L.d;y++)h.push(`<line class=grid vector-effect=non-scaling-stroke x1=0 y1=${y} x2=${L.w} y2=${y} />`)}
  const rs=[...M.rooms].sort((a,b)=>b.w*b.d-a.w*a.d);
  for(const r of rs){h.push(`<rect data-k=r data-id="${r.id}" class="room${r.type==='open'?' open':''}" x=${r.x} y=${r.y} width=${r.w} height=${r.d} fill="${esc(color(r))}"/>`);if(r.type==='open')h.push(`<rect class=roomline vector-effect=non-scaling-stroke x=${r.x} y=${r.y} width=${r.w} height=${r.d} />`)}
+ for(const f of M.fix){const on=sel&&sel.k==='f'&&sel.id===f.id,st=on?' style="stroke:#1240e0;stroke-width:3"':'';
+  if(f.kind==='stool')h.push(`<ellipse data-k=f data-id="${f.id}" class=fx vector-effect=non-scaling-stroke cx=${f.x+f.w/2} cy=${f.y+f.d/2} rx=${f.w/2} ry=${f.d/2}${st} />`);
+  else{h.push(`<rect data-k=f data-id="${f.id}" class="fx ${f.kind}" vector-effect=non-scaling-stroke x=${f.x} y=${f.y} width=${f.w} height=${f.d}${st} />`);
+   const fs=Math.max(0.13,Math.min(0.2,Math.min(f.w,f.d)*0.35)),cx=f.x+f.w/2,cy=f.y+f.d/2,vt=f.d>f.w*1.5;h.push(`<text class=fxt x=${cx} y=${cy} font-size=${fs} text-anchor=middle dominant-baseline=middle${vt?` transform="rotate(-90 ${cx} ${cy})"`:''}>${esc(f.name)}</text>`)}}
  for(const p of wallPieces())if(p.z0===0&&p.z1===H){
   const a=p.a-(p.ea?t/2:0),b=p.b+(p.eb?t/2:0);
   h.push(p.ax==='h'?`<rect class=wall x=${a} y=${p.at-t/2} width=${b-a} height=${t} />`:`<rect class=wall x=${p.at-t/2} y=${a} width=${t} height=${b-a} />`);
@@ -379,6 +385,7 @@ svg.addEventListener('pointermove',e=>{
   if(h.includes('n')){const ny=Math.min(sv(o.y+dy),o.y+o.d-mn);r.d=r3(o.y+o.d-ny);r.y=ny}
   if(h.includes('s'))r.d=Math.max(mn,r3(sv(o.y+o.d+dy)-o.y));
  }else if(drag.k==='r'){const r=item();r.x=sv(drag.o.x+dx);r.y=sv(drag.o.y+dy);magnet(r)}
+ else if(drag.k==='f'){const f=item();f.x=sv(drag.o.x+dx);f.y=sv(drag.o.y+dy)}
  else if(drag.k==='c'){const c=item();c.x=sv(drag.o.x+dx);c.y=sv(drag.o.y+dy)}
  else if(drag.k==='o'){const o=item(),r=getRoom(o.room),L=sideLine(r,o.side),d=L.ax==='h'?dx:dy;o.off=Math.max(0,Math.min(r3(L.b-L.a-o.w),sv(drag.o.off+d)))}
  draw2d();stats();
@@ -414,6 +421,12 @@ function side(){
   ${fld('ความสูงขอบล่าง (ม.)','sill',o.sill,'min=0')}${fld('ความสูงขอบบน (ม.)','head',o.head,'min=0.5')}
   ${o.kind==='door'?ck('สลับข้างบานพับ','flip',o.flip)+ck('เปิดออกนอกห้อง','out',o.out):''}
   </div><div class=row><button data-act=dup>ทำซ้ำ</button><button data-act=del class=danger>ลบ</button></div>`);
+ }else if(sel&&sel.k==='f'&&it){
+  h.push(`<h2>${esc(it.name)}</h2><div class=form data-o=f>
+  <label class=w>ชื่อ<input data-f=name type=text value="${esc(it.name)}"></label>
+  ${sel_('ชนิด','kind',it.kind,FIXK)}${fld('สูง (ม.)','h',it.h)}
+  ${fld('X (ม.)','x',it.x)}${fld('Y (ม.)','y',it.y)}${fld('ยาว/กว้าง (ม.)','w',it.w,'min=0.2')}${fld('ลึก (ม.)','d',it.d,'min=0.2')}
+  </div><div class=row><button data-act=rot>หมุน 90°</button><button data-act=dup>ทำซ้ำ</button><button data-act=del class=danger>ลบ</button></div>`);
  }else if(sel&&sel.k==='c'&&it){
   h.push(`<h2>เสา</h2><div class=form data-o=c>${fld('X (ม.)','x',it.x)}${fld('Y (ม.)','y',it.y)}</div><div class=row><button data-act=dup>ทำซ้ำ</button><button data-act=del class=danger>ลบเสา</button></div>`);
  }else{
@@ -426,6 +439,7 @@ function side(){
   </div><div class=row><button data-act=autocol>วางเสาที่มุมห้องอัตโนมัติ</button></div>`);
  }
  h.push(`<h3>ห้องทั้งหมด (${M.rooms.length})</h3><div class=list>${M.rooms.map(r=>`<button data-sel="r:${r.id}" class="${sel&&sel.id===r.id?'on':''}"><span><i class=sw style="background:${esc(color(r))}"></i>${esc(r.name)}</span><span>${f2(r.w)}×${f2(r.d)}</span></button>`).join('')}</div>`);
+ h.push(`<h3>เคาน์เตอร์ / เฟอร์นิเจอร์ (${M.fix.length})</h3><div class=list>${M.fix.map(f=>`<button data-sel="f:${f.id}" class="${sel&&sel.id===f.id?'on':''}"><span>${esc(f.name)}</span><span>${f2(f.w)}×${f2(f.d)}</span></button>`).join('')}</div>`);
  if(sel)h.push(`<div class=row><button data-act=none>← ตั้งค่าแบบ</button></div>`);
  $('#side').innerHTML=h.join('');
 }
@@ -451,8 +465,9 @@ $('#side').addEventListener('click',e=>{
  if(act==='none'){sel=null;all();return}
  snap();
  if(act==='addDoor'||act==='addWin'){const r=it,win=act==='addWin',w=win?1.2:0.9;const o={id:uid('o'),room:r.id,side:'bottom',kind:win?'window':'door',off:r3(Math.max(0,(r.w-w)/2)),w,sill:win?0.9:0,head:2.1,flip:false,out:false};M.ops.push(o);sel={k:'o',id:o.id}}
- else if(act==='dup'){const n=clone(it);n.id=uid(sel.k);if(sel.k==='r'){n.x=r3(n.x+0.5);n.y=r3(n.y+0.5);n.name+=' (สำเนา)';M.rooms.push(n);M.ops.filter(o=>o.room===it.id).forEach(o=>M.ops.push({...clone(o),id:uid('o'),room:n.id}))}else if(sel.k==='o'){n.off=r3(n.off+n.w+0.2);M.ops.push(n)}else{n.x=r3(n.x+1);M.cols.push(n)}sel={k:sel.k,id:n.id}}
- else if(act==='del'){if(sel.k==='r'){M.rooms=M.rooms.filter(r=>r.id!==it.id);M.ops=M.ops.filter(o=>o.room!==it.id)}else if(sel.k==='o')M.ops=M.ops.filter(o=>o.id!==it.id);else M.cols=M.cols.filter(c=>c.id!==it.id);sel=null}
+ else if(act==='dup'){const n=clone(it);n.id=uid(sel.k);if(sel.k==='r'){n.x=r3(n.x+0.5);n.y=r3(n.y+0.5);n.name+=' (สำเนา)';M.rooms.push(n);M.ops.filter(o=>o.room===it.id).forEach(o=>M.ops.push({...clone(o),id:uid('o'),room:n.id}))}else if(sel.k==='o'){n.off=r3(n.off+n.w+0.2);M.ops.push(n)}else if(sel.k==='f'){n.x=r3(n.x+0.5);M.fix.push(n)}else{n.x=r3(n.x+1);M.cols.push(n)}sel={k:sel.k,id:n.id}}
+ else if(act==='rot'){const cx=it.x+it.w/2,cy=it.y+it.d/2;[it.w,it.d]=[it.d,it.w];it.x=sv(cx-it.w/2);it.y=sv(cy-it.d/2)}
+ else if(act==='del'){if(sel.k==='r'){M.rooms=M.rooms.filter(r=>r.id!==it.id);M.ops=M.ops.filter(o=>o.room!==it.id)}else if(sel.k==='o')M.ops=M.ops.filter(o=>o.id!==it.id);else if(sel.k==='f')M.fix=M.fix.filter(f=>f.id!==it.id);else M.cols=M.cols.filter(c=>c.id!==it.id);sel=null}
  else if(act==='autocol'){const s=new Set();M.cols=[];for(const r of walled())for(const [x,y] of [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.d],[r.x+r.w,r.y+r.d]]){const k=r3(x)+','+r3(y);if(!s.has(k)){s.add(k);M.cols.push({id:uid('c'),x:r3(x),y:r3(y)})}}toast('วางเสา '+M.cols.length+' ต้น')}
  all();save();
 });
@@ -496,7 +511,7 @@ function analysis(){
  const rows=M.rooms.map(r=>`<tr><td><i class=sw style="background:${esc(color(r))}"></i>${esc(r.name)}</td><td>${esc((TYPES[r.type]||TYPES.other)[0])}</td><td class=n>${f2(r.w)} × ${f2(r.d)}</td><td class=n>${net(r).toFixed(2)}</td></tr>`).join('');
  $('#pan').innerHTML=`
  <h2>บ้านชั้นเดียว 3 ห้องนอน 4 ห้องน้ำ ตัวบ้าน 8 × 19 ม. บนที่ดิน ${f2(L.w)} × ${f2(L.d)} ม.</h2>
- <p>แบบร่างเป็นบ้านทรงยาวลึก แบ่งเป็น 3 โซน: <b>หน้า</b> ห้องนอนใหญ่พร้อมห้องน้ำ + ห้องน้ำรวม + ซักล้าง, <b>กลาง</b> โถงนั่งเล่น ครัว ทานข้าว และระเบียง, <b>หลัง</b> ปีกห้องนอน 2 ห้องที่มีห้องน้ำในตัว เข้าทางทางเดินกว้าง 1.50 ม. ด้านซ้าย</p>
+ <p>แบบร่างเป็นบ้านทรงยาวลึก แบ่งเป็น 3 โซน: <b>หน้า</b> ห้องนอนใหญ่พร้อมห้องน้ำ + ห้องน้ำรวม + ซักล้าง, <b>กลาง</b> โถงนั่งเล่นกว้างเต็มหน้าบ้าน 8 ม. ต่อเนื่องกับครัวเปิดพร้อมเคาน์เตอร์บาร์ (แทนห้องทานข้าวเดิม) และระเบียง, <b>หลัง</b> ปีกห้องนอน 2 ห้องที่มีห้องน้ำในตัว เข้าทางทางเดินกว้าง 1.50 ม. ด้านซ้าย</p>
  <div class=kpi><div><b>${s.use.toFixed(1)}</b>พื้นที่ใช้สอย (ตร.ม.)</div><div><b>${s.ter.toFixed(1)}</b>ระเบียง/ลาน (ตร.ม.)</div><div><b>${c.os.toFixed(0)}%</b>ที่ว่างบนที่ดิน</div><div><b>${(s.cost/1e6).toFixed(2)} ล้าน</b>ราคาประมาณ @${(+M.set.rate).toLocaleString()} บ./ตร.ม.</div></div>
  <h3>ตรวจตามเกณฑ์ (คำนวณสดจากแบบปัจจุบัน)</h3>
  ${c.warn.map(w=>`<div class=warn>${w}</div>`).join('')}${c.okk.map(w=>`<div class=ok>${w}</div>`).join('')}
@@ -519,7 +534,8 @@ function analysis(){
  <ul>
   <li>ห้องน้ำ 2 เปิดเข้าทางห้องซักล้าง — ถ้าเป็นห้องน้ำแขก ควรเปิดประตูจากทางเดินแทน</li>
   <li>ทางเดินปีกหลังกว้าง 1.50 ม. ลดเหลือ 1.20 ม. จะได้ห้องนอน 2–3 กว้างขึ้นเป็น 3.80 ม.</li>
-  <li>ครัวอยู่กลางบ้าน มีผนังนอกด้านขวาด้านเดียว ควรติดเครื่องดูดควันต่อท่อออกผนังขวา หรือทำครัวไทยนอกบ้านด้านขวา</li>
+  <li><b>ครัวเปิด + บาร์:</b> ย้ายครัวมาไว้ในห้องทานข้าวเดิม (5 × 3 ม.) เคาน์เตอร์รูปตัว L ชิดผนังขวาและผนังล่าง (ซิงก์ใต้หน้าต่าง ขอบหน้าต่างยกเป็น 1.10 ม.) เคาน์เตอร์บาร์สูง 1.05 ม. ยาว 3 ม. กั้นระหว่างครัวกับโถง นั่งได้ 3 ที่ฝั่งโถง พื้นที่ครัวเดิม 2.5 × 4 ม. รวมเข้ากับโถงนั่งเล่น</li>
+  <li>ครัวเปิดโล่งเข้าโถง กลิ่นและควันจะลอยเข้าบ้าน — ใช้เตาไฟฟ้า/อินดักชัน + เครื่องดูดควันต่อท่อออกผนังขวา และถ้าทำอาหารไทยหนักๆ ควรมีครัวไทยนอกบ้านอีกจุด</li>
   <li>บ้านลึก 19 ม. ช่วงกลางอาจมืด พิจารณาช่องแสงหลังคาเหนือโถง/ทางเดิน</li>
  </ul>`;
 }
@@ -580,6 +596,10 @@ function build3d(){
    lf.position.set(Hh[0]+n[0]*lw/2,fl+dh/2,Hh[1]+n[1]*lw/2);lf.rotation.y=Math.atan2(-n[1],n[0]);g.add(lf);
   }
  }
+ for(const f of M.fix){const x=f.x+f.w/2,z=f.y+f.d/2;
+  if(f.kind==='stool'){const st=new THREE.Mesh(new THREE.CylinderGeometry(f.w/2,f.w/2.6,f.h,20),wood);st.position.set(x,fl+f.h/2,z);st.castShadow=true;g.add(st);continue}
+  const body=f.kind==='bar'?mat(0xb98a5a):mat(0xfafafa),top=mat(f.kind==='bar'?0x3b2a1c:0x2f3238,{roughness:0.35});
+  g.add(box(f.w,f.h-0.04,f.d,body,x,fl+(f.h-0.04)/2,z));g.add(box(f.w+0.04,0.04,f.d+(f.kind==='bar'?0.1:0.03),top,x,fl+f.h-0.02,z));}
  const cm=mat(0xbfb8ab),c=M.set.col;
  for(const k of M.cols)g.add(box(c+0.02,fl+Hc+0.02,c+0.02,cm,k.x,(fl+Hc)/2,k.y));
  if(opt.roof&&!opt.cut){const rm=mat(0x5d6470),ov=0.6;for(const r of walled())g.add(box(r.w+ov*2,0.15,r.d+ov*2,rm,r.x+r.w/2,fl+H+0.08,r.y+r.d/2));}
@@ -616,13 +636,14 @@ $('#tDim').onclick=e=>{opt.dims=!opt.dims;e.target.classList.toggle('on',opt.dim
 $('#c3iso').onclick=()=>cam('iso');$('#c3top').onclick=()=>cam('top');$('#c3front').onclick=()=>cam('front');
 for(const [id,k] of [['#t3roof','roof'],['#t3cut','cut'],['#t3lbl','lbl']])$(id).onclick=e=>{opt[k]=!opt[k];e.target.classList.toggle('on',opt[k]);build3d()};
 $('#bRoom').onclick=()=>{snap();const L=M.lot,r={id:uid('r'),name:'ห้องใหม่',type:'other',x:r3(L.w/2-1.5),y:r3(L.d/2-1.5),w:3,d:3,lv:0,color:'',lx:0,ly:0};M.rooms.push(r);sel={k:'r',id:r.id};all();save()};
+$('#bFix').onclick=()=>{snap();const f={id:uid('f'),name:'เคาน์เตอร์',kind:'counter',x:r3(M.lot.w/2-1),y:r3(M.lot.d/2),w:2,d:0.6,h:0.85};M.fix.push(f);sel={k:'f',id:f.id};all();save()};
 $('#bCol').onclick=()=>{snap();const c={id:uid('c'),x:r3(M.lot.w/2),y:r3(M.lot.d/2)};M.cols.push(c);sel={k:'c',id:c.id};all();save()};
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 $('#ioDl').hidden=framed;$('#ioPng').hidden=framed;
 $('#bIO').onclick=()=>{$('#io').value=JSON.stringify(M,null,1);$('#modal').classList.add('show')};
 $('#ioClose').onclick=()=>$('#modal').classList.remove('show');
 $('#ioCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#io').value);toast('คัดลอกแล้ว')}catch(e){$('#io').select();toast('เลือกข้อความแล้ว กด Ctrl+C')}};
-function loadJSON(txt){try{const n=JSON.parse(txt);if(!n.rooms||!n.lot||!n.set)throw 0;n.ops=n.ops||[];n.cols=n.cols||[];snap();M=n;sel=null;all();save();fit();$('#modal').classList.remove('show');toast('โหลดแบบแล้ว')}catch(e){toast('ข้อมูลไม่ถูกต้อง')}}
+function loadJSON(txt){try{const n=JSON.parse(txt);if(!n.rooms||!n.lot||!n.set)throw 0;n.ops=n.ops||[];n.cols=n.cols||[];n.fix=n.fix||[];snap();M=n;sel=null;all();save();fit();$('#modal').classList.remove('show');toast('โหลดแบบแล้ว')}catch(e){toast('ข้อมูลไม่ถูกต้อง')}}
 $('#ioApply').onclick=()=>loadJSON($('#io').value);
 $('#ioFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(loadJSON)};
 $('#ioReset').onclick=()=>{snap();M=sketch();sel=null;all();save();fit();$('#modal').classList.remove('show');toast('กลับไปแบบร่างแล้ว (กด ย้อน เพื่อยกเลิก)')};
