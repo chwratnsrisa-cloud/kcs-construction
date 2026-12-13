@@ -123,7 +123,7 @@ svg .bad{fill:none;stroke:#e5484d;stroke-width:3}
   <svg id="svg"><g id="g"></g></svg>
   <div class="bar">
    <button id="zIn">＋</button><button id="zOut">－</button><button id="zFit">พอดีจอ</button>
-   <button id="tGrid" class="on">กริด 1 ม.</button><button id="tDim" class="on">เส้นบอกระยะ</button><button id="tSnap" class="on">ล็อกกริด</button>
+   <button id="tGrid" class="on">กริด 1 ม.</button><button id="tDim" class="on">เส้นบอกระยะ</button><button id="tSnap" class="on">ล็อกกริด</button><button id="tFurn" class="on">เฟอร์นิเจอร์</button>
   </div>
   <div id="selbar" hidden></div>
   <div class="hint">แตะเพื่อเลือก · ลากห้อง/ประตู/เสาเพื่อย้าย · ลากจุดมุมเพื่อปรับขนาด · ลากพื้นที่ว่างเพื่อเลื่อน · ล้อเมาส์ซูม</div>
@@ -169,6 +169,20 @@ const LIB={
  wall:['ผนังอิสระ',2,0.1,2.7,'#f6f3ee','โครงสร้าง'],step:['บันได/ขั้นพื้น',1.2,0.3,0.15,'#cfc8bb','โครงสร้าง'],
  car:['รถยนต์',1.8,4.6,1.5,'#9aa4b5','ภายนอก'],moto:['มอเตอร์ไซค์',0.7,1.9,1.1,'#6b7280','ภายนอก'],plant:['ต้นไม้',0.8,0.8,1.6,'#4f8a3a','ภายนอก','round'],pot:['กระถางต้นไม้',0.5,0.5,0.8,'#6e9b4a','ภายนอก','round'],tank:['ถังเก็บน้ำ',0.9,0.9,1.6,'#5b8fd6','ภายนอก','round'],
  other:['ของอื่นๆ',1,1,0.8,'#d8cfc2','อื่นๆ']};
+const FURN=[
+ ['r1','bed6',1.1,0.08],['r1','ward',0.1,3.32],['r1','ward',1.3,3.32],['r1','dress',0.08,0.15,1],
+ ['r2','basin',0.8,0.08],['r2','wc',1.5,0.08],['r2','shower',1.0,1.0],
+ ['r3','wc',0.1,0.08],['r3','basin',0.7,0.08],['r3','shower',1.0,1.0],['r3','tank',2.6,2.2],
+ ['r5','washer',1.32,0.08],['r5','counter',1.32,0.72,0,0.6,1.2],
+ ['r6','tv',1.1,0.08],['r6','sofa',1.0,2.4],['r6','ctable',1.5,1.4],['r6','sofa1',3.3,1.3],
+ ['r7','fridge',0.08,2.2],
+ ['r9','table',1.4,1.4],['r9','chair',1.45,0.9],['r9','chair',2.0,0.9],['r9','chair',2.55,0.9],['r9','chair',1.45,2.35],['r9','chair',2.0,2.35],['r9','chair',2.55,2.35],
+ ['r8','rtable',0.9,1.2],['r8','chair',0.4,1.47],['r8','chair',2.0,1.47],['r8','pot',0.15,2.35],['r8','plant',-1.3,1.0],
+ ['r11','bed5',0.8,0.08],['r11','ward',0.08,0.1,1],['r11','desk',0.95,3.32,0,1.0,0.6],
+ ['r13','wc',0.72,0.08,1],['r13','basin',0.8,1.17],
+ ['r12','bed5',0.4,0.08],['r12','ward',2.1,3.32],['r12','desk',2.82,1.8,1,1.0,0.6],
+ ['r14','wc',0.72,0.08,1],['r14','basin',0.8,1.17]];
+function furnish(m){const o=[];for(const [rid,k,dx,dy,rot,w,d] of FURN){const r=m.rooms.find(q=>q.id===rid);if(!r)continue;const D=LIB[k];let W=w||D[1],E=d||D[2];if(rot)[W,E]=[E,W];o.push({id:uid('f'),name:D[0],kind:k,x:r3(r.x+dx),y:r3(r.y+dy),w:W,d:E,h:D[3]})}return o}
 const FIXK=Object.fromEntries(Object.entries(LIB).map(([k,v])=>[k,v[0]]));
 const fixColor=f=>f.color||(LIB[f.kind]||LIB.other)[4];
 const isRound=f=>(LIB[f.kind]||[])[6]==='round';
@@ -236,14 +250,14 @@ function sketch(){
  const cols=C.map(([x,y],i)=>({id:'c'+(i+1),x:x+ox,y:y+oy}));
  const F=(name,kind,x,y,w,d,h)=>({id:uid('f'),name,kind,x:x+ox,y:y+oy,w,d,h});
  const fix=[F('เคาน์เตอร์บาร์','bar',6.4,8.1,1.5,0.5,1.05),F('เคาน์เตอร์ซิงก์','counter',7.3,4.7,0.6,2.8,0.85),F('เคาน์เตอร์เตา','counter',5.6,4.1,2.3,0.6,0.85),...[6.55,7.25].map(x=>F('เก้าอี้บาร์','stool',x,8.75,0.4,0.4,0.75))];
- return {v:3,fix,name:'บ้านชั้นเดียว 3 ห้องนอน',lot:{w:12,d:21},set:{H:2.7,t:0.15,fl:0.45,snap:0.05,col:0.2,rate:13000},rooms,ops,cols,fix};
+ return {v:3,furn:0,fix,name:'บ้านชั้นเดียว 3 ห้องนอน',lot:{w:12,d:21},set:{H:2.7,t:0.15,fl:0.45,snap:0.05,col:0.2,rate:13000},rooms,ops,cols,fix};
 }
 
 let M; try{M=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!M||!M.rooms)M=sketch();M.fix=M.fix||[];
+if(!M||!M.rooms)M=sketch();M.fix=M.fix||[];if(!M.furn){M.fix.push(...furnish(M));M.furn=1}
 let sel=null, undoS=[], redoS=[], drag=null, pend=null;
 const view={tx:40,ty:40,s:30};
-const opt={snap:true,grid:true,dims:true,roof:false,cut:false,lbl:true};
+const opt={furn:true,snap:true,grid:true,dims:true,roof:false,cut:false,lbl:true};
 let mode=innerWidth>1100?'split':'plan';
 
 const getRoom=id=>M.rooms.find(r=>r.id===id);
@@ -310,7 +324,7 @@ function draw2d(){
  if(opt.grid){for(let x=1;x<L.w;x++)h.push(`<line class=grid vector-effect=non-scaling-stroke x1=${x} y1=0 x2=${x} y2=${L.d} />`);for(let y=1;y<L.d;y++)h.push(`<line class=grid vector-effect=non-scaling-stroke x1=0 y1=${y} x2=${L.w} y2=${y} />`)}
  const rs=[...M.rooms].sort((a,b)=>b.w*b.d-a.w*a.d);
  for(const r of rs){h.push(`<rect data-k=r data-id="${r.id}" class="room${r.type==='open'?' open':''}" x=${r.x} y=${r.y} width=${r.w} height=${r.d} fill="${esc(color(r))}"/>`);if(r.type==='open')h.push(`<rect class=roomline vector-effect=non-scaling-stroke x=${r.x} y=${r.y} width=${r.w} height=${r.d} />`)}
- for(const f of M.fix){const on=sel&&sel.k==='f'&&sel.id===f.id,st=on?' style="stroke:#1240e0;stroke-width:3"':'';
+ if(opt.furn)for(const f of M.fix){const on=sel&&sel.k==='f'&&sel.id===f.id,st=on?' style="stroke:#1240e0;stroke-width:3"':'';
   const fc=f.kind==='wall'?'#3a3f4a':fixColor(f),sty=` style="fill:${esc(fc)}${on?';stroke:#1240e0;stroke-width:3':''}"`;
   if(isRound(f))h.push(`<ellipse data-k=f data-id="${f.id}" class=fx vector-effect=non-scaling-stroke cx=${f.x+f.w/2} cy=${f.y+f.d/2} rx=${f.w/2} ry=${f.d/2}${sty} />`);
   else{h.push(`<rect data-k=f data-id="${f.id}" class=fx vector-effect=non-scaling-stroke x=${f.x} y=${f.y} width=${f.w} height=${f.d}${sty} />`);if(f.kind==='wall')continue;
@@ -459,7 +473,7 @@ function side(){
   ${fld('ผนังสูง (ม.)','set.H',M.set.H)}${fld('ผนังหนา (ม.)','set.t',M.set.t,'step=0.01')}
   ${fld('พื้นสูงจากดิน (ม.)','set.fl',M.set.fl)}${fld('ขนาดเสา (ม.)','set.col',M.set.col,'step=0.01')}
   ${fld('ระยะล็อกกริด (ม.)','set.snap',M.set.snap,'step=0.01 min=0.01')}${fld('ค่าก่อสร้าง (บาท/ตร.ม.)','set.rate',M.set.rate,'step=500')}
-  </div><div class=row><button data-act=autocol>วางเสาที่มุมห้องอัตโนมัติ</button></div>`);
+  </div><div class=row><button data-act=autocol>วางเสาที่มุมห้องอัตโนมัติ</button><button data-act=furnish>ใส่เฟอร์นิเจอร์ชุดแนะนำ</button><button data-act=unfurn class=danger>ลบเฟอร์นิเจอร์ทั้งหมด</button></div>`);
  }
  h.push(`<h3>ห้องทั้งหมด (${M.rooms.length})</h3><div class=list>${M.rooms.map(r=>`<button data-sel="r:${r.id}" class="${sel&&sel.id===r.id?'on':''}"><span><i class=sw style="background:${esc(color(r))}"></i>${esc(r.name)}</span><span>${f2(r.w)}×${f2(r.d)}</span></button>`).join('')}</div>`);
  h.push(`<h3>เคาน์เตอร์ / เฟอร์นิเจอร์ (${M.fix.length})</h3><div class=list>${M.fix.map(f=>`<button data-sel="f:${f.id}" class="${sel&&sel.id===f.id?'on':''}"><span>${esc(f.name)}</span><span>${f2(f.w)}×${f2(f.d)}</span></button>`).join('')}</div>`);
@@ -519,7 +533,7 @@ function doAct(act){
  const it=item();
  if(act==='none'){sel=null;all();return}
  if(act==='edit'){const sd=$('#side');sd.scrollIntoView({behavior:'smooth',block:'start'});const i=sd.querySelector('input,select');if(i)setTimeout(()=>i.focus({preventScroll:true}),350);return}
- if(act!=='autocol'&&!it)return;
+ if(!['autocol','furnish','unfurn'].includes(act)&&!it)return;
  snap();
  if(/^[wd][+-]$/.test(act)){const k=act[0],st=act[1]==='+'?0.1:-0.1;
   if(sel.k==='o'){const L=sideLine(getRoom(it.room),it.side);it.w=Math.max(0.3,Math.min(r3(L.b-L.a-it.off),r3(it.w+st)))}
@@ -533,6 +547,8 @@ function doAct(act){
  else if(act==='dup'){const n=clone(it);n.id=uid(sel.k);if(sel.k==='r'){n.x=r3(n.x+0.5);n.y=r3(n.y+0.5);n.name+=' (สำเนา)';M.rooms.push(n);M.ops.filter(o=>o.room===it.id).forEach(o=>M.ops.push({...clone(o),id:uid('o'),room:n.id}))}else if(sel.k==='o'){n.off=r3(n.off+n.w+0.2);M.ops.push(n)}else if(sel.k==='f'){n.x=r3(n.x+0.5);M.fix.push(n)}else{n.x=r3(n.x+1);M.cols.push(n)}sel={k:sel.k,id:n.id}}
  else if(act==='rot'){const cx=it.x+it.w/2,cy=it.y+it.d/2;[it.w,it.d]=[it.d,it.w];it.x=r3(cx-it.w/2);it.y=r3(cy-it.d/2);if(sel.k==='r')clampOps(it)}
  else if(act==='del'){if(sel.k==='r'){M.rooms=M.rooms.filter(r=>r.id!==it.id);M.ops=M.ops.filter(o=>o.room!==it.id)}else if(sel.k==='o')M.ops=M.ops.filter(o=>o.id!==it.id);else if(sel.k==='f')M.fix=M.fix.filter(f=>f.id!==it.id);else M.cols=M.cols.filter(c=>c.id!==it.id);sel=null}
+ else if(act==='furnish'){const keep=new Set(['bar','counter','stool']);M.fix=M.fix.filter(f=>keep.has(f.kind)&&!(f.kind==='counter'&&f.w===0.6&&f.d===1.2));M.fix.push(...furnish(M));opt.furn=true;$('#tFurn').classList.add('on');toast('จัดเฟอร์นิเจอร์ '+M.fix.length+' ชิ้น')}
+ else if(act==='unfurn'){M.fix=[];toast('ลบเฟอร์นิเจอร์แล้ว (กด ย้อน เพื่อคืน)')}
  else if(act==='autocol'){const s=new Set();M.cols=[];for(const r of walled())for(const [x,y] of [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.d],[r.x+r.w,r.y+r.d]]){const k=r3(x)+','+r3(y);if(!s.has(k)){s.add(k);M.cols.push({id:uid('c'),x:r3(x),y:r3(y)})}}toast('วางเสา '+M.cols.length+' ต้น')}
  all();save();
 }
@@ -661,7 +677,7 @@ function build3d(){
    lf.position.set(Hh[0]+n[0]*lw/2,fl+dh/2,Hh[1]+n[1]*lw/2);lf.rotation.y=Math.atan2(-n[1],n[0]);g.add(lf);
   }
  }
- for(const f of M.fix){const x=f.x+f.w/2,z=f.y+f.d/2;
+ if(opt.furn)for(const f of M.fix){const x=f.x+f.w/2,z=f.y+f.d/2;
   const rm=M.rooms.find(r=>x>r.x&&x<r.x+r.w&&z>r.y&&z<r.y+r.d),y0=rm?Math.max(0,fl+(+rm.lv||0)):0,col=new THREE.Color(fixColor(f)).getHex(),m=mat(col),hh=Math.max(0.02,+f.h||0.02);
   if(isRound(f)){const st=new THREE.Mesh(new THREE.CylinderGeometry(f.w/2,f.w/(f.kind==='stool'?2.6:2.2),hh,24),m);st.scale.z=f.d/f.w;st.position.set(x,y0+hh/2,z);st.castShadow=true;g.add(st);continue}
   if(f.kind==='counter'||f.kind==='bar'||f.kind==='island'){g.add(box(f.w,hh-0.04,f.d,m,x,y0+(hh-0.04)/2,z));g.add(box(f.w+0.04,0.04,f.d+(f.kind==='bar'?0.1:0.03),mat(f.kind==='bar'?0x3b2a1c:0x2f3238,{roughness:0.35}),x,y0+hh-0.02,z));continue}
@@ -709,6 +725,7 @@ $('#bAdd').onclick=e=>{e.stopPropagation();$('#addm').hidden=!$('#addm').hidden}
 $('#addm').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;$('#addm').hidden=true;const [k,v]=b.dataset.add.split(':');
  if(k==='room')addRoom();else if(k==='col')addCol();else if(k==='f')addFix(v);else if(k==='o'){snap();addOp(v)}};
 addEventListener('click',e=>{if(!e.target.closest('#addm,#bAdd'))$('#addm').hidden=true});
+$('#tFurn').onclick=e=>{opt.furn=!opt.furn;e.target.classList.toggle('on',opt.furn);if(!opt.furn&&sel&&sel.k==='f'){sel=null;side()}draw2d();build3d()};
 $('#tSnap').onclick=e=>{opt.snap=!opt.snap;e.target.classList.toggle('on',opt.snap);toast(opt.snap?'ล็อกกริด '+M.set.snap+' ม.':'ปลดล็อกกริด (ละเอียด 1 ซม.)')};
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 $('#ioDl').hidden=framed;$('#ioPng').hidden=framed;
