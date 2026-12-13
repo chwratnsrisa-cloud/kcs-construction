@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบบ้าน 2D/3D — K.C.S</title>
+<meta name="claude:search" content="โปรแกรมแก้ไขแบบบ้านชั้นเดียว 3 ห้องนอน ดูได้ทั้งแปลนพื้น 2D และโมเดล 3D หมุนดูได้ ลากย้าย ปรับขนาดห้อง ประตู หน้าต่าง เสา และค่าระดับต่างๆ ได้ทุกจุด มีแถบวิเคราะห์พื้นที่ ระยะร่น และประมาณราคา คล้ายโปรแกรมเขียนแบบสถาปัตย์แบบย่อ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecff);--mut:light-dark(#4a5470,#9aa6c8);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#cfd7f3,#26304f);--acc:#1240e0;--hot:#e5484d;--paper:#fbfcff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif}
+header{background:var(--acc);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+header h1{font-size:clamp(22px,3vw,32px);line-height:1.05;margin:0;font-weight:700}
+header p{margin:0;font-size:14px;opacity:.9}
+#stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+#stats div{font-size:13px;line-height:1.2}#stats b{display:block;font:700 20px "Space Grotesk",sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;background:var(--zone);border-bottom:1px solid var(--line);align-items:center}
+button,select,input{font:inherit;color:inherit}
+button{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button.tab[aria-pressed=true],button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.danger{color:var(--hot)}
+.sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:calc(100vh - 128px);min-height:520px}
+main.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px}
+section.view{position:relative;overflow:hidden;border-right:1px solid var(--line)}
+#p2d{background:var(--paper)}
+#svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;font-family:"IBM Plex Sans Thai",sans-serif}
+#v3{position:absolute;inset:0;background:linear-gradient(#cfe1ff,#eef4ff)}
+#v3 canvas{display:block;touch-action:none}
+.bar{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+.bar button{background:rgba(255,255,255,.92);color:#0b0f1a;min-height:36px;font-size:14px}
+.bar button.on{background:var(--acc);color:#fff}
+.hint{position:absolute;left:10px;bottom:8px;font-size:13px;color:#4a5470;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px;pointer-events:none}
+#pan{overflow:auto;padding:16px 20px 40px}
+#pan h2{font-size:26px;line-height:1.1;margin:18px 0 8px}#pan h3{margin:18px 0 6px;font-size:18px}
+#pan p,#pan li{max-width:72ch}
+aside{overflow:auto;padding:12px 14px 40px;background:var(--zone)}
+aside h2{font-size:18px;margin:4px 0 8px}
+aside h3{font-size:15px;margin:14px 0 6px;color:var(--mut)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.form label{display:flex;flex-direction:column;font-size:13px;color:var(--mut)}
+.form label.w{grid-column:1/-1}
+.form label.ck{flex-direction:row;gap:8px;align-items:center;color:var(--ink);font-size:14px}
+input,select{min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+input[type=checkbox]{min-height:auto;width:20px;height:20px}
+input[type=color]{padding:2px;height:40px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.list{display:flex;flex-direction:column;gap:4px}
+.list button{display:flex;justify-content:space-between;gap:8px;text-align:left;min-height:38px;font-size:14px}
+.list button span:last-child{color:var(--mut);font-family:"Space Grotesk",sans-serif}
+.list button.on span:last-child{color:#dfe6ff}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #0002}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-family:"Space Grotesk",sans-serif}
+.warn{border-left:4px solid var(--hot);background:light-dark(#fff1f1,#2a1316);padding:6px 10px;margin:6px 0;border-radius:4px;font-size:15px}
+.ok{border-left:4px solid #18a058;background:light-dark(#effaf3,#0f2219);padding:6px 10px;margin:6px 0;border-radius:4px;font-size:15px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:var(--zone);padding:10px 12px;border-radius:8px}.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.scroll{overflow-x:auto}
+#modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#modal.show{display:flex}
+#modal>div{background:var(--bg);border-radius:12px;padding:16px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;gap:10px}
+#modal textarea{width:100%;min-height:300px;font:13px/1.4 ui-monospace,monospace;background:var(--zone);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0b0f1a;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+svg .lot{fill:#f4f8ee;stroke:#3d7a2a;stroke-width:1.5;stroke-dasharray:8 4}
+svg .grid{stroke:#dbe3f5;stroke-width:1}
+svg .room{stroke:none;cursor:move}
+svg .room.open{fill-opacity:.7}
+svg .roomline{fill:none;stroke:#7b8db8;stroke-width:1;stroke-dasharray:6 4}
+svg .wall{fill:#1b2233}
+svg .col{fill:#e5484d;stroke:#1b2233;stroke-width:1;cursor:move}
+svg .sym{fill:none;stroke:#1b2233;stroke-width:1.2}
+svg .win{fill:#fff;stroke:#1b2233;stroke-width:1.2}
+svg .hit{fill:transparent;cursor:ew-resize}
+svg .hit.v{cursor:ns-resize}
+svg .hit.on{fill:rgba(18,64,224,.25);stroke:#1240e0;stroke-width:2}
+svg .selr{fill:none;stroke:#1240e0;stroke-width:2.5}
+svg .hd{fill:#fff;stroke:#1240e0;stroke-width:2}
+svg text{fill:#0b0f1a;pointer-events:none}
+svg .lbl{font-weight:600}
+svg .sub{fill:#4a5470}
+svg .dim{stroke:#1240e0;stroke-width:1}
+svg .dimt{fill:#1240e0;font-family:"Space Grotesk",sans-serif;font-weight:500}
+svg .ext{stroke:#9fb0e6;stroke-width:1;stroke-dasharray:3 3}
+svg .bad{fill:none;stroke:#e5484d;stroke-width:3}
+@media(max-width:900px){
+ main,main.split{display:block;height:auto}
+ section.view{height:64vh;border-right:0;border-bottom:1px solid var(--line)}
+ #pan{height:auto}
+ #stats{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+ <div><h1>แบบบ้านชั้นเดียว 3 ห้องนอน</h1><p>จากแบบร่างมือ · ลาก แก้ ดู 3D ได้ทุกจุด</p></div>
+ <div id="stats"></div>
+</header>
+<nav>
+ <button class="tab" data-m="plan">แปลน 2D</button>
+ <button class="tab" data-m="3d">โมเดล 3D</button>
+ <button class="tab" data-m="split">2D + 3D</button>
+ <button class="tab" data-m="analysis">วิเคราะห์แบบ</button>
+ <span class="sep"></span>
+ <button id="bUndo" title="ย้อนกลับ (Ctrl+Z)">↶ ย้อน</button>
+ <button id="bRedo" title="ทำซ้ำ (Ctrl+Y)">↷ ทำซ้ำ</button>
+ <span class="sep"></span>
+ <button id="bRoom">+ ห้อง</button>
+ <button id="bCol">+ เสา</button>
+ <button id="bIO">นำเข้า / ส่งออก</button>
+</nav>
+<main id="app">
+ <section class="view" id="p2d">
+  <svg id="svg"><g id="g"></g></svg>
+  <div class="bar">
+   <button id="zIn">＋</button><button id="zOut">－</button><button id="zFit">พอดีจอ</button>
+   <button id="tGrid" class="on">กริด 1 ม.</button><button id="tDim" class="on">เส้นบอกระยะ</button>
+  </div>
+  <div class="hint">ลากห้อง/ประตู/เสาเพื่อย้าย · ลากจุดมุมเพื่อปรับขนาด · ลากพื้นที่ว่างเพื่อเลื่อน · ล้อเมาส์ซูม</div>
+ </section>
+ <section class="view" id="p3d">
+  <div id="v3"></div>
+  <div class="bar">
+   <button id="c3iso">มุมเฉียง</button><button id="c3top">มุมบน</button><button id="c3front">ด้านหน้า</button>
+   <button id="t3roof">หลังคา</button><button id="t3cut">ผนังตัด 1.2 ม.</button><button id="t3lbl" class="on">ป้ายชื่อห้อง</button>
+  </div>
+  <div class="hint">ลากเพื่อหมุน · คลิกขวา/สองนิ้วเพื่อเลื่อน · ล้อเมาส์ซูม</div>
+ </section>
+ <section id="pan"></section>
+ <aside id="side"></aside>
+</main>
+<div id="modal"><div>
+ <h2 style="margin:0">นำเข้า / ส่งออกแบบ (JSON)</h2>
+ <p style="margin:0;font-size:14px;color:var(--mut)">คัดลอกข้อความนี้เก็บไว้ หรือวางแบบที่เคยเก็บแล้วกด “ใช้แบบนี้” · แบบถูกบันทึกอัตโนมัติในเบราว์เซอร์นี้ด้วย</p>
+ <textarea id="io" spellcheck="false"></textarea>
+ <div class="row">
+  <button id="ioCopy">คัดลอก</button><button id="ioApply">ใช้แบบนี้</button>
+  <label style="display:inline-flex;align-items:center;gap:6px"><span>เปิดไฟล์ .json</span><input type="file" id="ioFile" accept=".json,application/json"></label>
+  <button id="ioDl" hidden>ดาวน์โหลด .json</button><button id="ioPng" hidden>ดาวน์โหลดภาพแปลน</button>
+  <button id="ioReset" class="danger">กลับไปแบบร่างตั้งต้น</button>
+  <button id="ioClose">ปิด</button>
+ </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='kcs-house-plan-v1';
+const TYPES={bed:['ห้องนอน','#dbe5ff'],bath:['ห้องน้ำ','#c8edf9'],living:['นั่งเล่น/โถง','#fff0c2'],dining:['ทานข้าว','#ffe0b3'],kitchen:['ครัว','#ffd3c0'],laundry:['ซักล้าง','#d3f2df'],hall:['ทางเดิน','#e9edf5'],open:['ระเบียง/ลาน (ไม่มีผนัง)','#dcebcd'],other:['อื่นๆ','#efe8dc']};
+const KIND={door:'ประตูบานเปิด',sliding:'ประตูบานเลื่อน',window:'หน้าต่าง',open:'ช่องเปิดโล่ง'};
+const SIDES=['top','bottom','left','right'];
+const SIDE_TH={top:'ผนังบน',bottom:'ผนังล่าง',left:'ผนังซ้าย',right:'ผนังขวา'};
+const r3=v=>Math.round(v*1000)/1000;
+const f2=v=>(+v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+function sketch(){
+ const ox=2,oy=1;
+ const R=(id,name,type,x,y,w,d,ex={})=>({id,name,type,x:x+ox,y:y+oy,w,d,lv:type==='open'?-0.3:type==='bath'?-0.05:0,color:'',lx:0,ly:0,...ex});
+ const rooms=[
+  R('r1','ห้องนอน 1','bed',0,0,4,4),
+  R('r2','ห้องน้ำ 1','bath',4,0,2,2),
+  R('r3','ห้องน้ำ 2','bath',6,0,2,2),
+  R('r4','ทางเดิน','hall',4,2,2,2),
+  R('r5','ห้องซักล้าง','laundry',6,2,2,2),
+  R('r6','โถงนั่งเล่น','living',0,4,5.5,4),
+  R('r7','ครัว','kitchen',5.5,4,2.5,4),
+  R('r8','ระเบียง','open',0,8,3,3),
+  R('r9','ห้องทานข้าว','dining',3,8,5,3),
+  R('r10','ทางเดิน','hall',3,11,1.5,8,{ly:0}),
+  R('r11','ห้องนอน 2','bed',4.5,11,3.5,4,{lx:-0.75,ly:-0.5}),
+  R('r12','ห้องนอน 3','bed',4.5,15,3.5,4,{lx:-0.75,ly:0.6}),
+  R('r13','ห้องน้ำ น.2','bath',6.5,13.3,1.5,1.7),
+  R('r14','ห้องน้ำ น.3','bath',6.5,15,1.5,1.7)
+ ];
+ let n=0;
+ const O=(room,side,kind,off,w,ex={})=>({id:'o'+(++n),room,side,kind,off,w,sill:kind==='window'?0.9:0,head:2.1,flip:false,out:false,...ex});
+ const ops=[
+  O('r1','right','door',2.9,0.9,{flip:true}),
+  O('r2','left','door',0.6,0.7),
+  O('r3','bottom','door',0.3,0.7),
+  O('r4','bottom','open',0.2,1.3),
+  O('r5','left','door',0.5,0.8),
+  O('r6','left','door',1.0,1.2),
+  O('r6','bottom','sliding',0.4,2.2),
+  O('r6','bottom','open',3.4,1.6),
+  O('r7','left','open',0.8,1.2),
+  O('r7','bottom','door',0.8,0.9,{out:true}),
+  O('r9','left','sliding',0.5,2.0),
+  O('r9','bottom','open',0.1,1.3),
+  O('r11','left','door',2.9,0.9,{flip:true}),
+  O('r12','left','door',2.9,0.9,{flip:true}),
+  O('r13','left','door',0.5,0.7),
+  O('r14','left','door',0.5,0.7),
+  O('r1','top','window',1.2,1.6),
+  O('r1','left','window',1.2,1.6),
+  O('r2','top','window',0.6,0.8,{sill:1.6}),
+  O('r3','top','window',0.6,0.8,{sill:1.6}),
+  O('r5','right','window',0.6,0.8,{sill:1.2}),
+  O('r6','left','window',2.6,1.2),
+  O('r7','right','window',1.2,1.6,{sill:1.1}),
+  O('r9','right','window',0.7,1.6),
+  O('r10','bottom','window',0.3,0.9),
+  O('r11','right','window',0.4,1.6),
+  O('r12','right','window',2.4,1.2),
+  O('r12','bottom','window',0.4,1.6),
+  O('r13','right','window',0.5,0.6,{sill:1.6}),
+  O('r14','right','window',0.5,0.6,{sill:1.6})
+ ];
+ const C=[[0,0],[4,0],[8,0],[0,4],[4,4],[8,4],[0,8],[3,8],[8,8],[3,11],[8,11],[3,15],[8,15],[3,19],[8,19]];
+ const cols=C.map(([x,y],i)=>({id:'c'+(i+1),x:x+ox,y:y+oy}));
+ return {v:1,name:'บ้านชั้นเดียว 3 ห้องนอน',lot:{w:12,d:21},set:{H:2.7,t:0.15,fl:0.45,snap:0.05,col:0.2,rate:13000},rooms,ops,cols};
+}
+
+let M; try{M=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!M||!M.rooms)M=sketch();
+let sel=null, undoS=[], redoS=[], drag=null, pend=null;
+const view={tx:40,ty:40,s:30};
+const opt={grid:true,dims:true,roof:false,cut:false,lbl:true};
+let mode=innerWidth>1100?'split':'plan';
+
+const getRoom=id=>M.rooms.find(r=>r.id===id);
+const walled=()=>M.rooms.filter(r=>r.type!=='open');
+const color=r=>r.color||(TYPES[r.type]||TYPES.other)[1];
+function sideLine(r,s){return s==='top'?{ax:'h',at:r.y,a:r.x,b:r.x+r.w,n:[0,1]}:s==='bottom'?{ax:'h',at:r.y+r.d,a:r.x,b:r.x+r.w,n:[0,-1]}:s==='left'?{ax:'v',at:r.x,a:r.y,b:r.y+r.d,n:[1,0]}:{ax:'v',at:r.x+r.w,a:r.y,b:r.y+r.d,n:[-1,0]}}
+function opAbs(o){const r=getRoom(o.room);if(!r)return null;const L=sideLine(r,o.side);const a=L.a+o.off;return {...L,a,b:a+o.w,o,r}}
+function unite(l){l.sort((p,q)=>p[0]-q[0]);const o=[];for(const [a,b] of l){const t=o[o.length-1];if(t&&a<=t[1]+1e-6)t[1]=Math.max(t[1],b);else o.push([a,b])}return o}
+function wallPieces(){
+ const lines=new Map();
+ for(const r of walled())for(const s of SIDES){const L=sideLine(r,s);const k=L.ax+'|'+r3(L.at);if(!lines.has(k))lines.set(k,{ax:L.ax,at:r3(L.at),iv:[]});lines.get(k).iv.push([r3(L.a),r3(L.b)])}
+ const ops=M.ops.map(opAbs).filter(Boolean),H=M.set.H,out=[];
+ for(const ln of lines.values())for(const [a,b] of unite(ln.iv)){
+  const P=(x0,x1,z0,z1,ea,eb)=>out.push({ax:ln.ax,at:ln.at,a:x0,b:x1,z0,z1,ea,eb});
+  const cuts=ops.filter(p=>p.ax===ln.ax&&Math.abs(p.at-ln.at)<0.01&&p.b>a+1e-6&&p.a<b-1e-6).sort((p,q)=>p.a-q.a);
+  let cur=a;
+  for(const c of cuts){
+   const ca=Math.max(c.a,a),cb=Math.min(c.b,b);
+   if(ca>cur+1e-6)P(cur,ca,0,H,cur===a,false);
+   const s0=Math.max(cur,ca);
+   if(cb>s0){
+    if(c.o.kind==='window'&&c.o.sill>0)P(s0,cb,0,Math.min(c.o.sill,H),false,false);
+    const hd=Math.min(c.o.head,H);if(hd<H)P(s0,cb,hd,H,false,false);
+   }
+   cur=Math.max(cur,cb);
+  }
+  if(cur<b-1e-6)P(cur,b,0,H,cur===a,true);
+ }
+ return out;
+}
+const inside=(q,r)=>q!==r&&q.x>=r.x-1e-6&&q.y>=r.y-1e-6&&q.x+q.w<=r.x+r.w+1e-6&&q.y+q.d<=r.y+r.d+1e-6;
+const net=r=>r.w*r.d-M.rooms.filter(q=>inside(q,r)).reduce((s,q)=>s+q.w*q.d,0);
+function unionArea(rs){
+ if(!rs.length)return 0;const st=0.05;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const r of rs){x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.d)}
+ let c=0;for(let x=x0+st/2;x<x1;x+=st)for(let y=y0+st/2;y<y1;y+=st)if(rs.some(r=>x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.d))c++;
+ return c*st*st;
+}
+function bbox(rs=M.rooms){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of rs){x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.d)}return rs.length?{x0,y0,x1,y1}:{x0:0,y0:0,x1:0,y1:0}}
+
+/* ---------- undo / save ---------- */
+function snap(){undoS.push(JSON.stringify(M));if(undoS.length>120)undoS.shift();redoS=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}dirty3=true;sched3()}
+function undo(){if(!undoS.length)return;redoS.push(JSON.stringify(M));M=JSON.parse(undoS.pop());fixSel();all()}
+function redo(){if(!redoS.length)return;undoS.push(JSON.stringify(M));M=JSON.parse(redoS.pop());fixSel();all()}
+function fixSel(){if(!sel)return;const L={r:M.rooms,o:M.ops,c:M.cols}[sel.k];if(!L.some(i=>i.id===sel.id))sel=null}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+function item(){if(!sel)return null;return ({r:M.rooms,o:M.ops,c:M.cols})[sel.k].find(i=>i.id===sel.id)}
+
+/* ---------- 2D plan ---------- */
+const svg=$('#svg'),G=$('#g');
+function applyView(){G.setAttribute('transform',`translate(${view.tx} ${view.ty}) scale(${view.s})`)}
+function fit(){
+ const w=svg.clientWidth||600,h=svg.clientHeight||500,L=M.lot;
+ const bw=L.w+4.4,bh=L.d+4.4;
+ view.s=Math.min(w/bw,h/bh);view.tx=(w-L.w*view.s)/2+0.3*view.s;view.ty=(h-L.d*view.s)/2+0.3*view.s;applyView();draw2d();
+}
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(G.getScreenCTM().inverse())}
+function dimH(y,a,b,txt,fs){const k=0.12;return `<line class=dim vector-effect=non-scaling-stroke x1=${a} y1=${y} x2=${b} y2=${y} /><line class=dim vector-effect=non-scaling-stroke x1=${a-k} y1=${y+k} x2=${a+k} y2=${y-k} /><line class=dim vector-effect=non-scaling-stroke x1=${b-k} y1=${y+k} x2=${b+k} y2=${y-k} />`+(b-a>=fs*2.2?`<text class=dimt x=${(a+b)/2} y=${y-0.08} font-size=${fs} text-anchor=middle>${txt}</text>`:'')}
+function dimV(x,a,b,txt,fs){const k=0.12;return `<line class=dim vector-effect=non-scaling-stroke x1=${x} y1=${a} x2=${x} y2=${b} /><line class=dim vector-effect=non-scaling-stroke x1=${x-k} y1=${a+k} x2=${x+k} y2=${a-k} /><line class=dim vector-effect=non-scaling-stroke x1=${x-k} y1=${b+k} x2=${x+k} y2=${b-k} />`+(b-a>=fs*2.2?`<text class=dimt x=${x-0.08} y=${(a+b)/2} font-size=${fs} text-anchor=middle transform="rotate(-90 ${x-0.08} ${(a+b)/2})">${txt}</text>`:'')}
+function draw2d(){
+ const t=M.set.t,L=M.lot,H=M.set.H,h=[];
+ h.push(`<rect class=lot vector-effect=non-scaling-stroke x=0 y=0 width=${L.w} height=${L.d} />`);
+ if(opt.grid){for(let x=1;x<L.w;x++)h.push(`<line class=grid vector-effect=non-scaling-stroke x1=${x} y1=0 x2=${x} y2=${L.d} />`);for(let y=1;y<L.d;y++)h.push(`<line class=grid vector-effect=non-scaling-stroke x1=0 y1=${y} x2=${L.w} y2=${y} />`)}
+ const rs=[...M.rooms].sort((a,b)=>b.w*b.d-a.w*a.d);
+ for(const r of rs){h.push(`<rect data-k=r data-id="${r.id}" class="room${r.type==='open'?' open':''}" x=${r.x} y=${r.y} width=${r.w} height=${r.d} fill="${esc(color(r))}"/>`);if(r.type==='open')h.push(`<rect class=roomline vector-effect=non-scaling-stroke x=${r.x} y=${r.y} width=${r.w} height=${r.d} />`)}
+ for(const p of wallPieces())if(p.z0===0&&p.z1===H){
+  const a=p.a-(p.ea?t/2:0),b=p.b+(p.eb?t/2:0);
+  h.push(p.ax==='h'?`<rect class=wall x=${a} y=${p.at-t/2} width=${b-a} height=${t} />`:`<rect class=wall x=${p.at-t/2} y=${a} width=${t} height=${b-a} />`);
+ }
+ for(const p of M.ops.map(opAbs).filter(Boolean)){
+  const o=p.o,on=sel&&sel.k==='o'&&sel.id===o.id,P=(u,v)=>p.ax==='h'?[u,v]:[v,u];
+  if(o.kind==='door'){
+   const hu=o.flip?p.b:p.a,ou=o.flip?p.a:p.b,n=o.out?p.n.map(v=>-v):p.n;
+   const Hh=P(hu,p.at),J=P(ou,p.at),Q=[Hh[0]+n[0]*o.w,Hh[1]+n[1]*o.w];
+   const u=[Q[0]-Hh[0],Q[1]-Hh[1]],v=[J[0]-Hh[0],J[1]-Hh[1]],sw=u[0]*v[1]-u[1]*v[0]>0?1:0;
+   h.push(`<path class=sym vector-effect=non-scaling-stroke d="M${Hh} L${Q} A${o.w} ${o.w} 0 0 ${sw} ${J}"/>`);
+   h.push(`<line class=sym vector-effect=non-scaling-stroke style="stroke-width:3" x1=${Hh[0]} y1=${Hh[1]} x2=${Q[0]} y2=${Q[1]} />`);
+  }else if(o.kind==='window'){
+   const [x,y]=P(p.a,p.at-t/2),[w,hh]=p.ax==='h'?[o.w,t]:[t,o.w];
+   h.push(`<rect class=win vector-effect=non-scaling-stroke x=${p.ax==='h'?p.a:p.at-t/2} y=${p.ax==='h'?p.at-t/2:p.a} width=${w} height=${hh} />`);
+   const A=P(p.a,p.at),B=P(p.b,p.at);h.push(`<line class=sym vector-effect=non-scaling-stroke x1=${A[0]} y1=${A[1]} x2=${B[0]} y2=${B[1]} />`);
+  }else if(o.kind==='sliding'){
+   const k=0.58*o.w,q=t/3;
+   for(const [s0,s1,off] of [[p.a,p.a+k,-q/1.2],[p.b-k,p.b,q/1.2]]){const A=P(s0,p.at+off),B=P(s1,p.at+off);h.push(`<line class=sym vector-effect=non-scaling-stroke style="stroke-width:3" x1=${A[0]} y1=${A[1]} x2=${B[0]} y2=${B[1]} />`)}
+  }else{
+   for(const off of [-t/2,t/2]){const A=P(p.a,p.at+off),B=P(p.b,p.at+off);h.push(`<line class=ext vector-effect=non-scaling-stroke x1=${A[0]} y1=${A[1]} x2=${B[0]} y2=${B[1]} />`)}
+  }
+  const T=Math.max(t,0.34);
+  h.push(`<rect data-k=o data-id="${o.id}" class="hit${p.ax==='v'?' v':''}${on?' on':''}" vector-effect=non-scaling-stroke x=${p.ax==='h'?p.a:p.at-T/2} y=${p.ax==='h'?p.at-T/2:p.a} width=${p.ax==='h'?o.w:T} height=${p.ax==='h'?T:o.w} />`);
+ }
+ const c=M.set.col;
+ for(const k of M.cols){const on=sel&&sel.k==='c'&&sel.id===k.id;h.push(`<rect data-k=c data-id="${k.id}" class=col vector-effect=non-scaling-stroke x=${k.x-c/2} y=${k.y-c/2} width=${c} height=${c} ${on?'style="stroke:#1240e0;stroke-width:3"':''} />`)}
+ for(const r of M.rooms){
+  const cx=r.x+r.w/2+(+r.lx||0),cy=r.y+r.d/2+(+r.ly||0),fs=Math.max(0.16,Math.min(0.34,Math.min(r.w,r.d)*0.12));
+  h.push(`<text class=lbl x=${cx} y=${cy-fs*0.35} font-size=${fs} text-anchor=middle>${esc(r.name)}</text><text class=sub x=${cx} y=${cy+fs*0.85} font-size=${fs*0.78} text-anchor=middle>${f2(r.w)}×${f2(r.d)} · ${net(r).toFixed(1)} ตร.ม.</text>`);
+ }
+ if(opt.dims&&M.rooms.length){
+  const b=bbox(),fs=0.3;
+  const xs=[...new Set(M.rooms.flatMap(r=>[r3(r.x),r3(r.x+r.w)]))].sort((p,q)=>p-q);
+  const ys=[...new Set(M.rooms.flatMap(r=>[r3(r.y),r3(r.y+r.d)]))].sort((p,q)=>p-q);
+  const yA=-0.7,yB=-1.4,xA=L.w+0.7,xB=L.w+1.4;
+  for(const x of xs)h.push(`<line class=ext vector-effect=non-scaling-stroke x1=${x} y1=${b.y0-0.15} x2=${x} y2=${yA-0.15} />`);
+  for(const y of ys)h.push(`<line class=ext vector-effect=non-scaling-stroke x1=${b.x1+0.15} y1=${y} x2=${xA+0.15} y2=${y} />`);
+  for(let i=1;i<xs.length;i++)h.push(dimH(yA,xs[i-1],xs[i],f2(xs[i]-xs[i-1]),0.24));
+  for(let i=1;i<ys.length;i++)h.push(dimV(xA,ys[i-1],ys[i],f2(ys[i]-ys[i-1]),0.24));
+  h.push(dimH(yB,b.x0,b.x1,'ตัวบ้าน '+f2(b.x1-b.x0)+' ม.',fs),dimV(xB,b.y0,b.y1,'ตัวบ้าน '+f2(b.y1-b.y0)+' ม.',fs));
+  const bx=[0,b.x0,b.x1,L.w].map(r3),by=[0,b.y0,b.y1,L.d].map(r3);
+  for(let i=1;i<4;i++){if(bx[i]>bx[i-1])h.push(dimH(L.d+0.7,bx[i-1],bx[i],f2(bx[i]-bx[i-1]),0.26));if(by[i]>by[i-1])h.push(dimV(-0.7,by[i-1],by[i],f2(by[i]-by[i-1]),0.26))}
+  h.push(dimH(L.d+1.4,0,L.w,'ที่ดิน '+f2(L.w)+' ม.',fs),dimV(-1.4,0,L.d,'ที่ดิน '+f2(L.d)+' ม.',fs));
+ }
+ for(const w of checks().bad)h.push(`<rect class=bad vector-effect=non-scaling-stroke x=${w.x-0.12} y=${w.y-0.12} width=${w.w+0.24} height=${w.h+0.24} rx=0.1 />`);
+ if(sel&&sel.k==='r'){
+  const r=item();if(r){
+   const s=9/view.s;h.push(`<rect class=selr vector-effect=non-scaling-stroke x=${r.x} y=${r.y} width=${r.w} height=${r.d} />`);
+   const H2={nw:[r.x,r.y],n:[r.x+r.w/2,r.y],ne:[r.x+r.w,r.y],e:[r.x+r.w,r.y+r.d/2],se:[r.x+r.w,r.y+r.d],s:[r.x+r.w/2,r.y+r.d],sw:[r.x,r.y+r.d],w:[r.x,r.y+r.d/2]};
+   for(const [k,[x,y]] of Object.entries(H2))h.push(`<rect data-k=h data-h=${k} data-id="${r.id}" class=hd vector-effect=non-scaling-stroke x=${x-s} y=${y-s} width=${2*s} height=${2*s} style="cursor:${k}-resize"/>`);
+  }
+ }
+ G.innerHTML=h.join('');
+}
+
+/* pointer */
+const ptrs=new Map();let pinch=null;
+const sv=v=>{const s=M.set.snap||0.05;return r3(Math.round(v/s)*s)};
+function magnet(r){
+ const o=M.rooms.filter(q=>q!==r),xs=o.flatMap(q=>[q.x,q.x+q.w]),ys=o.flatMap(q=>[q.y,q.y+q.d]),m=0.15;
+ for(const c of xs){if(Math.abs(r.x-c)<m){r.x=c;break}if(Math.abs(r.x+r.w-c)<m){r.x=r3(c-r.w);break}}
+ for(const c of ys){if(Math.abs(r.y-c)<m){r.y=c;break}if(Math.abs(r.y+r.d-c)<m){r.y=r3(c-r.d);break}}
+}
+svg.addEventListener('pointerdown',e=>{
+ ptrs.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId);
+ if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:view.s,tx:view.tx,ty:view.ty,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2};drag=null;return}
+ const tg=e.target.closest('[data-k]'),p=pt(e);
+ if(tg){
+  const k=tg.dataset.k,id=tg.dataset.id;
+  if(k==='h'){drag={m:'rs',h:tg.dataset.h,id,p,o:clone(getRoom(id)),u:JSON.stringify(M)}}
+  else{sel={k,id};drag={m:'mv',k,id,p,o:clone(item()),u:JSON.stringify(M)};side()}
+ }else{if(sel){sel=null;side()}drag={m:'pan',x:e.clientX,y:e.clientY,tx:view.tx,ty:view.ty}}
+ draw2d();
+});
+svg.addEventListener('pointermove',e=>{
+ if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],f=Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d,rc=svg.getBoundingClientRect(),cx=pinch.cx-rc.left,cy=pinch.cy-rc.top;view.s=pinch.s*f;view.tx=cx-(cx-pinch.tx)*f;view.ty=cy-(cy-pinch.ty)*f;applyView();return}
+ if(!drag)return;
+ if(drag.m==='pan'){view.tx=drag.tx+e.clientX-drag.x;view.ty=drag.ty+e.clientY-drag.y;applyView();return}
+ const p=pt(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y;
+ if(!drag.moved){if(Math.hypot(dx,dy)*view.s<3)return;drag.moved=true;undoS.push(drag.u);redoS=[]}
+ if(drag.m==='rs'){
+  const r=getRoom(drag.id),o=drag.o,h=drag.h,mn=0.5;
+  if(h.includes('w')){const nx=Math.min(sv(o.x+dx),o.x+o.w-mn);r.w=r3(o.x+o.w-nx);r.x=nx}
+  if(h.includes('e'))r.w=Math.max(mn,r3(sv(o.x+o.w+dx)-o.x));
+  if(h.includes('n')){const ny=Math.min(sv(o.y+dy),o.y+o.d-mn);r.d=r3(o.y+o.d-ny);r.y=ny}
+  if(h.includes('s'))r.d=Math.max(mn,r3(sv(o.y+o.d+dy)-o.y));
+ }else if(drag.k==='r'){const r=item();r.x=sv(drag.o.x+dx);r.y=sv(drag.o.y+dy);magnet(r)}
+ else if(drag.k==='c'){const c=item();c.x=sv(drag.o.x+dx);c.y=sv(drag.o.y+dy)}
+ else if(drag.k==='o'){const o=item(),r=getRoom(o.room),L=sideLine(r,o.side),d=L.ax==='h'?dx:dy;o.off=Math.max(0,Math.min(r3(L.b-L.a-o.w),sv(drag.o.off+d)))}
+ draw2d();stats();
+});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(drag&&drag.moved){save();side();if(mode==='analysis')analysis()}drag=null};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const rc=svg.getBoundingClientRect(),mx=e.clientX-rc.left,my=e.clientY-rc.top,f=Math.exp(-e.deltaY*0.0015);view.s*=f;view.tx=mx-(mx-view.tx)*f;view.ty=my-(my-view.ty)*f;applyView();draw2d()},{passive:false});
+function zoom(f){const w=svg.clientWidth/2,h=svg.clientHeight/2;view.s*=f;view.tx=w-(w-view.tx)*f;view.ty=h-(h-view.ty)*f;applyView();draw2d()}
+
+/* ---------- side panel ---------- */
+const fld=(lab,f,v,ex='',cls='')=>`<label class="${cls}">${lab}<input data-f="${f}" type=number step=0.05 value="${v}" ${ex}></label>`;
+const sel_=(lab,f,v,opts,cls='')=>`<label class="${cls}">${lab}<select data-f="${f}">${Object.entries(opts).map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const ck=(lab,f,v)=>`<label class=ck><input type=checkbox data-f="${f}" ${v?'checked':''}>${lab}</label>`;
+function side(){
+ const it=item(),h=[];
+ if(sel&&sel.k==='r'&&it){
+  const r=it;
+  h.push(`<h2>${esc(r.name)}</h2><div class=form data-o=r>
+  <label class=w>ชื่อห้อง<input data-f=name type=text value="${esc(r.name)}"></label>
+  ${sel_('ประเภท','type',r.type,Object.fromEntries(Object.entries(TYPES).map(([k,v])=>[k,v[0]])))}
+  <label>สีพื้น<input data-f=color type=color value="${color(r)}"></label>
+  ${fld('ตำแหน่ง X (ม.)','x',r.x)}${fld('ตำแหน่ง Y (ม.)','y',r.y)}
+  ${fld('กว้าง (ม.)','w',r.w,'min=0.5')}${fld('ลึก (ม.)','d',r.d,'min=0.5')}
+  ${fld('ระดับพื้นต่างจากบ้าน (ม.)','lv',r.lv||0)}${fld('เลื่อนป้ายชื่อ X','lx',r.lx||0)}
+  </div><p style="font-size:14px;margin:8px 0">พื้นที่สุทธิ <b class=num>${net(r).toFixed(2)}</b> ตร.ม.</p>
+  <h3>ประตู / หน้าต่างของห้องนี้</h3><div class=list>${M.ops.filter(o=>o.room===r.id).map(o=>`<button data-sel="o:${o.id}"><span>${KIND[o.kind]} · ${SIDE_TH[o.side]}</span><span>${f2(o.w)} ม.</span></button>`).join('')||'<p style="margin:0;font-size:14px;color:var(--mut)">ยังไม่มี</p>'}</div>
+  <div class=row><button data-act=addDoor>+ ประตู</button><button data-act=addWin>+ หน้าต่าง</button><button data-act=dup>ทำซ้ำห้อง</button><button data-act=del class=danger>ลบห้อง</button></div>`);
+ }else if(sel&&sel.k==='o'&&it){
+  const o=it,r=getRoom(o.room);
+  h.push(`<h2>${KIND[o.kind]}</h2><p style="margin:0 0 8px;font-size:14px">ของ <a href="#" data-sel="r:${r.id}">${esc(r.name)}</a></p><div class=form data-o=o>
+  ${sel_('ชนิด','kind',o.kind,KIND)}${sel_('อยู่บน','side',o.side,SIDE_TH)}
+  ${fld('ระยะจากมุมผนัง (ม.)','off',o.off,'min=0')}${fld('ความกว้าง (ม.)','w',o.w,'min=0.3')}
+  ${fld('ความสูงขอบล่าง (ม.)','sill',o.sill,'min=0')}${fld('ความสูงขอบบน (ม.)','head',o.head,'min=0.5')}
+  ${o.kind==='door'?ck('สลับข้างบานพับ','flip',o.flip)+ck('เปิดออกนอกห้อง','out',o.out):''}
+  </div><div class=row><button data-act=dup>ทำซ้ำ</button><button data-act=del class=danger>ลบ</button></div>`);
+ }else if(sel&&sel.k==='c'&&it){
+  h.push(`<h2>เสา</h2><div class=form data-o=c>${fld('X (ม.)','x',it.x)}${fld('Y (ม.)','y',it.y)}</div><div class=row><button data-act=dup>ทำซ้ำ</button><button data-act=del class=danger>ลบเสา</button></div>`);
+ }else{
+  h.push(`<h2>ตั้งค่าแบบ</h2><div class=form data-o=m>
+  <label class=w>ชื่อแบบ<input data-f=name type=text value="${esc(M.name)}"></label>
+  ${fld('ที่ดินกว้าง (ม.)','lot.w',M.lot.w)}${fld('ที่ดินลึก (ม.)','lot.d',M.lot.d)}
+  ${fld('ผนังสูง (ม.)','set.H',M.set.H)}${fld('ผนังหนา (ม.)','set.t',M.set.t,'step=0.01')}
+  ${fld('พื้นสูงจากดิน (ม.)','set.fl',M.set.fl)}${fld('ขนาดเสา (ม.)','set.col',M.set.col,'step=0.01')}
+  ${fld('ระยะล็อกกริด (ม.)','set.snap',M.set.snap,'step=0.01 min=0.01')}${fld('ค่าก่อสร้าง (บาท/ตร.ม.)','set.rate',M.set.rate,'step=500')}
+  </div><div class=row><button data-act=autocol>วางเสาที่มุมห้องอัตโนมัติ</button></div>`);
+ }
+ h.push(`<h3>ห้องทั้งหมด (${M.rooms.length})</h3><div class=list>${M.rooms.map(r=>`<button data-sel="r:${r.id}" class="${sel&&sel.id===r.id?'on':''}"><span><i class=sw style="background:${esc(color(r))}"></i>${esc(r.name)}</span><span>${f2(r.w)}×${f2(r.d)}</span></button>`).join('')}</div>`);
+ if(sel)h.push(`<div class=row><button data-act=none>← ตั้งค่าแบบ</button></div>`);
+ $('#side').innerHTML=h.join('');
+}
+$('#side').addEventListener('focusin',e=>{if(e.target.dataset.f)pend=JSON.stringify(M)});
+function setF(e){
+ const el=e.target,f=el.dataset.f;if(!f)return;
+ const box=el.closest('[data-o]').dataset.o;
+ let v=el.type==='checkbox'?el.checked:el.type==='number'?parseFloat(el.value):el.value;
+ if(el.type==='number'&&!isFinite(v))return;
+ if(pend){undoS.push(pend);redoS=[];pend=null}
+ if(box==='m'){const [a,b]=f.split('.');if(b)M[a][b]=v;else M[a]=v}
+ else{const it=item();if(!it)return;it[f]=v;
+  if(box==='r'&&(f==='w'||f==='d'))it[f]=Math.max(0.5,v);
+  if(box==='o'&&f==='side')it.off=0.3;}
+ draw2d();stats();save();if(mode==='analysis')analysis();
+ if(el.tagName==='SELECT'||el.type==='checkbox'||f==='name')side();
+}
+$('#side').addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='checkbox'&&e.target.dataset.f!=='name')setF(e)});
+$('#side').addEventListener('change',setF);
+$('#side').addEventListener('click',e=>{
+ const s=e.target.closest('[data-sel]');if(s){e.preventDefault();const [k,id]=s.dataset.sel.split(':');sel={k,id};all();return}
+ const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act,it=item();
+ if(act==='none'){sel=null;all();return}
+ snap();
+ if(act==='addDoor'||act==='addWin'){const r=it,win=act==='addWin',w=win?1.2:0.9;const o={id:uid('o'),room:r.id,side:'bottom',kind:win?'window':'door',off:r3(Math.max(0,(r.w-w)/2)),w,sill:win?0.9:0,head:2.1,flip:false,out:false};M.ops.push(o);sel={k:'o',id:o.id}}
+ else if(act==='dup'){const n=clone(it);n.id=uid(sel.k);if(sel.k==='r'){n.x=r3(n.x+0.5);n.y=r3(n.y+0.5);n.name+=' (สำเนา)';M.rooms.push(n);M.ops.filter(o=>o.room===it.id).forEach(o=>M.ops.push({...clone(o),id:uid('o'),room:n.id}))}else if(sel.k==='o'){n.off=r3(n.off+n.w+0.2);M.ops.push(n)}else{n.x=r3(n.x+1);M.cols.push(n)}sel={k:sel.k,id:n.id}}
+ else if(act==='del'){if(sel.k==='r'){M.rooms=M.rooms.filter(r=>r.id!==it.id);M.ops=M.ops.filter(o=>o.room!==it.id)}else if(sel.k==='o')M.ops=M.ops.filter(o=>o.id!==it.id);else M.cols=M.cols.filter(c=>c.id!==it.id);sel=null}
+ else if(act==='autocol'){const s=new Set();M.cols=[];for(const r of walled())for(const [x,y] of [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.d],[r.x+r.w,r.y+r.d]]){const k=r3(x)+','+r3(y);if(!s.has(k)){s.add(k);M.cols.push({id:uid('c'),x:r3(x),y:r3(y)})}}toast('วางเสา '+M.cols.length+' ต้น')}
+ all();save();
+});
+
+/* ---------- checks & stats ---------- */
+function inWalled(x,y){return walled().some(r=>x>r.x+1e-6&&x<r.x+r.w-1e-6&&y>r.y+1e-6&&y<r.y+r.d-1e-6)}
+function checks(){
+ const L=M.lot,t=M.set.t,warn=[],okk=[],bad=[];
+ for(const p of M.ops.map(opAbs).filter(Boolean)){
+  const o=p.o,mid=(p.a+p.b)/2,out=[-p.n[0],-p.n[1]],P=p.ax==='h'?[mid,p.at]:[p.at,mid];
+  if(inWalled(P[0]+out[0]*(t/2+0.15),P[1]+out[1]*(t/2+0.15)))continue;
+  const dist=out[1]<0?p.at:out[1]>0?L.d-p.at:out[0]<0?p.at:L.w-p.at;
+  if(dist-t/2<2){warn.push(`${KIND[o.kind]}ของ<b>${esc(p.r.name)}</b> (${SIDE_TH[o.side]}) ห่างเขตที่ดินเพียง ${f2(dist-t/2)} ม. — ผนังที่มีช่องเปิดต้องห่างเขตที่ดินอย่างน้อย 2.00 ม.`);bad.push(p.ax==='h'?{x:p.a,y:p.at-t/2,w:o.w,h:t}:{x:p.at-t/2,y:p.a,w:t,h:o.w})}
+ }
+ const b=bbox(walled());
+ if(b.x0<0||b.y0<0||b.x1>L.w||b.y1>L.d)warn.push('มีห้องล้ำออกนอกเขตที่ดิน');
+ else{const m=Math.min(b.x0,b.y0,L.w-b.x1,L.d-b.y1);if(m<0.5)warn.push(`ผนังทึบห่างเขตที่ดิน ${f2(m)} ม. — ต้องไม่น้อยกว่า 0.50 ม. (หรือชิดเขตได้เมื่อเพื่อนบ้านยินยอมเป็นหนังสือ)`)}
+ for(const r of walled()){
+  const a=net(r),mn=Math.min(r.w,r.d);
+  if(r.type==='bed'&&(a<8||mn<2.5))warn.push(`<b>${esc(r.name)}</b> ${a.toFixed(1)} ตร.ม. ด้านแคบ ${f2(mn)} ม. — ห้องนอนควรมีพื้นที่ ≥ 8 ตร.ม. และด้านแคบ ≥ 2.50 ม.`);
+  if(r.type==='bath'&&(a<1.5||mn<0.9))warn.push(`<b>${esc(r.name)}</b> เล็กเกินไป (ต้อง ≥ 1.5 ตร.ม. และกว้าง ≥ 0.90 ม.)`);
+  if(r.type==='hall'&&mn<1)warn.push(`<b>${esc(r.name)}</b> กว้าง ${f2(mn)} ม. — ทางเดินควรกว้าง ≥ 1.00 ม.`);
+  const acc=M.ops.some(o=>{if(o.kind==='window')return false;const p=opAbs(o);if(!p)return false;return SIDES.some(s=>{const S=sideLine(r,s);return S.ax===p.ax&&Math.abs(S.at-p.at)<0.01&&p.b>S.a+0.05&&p.a<S.b-0.05})});
+  if(!acc)warn.push(`<b>${esc(r.name)}</b> ยังไม่มีประตู/ช่องเปิดเข้าออก`);
+ }
+ if(M.set.H<2.6)warn.push(`ความสูงห้อง ${f2(M.set.H)} ม. ต่ำกว่าเกณฑ์ห้องอยู่อาศัย 2.60 ม.`);else okk.push(`ความสูงห้อง ${f2(M.set.H)} ม. ผ่านเกณฑ์ ≥ 2.60 ม.`);
+ const cov=unionArea(walled()),lotA=L.w*L.d,os=(lotA-cov)/lotA*100;
+ (os<30?warn:okk).push(`ที่ว่างรอบอาคาร ${os.toFixed(1)}% ของที่ดิน (เกณฑ์บ้านพักอาศัย ≥ 30%)`);
+ return {warn,okk,bad,cov,os};
+}
+function stats(){
+ const b=bbox(walled()),use=unionArea(walled()),ter=M.rooms.filter(r=>r.type==='open').reduce((s,r)=>s+r.w*r.d,0),cost=use*M.set.rate+ter*M.set.rate*0.5;
+ const n=t=>M.rooms.filter(r=>r.type===t).length;
+ $('#stats').innerHTML=`<div><b>${f2(b.x1-b.x0)}×${f2(b.y1-b.y0)}</b>ตัวบ้าน (ม.)</div><div><b>${use.toFixed(1)}</b>พื้นที่ใช้สอย ตร.ม.</div><div><b>${n('bed')} / ${n('bath')}</b>ห้องนอน / ห้องน้ำ</div><div><b>${(cost/1e6).toFixed(2)} ล.</b>ประมาณราคา (บาท)</div>`;
+ return {use,ter,cost};
+}
+
+/* ---------- analysis ---------- */
+function analysis(){
+ const c=checks(),s=stats(),L=M.lot;
+ const rows=M.rooms.map(r=>`<tr><td><i class=sw style="background:${esc(color(r))}"></i>${esc(r.name)}</td><td>${esc((TYPES[r.type]||TYPES.other)[0])}</td><td class=n>${f2(r.w)} × ${f2(r.d)}</td><td class=n>${net(r).toFixed(2)}</td></tr>`).join('');
+ $('#pan').innerHTML=`
+ <h2>บ้านชั้นเดียว 3 ห้องนอน 4 ห้องน้ำ ตัวบ้าน 8 × 19 ม. บนที่ดิน ${f2(L.w)} × ${f2(L.d)} ม.</h2>
+ <p>แบบร่างเป็นบ้านทรงยาวลึก แบ่งเป็น 3 โซน: <b>หน้า</b> ห้องนอนใหญ่พร้อมห้องน้ำ + ห้องน้ำรวม + ซักล้าง, <b>กลาง</b> โถงนั่งเล่น ครัว ทานข้าว และระเบียง, <b>หลัง</b> ปีกห้องนอน 2 ห้องที่มีห้องน้ำในตัว เข้าทางทางเดินกว้าง 1.50 ม. ด้านซ้าย</p>
+ <div class=kpi><div><b>${s.use.toFixed(1)}</b>พื้นที่ใช้สอย (ตร.ม.)</div><div><b>${s.ter.toFixed(1)}</b>ระเบียง/ลาน (ตร.ม.)</div><div><b>${c.os.toFixed(0)}%</b>ที่ว่างบนที่ดิน</div><div><b>${(s.cost/1e6).toFixed(2)} ล้าน</b>ราคาประมาณ @${(+M.set.rate).toLocaleString()} บ./ตร.ม.</div></div>
+ <h3>ตรวจตามเกณฑ์ (คำนวณสดจากแบบปัจจุบัน)</h3>
+ ${c.warn.map(w=>`<div class=warn>${w}</div>`).join('')}${c.okk.map(w=>`<div class=ok>${w}</div>`).join('')}
+ <p style="font-size:13px;color:var(--mut)">อ้างอิงเกณฑ์ทั่วไปของกฎกระทรวงฉบับที่ 55 (พ.ศ. 2543) สำหรับอาคารสูงไม่เกิน 9 ม. — ข้อบัญญัติท้องถิ่นอาจเข้มกว่านี้ ควรตรวจกับเขต/เทศบาล/อบต.ก่อนยื่นขออนุญาต จุดที่ผิดเกณฑ์จะมีกรอบแดงบนแปลน</p>
+ <h3>ตารางห้อง</h3>
+ <div class=scroll><table><thead><tr><th>ห้อง</th><th>ประเภท</th><th class=n>ขนาด (ม.)</th><th class=n>ตร.ม.</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <h3>สิ่งที่อ่านจากแบบร่าง และสิ่งที่ต้องยืนยัน</h3>
+ <ul>
+  <li><b>ความกว้างที่ดินไม่ตรงกัน:</b> ด้านบนเขียน 10.50 ม. ด้านล่างเขียน 12 ม. แต่เส้นวาดยาวเท่ากัน — ตั้งไว้ 12 ม. ก่อน ถ้าที่ดินเป็นสี่เหลี่ยมคางหมูหรือกว้าง 10.50 ม. จริง ให้แก้ในตั้งค่าแบบ (ถ้า 10.50 ม. ระยะข้างบ้านจะเหลือข้างละ 1.25 ม. หน้าต่างด้านข้างจะผิดระยะ 2 ม.)</li>
+  <li><b>ความลึก:</b> ฝั่งขวารวม 2+2+4+3+4+4 = 19 ม. ในที่ดินลึก 21 ม. เหลือหน้า-หลังรวม 2 ม. (วางไว้ด้านละ 1 ม.) ทำให้หน้าต่างห้องนอน 1 ด้านหน้าและห้องนอน 3 ด้านหลังผิดระยะร่น — ต้องเลือก: ใช้ผนังทึบ/บล็อกแก้ว, ย้ายหน้าต่างไปด้านข้าง หรือหดบ้านให้สั้นลง</li>
+  <li><b>ด้านข้างซ้าย-ขวา:</b> บ้าน 8 ม. บนที่ดิน 12 ม. เหลือข้างละ 2.00 ม. ถึงศูนย์กลางผนัง แต่ผิวผนังนอกห่างเพียง 1.925 ม. หน้าต่างด้านข้างจึงขาดระยะ 7.5 ซม. — แก้ได้โดยลดความกว้างบ้านเหลือ 7.85 ม. หรือใช้หน้าต่างสูงเหนือ 1.80 ม./บล็อกแก้วตามที่ท้องถิ่นอนุญาต</li>
+  <li><b>ไม่ทราบว่าถนนอยู่ด้านไหน</b> จึงวางประตูหน้าไว้ที่ผนังซ้ายของโถง (ตามลูกศรในแบบร่าง) — ย้ายได้</li>
+  <li><b>ห้องน้ำในห้องนอน 2 และ 3</b> ไม่มีตัวเลขในแบบร่าง ตั้งไว้ 1.50 × 1.70 ม. (เล็ก ใช้ได้แต่ไม่มีโซนอาบแยก) แนะนำ 1.50 × 2.00 ม.</li>
+  <li><b>ช่อง 2 × 2 ม. ระหว่างห้องน้ำ 1 กับซักล้าง</b> ไม่มีชื่อ ตีความเป็นทางเดินเชื่อมโถงไปซักล้าง/ห้องนอน 1</li>
+  <li><b>ระเบียง 3 × 3 ม.</b> เส้นประในแบบ ตีความเป็นลานเปิดไม่มีผนัง พื้นต่ำกว่าบ้าน 0.30 ม.</li>
+  <li><b>ตำแหน่งประตู-หน้าต่าง</b> แบบร่างแสดงไม่ครบ ตำแหน่งในแบบนี้เป็นค่าเสนอ แก้ได้ทุกบาน</li>
+  <li><b>เสา</b> วางตามจุดดำในแบบร่าง 15 ต้น ช่วงคานยาวสุด 5 ม. (ฝั่งห้องทานข้าว) ทำได้กับคาน ค.ส.ล. ทั่วไป ควรให้วิศวกรคำนวณ</li>
+ </ul>
+ <h3>ข้อเสนอแนะ</h3>
+ <ul>
+  <li>ห้องน้ำ 2 เปิดเข้าทางห้องซักล้าง — ถ้าเป็นห้องน้ำแขก ควรเปิดประตูจากทางเดินแทน</li>
+  <li>ทางเดินปีกหลังกว้าง 1.50 ม. ลดเหลือ 1.20 ม. จะได้ห้องนอน 2–3 กว้างขึ้นเป็น 3.80 ม.</li>
+  <li>ครัวอยู่กลางบ้าน มีผนังนอกด้านขวาด้านเดียว ควรติดเครื่องดูดควันต่อท่อออกผนังขวา หรือทำครัวไทยนอกบ้านด้านขวา</li>
+  <li>บ้านลึก 19 ม. ช่วงกลางอาจมืด พิจารณาช่องแสงหลังคาเหนือโถง/ทางเดิน</li>
+ </ul>`;
+}
+
+/* ---------- 3D ---------- */
+let T3=null,dirty3=true,t3timer=0;
+function sched3(){clearTimeout(t3timer);t3timer=setTimeout(()=>{if(T3&&(mode==='3d'||mode==='split'))build3d()},120)}
+function init3d(){
+ if(T3)return true;
+ if(!window.THREE||!THREE.OrbitControls){$('#v3').innerHTML='<p style="padding:60px 20px;text-align:center;color:#334">โหลดตัวแสดงผล 3D ไม่ได้ (ต้องต่ออินเทอร์เน็ต)</p>';return false}
+ const el=$('#v3'),R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(R.domElement);
+ const S=new THREE.Scene();S.background=new THREE.Color(0xdce8ff);S.fog=new THREE.Fog(0xdce8ff,60,140);
+ const C=new THREE.PerspectiveCamera(42,1,0.1,400);
+ const O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.maxPolarAngle=Math.PI*0.495;
+ S.add(new THREE.HemisphereLight(0xffffff,0x6b7a55,0.75));
+ const D=new THREE.DirectionalLight(0xfff4e0,0.85);D.position.set(-14,26,12);D.castShadow=true;D.shadow.mapSize.set(2048,2048);Object.assign(D.shadow.camera,{left:-25,right:25,top:25,bottom:-25,near:1,far:80});S.add(D);S.add(D.target);
+ T3={R,S,C,O,D,el,grp:null};
+ new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}).observe(el);
+ const loop=()=>{requestAnimationFrame(loop);if(mode!=='3d'&&mode!=='split')return;O.update();R.render(S,C)};loop();
+ build3d();cam('iso');return true;
+}
+const MAT={};
+function mat(c,o={}){const k=c+JSON.stringify(o);return MAT[k]||(MAT[k]=new THREE.MeshStandardMaterial({color:c,roughness:0.85,...o}))}
+function box(w,h,d,m,x,y,z){const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.castShadow=true;g.receiveShadow=true;return g}
+function label(txt){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,.88)';c.beginPath();c.roundRect?c.roundRect(4,24,504,80,24):c.rect(4,24,504,80);c.fill();c.fillStyle='#0b0f1a';c.font='600 52px "IBM Plex Sans Thai",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,256,66);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(2.4,0.6,1);sp.renderOrder=9;return sp}
+function build3d(){
+ if(!T3)return;dirty3=false;
+ const {S}=T3;if(T3.grp){S.remove(T3.grp);T3.grp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()})}
+ const g=new THREE.Group(),L=M.lot,t=M.set.t,fl=M.set.fl,H=M.set.H,Hc=opt.cut?Math.min(1.2,H):H;
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(300,300),mat(0xc9ddb4));gr.rotation.x=-Math.PI/2;gr.position.set(L.w/2,-0.02,L.d/2);gr.receiveShadow=true;g.add(gr);
+ const lot=new THREE.Mesh(new THREE.PlaneGeometry(L.w,L.d),mat(0x9cc97f));lot.rotation.x=-Math.PI/2;lot.position.set(L.w/2,0,L.d/2);lot.receiveShadow=true;g.add(lot);
+ const fm=mat(0x8a8f99);for(const [w,d,x,z] of [[L.w,0.05,L.w/2,0],[L.w,0.05,L.w/2,L.d],[0.05,L.d,0,L.d/2],[0.05,L.d,L.w,L.d/2]])g.add(box(w,0.25,d,fm,x,0.125,z));
+ for(const r of M.rooms){
+  const top=Math.max(0.02,fl+(+r.lv||0));
+  g.add(box(r.w,top,r.d,mat(0xd8d2c6),r.x+r.w/2,top/2,r.y+r.d/2));
+  const c=new THREE.Color(color(r));if(r.type==='bed')c.lerp(new THREE.Color(0xc89a62),0.55);
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(r.w-0.02,r.d-0.02),mat(c));f.rotation.x=-Math.PI/2;f.position.set(r.x+r.w/2,top+0.004+(r.w*r.d<6?0.002:0),r.y+r.d/2);f.receiveShadow=true;g.add(f);
+  if(opt.lbl){const s=label(r.name);s.position.set(r.x+r.w/2+(+r.lx||0),top+1.1,r.y+r.d/2+(+r.ly||0));g.add(s)}
+ }
+ const wm=mat(0xf6f3ee),lm=mat(0xe9e3d8);
+ for(const p of wallPieces()){
+  const z0=p.z0,z1=Math.min(p.z1,Hc);if(z1<=z0+1e-4)continue;
+  const a=p.a-(p.ea?t/2:0),b=p.b+(p.eb?t/2:0),len=b-a,hh=z1-z0,y=fl+z0+hh/2,m=p.z0>0?lm:wm;
+  g.add(p.ax==='h'?box(len,hh,t,m,(a+b)/2,y,p.at):box(t,hh,len,m,p.at,y,(a+b)/2));
+ }
+ const glass=mat(0x8ec5ff,{transparent:true,opacity:0.38,roughness:0.1,metalness:0.1}),wood=mat(0x8a5a35),frame=mat(0x3a3f4a);
+ for(const p of M.ops.map(opAbs).filter(Boolean)){
+  const o=p.o,mid=(p.a+p.b)/2,P=(u,v)=>p.ax==='h'?[u,v]:[v,u];
+  if(o.kind==='window'||o.kind==='sliding'){
+   const s0=o.kind==='window'?o.sill:0,s1=Math.min(o.head,Hc);if(s1<=s0)continue;const hh=s1-s0,y=fl+s0+hh/2,[x,z]=P(mid,p.at);
+   const gl=p.ax==='h'?box(o.w,hh,0.03,glass,x,y,z):box(0.03,hh,o.w,glass,x,y,z);gl.castShadow=false;g.add(gl);
+   const fr=p.ax==='h'?box(o.w,0.05,t+0.02,frame,x,fl+s1,z):box(t+0.02,0.05,o.w,frame,x,fl+s1,z);g.add(fr);
+   if(s0>0)g.add(p.ax==='h'?box(o.w,0.05,t+0.06,frame,x,fl+s0,z):box(t+0.06,0.05,o.w,frame,x,fl+s0,z));
+  }else if(o.kind==='door'){
+   const hu=o.flip?p.b:p.a,n=o.out?p.n.map(v=>-v):p.n,Hh=P(hu,p.at),dh=Math.min(o.head,Hc)-0.03;if(dh<=0)continue;
+   const lw=o.w-0.04,lf=box(lw,dh,0.04,wood,0,0,0);
+   lf.position.set(Hh[0]+n[0]*lw/2,fl+dh/2,Hh[1]+n[1]*lw/2);lf.rotation.y=Math.atan2(-n[1],n[0]);g.add(lf);
+  }
+ }
+ const cm=mat(0xbfb8ab),c=M.set.col;
+ for(const k of M.cols)g.add(box(c+0.02,fl+Hc+0.02,c+0.02,cm,k.x,(fl+Hc)/2,k.y));
+ if(opt.roof&&!opt.cut){const rm=mat(0x5d6470),ov=0.6;for(const r of walled())g.add(box(r.w+ov*2,0.15,r.d+ov*2,rm,r.x+r.w/2,fl+H+0.08,r.y+r.d/2));}
+ T3.grp=g;S.add(g);
+ const b=bbox();T3.D.target.position.set((b.x0+b.x1)/2,0,(b.y0+b.y1)/2);T3.D.position.set(T3.D.target.position.x-14,26,T3.D.target.position.z+12);
+}
+function cam(k){
+ if(!T3)return;const b=bbox(),cx=(b.x0+b.x1)/2,cz=(b.y0+b.y1)/2,sz=Math.max(b.x1-b.x0,b.y1-b.y0,8);
+ T3.O.target.set(cx,0.8,cz);
+ if(k==='top')T3.C.position.set(cx,sz*1.9,cz+0.01);
+ else if(k==='front')T3.C.position.set(cx,3,b.y0-sz*1.15);
+ else T3.C.position.set(cx-sz*0.85,sz*0.95,cz+sz*0.9);
+ T3.O.update();
+}
+
+/* ---------- modes ---------- */
+function setMode(m){
+ mode=m;const app=$('#app');app.classList.toggle('split',m==='split');
+ $('#p2d').hidden=!(m==='plan'||m==='split');$('#p3d').hidden=!(m==='3d'||m==='split');$('#pan').hidden=m!=='analysis';
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ if(m==='analysis')analysis();
+ if(m==='3d'||m==='split'){requestAnimationFrame(()=>{if(init3d()&&dirty3)build3d()})}
+ if(m==='plan'||m==='split')requestAnimationFrame(fit);
+ if(location.hash.slice(1)!==m)history.replaceState(null,'','#'+m);
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function all(){draw2d();side();stats();if(mode==='analysis')analysis();dirty3=true;sched3()}
+
+/* buttons */
+$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
+$('#zIn').onclick=()=>zoom(1.25);$('#zOut').onclick=()=>zoom(0.8);$('#zFit').onclick=fit;
+$('#tGrid').onclick=e=>{opt.grid=!opt.grid;e.target.classList.toggle('on',opt.grid);draw2d()};
+$('#tDim').onclick=e=>{opt.dims=!opt.dims;e.target.classList.toggle('on',opt.dims);draw2d()};
+$('#c3iso').onclick=()=>cam('iso');$('#c3top').onclick=()=>cam('top');$('#c3front').onclick=()=>cam('front');
+for(const [id,k] of [['#t3roof','roof'],['#t3cut','cut'],['#t3lbl','lbl']])$(id).onclick=e=>{opt[k]=!opt[k];e.target.classList.toggle('on',opt[k]);build3d()};
+$('#bRoom').onclick=()=>{snap();const L=M.lot,r={id:uid('r'),name:'ห้องใหม่',type:'other',x:r3(L.w/2-1.5),y:r3(L.d/2-1.5),w:3,d:3,lv:0,color:'',lx:0,ly:0};M.rooms.push(r);sel={k:'r',id:r.id};all();save()};
+$('#bCol').onclick=()=>{snap();const c={id:uid('c'),x:r3(M.lot.w/2),y:r3(M.lot.d/2)};M.cols.push(c);sel={k:'c',id:c.id};all();save()};
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+$('#ioDl').hidden=framed;$('#ioPng').hidden=framed;
+$('#bIO').onclick=()=>{$('#io').value=JSON.stringify(M,null,1);$('#modal').classList.add('show')};
+$('#ioClose').onclick=()=>$('#modal').classList.remove('show');
+$('#ioCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#io').value);toast('คัดลอกแล้ว')}catch(e){$('#io').select();toast('เลือกข้อความแล้ว กด Ctrl+C')}};
+function loadJSON(txt){try{const n=JSON.parse(txt);if(!n.rooms||!n.lot||!n.set)throw 0;n.ops=n.ops||[];n.cols=n.cols||[];snap();M=n;sel=null;all();save();fit();$('#modal').classList.remove('show');toast('โหลดแบบแล้ว')}catch(e){toast('ข้อมูลไม่ถูกต้อง')}}
+$('#ioApply').onclick=()=>loadJSON($('#io').value);
+$('#ioFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(loadJSON)};
+$('#ioReset').onclick=()=>{snap();M=sketch();sel=null;all();save();fit();$('#modal').classList.remove('show');toast('กลับไปแบบร่างแล้ว (กด ย้อน เพื่อยกเลิก)')};
+const dl=(name,url)=>{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()};
+$('#ioDl').onclick=()=>dl('house-plan.json',URL.createObjectURL(new Blob([JSON.stringify(M,null,1)],{type:'application/json'})));
+$('#ioPng').onclick=()=>{
+ const L=M.lot,pad=2.2,sc=60,W=(L.w+pad*2)*sc,Hh=(L.d+pad*2)*sc,keep={...view};
+ view.s=sc;view.tx=pad*sc;view.ty=pad*sc;applyView();const ss=sel;sel=null;draw2d();
+ const css=[...document.styleSheets[1]?document.styleSheets[1].cssRules:[]].map(r=>r.cssText).filter(t=>t.startsWith('svg')).join('');
+ const src=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Hh}" font-family="sans-serif"><style>${css}</style><rect width="100%" height="100%" fill="#fff"/>${G.outerHTML}</svg>`;
+ Object.assign(view,keep);sel=ss;applyView();draw2d();
+ const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=Hh;cv.getContext('2d').drawImage(img,0,0);dl('house-plan.png',cv.toDataURL('image/png'))};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
+};
+addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea,select'))return;
+ const z=(e.ctrlKey||e.metaKey);
+ if(z&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
+ else if(z&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}
+ else if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();const b=document.querySelector('[data-act=del]');if(b)b.click()}
+ else if(e.key==='Escape'){sel=null;all()}
+ else if(sel&&e.key.startsWith('Arrow')&&sel.k!=='o'){e.preventDefault();const it=item(),s=e.shiftKey?0.5:M.set.snap;snap();if(e.key==='ArrowLeft')it.x=r3(it.x-s);if(e.key==='ArrowRight')it.x=r3(it.x+s);if(e.key==='ArrowUp')it.y=r3(it.y-s);if(e.key==='ArrowDown')it.y=r3(it.y+s);all();save()}
+});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['plan','3d','split','analysis'].includes(h)&&h!==mode)setMode(h)});
+new ResizeObserver(()=>{if(!$('#p2d').hidden)draw2d()}).observe(svg);
+
+const h0=location.hash.slice(1);
+side();stats();setMode(['plan','3d','split','analysis'].includes(h0)?h0:mode);
+}
+</script>
+</body></html>
