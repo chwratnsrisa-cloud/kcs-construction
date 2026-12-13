@@ -40,12 +40,14 @@ async function settle(p){ await p.waitForFunction(()=>document.querySelector('#s
 // News page (ข่าวหุ้นประจำวัน) and the เกม / ข่าว split
 const NOW=Math.floor(Date.now()/1000);
 const IT=(id,lv,im,c,t,o)=>Object.assign({id,t,en:/[฀-๿]/.test(t)?0:1,s:'Reuters',u:'https://news.example/'+id,at:NOW-60*(+id.replace(/\D/g,'')||1),c,lv,im,why:['เหตุผล '+id],tk:[],ev:'gen',sc:'co'},o||{});
-const FIX={v:1,at:new Date().toISOString(),src:{gn:{n:'Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)',ok:true,at:new Date().toISOString(),err:''},ms:{n:'Morningstar',ok:false,wait:1,err:'รอสัญญาการใช้ข้อมูลและกุญแจ API จาก Morningstar'}},
+const FIX={v:1,at:new Date().toISOString(),src:{gn:{n:'Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)',ok:true,at:new Date().toISOString(),err:''},of:{n:'ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) จากเว็บทางการ',ok:true,at:new Date().toISOString(),err:''},ms:{n:'Morningstar',ok:false,wait:1,err:'รอสัญญาการใช้ข้อมูลและกุญแจ API จาก Morningstar'}},
  it:[IT('r1',3,'neg',['macro','us'],'Fed raises interest rates by a quarter point',{ev:'rate',sc:'mkt',why:['เป็นเรื่องอัตราดอกเบี้ย','มาจากสำนักข่าวหลัก (Reuters)']}),
      IT('y2',2,'pos',['th'],'PTT ประกาศลงทุนโรงงานใหม่ <img src=x onerror=window.__XSS=1>',{ev:'expand',tk:['PTT'],s:'กรุงเทพธุรกิจ'}),
      IT('g3',1,'unk',['gold'],'ราคาทองคำวันนี้ทรงตัว',{s:'ข่าวหุ้น'}),
      IT('y4',2,'unk',['tech'],'Nvidia names new chief financial officer',{ev:'mgmt',tk:['NVDA.US']})]};
 async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.com/**',r=>{ const u=r.request().url();
+  if(u.endsWith('/news.json')) (routeNews.seen=routeNews.seen||[]).push(u.replace(/\?.*/,''));
+  if(mode==='fallback'&&u.includes('/news/news.json')) return r.fulfill({status:404,body:'no'});
   if(u.endsWith('/news.json')) return mode==='404'?r.fulfill({status:404,body:'no'}):r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(FIX)});
   return r.abort(); }); }
 (async()=>{ const b=await chromium.launch(); const errs=[];
@@ -71,7 +73,7 @@ async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.co
  await p.click('[data-tab=news]'); await p.waitForSelector('#nwList .nwc');
  assert((await p.textContent('#p-news h1')).trim()==='ข่าวหุ้นประจำวัน','news page is called ข่าวหุ้นประจำวัน');
  assert(await p.isHidden('#newsBdg'),'red dot clears after opening ข่าว');
- const st=await p.textContent('#nwStat'); assert(st.includes('Morningstar')&&st.includes('รอเชื่อมต่อ')&&st.includes('อัปเดตล่าสุด'),'status shows last update and Morningstar waiting');
+ const st=await p.textContent('#nwStat'); assert(st.includes('Morningstar')&&st.includes('รอเชื่อมต่อ')&&st.includes('อัปเดตล่าสุด')&&st.includes('Fed'),'status shows last update and Morningstar waiting');
  const first=await p.$eval('#nwList .nwc',e=>e.className); assert(first.includes('lv3'),'today summary lists red first');
  assert((await p.textContent('#nwSum')).includes('🔴 1')&&(await p.textContent('#nwSum')).includes('🟡 2'),'summary counts each colour');
  assert(await p.evaluate(()=>window.__XSS)===undefined,'headline HTML is shown as text');
@@ -113,5 +115,13 @@ async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.co
  await p2.click('[data-tab=news]'); await p2.waitForFunction(()=>/ยังโหลดข่าวไม่ได้/.test(document.getElementById('nwList').textContent),null,{timeout:15000}).catch(()=>{});
  assert((await p2.textContent('#nwList')).includes('ยังโหลดข่าวไม่ได้')&&!!await p2.$('#nwRetry'),'no news file: clear message and a retry button');
  assert(!e2.length,'no page errors without news '+e2.join(' | '));
+ /* 5. the news job's branch is down: the copy on the data branch is used */
+ routeNews.seen=[]; const e3=[]; const c3=await ctxNew(b,true,'tn3','none'); await routeNews(c3,'fallback'); const p3=await page(c3,e3);
+ await signup(p3,'tnews3','123456','สำรอง'); await onboard(p3,20000);
+ await p3.click('[data-tab=news]'); await p3.waitForSelector('#nwList .nwc',{timeout:15000}).catch(()=>{});
+ assert(await p3.$$eval('#nwList .nwc',x=>x.length)===4,'news branch down: the data-branch copy is shown');
+ assert(routeNews.seen.some(u=>u.includes('/news/news.json'))&&routeNews.seen.some(u=>u.includes('/data/news.json')),'reads the news branch first, then the fallback');
+ assert(await p3.evaluate(()=>{ const t0=tab; tab='news'; const a=nwEvery(); tab='home'; const z=nwEvery(); tab=t0; return a<=3*60e3&&z<=10*60e3&&z>a; }),'refresh: every 3 minutes on the news tab, 10 elsewhere');
+ assert(!e3.length,'no page errors on fallback '+e3.join(' | '));
  await b.close(); console.log(`PASS ${pass} FAIL ${fail}`); process.exit(fail?1:0);
 })().catch(e=>{ console.error(e); process.exit(1); });

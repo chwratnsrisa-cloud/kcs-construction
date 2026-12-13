@@ -95,5 +95,39 @@ check(P.plan([row], {}, NW) == [], "the same red story is not sent twice")
 check(P.plan([dict(row, al={}, lad=[])], {}, NW) == [], "phones that did not ask hear nothing")
 old = {"it": [{"id": "r0", "t": "old", "s": "Reuters", "at": int(time.time()) - 20 * 3600, "lv": 3}]}
 check(P.plan([dict(row, al={})], {}, old) == [], "red news older than 6 hours is not pushed")
+
+# ---- official sources (free, public): Federal Reserve and ECB press feeds; faster refresh ----
+pdo = email.utils.formatdate(time.time() - 1800, usegmt=True)
+FEDX = f"""<rss><channel><item>
+            <title>Federal Reserve issues FOMC statement</title>
+            <link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm]]></link>
+            <pubDate><![CDATA[{pdo}]]></pubDate></item>
+<item><title>Minutes of the Federal Open Market Committee, November 4-5</title><link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm]]></link><pubDate><![CDATA[{pdo}]]></pubDate></item>
+</channel></rss>"""
+ECBX = f"""<rss><channel><item><title>Monetary policy decisions</title><link>https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261210~1.en.html</link><pubDate>{pdo}</pubDate></item>
+<item><title> Frank Elderson: Interview with Milano Finanza</title><link>https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~5.en.html</link><pubDate>{pdo}</pubDate></item></channel></rss>"""
+of = N.parse_official(FEDX, "Federal Reserve", ["macro", "us"], int(time.time()))
+check(len(of) == 2 and of[0]["s"] == "Federal Reserve" and of[0]["u"].startswith("https://www.federalreserve.gov/") and of[0]["en"] == 1 and set(of[0]["c"]) == {"macro", "us"}, "Fed feed parsed: CDATA link and date, publisher, categories")
+ec = N.parse_official(ECBX, "European Central Bank", ["macro", "eu"], int(time.time()), keep=r"/press/pr/")
+check(len(ec) == 1 and ec[0]["t"] == "Monetary policy decisions" and ec[0]["u"].startswith("https://www.ecb.europa.eu/press/"), "ECB feed keeps press releases only, link cleaned")
+check(N.classify("Federal Reserve issues FOMC statement", "Federal Reserve", [])["lv"] == 3, "FOMC statement from the Fed is red")
+check(N.classify("Monetary policy decisions", "European Central Bank", [])["lv"] == 3, "ECB monetary policy decision is red")
+check(N.classify("Minutes of the Federal Open Market Committee, November 4-5", "Federal Reserve", [])["lv"] == 2, "FOMC minutes are yellow, not a decision")
+check(N.classify("Federal Reserve Board issues enforcement actions with former employee of a bank", "Federal Reserve", [])["lv"] <= 2, "Fed enforcement notice is not red")
+def route(url):
+    if "federalreserve.gov" in url: return FEDX.encode()
+    if "ecb.europa.eu" in url: return ECBX.encode()
+    return (RSS % (pd, pd)).encode()
+D4 = tempfile.mkdtemp(); j = N.run(D4, fetch=route)
+check(any(x["s"] == "Federal Reserve" and x["lv"] == 3 for x in j["it"]) and any(x["s"] == "European Central Bank" for x in j["it"]), "run: official items join the list")
+check(j["src"]["of"]["ok"] is True and j["src"]["gn"]["ok"] is True, "run: official sources status ok")
+def route2(url):
+    if "google" in url: return (RSS % (pd, pd)).encode()
+    raise OSError("down")
+j = N.run(tempfile.mkdtemp(), fetch=route2)
+check(j["src"]["of"]["ok"] is False and j["src"]["of"]["err"] and j["src"]["gn"]["ok"] is True, "run: official down is reported, Google still works")
+check(N.parse_official(FEDX.replace("https://www.federalreserve.gov/", "https://evil.example/"), "Federal Reserve", ["macro"], int(time.time()), "", "www.federalreserve.gov") == [], "official feed: links to other sites are refused")
+check(N.MIN_GAP <= 5 * 60, "news refreshes at least every 5 minutes")
+check(P.plan([dict(row, al={})], {}, NW, news=False) == [], "price job can skip news alerts (only the news job sends them)")
 print(f"{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

@@ -536,5 +536,9 @@
  "กระทบ": "affects",
  "สีแดง": "Red",
  "เกม": "Games",
- "ข่าว": "News"
+ "ข่าว": "News",
+ "⚡ ข่าวหุ้นเร็วขึ้น: ดึงข่าวใหม่ทุก 5 นาทีตลอดวัน (เดิมทุก 25 นาที) และแอปเช็กข่าวใหม่ทุก 3 นาทีขณะเปิดหน้า ข่าว · เพิ่มแหล่งข่าวทางการฟรี: ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) ข่าวมติดอกเบี้ยขึ้นสีแดงทันทีจากเว็บทางการ · ถ้าแหล่งหลักขัดข้อง แอปอ่านสำเนาสำรองเอง": "⚡ Faster stock news: new news is fetched every 5 minutes all day (was every 25), and the app checks every 3 minutes while the News page is open · New free official sources: the US Federal Reserve (Fed) and the European Central Bank (ECB); rate decisions show red straight from their official sites · If the main source fails, the app reads a backup copy by itself",
+ "ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) จากเว็บทางการ": "US Federal Reserve (Fed) and European Central Bank (ECB), from their official sites",
+ " · ทุกข่าวมีชื่อสำนักข่าวและลิงก์ต้นฉบับ · ดึงใหม่ทุก 5 นาที": " · every story has its publisher and a link to the original · refreshed every 5 minutes",
+ "ดึงใหม่ทุก 5 นาที": "refreshed every 5 minutes"
 }

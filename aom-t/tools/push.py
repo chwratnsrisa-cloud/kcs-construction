@@ -1,5 +1,6 @@
 # Ladder alerts for phones with the app closed: run by the stock data job right after new prices are written.
-#   python3 tools/push.py data
+#   python3 tools/push.py data --no-news      (prices; the news job sends red-news alerts)
+#   python3 tools/push.py news --news-only    (red-news alerts only, every 5 minutes)
 # Needs two GitHub secrets: VAPID_PRIVATE (the private push key made in the app's developer page) and
 # AOMT_DEV (the developer code). Without them it does nothing. The site address, public key and the
 # public database key come from tools/push.json, written by build.py.
@@ -31,7 +32,7 @@ def news_msg(x, al, NW):
     return ("#news", n["id"], {"t": ("🔴 ข่าวสำคัญ: " + str(n.get("t") or ""))[:120],
         "b": (str(n.get("s") or "") + " · แตะเพื่ออ่านสรุปและผลกระทบในแอป (สีแดง = ข่าวสำคัญ ไม่ใช่สัญญาณซื้อขาย)")[:300], "s": "#news", "key": n["id"]})
 
-def plan(rows, Q, NW=None):
+def plan(rows, Q, NW=None, news=True):
     """-> [(th, sub, [(stock, key, message)])] for every phone with something new to hear"""
     out = []
     for r in rows:
@@ -42,6 +43,7 @@ def plan(rows, Q, NW=None):
             if not isinstance(x, dict): continue
             s = str(x.get("s") or "")
             if s == "#news":
+                if not news: continue
                 m = news_msg(x, al, NW)
                 if m: said.append(m)
                 continue
@@ -62,7 +64,8 @@ def plan(rows, Q, NW=None):
     return out
 
 def main():
-    D = sys.argv[1] if len(sys.argv) > 1 else "data"
+    D = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "data"
+    only, nonews = "--news-only" in sys.argv, "--no-news" in sys.argv  # news job: red-news alerts only; price job: no news
     priv, dev = os.environ.get("VAPID_PRIVATE", "").strip(), os.environ.get("AOMT_DEV", "").strip()
     cfp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "push.json")
     if not priv or not dev or not os.path.exists(cfp):
@@ -71,14 +74,14 @@ def main():
     if not cf.get("url") or not cf.get("key"): print("push: no site database, skipped"); return
     from pywebpush import webpush, WebPushException
     Q = {}
-    for f in glob.glob(os.path.join(D, "q", "*.json")):
+    for f in ([] if only else glob.glob(os.path.join(D, "q", "*.json"))):
         try: Q.update((json.load(open(f)) or {}).get("q") or {})
         except Exception: pass
     rows = rpc(cf, "aomt_push_all", {"p_key": dev}) or []
     try: NW = json.load(open(os.path.join(D, "news.json"), encoding="utf-8"))
     except Exception: NW = None
     sent = gone = bad = 0
-    for th, sub, said in plan(rows, Q, NW):
+    for th, sub, said in plan(rows, Q, NW, news=not nonews):
         al = {}
         for s, key, msg in said:
             try:
@@ -94,6 +97,7 @@ def main():
                 bad += 1; print("push failed", type(e).__name__, str(e)[:160])
         if al: rpc(cf, "aomt_push_mark", {"p_key": dev, "p_th": th, "p_al": al, "p_drop": False})
     print(f"push: {len(rows)} phones, sent {sent}, gone {gone}, failed {bad}")
+    if only: return
     devnews(cf, dev, priv, webpush, WebPushException)
 
 def devnews(cf, dev, priv, webpush, WebPushException):

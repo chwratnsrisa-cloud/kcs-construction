@@ -26,5 +26,5 @@ pj=os.path.join(out,"tools","push.json")
 if os.path.exists(cf) and json.load(open(cf)).get("pushKey"):
     c=json.load(open(cf)); json.dump({"url":c["statsUrl"],"key":c["statsKey"],"pub":c["pushKey"],"site":"https://aom-t.github.io"},open(pj,"w"))
 elif os.path.exists(pj): os.remove(pj)
-os.makedirs(os.path.join(out,".github","workflows"),exist_ok=True); shutil.copy(os.path.join("web","github","data.yml"),os.path.join(out,".github","workflows","data.yml"))
+os.makedirs(os.path.join(out,".github","workflows"),exist_ok=True); shutil.copy(os.path.join("web","github","data.yml"),os.path.join(out,".github","workflows","data.yml")); shutil.copy(os.path.join("web","github","news.yml"),os.path.join(out,".github","workflows","news.yml"))
 print("built",len(s))

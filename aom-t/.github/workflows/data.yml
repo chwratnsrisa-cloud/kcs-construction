@@ -26,11 +26,15 @@ jobs:
             || (mkdir -p data && git -C data init -q && git -C data remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
       - name: prices, charts, financials and news
         run: python3 tools/stx.py data --deep 160
-      - name: daily stock news (real headlines, red / yellow / green importance; Morningstar waits for its licence key)
+      - name: daily stock news (made every 5 minutes by the news job; a copy here is the app's fallback)
         continue-on-error: true
         env:
           MORNINGSTAR_KEY: ${{ secrets.MORNINGSTAR_KEY }}
-        run: python3 tools/news.py data
+        run: |
+          if curl -fsS -o /tmp/news.json "https://raw.githubusercontent.com/${{ github.repository }}/news/news.json" \
+             && python3 -c "import json; assert isinstance(json.load(open('/tmp/news.json')).get('it'), list)"; then
+            cp /tmp/news.json data/news.json; echo "news copied from the news job"
+          else python3 tools/news.py data; fi
       - name: publish (replaces the previous data commit)
         run: |
           cd data
@@ -49,4 +53,4 @@ jobs:
         run: |
           if [ -z "$VAPID_PRIVATE" ] || [ -z "$AOMT_DEV" ] || [ ! -f tools/push.json ]; then echo "push not set up"; exit 0; fi
           python3 -m venv /tmp/pv && /tmp/pv/bin/pip install -q -U pip setuptools wheel && /tmp/pv/bin/pip install -q "pywebpush>=2,<3"
-          /tmp/pv/bin/python tools/push.py data
+          /tmp/pv/bin/python tools/push.py data --no-news
