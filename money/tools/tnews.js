@@ -120,6 +120,16 @@ async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.co
  await p.selectOption('#nwTz','America/New_York'); await p.waitForTimeout(200);
  assert((await p.textContent('.nwc[data-nid="a5"] .nwmeta')).includes('เวลานิวยอร์ก')&&await p.evaluate(()=>S.news.tz)==='America/New_York','time zone: New York time shown and remembered');
  await p.selectOption('#nwTz','Asia/Bangkok'); await p.waitForTimeout(200); assert((await p.textContent('.nwc[data-nid="a5"] .nwmeta')).includes(' น.'),'time zone: back to Thai time');
+ { const h=await p.evaluate(()=>{ const x={id:'g1',t:'Hang Seng jumps as tech rally lifts <b>Hong Kong</b> stocks',s:'South China Morning Post',u:'https://www.scmp.com/x',at:Math.floor(Date.now()/1000)-600,lv:2,im:'pos',c:['asia'],en:1,via:'gd',why:[],tk:[],src:[]};
+     const o0=nwOpen; nwOpen='g1'; const d=document.createElement('div'); d.innerHTML=newsCard(x); nwOpen=o0; return {txt:d.textContent,html:d.innerHTML,a:[...d.querySelectorAll('.nworg a')].map(a=>a.href+'|'+a.target+'|'+a.rel).join(),b:!!d.querySelector('b b, .nworg p b')}; });
+   assert(h.txt.includes('South China Morning Post พบผ่าน GDELT')&&h.a==='https://www.gdeltproject.org/|_blank|noopener noreferrer'&&h.txt.includes('บทความเป็นของ South China Morning Post'),'GDELT story: newsroom named, found-through credit with a link to GDELT');
+   assert(!h.b&&h.html.includes('&lt;b&gt;Hong Kong'),'GDELT story: headline escaped');
+   const o=await p.evaluate(()=>{ const o0=nwOpen; nwOpen='o1'; const d=document.createElement('div'); d.innerHTML=newsCard({id:'o1',t:'Bank Rate maintained at 3.75%',s:'Bank of England',u:'https://www.bankofengland.co.uk/x',at:Math.floor(Date.now()/1000)-600,lv:3,im:'unk',c:['macro'],en:1,of:1,why:[],tk:[],src:[]}); nwOpen=o0; return d.textContent; });
+   assert(o.includes('Bank of England จากเว็บไซต์ทางการ'),'official story from a new central bank says it came from the official site');
+   await p.evaluate(()=>{ NWD.src.gd={n:'GDELT (ดัชนีข่าวออนไลน์ทั่วโลก ข้อมูลเปิด)',ok:false,at:null,err:'OSError: timed out',rot:3}; renderNews(); });
+   const st=await p.textContent('#nwStat');
+   assert(st.includes('⚠️ GDELT (ดัชนีข่าวออนไลน์ทั่วโลก ข้อมูลเปิด)')&&st.includes('ขัดข้อง · OSError: timed out')&&st.includes('ธนาคารกลางสหรัฐฯ'),'source status lists GDELT and shows its fault honestly');
+   await p.evaluate(()=>{ delete NWD.src.gd; renderNews(); }); }
  /* daily brief */
  const sm=await p.textContent('#nwSum');
  assert(sm.includes('ข่าวเด่น 5 อันดับวันนี้')&&sm.includes('ภาพรวมตลาดโลก')&&sm.includes('เรื่องที่ควรจับตาต่อจากนี้')&&/ตลาดหุ้นไทย(เปิด|ปิด)/.test(sm),'daily brief: top 5, world markets, to watch, session');

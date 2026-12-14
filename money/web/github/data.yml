@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # to start the news job when GitHub has skipped its 5-minute schedule
 concurrency:
   group: stock-data
   cancel-in-progress: false
@@ -20,6 +21,14 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: start the news job if its news is over 8 minutes old (GitHub often skips frequent schedules)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AGE=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/news/news.json" | python3 -c "import json,sys,datetime as d; t=d.datetime.strptime(json.load(sys.stdin)['at'],'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=d.timezone.utc); print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()))" || echo 99999)
+          echo "news age: ${AGE}s"
+          if [ "$AGE" -gt 480 ]; then gh workflow run news.yml --repo "${{ github.repository }}" --ref "${{ github.event.repository.default_branch }}" && echo "news job started"; fi
       - name: last run's data
         run: |
           git clone --depth 1 --branch data --single-branch "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \

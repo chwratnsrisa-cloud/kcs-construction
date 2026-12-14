@@ -682,5 +682,12 @@
  "ทำงาน": "Working",
  "อวกาศ": "Space",
  "นาที": "minutes",
- "แห่ง": "more"
+ "แห่ง": "more",
+ "🌐 แหล่งข่าวเพิ่ม: ธนาคารกลางอังกฤษ ญี่ปุ่น ออสเตรเลีย แคนาดา และสำนักงานสถิติเศรษฐกิจสหรัฐฯ (BEA) จากเว็บทางการ มติดอกเบี้ยขึ้นสีแดงทันที · หัวข่าวจากสำนักข่าวทั่วโลกอีกกว่า 50 แห่ง เช่น Nikkei Asia, South China Morning Post, The Economic Times, Bangkok Post ค้นพบผ่าน GDELT ฐานข้อมูลข่าวแบบเปิด ทุกข่าวบอกชื่อสำนักข่าวและลิงก์ต้นฉบับ · ข่าวเรื่องเดียวกันจากหลายแหล่งยังรวมเป็นข่าวเดียว": "🌐 More news sources: the central banks of England, Japan, Australia and Canada, and the US Bureau of Economic Analysis (BEA), from their official sites; rate decisions turn red right away · headlines from 50+ more newsrooms worldwide, such as Nikkei Asia, South China Morning Post, The Economic Times and Bangkok Post, found through GDELT, an open news database; every story names its newsroom and links to the original · the same story from several sources is still shown as one",
+ "ธนาคารกลางและหน่วยงานสถิติ": "Central banks and statistics offices",
+ "ข้อมูลการค้นพบข่าว:": "Story found through:",
+ "บทความเป็นของ": "The article belongs to",
+ "พบผ่าน GDELT": "found through GDELT",
+ "GDELT (ดัชนีข่าวออนไลน์ทั่วโลก ข้อมูลเปิด)": "GDELT (an open index of the world's online news)",
+ "ธนาคารกลางและหน่วยงานสถิติ จากเว็บทางการ (Fed, ECB, อังกฤษ, ญี่ปุ่น, ออสเตรเลีย, แคนาดา, BEA สหรัฐฯ)": "Central banks and statistics offices, from their official sites (Fed, ECB, England, Japan, Australia, Canada, US BEA)"
 }

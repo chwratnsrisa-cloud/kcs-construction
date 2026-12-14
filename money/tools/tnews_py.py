@@ -178,7 +178,73 @@ def yfdown(url):
 j3 = N.run(tempfile.mkdtemp(), fetch=yfdown)
 check(j3["src"]["yf"]["ok"] is False and "429" in j3["src"]["yf"]["err"] and j3["src"]["gn"]["ok"], "run: Yahoo down is reported, others still work")
 
+# ---- more central banks and statistics offices ----
+import datetime as _dt
+nowt = int(time.time()); iso1 = _dt.datetime.fromtimestamp(nowt - 3600, _dt.timezone(_dt.timedelta(hours=10))).isoformat(timespec="minutes")
+RBAX = f"""<rdf:RDF><item rdf:about="x"><title>Statement by the Reserve Bank Board: Monetary Policy Decision</title>
+<link>https://www.rba.gov.au/media-releases/2026/mr-26-36.html</link><dc:date>{iso1}</dc:date></item>
+<item><title>No zone</title><link>https://www.rba.gov.au/x.html</link><dc:date>2026-12-10T15:45</dc:date></item></rdf:RDF>"""
+ra = N.parse_official(RBAX, "Reserve Bank of Australia", ["macro", "asia"], nowt, "", "www.rba.gov.au")
+check(len(ra) == 1 and ra[0]["at"] == nowt - 3600 - (nowt - 3600) % 60 and ra[0].get("of") == 1, "official: ISO dc:date read with its time zone, a date without a zone is skipped")
+BOJX = f"""<rss><channel><item><title>Tankan (Dec.): Summary and Outline</title><link>http://www.boj.or.jp/en/statistics/tk/tankan12a.htm</link><pubDate>{pd}</pubDate></item>
+<item><title>Bank of Japan Accounts (December 10)</title><link>http://www.boj.or.jp/en/statistics/boj/other/acmai/ac.htm</link><pubDate>{pd}</pubDate></item>
+<item><title>Spoof</title><link>http://evil.example/en/statistics/tk/x.htm</link><pubDate>{pd}</pubDate></item></channel></rss>"""
+bj = N.parse_official(BOJX, "Bank of Japan", ["macro", "asia"], nowt, N.OFFICIAL[3][3], "www.boj.or.jp")
+check(len(bj) == 1 and bj[0]["u"] == "https://www.boj.or.jp/en/statistics/tk/tankan12a.htm", "official: BoJ keeps the Tankan, drops routine tables, its own http links become https, other sites refused")
+BEAX = f"""<rss><channel><item><title>Gross Domestic Product, 3rd Quarter 2026 (Second Estimate)</title><link>https://www.bea.gov/news/2026/gdp-third-quarter-2026</link><pubDate>{pd}</pubDate></item>
+<item><title>GDP by County, 2025</title><link>https://www.bea.gov/news/2026/gdp-county-2025</link><pubDate>{pd}</pubDate></item></channel></rss>"""
+be = N.parse_official(BEAX, "U.S. Bureau of Economic Analysis", ["macro", "us"], nowt, N.OFFICIAL[6][3], "apps.bea.gov")
+check(len(be) == 1 and be[0]["t"].startswith("Gross Domestic Product"), "official: BEA national releases kept (feed on apps.bea.gov, links on www.bea.gov), county and state ones left out")
+check(len(N.OFFICIAL) >= 7 and all(u.startswith("https://") for _, u, _, _ in N.OFFICIAL), "official: seven sources, all over https")
+for tt, pub, lv in [("Bank of Canada raises the policy rate by 25 basis points to 2¾%", "Bank of Canada", 3), ("Bank Rate maintained at 3.75% - December 2026", "Bank of England", 3),
+                    ("Statement on Monetary Policy", "Bank of Japan", 3), ("Analysts see policy rate cut next year", "Reuters", 2),
+                    ("U.S. International Trade in Goods and Services, October 2026", "U.S. Bureau of Economic Analysis", 2), ("Tankan (Dec.): Summary and Outline", "Bank of Japan", 2)]:
+    check(N.classify(tt, pub, [])["lv"] == lv, f"classify official: {tt[:40]} -> {lv}")
+check(N.trusted("Bank of England") and N.trusted("Mint") and not N.trusted("Crowdwisdom") and not N.trusted("Mintable news"), "trust: newsroom names on the GDELT list match whole names only")
+
+# ---- GDELT ----
+sd = lambda off: _dt.datetime.fromtimestamp(nowt - off, _dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+GDX = json.dumps({"articles": [
+    {"url": "https://www.scmp.com/business/markets/article/1/hang-seng-jumps", "title": "Hang Seng jumps as tech rally lifts Hong Kong stocks", "seendate": sd(600), "domain": "scmp.com", "language": "English"},
+    {"url": "https://economictimes.indiatimes.com/markets/x.cms", "title": "Sensex, Nifty end higher on banking gains", "seendate": sd(900), "domain": "economictimes.indiatimes.com", "language": "English"},
+    {"url": "https://copysite.example/news/1", "title": "Hang Seng jumps as tech rally lifts Hong Kong stocks", "seendate": sd(600), "domain": "copysite.example", "language": "English"},
+    {"url": "https://www.dw.com/es/x", "title": "Las bolsas de Asia suben con fuerza hoy", "seendate": sd(600), "domain": "dw.com", "language": "Spanish"},
+    {"url": "http://www.bbc.com/news/x", "title": "Not https story about the markets", "seendate": sd(600), "domain": "bbc.com", "language": "English"},
+    {"url": "https://www.bbc.com/news/old", "title": "An old story about the markets", "seendate": sd(9 * 86400), "domain": "bbc.com", "language": "English"},
+    {"url": "https://www.bbc.com/news/bad", "title": "A story with a broken date stamp", "seendate": "yesterday", "domain": "bbc.com", "language": "English"}]})
+gs = N.parse_gd(GDX.encode(), ["asia"], nowt)
+check(len(gs) == 2 and gs[0]["s"] == "South China Morning Post" and gs[1]["s"] == "The Economic Times", "GDELT: only listed newsrooms, English, https, recent, dated; newsroom named from the link")
+check(gs[0]["via"] == "gd" and gs[0]["at"] == nowt - 600 and gs[0]["u"].startswith("https://www.scmp.com/") and gs[0]["c"] == ["asia"], "GDELT: via, time, link and topic kept")
+try: N.parse_gd(b"Please limit requests to one every 5 seconds", ["us"], nowt); check(False, "GDELT: a refusal page is an error")
+except ValueError as e: check("GDELT" in str(e), "GDELT: a refusal page is reported as an error, not as no news")
+check(N.parse_gd(b'{}', ["us"], nowt) == [], "GDELT: empty answer is no news")
+u = N.gd_url(N.GD[0][1])
+check(u.startswith("https://api.gdeltproject.org/api/v2/doc/doc?") and "sourcelang%3Aenglish" in u and "format=json" in u and N.GD_PER_RUN == 1, "GDELT: one English JSON query per run")
+def route4(url):
+    if "gdeltproject" in url: return GDX.encode()
+    if "rba.gov.au" in url: return RBAX.encode()
+    if "boj.or.jp" in url: return BOJX.encode()
+    return route3(url)
+D7 = tempfile.mkdtemp(); j = N.run(D7, fetch=route4)
+gi = [x for x in j["it"] if x.get("via") == "gd"]
+check(len(gi) == 2 and j["src"]["gd"]["ok"] and j["src"]["gd"]["n_new"] == 2 and "hk" in gi[0]["cc"], "run: GDELT items join with tags, status ok")
+check(any(x["s"] == "Reserve Bank of Australia" and x["lv"] == 3 for x in j["it"]) and any(x["s"] == "Bank of Japan" for x in j["it"]), "run: new central banks join (RBA decision is red)")
+r = j["src"]["gd"]["rot"]; j2 = N.run(D7, fetch=route4)
+check(j2["src"]["gd"]["rot"] == r + 1, "run: GDELT takes the next query next time")
+def gddown(url):
+    if "gdeltproject" in url: raise OSError("timed out")
+    return route4(url)
+j3 = N.run(tempfile.mkdtemp(), fetch=gddown)
+check(j3["src"]["gd"]["ok"] is False and "timed out" in j3["src"]["gd"]["err"] and j3["src"]["gn"]["ok"] and j3["src"]["of"]["ok"], "run: GDELT down is reported, others still work")
+check(j3["src"]["gn"]["n_new"] == j["src"]["gn"]["n_new"], "run: the Google count leaves GDELT stories out")
+
 # ---- tags ----
+t = N.tags({"t": "Bank of Canada raises the policy rate; TSX and ASX stocks move", "c": ["macro"], "tk": ["SHOP.TO", "BHP.AX"]})
+check("ca" in t["cc"] and "au" in t["cc"] and "asia" in t["c"], "tags: Canada and Australia stories are tagged without breaking (Canada has no region tab)")
+for pub, cc in [("Bank of Japan", "jp"), ("Bank of England", "uk"), ("Reserve Bank of Australia", "au"), ("Bank of Canada", "ca"), ("U.S. Bureau of Economic Analysis", "us"), ("European Central Bank", "eu")]:
+    check(cc in N.tags({"t": "Summary and Outline", "s": pub, "of": 1, "c": [], "tk": []})["cc"], f"tags: official story from {pub} gets {cc}")
+check("jp" not in N.tags({"t": "Summary and Outline", "s": "Bank of Japan", "c": [], "tk": []})["cc"], "tags: a newsroom's name alone does not set the country")
+check(set(k for k, _ in N.CC) - set(N.CC_REG) <= {"ca"}, "tags: every country but Canada maps to a region tab")
 t = N.tags({"t": "Nikkei hits record as yen weakens; Bank of Japan holds", "c": ["asia"], "tk": []})
 check("jp" in t["cc"] and "asia" in t["c"] and "fx" in t["ind"], "tags: Japan story gets jp, asia and fx")
 t = N.tags({"t": "Bitcoin tops $100,000", "c": [], "tk": []})
