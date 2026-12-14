@@ -646,7 +646,12 @@ def run(D, fetch=http_get, ai_call=None):
     gfails, gerr, ggot = 0, "", 0
     for cats, q in (GD + GD)[gr:gr + GD_PER_RUN]:
         try:
-            xs = sorted(parse_gd(fetch(gd_url(q)), cats, now), key=lambda x: -x["at"])[:PER_FEED]
+            try: raw = fetch(gd_url(q))
+            except Exception as e:  # GDELT asks for one request every 5 seconds; a shared runner may have just used it
+                if "429" not in str(e): raise
+                if fetch is http_get: time.sleep(6)
+                raw = fetch(gd_url(q))
+            xs = sorted(parse_gd(raw, cats, now), key=lambda x: -x["at"])[:PER_FEED]
             got += xs; ggot += len(xs)
         except Exception as e:
             gfails += 1; gerr = (type(e).__name__ + ": " + str(e))[:160]

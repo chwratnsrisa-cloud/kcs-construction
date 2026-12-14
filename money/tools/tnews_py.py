@@ -237,6 +237,26 @@ def gddown(url):
 j3 = N.run(tempfile.mkdtemp(), fetch=gddown)
 check(j3["src"]["gd"]["ok"] is False and "timed out" in j3["src"]["gd"]["err"] and j3["src"]["gn"]["ok"] and j3["src"]["of"]["ok"], "run: GDELT down is reported, others still work")
 check(j3["src"]["gn"]["n_new"] == j["src"]["gn"]["n_new"], "run: the Google count leaves GDELT stories out")
+calls = []
+def gdonce(url):
+    if "gdeltproject" in url:
+        calls.append(url)
+        if len(calls) == 1: raise OSError("HTTP Error 429: Too Many Requests")
+    return route4(url)
+j4 = N.run(tempfile.mkdtemp(), fetch=gdonce)
+check(len(calls) == 2 and j4["src"]["gd"]["ok"] and j4["src"]["gd"]["n_new"] == 2, "run: GDELT busy once, asked again once, works")
+calls.clear()
+def gdbusy(url):
+    if "gdeltproject" in url: calls.append(url); raise OSError("HTTP Error 429: Too Many Requests")
+    return route4(url)
+j5 = N.run(tempfile.mkdtemp(), fetch=gdbusy)
+check(len(calls) == 2 and j5["src"]["gd"]["ok"] is False and "429" in j5["src"]["gd"]["err"], "run: GDELT still busy: only one retry, reported")
+calls.clear()
+def gdto(url):
+    if "gdeltproject" in url: calls.append(url); raise OSError("timed out")
+    return route4(url)
+N.run(tempfile.mkdtemp(), fetch=gdto)
+check(len(calls) == 1, "run: other GDELT errors are not retried")
 
 # ---- tags ----
 t = N.tags({"t": "Bank of Canada raises the policy rate; TSX and ASX stocks move", "c": ["macro"], "tk": ["SHOP.TO", "BHP.AX"]})
