@@ -45,6 +45,12 @@ const FIX={v:1,at:new Date().toISOString(),src:{gn:{n:'Google News (หัวข
      IT('y2',2,'pos',['th'],'PTT ประกาศลงทุนโรงงานใหม่ <img src=x onerror=window.__XSS=1>',{ev:'expand',tk:['PTT'],s:'กรุงเทพธุรกิจ'}),
      IT('g3',1,'unk',['gold'],'ราคาทองคำวันนี้ทรงตัว',{s:'ข่าวหุ้น'}),
      IT('y4',2,'unk',['tech'],'Nvidia names new chief financial officer',{ev:'mgmt',tk:['NVDA.US']})]};
+/* a Yahoo Finance story told by three newsrooms, with the app's Thai AI note */
+const AIX=IT('a5',2,'neg',['asia','co','tech'],'Toyota recalls 1 million cars over airbag fault',{via:'yf',s:'Reuters',d:'The automaker said <b>no injuries</b> were reported.',tk:[],cc:['jp'],ind:['ev'],ns:3,ft:NOW-60*5+40*60,up:NOW-60,
+  src:[{s:'Reuters',u:'https://news.example/a5',at:NOW-300,t:'Toyota recalls 1 million cars over airbag fault'},{s:'CNBC',u:'https://news.example/a5c',at:NOW-200,t:'Toyota recall'},{s:'Nikkei <i>Asia</i>',u:'https://news.example/a5n',at:NOW-100,t:'x'}],
+  ai:{th:'โตโยต้าเรียกคืนรถ 1 ล้านคัน <img src=x onerror=window.__XSS=1>',sum:'โตโยต้าเรียกคืนรถเพราะถุงลมนิรภัยบกพร่อง',what:'เรียกคืนรถ',why:'ต้นทุนการซ่อมอาจกระทบกำไร',stk:'หุ้นโตโยต้าอาจถูกกดดัน',ind:'ผู้ผลิตชิ้นส่วนอาจได้รับผลกระทบ',st:'ราคาอาจผันผวน',lt:'ยังประเมินไม่ได้จากหัวข่าว',kind:'fact',lw:'',co:['Toyota'],at:NOW-60}});
+FIX.it.push(AIX);
+for(let i=0;i<45;i++) FIX.it.push(IT('m'+(10+i),1,'unk',['us'],'Market note number '+i,{s:'Yahoo Finance',at:NOW-3*86400+3600+i*60}));
 async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.com/**',r=>{ const u=r.request().url();
   if(u.endsWith('/news.json')) (routeNews.seen=routeNews.seen||[]).push(u.replace(/\?.*/,''));
   if(mode==='fallback'&&u.includes('/news/news.json')) return r.fulfill({status:404,body:'no'});
@@ -75,14 +81,51 @@ async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.co
  assert(await p.isHidden('#newsBdg'),'red dot clears after opening ข่าว');
  const st=await p.textContent('#nwStat'); assert(st.includes('Morningstar')&&st.includes('รอเชื่อมต่อ')&&st.includes('อัปเดตล่าสุด')&&st.includes('Fed'),'status shows last update and Morningstar waiting');
  const first=await p.$eval('#nwList .nwc',e=>e.className); assert(first.includes('lv3'),'today summary lists red first');
- assert((await p.textContent('#nwSum')).includes('🔴 1')&&(await p.textContent('#nwSum')).includes('🟡 2'),'summary counts each colour');
+ assert((await p.textContent('#nwSum')).includes('🔴 1')&&(await p.textContent('#nwSum')).includes('🟡 3'),'summary counts each colour');
  assert(await p.evaluate(()=>window.__XSS)===undefined,'headline HTML is shown as text');
  /* filters */
  await p.click('#nwLv [data-nlv="3"]'); assert(await p.$$eval('#nwList .nwc',c=>c.length&&c.every(x=>x.classList.contains('lv3'))),'red filter shows only red');
  await p.click('#nwLv [data-nlv="1"]'); assert(await p.$$eval('#nwList .nwc',c=>c.length===1&&c[0].classList.contains('lv1')),'green filter shows only green');
  await p.click('#nwLv [data-nlv="0"]'); await p.click('#nwCat [data-ncat="gold"]'); assert(await p.$$eval('#nwList .nwt',c=>c.length===1&&c[0].textContent.includes('ทองคำ')),'gold category filter');
- assert(await p.$$eval('#nwCat [data-ncat]',c=>c.length)===10,'9 categories plus all');
- await p.click('#nwCat [data-ncat=""]'); await p.click('#nwSes [data-nses="all"]'); assert(await p.$$eval('#nwList .nwc',c=>c.length)===4,'last 3 days shows everything');
+ assert(await p.$$eval('#nwCat [data-ncat]',c=>c.length)===14,'13 topics plus all (US, Asia, Europe, Thai, emerging, economy, company, tech, gold, crypto, ETF, energy, industries)');
+ await p.click('#nwCat [data-ncat=""]'); await p.click('#nwSes [data-nses="all"]'); assert(await p.$$eval('#nwList .nwc',c=>c.length)===40&&await p.isVisible('#nwMore'),'last 3 days: first 40 stories and a load-more button');
+ await p.click('#nwMore'); assert(await p.$$eval('#nwList .nwc',c=>c.length)===50&&!await p.$('#nwMore'),'load more shows the rest');
+ await p.click('#nwLv [data-nsort="new"]'); assert(await p.$$eval('#nwList .nwc',c=>c.slice(0,3).map(x=>x.dataset.nid).join())==='r1,y2,g3','sort latest first');
+ await p.click('#nwLv [data-nsort="imp"]'); assert(await p.$eval('#nwList .nwc',x=>x.dataset.nid)==='r1','sort most important first');
+ /* search: company, ticker, Thai title, country, industry */
+ const srch=async q=>{ await p.fill('#nwQ',q); await p.waitForTimeout(450); return p.$$eval('#nwList .nwc',c=>c.map(x=>x.dataset.nid).join()); };
+ assert(await srch('nvda')==='y4','search by ticker');
+ assert(await srch('โตโยต้า')==='a5','search by Thai title (AI translation)');
+ assert(await srch('ญี่ปุ่น')==='a5','search by country');
+ assert(await srch('รถยนต์ไฟฟ้า')==='a5','search by industry name');
+ assert(await srch('CNBC')==='a5','search by any newsroom that reported it');
+ assert((await srch('ไม่มีคำนี้แน่นอน'))===''&&(await p.textContent('#nwList')).includes('ลองคำค้นอื่น'),'search with no match says so');
+ await srch('');
+ await p.selectOption('#nwCC','jp'); assert(await p.$$eval('#nwList .nwc',c=>c.map(x=>x.dataset.nid).join())==='a5','country filter'); await p.selectOption('#nwCC','');
+ await p.click('#nwCat [data-ncat="co"]'); assert(await p.$$eval('#nwList .nwc',c=>c.map(x=>x.dataset.nid).join())==='a5','company news filter'); await p.click('#nwCat [data-ncat=""]');
+ /* the AI story */
+ const ac=await p.$('.nwc[data-nid="a5"]'); assert((await ac.$eval('.nwt',x=>x.textContent)).startsWith('โตโยต้าเรียกคืนรถ')&&(await ac.$eval('.nworig',x=>x.textContent))==='Toyota recalls 1 million cars over airbag fault','Thai headline first, original English under it');
+ assert(await ac.$eval('.nwtop',x=>x.textContent.includes('3 สำนักข่าว')&&x.textContent.includes('มีอัปเดต')&&!x.textContent.includes('ล่าช้า')),'tags: 3 newsrooms, updated (lateness only in the detail)');
+ await p.click('.nwc[data-nid="a5"] .nwmore'); await p.waitForSelector('.nwc[data-nid="a5"].open .nwdl');
+ const ad=await p.$$eval('.nwc[data-nid="a5"] .nwdl dt',d=>d.map(x=>x.textContent));
+ assert(['สรุปข่าว','เกิดอะไรขึ้น','ทำไมข่าวนี้จึงสำคัญ','ข้อเท็จจริงหรือความเห็น','หุ้นหรือบริษัทที่เกี่ยวข้อง','ประเทศและตลาด','อุตสาหกรรมและสินทรัพย์','ผลกระทบต่อตลาด','ผลต่อหุ้นที่เกี่ยวข้อง','ผลต่ออุตสาหกรรม','ผลระยะสั้นและระยะยาว','แหล่งที่มา','วันและเวลาเผยแพร่','แอปได้รับข่าว'].every(x=>ad.includes(x)),'AI story has every field ('+ad.length+')');
+ const at=await p.textContent('.nwc[data-nid="a5"] .nwd');
+ assert(at.includes('ต้นฉบับจาก Reuters ผ่าน Yahoo Finance')&&at.includes('The automaker said <b>no injuries</b> were reported.')&&at.includes('ไม่ดัดแปลง'),'Yahoo blurb shown word for word (as text) with credit');
+ assert(at.includes('บทวิเคราะห์ของแอป')&&at.includes('ไม่ใช่เนื้อหาของสำนักข่าว'),'AI part is labelled as the app\'s analysis');
+ assert(at.includes('ญี่ปุ่น')&&at.includes('รถยนต์ไฟฟ้า')&&at.includes('ยังประเมินไม่ได้จากหัวข่าว')&&at.includes('ข้อเท็จจริง'),'country, industry, unknowns and fact/opinion shown');
+ assert(await p.$$eval('.nwc[data-nid="a5"] .nwsrc a',a=>a.map(x=>x.href+'|'+x.target+'|'+x.rel).join())==='https://news.example/a5|_blank|noopener noreferrer,https://news.example/a5c|_blank|noopener noreferrer,https://news.example/a5n|_blank|noopener noreferrer','every newsroom is linked, safely');
+ assert(at.includes('Nikkei <i>Asia</i>')&&await p.evaluate(()=>window.__XSS)===undefined,'AI text, sources and blurb are shown as text, never HTML');
+ assert(at.includes('แอปได้รับข่าว')&&at.includes('อัปเดตล่าสุด')&&at.includes('ล่าช้า')&&at.includes('ช้ากว่าเวลาเผยแพร่ 40 นาที'),'received, late by how much, and updated times');
+ /* time zone */
+ await p.selectOption('#nwTz','America/New_York'); await p.waitForTimeout(200);
+ assert((await p.textContent('.nwc[data-nid="a5"] .nwmeta')).includes('เวลานิวยอร์ก')&&await p.evaluate(()=>S.news.tz)==='America/New_York','time zone: New York time shown and remembered');
+ await p.selectOption('#nwTz','Asia/Bangkok'); await p.waitForTimeout(200); assert((await p.textContent('.nwc[data-nid="a5"] .nwmeta')).includes(' น.'),'time zone: back to Thai time');
+ /* daily brief */
+ const sm=await p.textContent('#nwSum');
+ assert(sm.includes('ข่าวเด่น 5 อันดับวันนี้')&&sm.includes('ภาพรวมตลาดโลก')&&sm.includes('เรื่องที่ควรจับตาต่อจากนี้')&&/ตลาดหุ้นไทย(เปิด|ปิด)/.test(sm),'daily brief: top 5, world markets, to watch, session');
+ assert(await p.$$eval('#nwSum ol.nwtopl li',l=>l.length)===4,'top stories are red and yellow only');
+ /* source status */
+ const ss=await p.textContent('#nwStat .nwsrcs'); assert(ss.includes('Google News')&&ss.includes('Morningstar')&&ss.includes('AI แปลและวิเคราะห์ข่าว')&&ss.includes('รอเชื่อมต่อ'),'every source has a status, AI waiting when not set up');
  /* card */
  await p.click('#nwList .nwc[data-nid="r1"] .nwmore'); await p.waitForSelector('.nwc.open .nwdl');
  const dts=await p.$$eval('.nwc.open .nwdl dt',d=>d.map(x=>x.textContent));
@@ -97,6 +140,13 @@ async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.co
  assert(JSON.stringify(ses)==='["pre","open","open","post"]','sessions: before 10:00, 10:00–16:29, from 16:30 (Thai time)');
  /* alerts */
  assert(await p.$$eval('#nwSet [data-nset]',x=>x.map(y=>y.dataset.nset+':'+(y.checked?1:0)).join(','))==='red:1,yel:0,grn:0','alerts: red on, yellow and green off by default');
+ await p.click('#nwSet [data-nset=yel]'); await p.waitForSelector('#nwSet [data-nfc]');
+ assert(await p.$$eval('#nwSet [data-nfc]',x=>x.length)>=10&&!!await p.$('#nwSet [data-nset=mine]'),'yellow on: topic choices and my-stocks switch appear');
+ await p.click('#nwSet [data-nfc="gold"]'); assert(await p.evaluate(()=>JSON.stringify(S.news.fc))==='["gold"]','topic choice saved');
+ assert(await p.evaluate(()=>{ const st=nwSt(), F=id=>NWD.it.find(x=>x.id===id); return [nwWant(F('r1'),st),nwWant(F('y2'),st),nwWant(F('y4'),st),nwWant(F('g3'),st)].join(); })==='true,false,false,false','alerts: red always; yellow only in chosen topics; green off');
+ await p.evaluate(()=>{ S.stk.my=[{s:'NVDA.US',b:0,n:0,g:[],a:''}]; S.news.mine=1; });
+ assert(await p.evaluate(()=>nwWant(NWD.it.find(x=>x.id==='y4'),nwSt())),'alerts: yellow story about a stock I hold');
+ await p.click('#nwSet [data-nfc="gold"]'); await p.evaluate(()=>{ S.news.mine=0; S.stk.my=[]; }); await p.click('#nwSet [data-nset=yel]');
  await p.evaluate(()=>{ S.news.push=1; S.stk=S.stk||{al:{}}; }); assert(await p.evaluate(()=>{ const l=ladList(); return l.length&&l[0].s==='#news'; }),'phone push asks for red news when turned on');
  await p.click('[data-tab=home]'); await p.evaluate(()=>stkGoTo('#news')); await p.waitForTimeout(400); assert(await p.evaluate(()=>tab)==='news','tapping a news push opens ข่าว');
  /* 320 px wide phone */
@@ -119,7 +169,7 @@ async function routeNews(ctx,mode){ await ctx.route('**/raw.githubusercontent.co
  routeNews.seen=[]; const e3=[]; const c3=await ctxNew(b,true,'tn3','none'); await routeNews(c3,'fallback'); const p3=await page(c3,e3);
  await signup(p3,'tnews3','123456','สำรอง'); await onboard(p3,20000);
  await p3.click('[data-tab=news]'); await p3.waitForSelector('#nwList .nwc',{timeout:15000}).catch(()=>{});
- assert(await p3.$$eval('#nwList .nwc',x=>x.length)===4,'news branch down: the data-branch copy is shown');
+ assert(await p3.$$eval('#nwList .nwc',x=>x.length)===5,'news branch down: the data-branch copy is shown');
  assert(routeNews.seen.some(u=>u.includes('/news/news.json'))&&routeNews.seen.some(u=>u.includes('/data/news.json')),'reads the news branch first, then the fallback');
  assert(await p3.evaluate(()=>{ const t0=tab; tab='news'; const a=nwEvery(); tab='home'; const z=nwEvery(); tab=t0; return a<=3*60e3&&z<=10*60e3&&z>a; }),'refresh: every 3 minutes on the news tab, 10 elsewhere');
  assert(!e3.length,'no page errors on fallback '+e3.join(' | '));
