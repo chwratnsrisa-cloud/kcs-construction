@@ -129,5 +129,126 @@ check(j["src"]["of"]["ok"] is False and j["src"]["of"]["err"] and j["src"]["gn"]
 check(N.parse_official(FEDX.replace("https://www.federalreserve.gov/", "https://evil.example/"), "Federal Reserve", ["macro"], int(time.time()), "", "www.federalreserve.gov") == [], "official feed: links to other sites are refused")
 check(N.MIN_GAP <= 5 * 60, "news refreshes at least every 5 minutes")
 check(P.plan([dict(row, al={})], {}, NW, news=False) == [], "price job can skip news alerts (only the news job sends them)")
+
+# ---- Yahoo Finance feeds ----
+pdn = email.utils.formatdate(time.time() - 600, usegmt=True)
+YFX = f"""<rss><channel><item><title>Nvidia shares tumble after export curbs on AI chips</title>
+<description>The chipmaker said new rules could cut sales in China.</description><guid>x1</guid>
+<link>https://finance.yahoo.com/news/nvidia-shares-tumble-123.html?.tsrc=rss</link><pubDate>{pdn}</pubDate></item>
+<item><title>3 Top AI Stocks to Buy Right Now</title><description>Here are our picks.</description>
+<link>https://www.fool.com/investing/2026/12/13/3-top-ai-stocks/</link><pubDate>{pdn}</pubDate></item>
+<item><title>Acme Corp announces new product line</title><description>Acme today announced.</description>
+<link>https://www.globenewswire.com/news-release/2026/12/13/1.html</link><pubDate>{pdn}</pubDate></item>
+<item><title>Free crypto signals</title><link>https://www.kucoin.com/news/x</link><pubDate>{pdn}</pubDate></item>
+<item><title>Old story</title><link>https://finance.yahoo.com/old</link><pubDate>{email.utils.formatdate(time.time() - 9 * 86400, usegmt=True)}</pubDate></item>
+<item><title>Not https</title><link>http://finance.yahoo.com/x</link><pubDate>{pdn}</pubDate></item>
+</channel></rss>"""
+ys = N.parse_yf(YFX.encode(), ["tech", "us"], int(time.time()))
+check(len(ys) == 3, "Yahoo: content farms, stale and non-https items are left out")
+check(ys[0]["t"] == "Nvidia shares tumble after export curbs on AI chips" and ys[0]["d"] == "The chipmaker said new rules could cut sales in China.", "Yahoo: headline and blurb kept word for word")
+check(ys[0]["u"] == "https://finance.yahoo.com/news/nvidia-shares-tumble-123.html" and ys[0]["s"] == "Yahoo Finance" and ys[0]["via"] == "yf", "Yahoo: link to the full article, publisher from the link, via Yahoo")
+check(ys[1]["s"] == "The Motley Fool" and ys[2]["s"] == "GlobeNewswire", "Yahoo: the original newsroom is named")
+check("headline?s=" in N.yf_url("NVDA,AAPL") and "NVDA%2CAAPL" in N.yf_url("NVDA,AAPL"), "Yahoo: feed URL carries the symbols")
+check(len(N.YF) >= 10 and N.YF_PER_RUN <= 4, "Yahoo: many baskets, only a few per run (gentle use)")
+
+def route3(url):
+    if "feeds.finance.yahoo.com" in url: return YFX.encode()
+    if "federalreserve.gov" in url: return FEDX.encode()
+    if "ecb.europa.eu" in url: return ECBX.encode()
+    return (RSS % (pd, pd)).encode()
+D5 = tempfile.mkdtemp(); j = N.run(D5, fetch=route3)
+yi = [x for x in j["it"] if x.get("via") == "yf"]
+check(len(yi) == 3 and j["src"]["yf"]["ok"] and j["src"]["yf"]["n_new"] > 0, "run: Yahoo items join, status ok")
+fo = next(x for x in yi if x["s"] == "The Motley Fool")
+check(fo["lv"] == 1 and fo.get("op") == 1, "run: stock-pick article from an opinion site is green and marked opinion")
+gw = next(x for x in yi if x["s"] == "GlobeNewswire")
+check(gw.get("pr") == 1 and gw["lv"] <= 2, "run: company press release is marked and never red")
+nv = next(x for x in yi if x["t"].startswith("Nvidia"))
+check("NVDA.US" in nv["tk"] and "semi" in nv["ind"] and "ai" in nv["ind"] and "us" in nv["cc"] and "tech" in nv["c"] and "co" in nv["c"], "run: tickers, industry, country and topic tags")
+check(all(x.get("ft") for x in j["it"]), "run: every item has a received time")
+r1 = j["src"]["yf"]["rot"]; j2 = N.run(D5, fetch=route3)
+check(j2["src"]["yf"]["rot"] == r1 + N.YF_PER_RUN and j2["src"]["gn"]["rot"] > 0, "run: next run asks for the next baskets")
+check(next(x for x in j2["it"] if x["id"] == nv["id"])["ft"] == nv["ft"], "run: received time kept across runs")
+def yfdown(url):
+    if "yahoo" in url: raise OSError("429")
+    return route3(url)
+j3 = N.run(tempfile.mkdtemp(), fetch=yfdown)
+check(j3["src"]["yf"]["ok"] is False and "429" in j3["src"]["yf"]["err"] and j3["src"]["gn"]["ok"], "run: Yahoo down is reported, others still work")
+
+# ---- tags ----
+t = N.tags({"t": "Nikkei hits record as yen weakens; Bank of Japan holds", "c": ["asia"], "tk": []})
+check("jp" in t["cc"] and "asia" in t["c"] and "fx" in t["ind"], "tags: Japan story gets jp, asia and fx")
+t = N.tags({"t": "Bitcoin tops $100,000", "c": [], "tk": []})
+check("crypto" in t["ind"] and "crypto" in t["c"], "tags: crypto")
+t = N.tags({"t": "Toyota profit jumps", "c": [], "tk": ["7203.T"]})
+check("jp" in t["cc"] and "asia" in t["c"] and "co" in t["c"], "tags: country from a ticker suffix")
+t = N.tags({"t": "OPEC+ agrees to cut oil output", "c": [], "tk": [], "ev": "supply"})
+check("energy" in t["ind"] and "energy" in t["c"] and "macro" in t["c"], "tags: energy supply is energy and macro")
+
+# ---- the same event from several newsrooms ----
+n0 = int(time.time())
+A = {"t": "Nvidia shares tumble after US tightens AI chip export rules - Reuters", "s": "Reuters", "u": "https://r/1", "at": n0 - 3000, "c": ["us"], "lv": 3, "tk": ["NVDA.US"], "why": ["r"]}
+B = {"t": "Nvidia shares tumble as US tightens export rules on AI chips", "s": "CNBC", "u": "https://c/1", "at": n0 - 2000, "c": ["tech"], "lv": 2, "tk": ["NVDA.US"], "why": ["c"]}
+C = {"t": "Apple unveils new iPhone lineup", "s": "CNBC", "u": "https://c/2", "at": n0 - 1000, "c": ["tech"], "lv": 2, "tk": ["AAPL.US"], "why": ["c"]}
+d = N.dedupe([B, A, C], n0)
+m = next(x for x in d if "Nvidia" in x["t"])
+check(len(d) == 2 and m["ns"] == 2 and {s["s"] for s in m["src"]} == {"Reuters", "CNBC"}, "cluster: two newsrooms, one event, both listed")
+check(m["s"] == "Reuters" and all(s["u"].startswith("https://") for s in m["src"]), "cluster: most trusted newsroom leads, every link kept")
+D1 = {"t": "US jobs report shows 150,000 jobs added in November", "s": "Reuters", "u": "https://r/2", "at": n0, "c": [], "lv": 2, "tk": []}
+D2 = {"t": "US jobs report shows 250,000 jobs added in November", "s": "CNBC", "u": "https://c/3", "at": n0, "c": [], "lv": 2, "tk": []}
+check(len(N.dedupe([D1, D2], n0)) == 2, "cluster: different figures are not merged")
+O = dict(A, id="keep1", ft=n0 - 3000, _o=1, ai={"th": "x"})
+d = N.dedupe([dict(B, id="new1", ft=n0), O], n0)
+check(len(d) == 1 and d[0]["id"] == "keep1" and d[0].get("ai") and d[0].get("up") == n0, "cluster: the story already shown keeps its id and note, and is marked updated")
+check("_o" not in d[0] and "_k" not in d[0], "cluster: no working fields left behind")
+far = dict(B, at=n0 - 50 * 3600)
+check(len(N.dedupe([A, far], n0)) == 2, "cluster: stories days apart are not merged")
+
+# ---- AI explanation ----
+X = {"id": "a1", "t": "Fed raises interest rates by 0.25 point", "d": "", "s": "Reuters", "lv": 3, "at": n0 - 600, "en": 1, "im": "unk", "why": []}
+good = {"id": "a1", "th": "เฟดขึ้นดอกเบี้ย 0.25 จุด", "sum": "เฟดขึ้นดอกเบี้ย", "what": "เฟดประกาศขึ้นดอกเบี้ย", "why": "ต้นทุนเงินสูงขึ้น",
+        "stk": "หุ้นเติบโตอาจถูกกดดัน", "ind": "ธนาคารอาจได้ประโยชน์", "st": "ตลาดผันผวน", "lt": "ยังประเมินไม่ได้จากหัวข่าว",
+        "kind": "fact", "impact": "neg", "level": 3, "level_why": "การตัดสินใจดอกเบี้ยกระทบทั้งตลาด", "companies": ["Fed", "Goldman"]}
+n = N.ai_clean(X, good)
+check(n and n["th"] == "เฟดขึ้นดอกเบี้ย 0.25 จุด" and n["kind"] == "fact" and n["drop"] == 0, "AI: clean answer kept")
+check(n["co"] == ["Fed"], "AI: company names not in the source are dropped")
+bad_n = N.ai_clean(X, dict(good, why="หุ้นอาจตก 5% ภายในสัปดาห์", st="ดัชนีอาจลง ๓๐๐ จุด"))
+check(bad_n["why"] == N.NOINFO and bad_n["st"] == N.NOINFO and bad_n["drop"] == 2, "AI: lines with numbers not in the source (incl. Thai digits) are removed")
+check(N.ai_clean(X, dict(good, th="ขึ้น 0.5 จุด")) is None, "AI: a translation with a made-up number is not used")
+check(N.ai_clean(X, {"id": "a1"}) is None and N.ai_clean(X, None) is None, "AI: empty answer is not used")
+Y = dict(X, s="randomblog.xyz", lv=1)
+check(N.ai_level(Y, dict(n, lv=3)) == 2, "AI: unknown newsroom can never become red, and moves one step at most")
+check(N.ai_level(dict(X, op=1), dict(n, lv=3)) == 1, "AI: opinion piece stays green")
+check(N.ai_level(X, dict(n, lv=1)) == 2, "AI: can lower by one step only")
+calls = []
+def fake(payload):
+    calls.append(payload)
+    return {"items": [dict(good, id=s["id"]) for s in payload["stories"]]}
+items = [dict(X, id="i%d" % i, at=n0 - i * 60) for i in range(25)] + [dict(X, id="th1", en=0)]
+src = {}
+N.ai_enrich(items, src, n0, fake)
+done = [x for x in items if x.get("ai")]
+check(len(done) == N.AI_RUN_MAX and len(calls) == 2 and all(len(c["stories"]) <= N.AI_BATCH for c in calls), "AI: per-run cap and batches")
+check(not next(x for x in items if x["id"] == "th1").get("ai"), "AI: Thai headlines are not sent")
+check(src["ai"]["used"] == N.AI_RUN_MAX and src["ai"]["ok"] and src["ai"]["day"], "AI: daily use counted")
+check(all(set(c["stories"][0]) == {"id", "headline", "blurb", "newsroom", "published_utc", "rule_level"} for c in calls), "AI: only the headline, blurb and facts about it are sent")
+src2 = {"ai": {"day": src["ai"]["day"], "used": N.AI_DAY_MAX - 3}}
+items2 = [dict(X, id="j%d" % i) for i in range(10)]
+N.ai_enrich(items2, src2, n0, fake)
+check(sum(1 for x in items2 if x.get("ai")) == 3 and "โควตา" in src2["ai"]["err"], "AI: daily cap stops it and says so")
+def boom(payload): raise RuntimeError("overloaded")
+items3 = [dict(X, id="k1")]; src3 = {}
+N.ai_enrich(items3, src3, n0, boom)
+check(not items3[0].get("ai") and items3[0]["aif"] == 1 and "overloaded" in src3["ai"]["err"], "AI: failure is reported, story kept, tried again later")
+N.ai_enrich(items3, src3, n0, boom); N.ai_enrich(items3, src3, n0, fake)
+check(not items3[0].get("ai"), "AI: gives up on a story after two failures")
+old_key = os.environ.pop("ANTHROPIC_API_KEY", None); src4 = {}
+N.ai_enrich([dict(X)], src4, n0)
+check(src4["ai"]["ok"] is False and src4["ai"].get("wait") and "ANTHROPIC_API_KEY" in src4["ai"]["err"], "AI: no key shows waiting, nothing sent")
+if old_key: os.environ["ANTHROPIC_API_KEY"] = old_key
+def fake2(payload): return {"items": [dict(good, id=s["id"], th="ข่าวแปลไทย") for s in payload["stories"]]}
+D6 = tempfile.mkdtemp(); j = N.run(D6, fetch=route3, ai_call=fake2)
+check(any(x.get("ai") for x in j["it"]) and all(x["ai"]["th"] for x in j["it"] if x.get("ai")), "run: AI notes stored with the stories")
+check(N.AI_MODEL and "anthropic" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "news.py")).read().split("def ai_call_sdk")[0].split("import json")[1][:200], "AI: the SDK is only imported when it is used")
 print(f"{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)
