@@ -9,14 +9,15 @@ item: id, t (headline as published), en (1 = English), s (publisher), u (https l
   why (Thai reasons for the level), tk (related stock keys as in i.json), ev (event type), sc (mkt / ind / co),
   ft (unix time this app first received it), cc (countries / markets), ind (industries and assets),
   src [{s, u, at, t}] every newsroom that reported the same event, ns (how many), up (time a new newsroom joined),
-  via "yf" + d (Yahoo Finance feed blurb, word for word), op (1 = opinion or stock pick), pr (1 = company press release),
+  via "yf" + d (Yahoo Finance feed blurb, word for word) or "gd" (found through GDELT), of (1 = official site), op (1 = opinion or stock pick), pr (1 = company press release),
   ai {th, sum, what, why, stk, ind, st, lt, kind, lw, co, at}: Claude's Thai explanation, the app's own analysis.
 Colour is importance only, never a buy or sell signal. Unknown publishers and opinion pieces are never red.
 
 Sources:
   gn  Google News RSS search feeds (Thai and English publishers; headline, publisher, time and link only)
   yf  Yahoo Finance headline RSS per symbol basket, a few baskets per run (see the note above YF)
-  of  official press feeds of the Federal Reserve and the ECB
+  gd  GDELT DOC API, one query per run, known newsrooms only (open data: credit and link the GDELT Project)
+  of  official feeds: Fed, ECB, Bank of England, Bank of Japan, Reserve Bank of Australia, Bank of Canada, US BEA
   ai  Claude (GitHub secret ANTHROPIC_API_KEY; model NEWS_AI_MODEL, daily cap NEWS_AI_DAY_MAX). Without a key: waiting.
   ms  Morningstar: needs a licensing agreement and an API key (GitHub secret MORNINGSTAR_KEY). Until then: waiting.
 Usage: python3 tools/news.py DATA_DIR   (skips if the last run was under 4 minutes ago; --force to run anyway)
@@ -56,7 +57,8 @@ TRUST = ("reuters", "bloomberg", "cnbc", "wall street journal", "wsj", "financia
     "ข่าวหุ้น", "kaohoon", "ทันหุ้น", "thunhoon", "the standard", "infoquest", "อินโฟเควสท์", "efinance", "ผู้จัดการ", "mgr online",
     "thai pbs", "ไทยพีบีเอส", "ไทยรัฐ", "thairath", "มติชน", "matichon", "money channel", "โพสต์ทูเดย์", "posttoday", "เดลินิวส์",
     "dailynews", "bangkok insight", "ไทยโพสต์", "thaipost", "สำนักข่าวไทย", "อสมท", "pptv", "ch3", "amarin", "workpoint", "brandinside",
-    "longtunman", "the momentum", "spring news", "ไทยรัฐออนไลน์", "set.or.th", "ตลาดหลักทรัพย์", "ธนาคารแห่งประเทศไทย", "bot.or.th", "federal reserve", "european central bank")
+    "longtunman", "the momentum", "spring news", "ไทยรัฐออนไลน์", "set.or.th", "ตลาดหลักทรัพย์", "ธนาคารแห่งประเทศไทย", "bot.or.th", "federal reserve", "european central bank",
+    "bank of england", "bank of japan", "reserve bank of australia", "bank of canada", "bureau of economic analysis")
 US_NAMES = {"apple": "AAPL.US", "microsoft": "MSFT.US", "nvidia": "NVDA.US", "alphabet": "GOOGL.US", "google": "GOOGL.US",
     "amazon": "AMZN.US", "meta": "META.US", "facebook": "META.US", "tesla": "TSLA.US", "broadcom": "AVGO.US", "berkshire": "BRK-B.US",
     "tsmc": "TSM.US", "taiwan semiconductor": "TSM.US", "eli lilly": "LLY.US", "jpmorgan": "JPM.US", "visa": "V.US",
@@ -75,7 +77,7 @@ SURP = r"beat|beats|tops|miss|misses|falls short|surprise|unexpected|above estim
 LONG = r"long-term|for years|structural|decade|ระยะยาว|หลายปี|ถาวร"
 MOVE = r"plunge|tumble|soar|surge|crash|record|ร่วงหนัก|ดิ่ง|พุ่ง|ทะยาน|นิวไฮ|ทรุด|ทุบสถิติ"
 EV = [  # (code, level, regex, Thai reason)
-    ("rate", 3, r"interest rate|monetary policy decision|federal open market committee|rate cut|rate hike|rate decision|(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|hold|holds|held) (?:interest )?rates|fomc|fed (?:holds|cuts|raises)|ดอกเบี้ยนโยบาย|กนง|ขึ้นดอกเบี้ย|ลดดอกเบี้ย|คงดอกเบี้ย|คงอัตราดอกเบี้ย|ประชุมเฟด",
+    ("rate", 3, r"interest rate|statement on monetary policy|policy rate|bank rate|\bcash rate\b|monetary policy decision|federal open market committee|rate cut|rate hike|rate decision|(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|hold|holds|held) (?:interest )?rates|fomc|fed (?:holds|cuts|raises)|ดอกเบี้ยนโยบาย|กนง|ขึ้นดอกเบี้ย|ลดดอกเบี้ย|คงดอกเบี้ย|คงอัตราดอกเบี้ย|ประชุมเฟด",
         "เป็นเรื่องอัตราดอกเบี้ย ซึ่งกระทบต้นทุนเงินและราคาหุ้นทั้งตลาด"),
     ("crisis", 3, r"recession|financial crisis|debt crisis|default|bank run|bank failure|bank collapse|banking crisis|market crash|stock market crash|วิกฤต|ถดถอย|ผิดนัดชำระ",
         "เป็นสัญญาณวิกฤตหรือเศรษฐกิจถดถอย ซึ่งกระทบวงกว้าง"),
@@ -91,7 +93,7 @@ EV = [  # (code, level, regex, Thai reason)
         "เป็นเรื่องอุปทานพลังงาน ซึ่งกระทบราคาน้ำมัน ต้นทุนธุรกิจ และเงินเฟ้อ"),
     ("disaster", 2, r"earthquake|hurricane|typhoon|tsunami|wildfire|flooding|floods\b|แผ่นดินไหว|พายุ|น้ำท่วม|ไฟป่า|สึนามิ",
         "เป็นภัยธรรมชาติที่อาจกระทบการผลิต การขนส่ง หรือบริษัทประกันภัย"),
-    ("macro", 2, r"\bcpi\b|inflation|jobs report|payrolls|unemployment rate|\bgdp\b|เงินเฟ้อ|จีดีพี|ตัวเลขการจ้างงาน|ส่งออก",
+    ("macro", 2, r"\bcpi\b|inflation|jobs report|payrolls|unemployment rate|\bgdp\b|trade in goods|trade balance|trade deficit|personal income|\bpce\b|tankan|price index|retail sales|industrial production|เงินเฟ้อ|จีดีพี|ตัวเลขการจ้างงาน|ส่งออก",
         "เป็นตัวเลขเศรษฐกิจที่ตลาดใช้ตัดสินใจ"),
     ("earn", 2, r"earnings|quarterly results|revenue|profit|net income|guidance|กำไร|ขาดทุน|ผลประกอบการ|งบไตรมาส|รายได้",
         "เป็นผลประกอบการของบริษัท"),
@@ -116,15 +118,15 @@ POS = r"\bbeat|\btops\b|surge|soar|jump|rall(?:y|ies)|record high|\brises\b|\bga
 NEG = r"\bmiss|falls short|plunge|tumble|slump|\bsinks?\b|\bdrops?\b|\bfalls\b|downgrade|layoff|job cuts|lawsuit|\bsues\b|probe|fraud|bankrupt|recall|\bloss(?:es)?\b|warns|raises rates|rate hike|ขาดทุน|ร่วง|ดิ่ง|ทรุด|วูบ|ติดลบ|ฉุด|ต่ำกว่าคาด|แย่กว่าคาด|ฟ้อง|ล้มละลาย|ปลดพนักงาน|เลิกจ้าง|หั่น|ขึ้นดอกเบี้ย|ปิดลบ"
 NEU = r"\bholds\b|unchanged|steady|\bflat\b|คงดอกเบี้ย|คงอัตราดอกเบี้ย|ทรงตัว|คงที่"
 FARMS = ("vietnam.vn", "kucoin", "primexbt", "binance", "coinpedia", "benzinga pro", "msn")
-RATE_DEC = r"(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|holds|held|keeps|kept|lowers|lowered) (?:its |key |benchmark |interest |policy )*rates?|rate decision|fomc statement|monetary policy decisions?$|มีมติ|มติ.{0,20}ดอกเบี้ย|ประกาศ.{0,10}ดอกเบี้ย"
+RATE_DEC = r"(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|holds|held|keeps|kept|lowers|lowered|maintains|leaves) (?:its |the |key |benchmark |interest |policy )*rates?|(?:bank|policy|cash) rate (?:maintained|unchanged|held|kept)|statement on monetary policy|rate decision|fomc statement|monetary policy decisions?$|มีมติ|มติ.{0,20}ดอกเบี้ย|ประกาศ.{0,10}ดอกเบี้ย"
 OPIN = r"here's|here is|what to|how to|should you|forget |\bbest\b|top \d|\b\d+ (?:stocks|etfs|reports|reasons|things)|prediction|could |may |might |\?|ควร|คาดการณ์|มุมมอง|บทวิเคราะห์|เปิดโผ|น่าจับตา"
 WRAP = r"ปิดลบ|ปิดบวก|ปิดตลาด|ปิดตัว|ปิดร่วง|ปิดพุ่ง|\bclose[sd]? (?:higher|lower|up|down|mixed)|stocks (?:rise|fall|edge|slip)|ราคาทองวันนี้|ทองเปิดตลาด|ทองคำแท่ง"
 ASSET = r"gold|oil|bitcoin|crude|ทองคำ|ราคาทอง|น้ำมัน|บิตคอยน์"
 SC_WHY = {"mkt": "กระทบตลาดโดยรวม", "ind": "กระทบทั้งอุตสาหกรรม", "co": "กระทบบริษัทเป็นหลัก"}
 
 def trusted(pub):
-    p = (pub or "").lower()
-    return any(t in p for t in TRUST)
+    p = (pub or "").lower().strip()
+    return p in TRUST_EXACT or any(t in p for t in TRUST)
 
 def keep_pub(pub, en):
     """English headlines only from known newsrooms (the open web is full of crypto exchanges and content farms)"""
@@ -198,11 +200,18 @@ def parse(raw, cat, en, now):
 # Official sources: free and public, first-hand for the news that matters most (rate decisions).
 # (publisher, feed, categories, links to keep). Big newsrooms' own RSS feeds are for personal use only, so they come
 # in through Google News headlines with a link to the original instead.
-OFFICIAL = [
+OFFICIAL = [  # (publisher, feed, categories, links to keep): central banks and statistics offices, from their own sites
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml", ["macro", "us"], ""),
     ("European Central Bank", "https://www.ecb.europa.eu/rss/press.html", ["macro", "eu"], r"/press/pr/"),
+    ("Bank of England", "https://www.bankofengland.co.uk/rss/news", ["macro", "eu"], r"/news/"),
+    ("Bank of Japan", "https://www.boj.or.jp/en/rss/whatsnew.xml", ["macro", "asia"], r"/mopo/(?:mpmdeci|outlook)/|/statistics/tk/|/statistics/pi/|/intl_finance/|/announcements/"),
+    ("Reserve Bank of Australia", "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", ["macro", "asia"], ""),
+    ("Bank of Canada", "https://www.bankofcanada.ca/content_type/press-releases/feed/", ["macro"], ""),
+    ("U.S. Bureau of Economic Analysis", "https://apps.bea.gov/rss/rss.xml", ["macro", "us"], r"^(?!.*(?:state|county|metropolitan|territor|-area|puerto-rico))"),
 ]
 MIN_GAP = 4 * 60  # the news job runs every 5 minutes; a run sooner than this is skipped
+
+def site(h): return re.sub(r"^(?:www|apps)\.", "", (h or "").lower())
 
 def parse_official(raw, pub, cats, now, keep="", home=None):
     x = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
@@ -210,16 +219,21 @@ def parse_official(raw, pub, cats, now, keep="", home=None):
     out = []
     for it in re.findall(r"<item[ >](.*?)</item>", x, re.S):
         t = re.search(r"<title>(.*?)</title>", it, re.S); l = re.search(r"<link>(.*?)</link>", it, re.S)
-        d = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
+        d = re.search(r"<(pubDate|dc:date)>(.*?)</(?:pubDate|dc:date)>", it, re.S)
         if not (t and l and d): continue
         title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", cd(t.group(1)))).strip()
         link = re.sub(r"(?<=[a-z])//+", "/", cd(l.group(1)))
+        if home and link.startswith("http://" + home + "/"): link = "https://" + link[7:]
         if not title or not link.startswith("https://") or (keep and not re.search(keep, link)): continue
-        if home and urllib.parse.urlsplit(link).hostname != home: continue  # an official feed links to its own site only
-        try: at = int(email.utils.parsedate_to_datetime(cd(d.group(1))).timestamp())
+        if home and site(urllib.parse.urlsplit(link).hostname) != site(home): continue  # an official feed links to its own site only
+        try:
+            ds = cd(d.group(2))
+            dt = email.utils.parsedate_to_datetime(ds) if d.group(1) == "pubDate" else datetime.datetime.fromisoformat(ds.replace("Z", "+00:00"))
+            if dt.tzinfo is None: continue
+            at = int(dt.timestamp())
         except Exception: continue
         if at < now - KEEP_S or at > now + 3600: continue
-        out.append({"t": title[:240], "s": pub, "u": link[:600], "at": at, "c": list(cats), "en": 1})
+        out.append({"t": title[:240], "s": pub, "u": link[:600], "at": at, "c": list(cats), "en": 1, "of": 1})
     return out
 
 # ---------------- Yahoo Finance headline feeds ----------------
@@ -283,6 +297,63 @@ def parse_yf(raw, cats, now):
         out.append({"t": title[:240], "d": desc[:400], "s": pub[:60], "u": link[:600], "at": at, "c": list(cats), "en": 1, "via": "yf", "h": h})
     return out
 
+# ---------------- GDELT (a free index of the world's online news) ----------------
+# The GDELT Project's datasets are open for any use, commercial included, as long as the GDELT Project is credited and
+# linked (https://www.gdeltproject.org/about.html). GDELT finds the articles; each one stays its publisher's: only the
+# headline, the newsroom and the link are kept, and the app says it was found through GDELT. One query per run, in turn,
+# because GDELT asks for no more than one request every five seconds. Only newsrooms on the list below are kept: the open
+# web has many copy sites.
+GD_URL = "https://api.gdeltproject.org/api/v2/doc/doc?"
+GD = [  # (categories, query)
+    (["us"], '("stock market" OR "wall street" OR "s&p 500" OR nasdaq)'),
+    (["asia"], '(nikkei OR "hang seng" OR kospi OR sensex OR "asian markets" OR "asia stocks")'),
+    (["eu"], '(ftse OR dax OR "stoxx 600" OR "european shares" OR "european stocks")'),
+    (["macro"], '("central bank" OR inflation OR "interest rates" OR "bond yields")'),
+    (["co"], '(earnings OR acquisition OR merger OR "profit warning" OR ipo)'),
+    (["em"], '("emerging markets" OR "indonesia stocks" OR "vietnam stocks" OR "brazil stocks" OR "mexico peso")'),
+    (["energy", "gold"], '("oil prices" OR opec OR "gold prices" OR "copper prices")'),
+    (["tech"], '(semiconductor OR chipmaker OR "artificial intelligence" OR "data center") (stocks OR shares)'),
+    (["crypto"], '(bitcoin OR ethereum OR "crypto market")'),
+    (["th"], '(thailand OR thai OR baht OR "bank of thailand") (economy OR stocks OR baht OR exports OR tourism)'),
+]
+GD_HOSTS = {"theguardian.com": "The Guardian", "bbc.com": "BBC", "bbc.co.uk": "BBC", "nytimes.com": "New York Times", "cnn.com": "CNN",
+    "apnews.com": "Associated Press", "reuters.com": "Reuters", "cnbc.com": "CNBC", "bloomberg.com": "Bloomberg", "ft.com": "Financial Times",
+    "wsj.com": "Wall Street Journal", "marketwatch.com": "MarketWatch", "barrons.com": "Barron's", "fortune.com": "Fortune", "forbes.com": "Forbes",
+    "businessinsider.com": "Business Insider", "axios.com": "Axios", "npr.org": "NPR", "economist.com": "The Economist", "investing.com": "Investing.com",
+    "asia.nikkei.com": "Nikkei Asia", "scmp.com": "South China Morning Post", "japantimes.co.jp": "The Japan Times", "straitstimes.com": "The Straits Times",
+    "channelnewsasia.com": "CNA", "koreaherald.com": "The Korea Herald", "koreatimes.co.kr": "The Korea Times", "focustaiwan.tw": "Focus Taiwan",
+    "taipeitimes.com": "Taipei Times", "economictimes.indiatimes.com": "The Economic Times", "livemint.com": "Mint", "business-standard.com": "Business Standard",
+    "thehindubusinessline.com": "BusinessLine", "theedgemalaysia.com": "The Edge Malaysia", "abc.net.au": "ABC News (Australia)", "afr.com": "Australian Financial Review",
+    "theglobeandmail.com": "The Globe and Mail", "cbc.ca": "CBC", "bnnbloomberg.ca": "BNN Bloomberg", "dw.com": "DW", "france24.com": "France 24",
+    "euronews.com": "Euronews", "aljazeera.com": "Al Jazeera", "independent.co.uk": "The Independent", "cityam.com": "City A.M.", "thisismoney.co.uk": "This is Money",
+    "kitco.com": "Kitco", "coindesk.com": "CoinDesk", "oilprice.com": "OilPrice.com", "mining.com": "MINING.COM", "bangkokpost.com": "Bangkok Post",
+    "nationthailand.com": "The Nation Thailand", "thestar.com.my": "The Star (Malaysia)", "vnexpress.net": "VnExpress", "jakartaglobe.id": "Jakarta Globe"}
+TRUST_EXACT = {v.lower() for v in GD_HOSTS.values()}  # whole names only: short ones such as "dw" or "mint" sit inside other names
+GD_PER_RUN = 1
+
+def gd_url(q): return GD_URL + urllib.parse.urlencode({"query": q + " sourcelang:english", "mode": "artlist", "format": "json",
+    "maxrecords": "75", "timespan": "6h", "sort": "datedesc"})
+
+def gd_pub(h): return GD_HOSTS.get(h) or next((v for k, v in GD_HOSTS.items() if h.endswith("." + k)), None)
+
+def parse_gd(raw, cats, now):
+    x = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    try: arts = (json.loads(x) or {}).get("articles") or []
+    except ValueError: raise ValueError("GDELT ตอบกลับไม่ใช่ข้อมูลข่าว: " + re.sub(r"\s+", " ", x)[:80])
+    out = []
+    for a in arts:
+        if not isinstance(a, dict): continue
+        title = re.sub(r"\s+", " ", html.unescape(str(a.get("title") or ""))).strip()
+        link = str(a.get("url") or "")
+        if not title or not link.startswith("https://") or re.search(r"[฀-๿]", title) or len(title) < 15: continue
+        h = host_of(link); pub = gd_pub(h)
+        if not pub or (a.get("language") or "English") != "English": continue
+        try: at = int(datetime.datetime.strptime(str(a.get("seendate")), "%Y%m%dT%H%M%SZ").replace(tzinfo=datetime.timezone.utc).timestamp())
+        except ValueError: continue
+        if at < now - KEEP_S or at > now + 3600: continue
+        out.append({"t": title[:240], "s": pub, "u": link[:600], "at": at, "c": list(cats), "en": 1, "via": "gd", "h": h})
+    return out
+
 # ---------------- country / market and industry tags ----------------
 CC = [("us", r"wall street|s&p 500|\bs&p\b|nasdaq|dow jones|\bdow\b|federal reserve|\bfed\b|u\.s\.|united states|\bamerican?\b|treasur|หุ้นสหรัฐ|ดาวโจนส์|แนสแด็ก|เฟด|สหรัฐ"),
     ("jp", r"japan|nikkei|tokyo|\bboj\b|bank of japan|\byen\b|ญี่ปุ่น|นิกเกอิ|เยน"),
@@ -327,7 +398,7 @@ CO_EV = {"earn", "mna", "mgmt", "expand", "analyst", "payout", "ipo", "halt", "l
 
 def tags(x):
     """cc: countries/markets, ind: industries and assets; c gains the regions and topics they belong to"""
-    t = (x.get("t", "") + " " + x.get("d", "")).lower()
+    t = (x.get("t", "") + " " + x.get("d", "") + (" " + x.get("s", "") if x.get("of") else "")).lower()  # an official source's name says its country
     cc = [k for k, rx in CC if re.search(rx, t)]
     for k in x.get("tk") or []:
         for rx, c in TK_CC:
@@ -338,7 +409,7 @@ def tags(x):
         if c in ("us", "th") and c not in cc: cc.append(c)
     ind = [k for k, rx in INDS if re.search(rx, t)]
     c = list(x.get("c") or [])
-    add = [CC_REG[k] for k in cc] + [IND_CAT[k] for k in ind if k in IND_CAT]
+    add = [CC_REG[k] for k in cc if k in CC_REG] + [IND_CAT[k] for k in ind if k in IND_CAT]  # Canada belongs to no region tab
     if x.get("tk") or x.get("ev") in CO_EV: add.append("co")
     if x.get("ev") in ("rate", "crisis", "macro", "trade", "supply"): add.append("macro")
     for a in add:
@@ -571,6 +642,14 @@ def run(D, fetch=http_get, ai_call=None):
             got += xs; ygot += len(xs)
         except Exception as e:
             yfails += 1; yerr = (type(e).__name__ + ": " + str(e))[:160]
+    gr = (src.get("gd") or {}).get("rot", 0) % len(GD)
+    gfails, gerr, ggot = 0, "", 0
+    for cats, q in (GD + GD)[gr:gr + GD_PER_RUN]:
+        try:
+            xs = sorted(parse_gd(fetch(gd_url(q)), cats, now), key=lambda x: -x["at"])[:PER_FEED]
+            got += xs; ggot += len(xs)
+        except Exception as e:
+            gfails += 1; gerr = (type(e).__name__ + ": " + str(e))[:160]
     for x in got:
         x["tk"] = tickers(x["t"], th_keys, US_NAMES)
         x.update(classify(x["t"], x["s"], x["tk"]))
@@ -596,13 +675,16 @@ def run(D, fetch=http_get, ai_call=None):
     if fails == len(gl):
         src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": False, "at": pg.get("at"), "err": err or "ดึงข่าวไม่ได้", "rot": gx + GX_PER_RUN}
     else:
-        src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": True, "at": iso(now), "n_new": len(got) - ygot, "rot": gx + GX_PER_RUN,
+        src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": True, "at": iso(now), "n_new": len(got) - ygot - ggot, "rot": gx + GX_PER_RUN,
                      "err": f"{fails} จาก {len(gl)} หมวดดึงไม่ได้รอบนี้" if fails else ""}
     py = src.get("yf") or {}
     src["yf"] = {"n": "Yahoo Finance (หัวข่าวตามหุ้น ดัชนี และสินทรัพย์)", "ok": yfails < YF_PER_RUN, "rot": yr + YF_PER_RUN,
                  "at": iso(now) if yfails < YF_PER_RUN else py.get("at"), "n_new": ygot, "err": yerr if yfails else ""}
+    pd = src.get("gd") or {}
+    src["gd"] = {"n": "GDELT (ดัชนีข่าวออนไลน์ทั่วโลก ข้อมูลเปิด)", "ok": gfails < GD_PER_RUN, "rot": gr + GD_PER_RUN,
+                 "at": iso(now) if gfails < GD_PER_RUN else pd.get("at"), "n_new": ggot, "err": gerr if gfails else ""}
     po = src.get("of") or {}
-    src["of"] = {"n": "ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) จากเว็บทางการ", "ok": ofails < len(OFFICIAL),
+    src["of"] = {"n": "ธนาคารกลางและหน่วยงานสถิติ จากเว็บทางการ (Fed, ECB, อังกฤษ, ญี่ปุ่น, ออสเตรเลีย, แคนาดา, BEA สหรัฐฯ)", "ok": ofails < len(OFFICIAL),
                  "at": iso(now) if ofails < len(OFFICIAL) else po.get("at"), "err": oerr if ofails else ""}
     src["ms"] = morningstar()
     out = {"v": 1, "at": iso(now), "src": src, "it": items}

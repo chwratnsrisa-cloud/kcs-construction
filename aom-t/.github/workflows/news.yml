@@ -3,7 +3,9 @@
 # The app reads raw.githubusercontent.com/.../news/news.json (the data branch keeps a copy as a fallback).
 # Sources: Google News headlines (each item names its newsroom and links to it), Yahoo Finance headline feeds for a few
 # baskets of stocks, indices and assets per run (headline and blurb kept word for word, credited and linked, as Yahoo's
-# terms ask), and the official press feeds of the Federal Reserve and the ECB. Morningstar waits for a licence and the
+# terms ask), one GDELT query per run (an open index of the world's news, credited and linked; headline, newsroom and
+# link only, from a list of known newsrooms), and the official feeds of the Fed, the ECB, the Bank of England, the Bank
+# of Japan, the Reserve Bank of Australia, the Bank of Canada and the US Bureau of Economic Analysis. Morningstar waits for a licence and the
 # MORNINGSTAR_KEY secret. With the ANTHROPIC_API_KEY secret set, Claude writes a Thai explanation of the newest important
 # stories (at most NEWS_AI_DAY_MAX a day); without it the app shows the original headlines and the rule-based fields.
 name: stock news
