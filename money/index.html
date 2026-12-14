@@ -7639,12 +7639,12 @@ function lpGen(r){
   if(r.ranked&&r.age>=18){ const x=Math.random(); if(x<.35){ const e=lpFreshEv(r,lpXProc); if(e) return e; } if(x<.6){ const e=lpFreshEv(r,lpProc); if(e) return e; } }
   let ev=null, ok=false; if(!Array.isArray(r.seenT)) r.seenT=[];
   const shown=new Set(r.seenT), tx=e=>{ try{ return lpTDH(e); }catch(_){ return ""; } };
-  for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)&&!(r.ranked&&LPS.has(ev.k))&&!shown.has(tx(ev))){ ok=true; break; } }
+  for(let i=0;i<30;i++){ const t=lpP(T); ev=t.g(r); ev.k=t.k+":"+ev.v; ev.src="gen"; if(!r.used.includes(ev.k)&&!(r.ranked&&LPS.has(ev.k))&&(t.wt>1||!shown.has(tx(ev)))){ ok=true; break; } }
   /* 30 random picks can all miss late in a long life: try every template once before repeating one */
-  if(!ok){ /* then every template that fits this life, from the narrow list out to any life stage, skipping text already shown */
-    const pools=[[...new Set(T)],LPT.filter(fits),LPT.filter(t=>(!t.ok||t.ok(r))&&!(t.once&&r.used.some(x=>x.split(":")[0]===t.k)))];
+  if(!ok){ /* then every template that fits this life stage, from the narrow list out, skipping text already shown */
+    const pools=[[...new Set(T)],LPT.filter(fits)];
     out: for(const P of pools) for(const t of P.slice().sort(()=>Math.random()-.5)){ for(let j=0;j<3;j++){ const e=t.g(r); e.k=t.k+":"+e.v; e.src="gen";
-      if(!r.used.includes(e.k)&&!(r.ranked&&LPS.has(e.k))&&!shown.has(tx(e))){ ev=e; ok=true; break out; } } } }
+      if(!r.used.includes(e.k)&&!(r.ranked&&LPS.has(e.k))&&(t.wt>1||!shown.has(tx(e)))){ ev=e; ok=true; break out; } } } }
   if(!ok&&r.ranked&&r.age>=18){ const e=lpFreshEv(r,lpProc); if(e) return e; }
   if(ev){ r.seenT.push(tx(ev)); if(r.seenT.length>1500) r.seenT=r.seenT.slice(-1500); }
   return ev;
