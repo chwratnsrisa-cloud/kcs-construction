@@ -29,7 +29,8 @@ def news_msg(x, al, NW):
     if not red: return None
     n = max(red, key=lambda n: n["at"])
     if al.get("#news") == n["id"] or x.get("al") == n["id"]: return None
-    return ("#news", n["id"], {"t": ("🔴 ข่าวสำคัญ: " + str(n.get("t") or ""))[:120],
+    th = n.get("ai").get("th") if isinstance(n.get("ai"), dict) and isinstance(n["ai"].get("th"), str) else ""
+    return ("#news", n["id"], {"t": ("🔴 ข่าวสำคัญ: " + (th or str(n.get("t") or "")))[:120],
         "b": (str(n.get("s") or "") + " · แตะเพื่ออ่านสรุปและผลกระทบในแอป (สีแดง = ข่าวสำคัญ ไม่ใช่สัญญาณซื้อขาย)")[:300], "s": "#news", "key": n["id"]})
 
 def plan(rows, Q, NW=None, news=True):

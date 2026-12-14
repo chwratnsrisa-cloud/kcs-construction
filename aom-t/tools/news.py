@@ -6,11 +6,18 @@ Writes into DATA_DIR (and keeps what earlier runs left there):
   news/YYYY-MM-DD.json   {"it": [...]} every item seen on that Thai date; 30 days are kept
 item: id, t (headline as published), en (1 = English), s (publisher), u (https link), at (unix time), c (categories),
   lv (3 red: must know, 2 yellow: worth knowing, 1 green: low impact), im (pos / neg / neu / unk: separate from lv),
-  why (Thai reasons for the level), tk (related stock keys as in i.json), ev (event type), sc (mkt / ind / co).
-Colour is importance only, never a buy or sell signal. Unknown publishers are never red.
+  why (Thai reasons for the level), tk (related stock keys as in i.json), ev (event type), sc (mkt / ind / co),
+  ft (unix time this app first received it), cc (countries / markets), ind (industries and assets),
+  src [{s, u, at, t}] every newsroom that reported the same event, ns (how many), up (time a new newsroom joined),
+  via "yf" + d (Yahoo Finance feed blurb, word for word), op (1 = opinion or stock pick), pr (1 = company press release),
+  ai {th, sum, what, why, stk, ind, st, lt, kind, lw, co, at}: Claude's Thai explanation, the app's own analysis.
+Colour is importance only, never a buy or sell signal. Unknown publishers and opinion pieces are never red.
 
 Sources:
   gn  Google News RSS search feeds (Thai and English publishers; headline, publisher, time and link only)
+  yf  Yahoo Finance headline RSS per symbol basket, a few baskets per run (see the note above YF)
+  of  official press feeds of the Federal Reserve and the ECB
+  ai  Claude (GitHub secret ANTHROPIC_API_KEY; model NEWS_AI_MODEL, daily cap NEWS_AI_DAY_MAX). Without a key: waiting.
   ms  Morningstar: needs a licensing agreement and an API key (GitHub secret MORNINGSTAR_KEY). Until then: waiting.
 Usage: python3 tools/news.py DATA_DIR   (skips if the last run was under 4 minutes ago; --force to run anyway)
 """
@@ -28,6 +35,20 @@ FEEDS = [  # (category, query, language)
     ("gold", "gold prices", EN), ("etf", "ETF flows", EN), ("macro", "Federal Reserve OR inflation OR global economy", EN),
     ("tech", "tech stocks AI chipmakers", EN), ("ind", "sector stocks industry", EN),
 ]
+GX = [  # more of the world, a few each run (all of them about every 20 minutes): (categories, query)
+    (["asia"], "Japan stocks Nikkei OR Bank of Japan"), (["asia"], "China stocks OR Hong Kong Hang Seng OR PBOC"),
+    (["asia"], "South Korea KOSPI OR Taiwan stocks TAIEX"), (["asia"], "India stocks Sensex OR Nifty OR RBI"),
+    (["eu"], "FTSE 100 OR Bank of England"), (["eu"], "DAX Germany stocks OR France CAC 40"),
+    (["us"], "Canada TSX stocks OR Bank of Canada"), (["asia"], "Australia ASX stocks OR RBA"),
+    (["em"], "emerging markets stocks Brazil OR Mexico OR Indonesia OR Vietnam"),
+    (["tech"], "semiconductor OR data center OR cloud computing stocks"), (["tech"], "cybersecurity OR robotics OR space stocks"),
+    (["energy"], "oil prices OR OPEC OR natural gas OR energy stocks"), (["crypto"], "bitcoin OR crypto market"),
+    (["macro"], "Treasury yields OR bond market OR dollar index"), (["macro"], "tariffs OR sanctions OR trade deal"),
+    (["macro"], "jobs report OR CPI OR GDP data"), (["co"], "earnings results OR merger acquisition OR share buyback"),
+    (["co"], "analyst downgrade OR upgrade OR price target"), (["tech"], "electric vehicle stocks OR healthcare stocks OR biotech FDA"),
+    (["macro"], "war OR conflict markets oil stocks OR geopolitical risk"), (["gold"], "silver prices OR gold demand central banks"),
+]
+GX_PER_RUN = 6
 TRUST = ("reuters", "bloomberg", "cnbc", "wall street journal", "wsj", "financial times", "associated press", "ap news",
     "nikkei", "barron", "marketwatch", "the economist", "yahoo finance", "investing.com", "fortune", "forbes", "business insider",
     "axios", "morningstar", "kitco", "the guardian", "bbc", "cnn", "new york times", "south china morning post", "the japan times",
@@ -56,14 +77,20 @@ MOVE = r"plunge|tumble|soar|surge|crash|record|ร่วงหนัก|ดิ�
 EV = [  # (code, level, regex, Thai reason)
     ("rate", 3, r"interest rate|monetary policy decision|federal open market committee|rate cut|rate hike|rate decision|(?:raise|raises|raised|hike|hikes|hiked|cut|cuts|hold|holds|held) (?:interest )?rates|fomc|fed (?:holds|cuts|raises)|ดอกเบี้ยนโยบาย|กนง|ขึ้นดอกเบี้ย|ลดดอกเบี้ย|คงดอกเบี้ย|คงอัตราดอกเบี้ย|ประชุมเฟด",
         "เป็นเรื่องอัตราดอกเบี้ย ซึ่งกระทบต้นทุนเงินและราคาหุ้นทั้งตลาด"),
-    ("crisis", 3, r"recession|financial crisis|debt crisis|default|bank run|market crash|stock market crash|วิกฤต|ถดถอย|ผิดนัดชำระ",
+    ("crisis", 3, r"recession|financial crisis|debt crisis|default|bank run|bank failure|bank collapse|banking crisis|market crash|stock market crash|วิกฤต|ถดถอย|ผิดนัดชำระ",
         "เป็นสัญญาณวิกฤตหรือเศรษฐกิจถดถอย ซึ่งกระทบวงกว้าง"),
     ("halt", 3, r"bankrupt|chapter 11|delist|trading halt|halts trading|ล้มละลาย|ฟื้นฟูกิจการ|เพิกถอน|ห้ามซื้อขาย|พักการซื้อขาย",
         "เป็นเรื่องล้มละลาย เพิกถอน หรือหยุดซื้อขาย ซึ่งกระทบผู้ถือหุ้นโดยตรง"),
     ("trade", 3, r"tariff|sanction|trade war|\bwar\b|ภาษีนำเข้า|ภาษีตอบโต้|สงคราม|คว่ำบาตร",
         "เป็นเรื่องภาษีการค้า สงคราม หรือการคว่ำบาตร ซึ่งกระทบหลายประเทศและหลายอุตสาหกรรม"),
+    ("capital", 2, r"share offering|stock offering|capital raise|rights offering|raises \$[\d.]+ ?(?:billion|million|bn|m)\b in (?:a )?(?:share|stock)|เพิ่มทุน|ออกหุ้นใหม่|ขายหุ้นเพิ่มทุน",
+        "เป็นการระดมทุนหรือเพิ่มทุน ซึ่งอาจทำให้สัดส่วนของผู้ถือหุ้นเดิมลดลง"),
     ("mna", 2, r"acquire|acquisition|merger|takeover|to buy .{0,40}(?:billion|bn)|ควบรวม|เข้าซื้อกิจการ|เทคโอเวอร์|ซื้อกิจการ",
         "เป็นการควบรวมหรือซื้อกิจการ"),
+    ("supply", 2, r"energy crisis|opec\+? (?:cut|agree|decide)|supply disruption|pipeline (?:attack|shut)|วิกฤตพลังงาน|โอเปก",
+        "เป็นเรื่องอุปทานพลังงาน ซึ่งกระทบราคาน้ำมัน ต้นทุนธุรกิจ และเงินเฟ้อ"),
+    ("disaster", 2, r"earthquake|hurricane|typhoon|tsunami|wildfire|flooding|floods\b|แผ่นดินไหว|พายุ|น้ำท่วม|ไฟป่า|สึนามิ",
+        "เป็นภัยธรรมชาติที่อาจกระทบการผลิต การขนส่ง หรือบริษัทประกันภัย"),
     ("macro", 2, r"\bcpi\b|inflation|jobs report|payrolls|unemployment rate|\bgdp\b|เงินเฟ้อ|จีดีพี|ตัวเลขการจ้างงาน|ส่งออก",
         "เป็นตัวเลขเศรษฐกิจที่ตลาดใช้ตัดสินใจ"),
     ("earn", 2, r"earnings|quarterly results|revenue|profit|net income|guidance|กำไร|ขาดทุน|ผลประกอบการ|งบไตรมาส|รายได้",
@@ -74,8 +101,14 @@ EV = [  # (code, level, regex, Thai reason)
         "เป็นการขยายธุรกิจหรือลงทุนเพิ่ม"),
     ("analyst", 2, r"upgrade|downgrade|price target|ปรับเป้า|ราคาเป้าหมาย|แนะนำซื้อ|แนะนำขาย|ปรับคำแนะนำ",
         "นักวิเคราะห์ปรับมุมมองหรือราคาเป้าหมาย"),
+    ("legal", 2, r"lawsuit|\bsues\b|\bsued\b|antitrust|probe|investigation|class action|settlement|ฟ้อง|สอบสวน|คดี|ปรับเงิน",
+        "เป็นคดีความหรือการสอบสวน ซึ่งอาจมีค่าปรับหรือกระทบชื่อเสียงบริษัท"),
+    ("insider", 2, r"insider (?:buy|sell|trad)|(?:ceo|cfo|chairman|director|founder) (?:buys|sells|sold|bought) (?:\$[\d.]+ ?\w+ (?:of|in) )?(?:shares|stock)|ผู้บริหาร(?:ซื้อ|ขาย)หุ้น",
+        "ผู้บริหารหรือผู้ถือหุ้นใหญ่ซื้อขายหุ้นของบริษัทตัวเอง"),
     ("payout", 2, r"dividend|buyback|share repurchase|ปันผล|ซื้อหุ้นคืน", "เป็นเรื่องเงินปันผลหรือการซื้อหุ้นคืน"),
     ("ipo", 2, r"\bipo\b|ไอพีโอ|เข้าจดทะเบียน|เสนอขายหุ้นครั้งแรก", "เป็นหุ้นเข้าตลาดใหม่ (IPO)"),
+    ("product", 2, r"\blaunch(?:es|ed)?\b|unveil|introduces|rolls out|debuts|เปิดตัว",
+        "เป็นการเปิดตัวสินค้าหรือบริการใหม่"),
     ("pr", 1, r"\bcsr\b|charity|donat|award|sponsor|รางวัล|มอบทุน|มอบเงิน|กิจกรรม|ปลูกป่า|ทุนการศึกษา|สัมมนา|ฉลอง|แคมเปญ|ร่วมสนับสนุน",
         "เป็นข่าวประชาสัมพันธ์หรือกิจกรรมของบริษัท ผลต่อราคาหุ้นน้อย"),
 ]
@@ -144,22 +177,6 @@ def tkey(t):
     t = re.sub(r"\s[-|–]\s[^-|–]{2,40}$", "", t or "")
     return re.sub(r"\W+", "", t.lower())[:60]
 
-def dedupe(items):
-    """one item per story: the most trusted publisher's copy, every category it was found in"""
-    by = {}
-    for x in items:
-        k = tkey(x["t"])
-        if not k: continue
-        y = by.get(k)
-        if y is None: by[k] = dict(x, c=list(x.get("c") or [])); continue
-        cats = sorted(set(y["c"]) | set(x.get("c") or []))
-        if trusted(x["s"]) and not trusted(y["s"]) or x["at"] < y["at"] and trusted(x["s"]) == trusted(y["s"]):
-            keep = dict(x)
-        else:
-            keep = y
-        keep["c"] = cats; by[k] = keep
-    return list(by.values())
-
 def parse(raw, cat, en, now):
     x = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
     out = []
@@ -205,6 +222,293 @@ def parse_official(raw, pub, cats, now, keep="", home=None):
         out.append({"t": title[:240], "s": pub, "u": link[:600], "at": at, "c": list(cats), "en": 1})
     return out
 
+# ---------------- Yahoo Finance headline feeds ----------------
+# Yahoo's terms for its RSS feeds: show the content as provided, without modification, credit Yahoo and link to the
+# full article, no advertising in the feed, no high-volume use. So: the headline and blurb are kept word for word (t, d),
+# every item links to the article and says it came through Yahoo Finance (via "yf"), and only a few baskets of symbols
+# are asked for per run (each basket comes round about every 15 minutes). Anything Thai the app adds is its own
+# explanation, shown apart from Yahoo's text.
+YF_URL = "https://feeds.finance.yahoo.com/rss/2.0/headline?"
+YF = [  # (categories, symbols)
+    (["us"], "^GSPC,^DJI,^IXIC,SPY,QQQ"),
+    (["tech", "us"], "NVDA,AAPL,MSFT,GOOGL,AMZN,META,TSLA,AVGO,AMD,TSM"),
+    (["asia"], "^N225,^HSI,000001.SS,^KS11,^TWII,^NSEI,^AXJO"),
+    (["eu"], "^FTSE,^GDAXI,^FCHI,^STOXX50E,ASML,SAP"),
+    (["gold"], "GC=F,SI=F,GLD"),
+    (["energy"], "CL=F,BZ=F,NG=F,XOM,CVX"),
+    (["crypto"], "BTC-USD,ETH-USD,SOL-USD"),
+    (["macro"], "^TNX,DX-Y.NYB,EURUSD=X,JPY=X"),
+    (["etf"], "VOO,VTI,IWM,VNQ,SCHD"),
+    (["asia"], "BABA,0700.HK,7203.T,005930.KS,2330.TW,INFY"),
+    (["em"], "EEM,EWZ,EWW,INDA,VWO"),
+    (["th"], "^SET.BK,PTT.BK,AOT.BK,CPALL.BK,KBANK.BK"),
+]
+YF_PER_RUN = 4
+YF_HOSTS = {"finance.yahoo.com": "Yahoo Finance", "reuters.com": "Reuters", "fool.com": "The Motley Fool", "investors.com": "Investor's Business Daily",
+    "barrons.com": "Barron's", "marketwatch.com": "MarketWatch", "cnbc.com": "CNBC", "bloomberg.com": "Bloomberg", "stocktwits.com": "Stocktwits",
+    "247wallst.com": "24/7 Wall St.", "zacks.com": "Zacks", "seekingalpha.com": "Seeking Alpha", "benzinga.com": "Benzinga", "financialpost.com": "Financial Post",
+    "investopedia.com": "Investopedia", "beincrypto.com": "BeInCrypto", "intellinews.com": "bne IntelliNews", "thestreet.com": "TheStreet",
+    "globenewswire.com": "GlobeNewswire", "prnewswire.com": "PR Newswire", "businesswire.com": "Business Wire", "accesswire.com": "Accesswire",
+    "kiplinger.com": "Kiplinger", "insidermonkey.com": "Insider Monkey", "gurufocus.com": "GuruFocus", "simplywall.st": "Simply Wall St",
+    "apnews.com": "Associated Press", "ft.com": "Financial Times", "wsj.com": "Wall Street Journal", "fortune.com": "Fortune", "forbes.com": "Forbes",
+    "businessinsider.com": "Business Insider", "investing.com": "Investing.com", "coindesk.com": "CoinDesk", "kitco.com": "Kitco", "morningstar.com": "Morningstar"}
+OPIN_HOSTS = ("fool.com", "247wallst.com", "insidermonkey.com", "gurufocus.com", "simplywall.st", "zacks.com", "seekingalpha.com", "kiplinger.com",
+    "investopedia.com", "stocktwits.com", "beincrypto.com")  # mostly picks, lists and opinion: kept, never above green
+WIRE_HOSTS = ("globenewswire.com", "prnewswire.com", "businesswire.com", "accesswire.com")  # the company's own press release
+
+def host_of(u):
+    h = (urllib.parse.urlsplit(u).hostname or "").lower()
+    return h[4:] if h.startswith("www.") else h
+
+def yf_url(syms): return YF_URL + urllib.parse.urlencode({"s": syms, "region": "US", "lang": "en-US"})
+
+def parse_yf(raw, cats, now):
+    x = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    cd = lambda v: html.unescape(re.sub(r"^\s*<!\[CDATA\[|\]\]>\s*$", "", (v or "").strip())).strip()
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+        t = re.search(r"<title>(.*?)</title>", it, re.S); l = re.search(r"<link>(.*?)</link>", it, re.S)
+        d = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S); ds = re.search(r"<description>(.*?)</description>", it, re.S)
+        if not (t and l and d): continue
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", cd(t.group(1)))).strip()
+        link = re.sub(r"[?&]\.tsrc=rss$", "", cd(l.group(1)))
+        if not title or not link.startswith("https://") or re.search(r"[฀-๿]", title): continue
+        h = host_of(link)
+        if any(f in h for f in FARMS): continue
+        try: at = int(email.utils.parsedate_to_datetime(cd(d.group(1))).timestamp())
+        except Exception: continue
+        if at < now - KEEP_S or at > now + 3600: continue
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", cd(ds.group(1)) if ds else "")).strip()
+        pub = YF_HOSTS.get(h) or next((v for k, v in YF_HOSTS.items() if h.endswith("." + k)), h)
+        out.append({"t": title[:240], "d": desc[:400], "s": pub[:60], "u": link[:600], "at": at, "c": list(cats), "en": 1, "via": "yf", "h": h})
+    return out
+
+# ---------------- country / market and industry tags ----------------
+CC = [("us", r"wall street|s&p 500|\bs&p\b|nasdaq|dow jones|\bdow\b|federal reserve|\bfed\b|u\.s\.|united states|\bamerican?\b|treasur|หุ้นสหรัฐ|ดาวโจนส์|แนสแด็ก|เฟด|สหรัฐ"),
+    ("jp", r"japan|nikkei|tokyo|\bboj\b|bank of japan|\byen\b|ญี่ปุ่น|นิกเกอิ|เยน"),
+    ("cn", r"china|chinese|shanghai|shenzhen|beijing|\bpboc\b|yuan|จีน|หยวน"),
+    ("hk", r"hong kong|hang seng|ฮ่องกง|ฮั่งเส็ง"),
+    ("kr", r"korea|kospi|seoul|samsung|hyundai|เกาหลี"),
+    ("tw", r"taiwan|taiex|tsmc|ไต้หวัน"),
+    ("in", r"\bindia|sensex|nifty|mumbai|rupee|อินเดีย"),
+    ("uk", r"\bu\.?k\.?\b|britain|british|ftse|london|bank of england|sterling|อังกฤษ"),
+    ("de", r"german|\bdax\b|frankfurt|bundesbank|เยอรมนี"),
+    ("fr", r"france|french|cac 40|paris|ฝรั่งเศส"),
+    ("eu", r"europe|euro ?zone|\becb\b|stoxx|\beuro\b|ยุโรป|อียู"),
+    ("ca", r"canada|canadian|\btsx\b|toronto|bank of canada|แคนาดา"),
+    ("au", r"australia|\basx\b|aussie|\brba\b|ออสเตรเลีย"),
+    ("th", r"\bthai|thailand|\bset index|bangkok|ไทย|กนง|ธปท|ตลาดหลักทรัพย์แห่งประเทศไทย"),
+    ("em", r"emerging market|brazil|mexico|indonesia|vietnam|turkey|south africa|saudi|ตลาดเกิดใหม่|เวียดนาม|อินโดนีเซีย")]
+CC_REG = {"us": "us", "jp": "asia", "cn": "asia", "hk": "asia", "kr": "asia", "tw": "asia", "in": "asia", "au": "asia",
+    "uk": "eu", "de": "eu", "fr": "eu", "eu": "eu", "th": "th", "em": "em"}
+TK_CC = [(r"\.US$", "us"), (r"\.T$", "jp"), (r"\.HK$", "hk"), (r"\.(?:SS|SZ)$", "cn"), (r"\.(?:KS|KQ)$", "kr"), (r"\.TW$", "tw"),
+    (r"\.(?:NS|BO)$", "in"), (r"\.L$", "uk"), (r"\.DE$", "de"), (r"\.PA$", "fr"), (r"\.TO$", "ca"), (r"\.AX$", "au"), (r"^[A-Z0-9&]+$", "th")]
+INDS = [("ai", r"\bai\b|artificial intelligence|openai|anthropic|chatgpt|generative|ปัญญาประดิษฐ์|\bเอไอ"),
+    ("semi", r"\bchips?\b|chipmaker|semiconductor|nvidia|tsmc|\bamd\b|intel\b|micron|asml|broadcom|qualcomm|ชิป|เซมิคอนดักเตอร์"),
+    ("dc", r"data cent(?:er|re)|ดาต้าเซ็นเตอร์|ศูนย์ข้อมูล"),
+    ("cloud", r"\bcloud\b|\baws\b|azure|คลาวด์"),
+    ("cyber", r"cyber|hacker|hacked|ransomware|data breach|ไซเบอร์|แฮก"),
+    ("robot", r"robot|humanoid|automation|หุ่นยนต์"),
+    ("ev", r"\bevs?\b|electric vehicle|tesla|\bbyd\b|รถยนต์ไฟฟ้า|\bอีวี"),
+    ("energy", r"\boil\b|crude|opec|natural gas|\blng\b|energy|solar|power plant|utilit|refiner|น้ำมัน|พลังงาน|ก๊าซ|โรงไฟฟ้า"),
+    ("health", r"pharma|\bdrugs?\b|drugmaker|biotech|\bfda\b|vaccine|healthcare|hospital|medical|โรงพยาบาล|การแพทย์|เวชภัณฑ์"),
+    ("space", r"\bspace\b|satellite|rocket|spacex|อวกาศ|ดาวเทียม"),
+    ("fin", r"\bbanks?\b|banking|lender|insurer|insurance|brokerage|fintech|ธนาคาร|แบงก์|ประกันภัย|ประกันชีวิต"),
+    ("gold", r"\bgold\b|ทองคำ|ราคาทอง"), ("silver", r"\bsilver\b|โลหะเงิน"),
+    ("crypto", r"bitcoin|crypto|ethereum|\bbtc\b|stablecoin|บิตคอยน์|คริปโต"),
+    ("bond", r"\bbonds?\b|treasur|\byields?\b|พันธบัตร|บอนด์"),
+    ("fx", r"\bdollar\b|currenc|forex|\byen\b|\beuro\b|yuan|ค่าเงิน|ดอลลาร์"),
+    ("etf", r"\betfs?\b|index fund|กองทุน"),
+    ("reit", r"\breits?\b|real estate investment trust|\bรีท|กองทรัสต์")]
+IND_CAT = {"ai": "tech", "semi": "tech", "dc": "tech", "cloud": "tech", "cyber": "tech", "robot": "tech", "space": "tech",
+    "ev": "tech", "energy": "energy", "gold": "gold", "silver": "gold", "crypto": "crypto", "etf": "etf", "reit": "etf",
+    "bond": "macro", "fx": "macro"}
+CO_EV = {"earn", "mna", "mgmt", "expand", "analyst", "payout", "ipo", "halt", "legal", "insider", "product", "capital", "pr"}
+
+def tags(x):
+    """cc: countries/markets, ind: industries and assets; c gains the regions and topics they belong to"""
+    t = (x.get("t", "") + " " + x.get("d", "")).lower()
+    cc = [k for k, rx in CC if re.search(rx, t)]
+    for k in x.get("tk") or []:
+        for rx, c in TK_CC:
+            if re.search(rx, k):
+                if c not in cc: cc.append(c)
+                break
+    for c in x.get("c") or []:
+        if c in ("us", "th") and c not in cc: cc.append(c)
+    ind = [k for k, rx in INDS if re.search(rx, t)]
+    c = list(x.get("c") or [])
+    add = [CC_REG[k] for k in cc] + [IND_CAT[k] for k in ind if k in IND_CAT]
+    if x.get("tk") or x.get("ev") in CO_EV: add.append("co")
+    if x.get("ev") in ("rate", "crisis", "macro", "trade", "supply"): add.append("macro")
+    for a in add:
+        if a not in c: c.append(a)
+    return {"cc": cc[:6], "ind": ind[:6], "c": c}
+
+# ---------------- the same event from several newsrooms ----------------
+STOP = set("the a an and or of to in on for as at by with from its it after over amid says say said stock stocks shares share new more than into "
+    "what how why this that these those will could may might are is be been has have had was were report reports update updates just now "
+    "today week year his her their our your you we they he she not but about up down out off ahead".split())
+def toks(t):
+    t = re.sub(r"\s[-|–]\s[^-|–]{2,40}$", "", t or "").lower()
+    w = re.findall(r"[a-z][a-z'&.]+|[฀-๿]+|\d+(?:[.,]\d+)?", t)
+    nums = {re.sub(r",", "", v) for v in w if v[0].isdigit()}
+    return {v.strip(".'") for v in w if not v[0].isdigit() and v not in STOP and len(v) >= 3}, nums
+
+def same_event(a, b):
+    if abs(a["at"] - b["at"]) > 36 * 3600: return False
+    if tkey(a["t"]) == tkey(b["t"]): return True
+    (wa, na), (wb, nb) = a["_k"], b["_k"]
+    if na and nb and na != nb: return False  # different figures: a different story or a later update with new numbers
+    if len(wa) < 4 or len(wb) < 4: return False
+    j = len(wa & wb) / len(wa | wb)
+    return j >= 0.6 or j >= 0.45 and bool(set(a.get("tk") or []) & set(b.get("tk") or []))
+
+def dedupe(items, now=None):
+    """one item per event. The copy already shown keeps its id (alerts and AI notes stay with it); otherwise the most
+    trusted, earliest copy leads. Every newsroom that reported it is listed in src, with its own headline and link."""
+    now = now or int(time.time())
+    xs = []
+    for x in items:
+        if not tkey(x.get("t")): continue
+        x = dict(x, c=list(x.get("c") or [])); x["_k"] = toks(x["t"]); xs.append(x)
+    xs.sort(key=lambda x: (0 if x.get("_o") else 1, not trusted(x["s"]), x["at"]))
+    groups = []
+    for x in xs:
+        g = next((g for g in groups if same_event(g[0], x)), None)
+        if g is None: groups.append([x])
+        else: g.append(x)
+    out = []
+    for g in groups:
+        p = dict(g[0])
+        seen, src = set(), []
+        for y in sorted(g + [{"s": s.get("s"), "u": s.get("u"), "at": s.get("at"), "t": s.get("t")} for s in (p.get("src") or [])], key=lambda y: y["at"] or 0):
+            k = (y.get("s") or "").lower()
+            if not k or k in seen or not str(y.get("u") or "").startswith("https://"): continue
+            seen.add(k); src.append({"s": y["s"], "u": y["u"], "at": y["at"], "t": (y.get("t") or "")[:240]})
+        for y in g[1:]:
+            p["c"] = sorted(set(p["c"]) | set(y.get("c") or []))
+            p["tk"] = list(dict.fromkeys((p.get("tk") or []) + (y.get("tk") or [])))[:8]
+            if y.get("lv", 0) > p.get("lv", 0) and trusted(y["s"]):
+                p["lv"] = y["lv"]; p["why"] = y.get("why") or p.get("why")
+            if p.get("_o") and not y.get("_o") and y["s"].lower() not in {s["s"].lower() for s in (p.get("src") or [])}: p["up"] = now
+        p["src"] = src[:8]; p["ns"] = len(src)
+        p.pop("_k", None); p.pop("_o", None); out.append(p)
+    return out
+
+# ---------------- AI: Thai explanation of each story (Claude, server side) ----------------
+# Needs the GitHub secret ANTHROPIC_API_KEY. Reads only the headline and the feed's blurb, never invents numbers
+# (any number not found in the source text removes that line), and can move the colour one step at most
+# (an unknown newsroom or an opinion piece can never be red). A daily cap keeps the cost known.
+AI_MODEL = os.environ.get("NEWS_AI_MODEL") or "claude-opus-5-5"
+AI_DAY_MAX = int(os.environ.get("NEWS_AI_DAY_MAX", "300") or 300)
+AI_RUN_MAX, AI_BATCH = 20, 10
+AI_FIELDS = ("th", "sum", "what", "why", "stk", "ind", "st", "lt")
+AI_SYS = """You write short Thai explanations of financial news for a Thai investing app used by beginners.
+For each story you get only a headline and sometimes a one-line blurb from the news feed. You have not read the article.
+Rules:
+- Use only facts in the headline and blurb. Never add names, numbers, dates, prices, percentages or events that are not there.
+- Do not write any digit that does not appear in the source text. If a figure would help but is not given, leave it out.
+- If the text is not enough to judge something, write exactly: ยังประเมินไม่ได้จากหัวข่าว
+- Say clearly when a story is an opinion, a forecast or a stock pick rather than something that happened.
+- Simple, natural Thai. No advice to buy or sell. No markdown.
+Fields: th = faithful Thai translation of the headline (keep company names and tickers in English);
+sum = 1-2 sentence summary; what = what happened; why = why it matters to investors; stk = likely effect on the companies or stocks named;
+ind = likely effect on their industry; st = short-term effect (days to weeks); lt = long-term effect (months to years);
+kind = fact, opinion or mixed; impact = pos, neg, neu or unk for the companies or market named;
+level = 3 must-know (changes the direction of markets, big rate decision, crisis, war affecting markets, a major company's shock), 2 worth knowing (one company or industry), 1 low impact;
+level_why = one Thai sentence on why that level; companies = company names exactly as written in the source."""
+AI_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["items"], "properties": {"items": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False,
+    "required": ["id", "th", "sum", "what", "why", "stk", "ind", "st", "lt", "kind", "impact", "level", "level_why", "companies"],
+    "properties": {"id": {"type": "string"}, "th": {"type": "string"}, "sum": {"type": "string"}, "what": {"type": "string"},
+        "why": {"type": "string"}, "stk": {"type": "string"}, "ind": {"type": "string"}, "st": {"type": "string"}, "lt": {"type": "string"},
+        "kind": {"type": "string", "enum": ["fact", "opinion", "mixed"]}, "impact": {"type": "string", "enum": ["pos", "neg", "neu", "unk"]},
+        "level": {"type": "integer", "enum": [1, 2, 3]}, "level_why": {"type": "string"},
+        "companies": {"type": "array", "items": {"type": "string"}}}}}}}
+NOINFO = "ยังประเมินไม่ได้จากหัวข่าว"
+THD = str.maketrans("๐๑๒๓๔๕๖๗๘๙", "0123456789")
+
+def nums_in(s):
+    s = (s or "").translate(THD)
+    return {re.sub(r"[,]", "", v).rstrip(".0") or "0" for v in re.findall(r"\d+(?:[.,]\d+)*", s)}
+
+def ai_clean(x, a):
+    """keep the AI's Thai lines that add no number of their own; returns the stored note or None"""
+    if not isinstance(a, dict): return None
+    srcn = nums_in(x.get("t", "") + " " + x.get("d", ""))
+    out, dropped = {}, 0
+    for f in AI_FIELDS:
+        v = re.sub(r"<[^>]*>", "", str(a.get(f) or "")).strip()[:400]
+        if not v: v = NOINFO
+        if nums_in(v) - srcn: v = NOINFO; dropped += 1
+        out[f] = v
+    if out["th"] == NOINFO: return None
+    out["kind"] = a.get("kind") if a.get("kind") in ("fact", "opinion", "mixed") else "mixed"
+    out["im"] = a.get("impact") if a.get("impact") in ("pos", "neg", "neu", "unk") else "unk"
+    lv = a.get("level") if a.get("level") in (1, 2, 3) else x["lv"]
+    lw = re.sub(r"<[^>]*>", "", str(a.get("level_why") or "")).strip()[:300]
+    out["lw"] = lw if lw and not (nums_in(lw) - srcn) else ""
+    low = (x.get("t", "") + " " + x.get("d", "")).lower()
+    out["co"] = [c[:60] for c in (a.get("companies") or []) if isinstance(c, str) and c.strip() and c.lower() in low][:6]
+    out["lv"] = lv; out["drop"] = dropped
+    return out
+
+def ai_level(x, note):
+    """the AI may move the colour one step; unknown newsrooms and opinion pieces stay below red"""
+    rule = x.get("lvr", x["lv"])
+    cap = 3
+    if not trusted(x["s"]) or note["kind"] == "opinion" or x.get("op"): cap = 2
+    if x.get("op"): cap = 1
+    return max(1, min(cap, max(rule - 1, min(rule + 1, note["lv"]))))
+
+def ai_call_sdk(payload):
+    import anthropic  # installed by the news job only when the key is set
+    client = anthropic.Anthropic(max_retries=2, timeout=180)
+    r = client.beta.messages.create(
+        model=AI_MODEL, max_tokens=16000,
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": AI_SCHEMA}},
+        system=AI_SYS,
+        messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}])
+    if r.stop_reason in ("refusal", "max_tokens"): raise RuntimeError("AI stopped: " + str(r.stop_reason))
+    return json.loads(next(b.text for b in r.content if b.type == "text"))
+
+def ai_enrich(items, src, now, call=None):
+    prev = src.get("ai") or {}
+    day = thday(now)
+    used = prev.get("used", 0) if prev.get("day") == day else 0
+    st = {"n": "AI แปลและวิเคราะห์ข่าว (Claude)", "day": day, "used": used, "max": AI_DAY_MAX, "at": prev.get("at"), "err": ""}
+    if call is None:
+        if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+            st.update(ok=False, wait=1, err="ยังไม่ได้ตั้งค่า ANTHROPIC_API_KEY ในระบบดึงข่าว"); src["ai"] = st; return
+        call = ai_call_sdk
+    todo = [x for x in items if not x.get("ai") and x.get("aif", 0) < 2 and x["at"] >= now - 86400 and x.get("en")]
+    todo.sort(key=lambda x: (-x["lv"], -(x.get("ns") or 1), -x["at"]))
+    todo = todo[:max(0, min(AI_RUN_MAX, AI_DAY_MAX - used))]
+    ok = fail = 0
+    for i in range(0, len(todo), AI_BATCH):
+        part = todo[i:i + AI_BATCH]
+        payload = {"stories": [{"id": x["id"], "headline": x["t"], "blurb": x.get("d", ""), "newsroom": x["s"],
+                                "published_utc": iso(x["at"]), "rule_level": x["lv"]} for x in part]}
+        try:
+            res = call(payload); by = {a.get("id"): a for a in (res or {}).get("items") or [] if isinstance(a, dict)}
+        except Exception as e:
+            by = {}; st["err"] = (type(e).__name__ + ": " + str(e))[:160]
+        for x in part:
+            note = ai_clean(x, by.get(x["id"]))
+            if not note: x["aif"] = x.get("aif", 0) + 1; fail += 1; continue
+            x.setdefault("lvr", x["lv"]); nl = ai_level(x, note)
+            if nl != x["lv"]: x["why"] = list(x.get("why") or []) + ["AI ปรับระดับ: " + (note["lw"] or "ประเมินจากเนื้อหาหัวข่าว")]
+            x["lv"] = nl; x["im"] = note["im"] if note["im"] != "unk" or x.get("im") == "unk" else x["im"]
+            if note["kind"] == "opinion": x["op"] = 1
+            x["ai"] = {k: note[k] for k in AI_FIELDS + ("kind", "lw", "co")}; x["ai"]["at"] = now; ok += 1
+    st["used"] = used + ok + fail
+    st.update(ok=fail == 0 or ok > 0, at=iso(now) if ok else st["at"], n_new=ok)
+    if fail and not st["err"]: st["err"] = f"{fail} ข่าวรอบนี้ AI ตอบไม่ได้ จะลองใหม่รอบหน้า"
+    if st["used"] >= AI_DAY_MAX: st["err"] = (st["err"] + " · " if st["err"] else "") + "ครบโควตาวันนี้ ข่าวที่เหลือแสดงหัวข่าวต้นฉบับ"
+    src["ai"] = st
+
 def gn_url(q, lang):
     hl, gl, ceid = lang
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:2d", "hl": hl, "gl": gl, "ceid": ceid})
@@ -238,14 +542,18 @@ def morningstar():
     # the endpoint and fields come with the licence; nothing is fetched until they are set here from Morningstar's documentation
     return {"n": "Morningstar", "ok": False, "wait": 1, "err": "มีกุญแจแล้ว รอตั้งค่าตัวเชื่อมตามเอกสาร API ของสัญญา"}
 
-def run(D, fetch=http_get):
+def run(D, fetch=http_get, ai_call=None):
     now = int(time.time())
     old = jload(os.path.join(D, "news.json"), {}) or {}
     th_keys = universe(D)
     got, fails, err = [], 0, ""
-    for cat, q, lang in FEEDS:
+    src = dict(old.get("src") or {})
+    gx = (src.get("gn") or {}).get("rot", 0) % len(GX)
+    gl = [([cat], q, lang) for cat, q, lang in FEEDS] + [(c, q, EN) for c, q in (GX + GX)[gx:gx + GX_PER_RUN]]
+    for cats, q, lang in gl:
         try:
-            xs = [x for x in parse(fetch(gn_url(q, lang)), cat, lang is EN, now) if keep_pub(x["s"], x["en"])]
+            xs = [x for x in parse(fetch(gn_url(q, lang)), cats[0], lang is EN, now) if keep_pub(x["s"], x["en"])]
+            for x in xs: x["c"] = list(cats)
             got += sorted(xs, key=lambda x: -x["at"])[:PER_FEED]
         except Exception as e:
             fails += 1; err = (type(e).__name__ + ": " + str(e))[:160]
@@ -254,21 +562,45 @@ def run(D, fetch=http_get):
         try: got += parse_official(fetch(url), pub, cats, now, kp, urllib.parse.urlsplit(url).hostname)
         except Exception as e:
             ofails += 1; oerr = (pub + ": " + type(e).__name__ + ": " + str(e))[:160]
+    yr = (src.get("yf") or {}).get("rot", 0) % len(YF)
+    yfails, yerr, ygot = 0, "", 0
+    for i, (cats, syms) in enumerate((YF + YF)[yr:yr + YF_PER_RUN]):
+        if i and fetch is http_get: time.sleep(2)  # a gentle pace for Yahoo's feeds
+        try:
+            xs = parse_yf(fetch(yf_url(syms)), cats, now)
+            got += xs; ygot += len(xs)
+        except Exception as e:
+            yfails += 1; yerr = (type(e).__name__ + ": " + str(e))[:160]
     for x in got:
         x["tk"] = tickers(x["t"], th_keys, US_NAMES)
         x.update(classify(x["t"], x["s"], x["tk"]))
+        if x.get("via") == "yf":
+            h = x.get("h", "")
+            if any(h == o or h.endswith("." + o) for o in OPIN_HOSTS):
+                x["op"] = 1; x["lv"] = 1; x["why"] = x["why"] + ["เป็นบทความแนะนำหุ้นหรือความเห็นจากเว็บวิเคราะห์ จึงจัดเป็นข่าวเขียว"]
+            elif any(h == o or h.endswith("." + o) for o in WIRE_HOSTS):
+                x["pr"] = 1; x["lv"] = min(x["lv"], 2); x["why"] = x["why"] + ["เป็นข่าวประชาสัมพันธ์ที่บริษัทออกเอง"]
+        x.update(tags(x))
         x["id"] = hashlib.sha1(tkey(x["t"]).encode()).hexdigest()[:12]
+        x["ft"] = now
     keep = [x for x in (old.get("it") or []) if isinstance(x, dict) and x.get("at", 0) >= now - KEEP_S and x.get("id")]
-    items = dedupe(got + keep)
+    keep = [dict(x, _o=1) for x in keep]
+    for x in keep:  # stories from before received-time existed count as received when published
+        x.setdefault("ft", x["at"])
+    items = dedupe(keep + got, now)
     items.sort(key=lambda x: (-x["at"], -x["lv"]))
-    items = items[:500]
-    src = dict(old.get("src") or {})
+    items = items[:600]
+    try: ai_enrich(items, src, now, ai_call)
+    except Exception as e: src["ai"] = dict(src.get("ai") or {}, ok=False, err=("AI: " + type(e).__name__ + ": " + str(e))[:160])
     pg = src.get("gn") or {}
-    if fails == len(FEEDS):
-        src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": False, "at": pg.get("at"), "err": err or "ดึงข่าวไม่ได้"}
+    if fails == len(gl):
+        src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": False, "at": pg.get("at"), "err": err or "ดึงข่าวไม่ได้", "rot": gx + GX_PER_RUN}
     else:
-        src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": True, "at": iso(now), "n_new": len(got),
-                     "err": f"{fails} จาก {len(FEEDS)} หมวดดึงไม่ได้รอบนี้" if fails else ""}
+        src["gn"] = {"n": "Google News (หัวข่าวจากสำนักข่าวต่าง ๆ)", "ok": True, "at": iso(now), "n_new": len(got) - ygot, "rot": gx + GX_PER_RUN,
+                     "err": f"{fails} จาก {len(gl)} หมวดดึงไม่ได้รอบนี้" if fails else ""}
+    py = src.get("yf") or {}
+    src["yf"] = {"n": "Yahoo Finance (หัวข่าวตามหุ้น ดัชนี และสินทรัพย์)", "ok": yfails < YF_PER_RUN, "rot": yr + YF_PER_RUN,
+                 "at": iso(now) if yfails < YF_PER_RUN else py.get("at"), "n_new": ygot, "err": yerr if yfails else ""}
     po = src.get("of") or {}
     src["of"] = {"n": "ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) จากเว็บทางการ", "ok": ofails < len(OFFICIAL),
                  "at": iso(now) if ofails < len(OFFICIAL) else po.get("at"), "err": oerr if ofails else ""}
