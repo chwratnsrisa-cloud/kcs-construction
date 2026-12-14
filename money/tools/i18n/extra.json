@@ -689,5 +689,11 @@
  "บทความเป็นของ": "The article belongs to",
  "พบผ่าน GDELT": "found through GDELT",
  "GDELT (ดัชนีข่าวออนไลน์ทั่วโลก ข้อมูลเปิด)": "GDELT (an open index of the world's online news)",
- "ธนาคารกลางและหน่วยงานสถิติ จากเว็บทางการ (Fed, ECB, อังกฤษ, ญี่ปุ่น, ออสเตรเลีย, แคนาดา, BEA สหรัฐฯ)": "Central banks and statistics offices, from their official sites (Fed, ECB, England, Japan, Australia, Canada, US BEA)"
+ "ธนาคารกลางและหน่วยงานสถิติ จากเว็บทางการ (Fed, ECB, อังกฤษ, ญี่ปุ่น, ออสเตรเลีย, แคนาดา, BEA สหรัฐฯ)": "Central banks and statistics offices, from their official sites (Fed, ECB, England, Japan, Australia, Canada, US BEA)",
+ "บันทึก · จดรายจ่ายอย่างเดียว": "Save · track spending only",
+ "บันทึกแอปนี้": "Save this app",
+ "เลิกเชื่อมแอปธนาคาร": "Unlink bank app",
+ "บันทึก · ใช้": "Save · use",
+ "เชื่อมแอป": "Link",
+ "🧾 หน้าต่างกรอกข้อมูลใช้ง่ายขึ้น: ปุ่มบันทึกติดอยู่ด้านล่างเสมอ ไม่ต้องเลื่อนลงไปหา · หัวข้อและปุ่มปิดอยู่ด้านบนตลอด · เลือกแอปธนาคารแล้วเห็นเครื่องหมายถูกชัดเจน ปุ่มบอกชื่อแอปที่จะเชื่อม · ข้อความเด้งย้ายไปด้านบนขณะกรอก จะไม่บังปุ่ม": "🧾 Easier forms: the Save button now stays pinned at the bottom, no more scrolling to find it · The title and close button stay at the top · Picking a bank app shows a clear check mark, and the button names the app you'll link · Pop-up messages move to the top while you fill in a form, so they never cover the button"
 }
