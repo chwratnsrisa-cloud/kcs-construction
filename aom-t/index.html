@@ -3084,7 +3084,15 @@ async function chSumTxt(){
   const use=useJars.reduce((t,j)=>t+sp[j.k],0), keep=KEEP.filter(k=>k in sp).reduce((t,k)=>t+sp[k],0);
   const top=useJars.slice().sort((a,b)=>sp[b.k]-sp[a.k])[0];
   if(!inc&&!use) return "เดือนนี้ยังไม่มีรายการเลย ลองบอกฉัน เช่น \"กินข้าว 60\" ฉันจดให้";
-  return "สรุปเดือนนี้\n• เงินเข้า "+fmt(inc)+" บาท\n• ใช้ไป "+fmt(use)+" บาท"+(top&&sp[top.k]?" (มากสุด: "+top.s+" "+fmt(sp[top.k])+")":"")+"\n• เก็บ/ลงทุน "+fmt(keep)+" บาท"+(inc?"\n"+(use<=inc*0.7?"ใช้เงินเก่งมาก เก็บได้ตามแผน!":"ใช้ไปเยอะแล้ว ลองชะลอของไม่จำเป็นนะ"):"");
+  return "สรุปเดือนนี้\n• เงินเข้า "+fmt(inc)+" บาท\n• ใช้ไป "+fmt(use)+" บาท"+(top&&sp[top.k]?" (มากสุด: "+top.s+" "+fmt(sp[top.k])+")":"")+"\n• เก็บ/ลงทุน "+fmt(keep)+" บาท"+(inc?"\n"+chSumVerdict(m,inc,use,keep):"");
+}
+/* the verdict looks at every jar: no praise while a jar is over budget or nothing was saved */
+function chSumVerdict(m,inc,use,keep){
+  const a=alloc(m), sp=spentBy(m), over=useJars.filter(j=>sp[j.k]>a[j.k]);
+  if(over.length) return "⚠️ "+over.map(j=>j.s+" เกินงบ "+fmt(sp[j.k]-a[j.k])+" บาท").join(", ")+" ลองชะลอกระปุกนี้ หรือดูแผนโยกเงินในผู้ช่วยการเงิน";
+  if(use>inc*0.7) return "ใช้ไปเยอะแล้ว ลองชะลอของไม่จำเป็นนะ";
+  if(!(keep>0)) return "ยังไม่ได้เก็บเงินเดือนนี้ ลองเก็บก่อนใช้นะ";
+  return "ใช้เงินเก่งมาก เก็บได้ตามแผน!";
 }
 function chFreeTxt(){
   if(!(mIncome()>0)) return "บอกรายได้ก่อน แล้วฉันจะคำนวณว่าเมื่อไรจะอิสระทางการเงิน";
@@ -3205,14 +3213,15 @@ function chChipsFor(){
   if(MSG.unread>0&&!(CHAT.chips&&CHAT.chips.length)) return ["💌 อ่านข้อความจากผู้พัฒนา","ทำอะไรได้บ้าง"];
   if(CHAT.chips&&CHAT.chips.length) return CHAT.chips;
   if(CHAT.wait&&CHAT.wait.k==="goal") return ["1000","3000 ใน 3 เดือน","10000 ใน 1 ปี"];
+  if(CHAT.from==="fin") return FIN_CHIPS;
   if(CHAT.from==="stk") return ["หุ้น PTT","หุ้น NVDA 5000","หุ้น CPALL","หุ้น VOO","หุ้นของฉัน"];
   if(CHAT.from==="life") return ["สถานะชีวิตฉัน","ควรทำอะไรต่อ","ความเสี่ยงตอนนี้","หนี้ของฉัน","ธุรกิจและอสังหา","คนรอบตัว","▶️ กลับไปเล่นต่อ"];
   if(!(mIncome()>0)) return ["เงินเดือน 15000","ค่าขนมวันละ 100","ทำอะไรได้บ้าง"];
-  return ["เดือนนี้เหลือเท่าไร","กินข้าว 60","ออมให้มากขึ้น","แนะนำหน่อย","สรุปเดือนนี้","ทำอะไรได้บ้าง"];
+  return ["📊 วิเคราะห์การเงินฉัน","เดือนนี้เหลือเท่าไร","กินข้าว 60","ออมให้มากขึ้น","สรุปเดือนนี้","ทำอะไรได้บ้าง"];
 }
 function chPaint(typing){
   const L=$("chLog"); if(!L) return;
-  L.innerHTML=CHAT.m.map(x=>`<div class="chM ${x.who}">${chEsc(x.t)}${x.act?chActHtml(x.act):""}${x.stk!=null?`<div class="chAct"><div class="row"><button class="btn sm" data-stkgo="${esc(x.stk)}">📈 ${x.stk?"เปิดหุ้น "+esc(x.stk.split("|")[0]):"เปิดหุ้นของฉัน"}</button></div></div>`:""}</div>`).join("")+(typing?`<div class="chM bot chDots" aria-label="วาวากำลังพิมพ์"><i></i><i></i><i></i></div>`:"");
+  L.innerHTML=CHAT.m.map(x=>`<div class="chM ${x.who}">${chEsc(x.t)}${x.act?chActHtml(x.act):""}${x.stk!=null?`<div class="chAct"><div class="row"><button class="btn sm" data-stkgo="${esc(x.stk)}">📈 ${x.stk?"เปิดหุ้น "+esc(x.stk.split("|")[0]):"เปิดหุ้นของฉัน"}</button></div></div>`:""}${x.fin&&finBtn(x.fin)?`<div class="chAct"><div class="row"><button class="btn sm" data-fingo="${esc(x.fin)}">${esc(finBtn(x.fin))}</button></div><p class="xs mute">เปิดหน้าแผนให้ดูก่อน ยังไม่เปลี่ยนอะไรจนกว่าคุณจะกดยืนยัน</p></div>`:""}</div>`).join("")+(typing?`<div class="chM bot chDots" aria-label="วาวากำลังพิมพ์"><i></i><i></i><i></i></div>`:"");
   L.scrollTop=L.scrollHeight;
   const C=$("chChips"); if(C) C.innerHTML=(CHAT.busy?[]:chChipsFor()).map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
   const av=$("chAv"); if(av&&av.dataset.mood!==CHAT.mood){ av.dataset.mood=CHAT.mood; av.innerHTML=wawa(CHAT.mood,56); av.classList.remove("hop"); void av.offsetWidth; av.classList.add("hop"); }
@@ -3226,15 +3235,16 @@ async function chSend(text){
   { const c=invCmd(text); if(c){ chPush("me",text);
       if(c.say){ chPush("bot",c.say); chPaint(false); return; }
       chPush("bot","⚡ เปิด /"+c.name+" ให้แล้ว"); chPaint(false); setTimeout(()=>{ const m=c.run(); if(typeof m==="string"){ chPush("bot",m); chPaint(false); } },300); return; } }
+  if(CHAT.from!=="life"&&CHAT.from!=="fin"&&/วิเคราะห์(?:การ)?(?:เงิน|งบ|รายจ่าย)|การเงินของฉัน|การเงินฉัน/.test(text)){ CHAT.from="fin"; const s0=$("chSub"); if(s0) s0.textContent="วิเคราะห์การเงินจากตัวเลขจริงในแอป"; }
   if(CHAT.from==="life"&&/กลับไปเล่นต่อ/.test(text)){ if(S.life&&S.life.run&&!S.life.run.over){ closeSheet(); lpTurn(); } else { closeSheet(); renderLearn(); } return; }
   CHAT.busy=true; CHAT.chips=null; chPush("me",text); CHAT.mood="think"; chPaint(true);
   const t0=Date.now(); let r=null;
-  try{ r=CHAT.from==="life"?lpChatLocal(text):null; if(!r) r=await chLocal(text); }catch(e){ r=null; }
+  try{ if(CHAT.from==="fin") r=await finReply(text); else { r=CHAT.from==="life"?lpChatLocal(text):null; if(!r) r=await chLocal(text); } }catch(e){ r=null; }
   if(!r){ r=await chAI(text);
     if(!r){ const lo=text.toLowerCase();
       r=/แนะนำ|ทิป|เคล็ด|สอน|ควร|ยังไงดี|ช่วยคิด|ทำไง|ทำยังไง|ไหม|มั้ย|อะไร|เท่าไร|\?/.test(lo)?await chAdvice():{mood:"think",say:"ฉันยังไม่เข้าใจ ลองพิมพ์สั้น ๆ แบบนี้นะ\n\"กินข้าว 60\" · \"เงินเดือน 20000\" · \"อยากได้ของ 3000 ใน 3 เดือน\" · \"เดือนนี้เหลือเท่าไร\""}; } }
   const wait=Math.max(0,450-(Date.now()-t0)); if(wait) await new Promise(f=>setTimeout(f,wait));
-  CHAT.mood=r.mood||"happy"; CHAT.chips=r.chips||null; chPush("bot",r.say,r.act?{act:r.act}:r.stk!=null?{stk:String(r.stk)}:null); CHAT.busy=false;
+  CHAT.mood=r.mood||"happy"; CHAT.chips=r.chips||null; chPush("bot",r.say,Object.assign({},r.act?{act:r.act}:r.stk!=null?{stk:String(r.stk)}:null,r.fin?{fin:r.fin}:null)); if(r.warn) chPush("bot",r.warn); CHAT.busy=false;
   if(r.mood==="cheer") chirp("tap");
   chPaint(false);
 }
@@ -3248,6 +3258,7 @@ async function chatOpen(pre,from){
   if(CHAT.who!==chWho()) chReset();
   CHAT.from=from||""; fuHit("chat");
   if(from==="life"&&!CHAT.m.some(x=>/ชีวิตในเกม/.test(x.t))) chPush("bot","🌱 ถามเรื่องชีวิตในเกมได้เลย ฉันตอบจากสถานะจริงของตัวละครตอนนี้ เช่น \"ควรทำอะไรต่อ\" \"ความเสี่ยงตอนนี้\" การคุยไม่เปลี่ยนอะไรในเกม กด ▶️ เพื่อกลับไปเล่นต่อ");
+  if(from==="fin"&&!CHAT.m.some(x=>/โหมดวิเคราะห์การเงิน/.test(x.t))) chPush("bot","📊 โหมดวิเคราะห์การเงิน: ถามเรื่องเงินของคุณได้เลย ฉันตอบจากตัวเลขจริงในแอปเท่านั้น ถ้าข้อมูลไม่พอจะบอกตรง ๆ ฉันเสนอแผนได้ แต่จะเปลี่ยนก็ต่อเมื่อคุณกดยืนยัน และแอปไม่โอนเงินจริง");
   if(from==="stk"&&!CHAT.m.some(x=>x.stk!=null||/พี่ทุน/.test(x.t))) chPush("bot","🐃 พี่ทุนส่งมาถามเรื่องหุ้นใช่ไหม พิมพ์ชื่อหุ้นได้เลย เช่น \"หุ้น PTT\" \"หุ้น NVDA 5000\" ฉันจะบอกราคา สุขภาพบริษัท และแบ่งไม้ช้อนให้",{stk:""});
   lsSet("aomt:chatSeen",1); document.documentElement.classList.add("chseen"); document.querySelectorAll(".chatb").forEach(b=>b.classList.add("seen"));
   if(!CHAT.m.length){ chPush("bot","สวัสดี"+(S.name?" "+S.name:"")+"! ฉันวาวา ผู้ช่วยเรื่องเงินของคุณ 💚\nพิมพ์บอกฉันเหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" หรือ \""+(mIncome()>0?"เดือนนี้เหลือเท่าไร":"เงินเดือน 15000")+"\" ฉันจดและปรับกระปุกให้เอง ไม่ต้องตั้งค่าเลย"); CHAT.mood="cheer"; }
@@ -3257,13 +3268,14 @@ async function chatOpen(pre,from){
     <form class="chIn" id="chForm" autocomplete="off"><input id="chTxt" class="in" maxlength="200" placeholder="พิมพ์ เช่น กินข้าว 60" enterkeyhint="send" aria-label="พิมพ์ข้อความถึงวาวา">${chSR()?`<button type="button" class="btn soft" id="chMic" aria-label="กดค้างแล้วพูด ปล่อยเพื่อส่ง" title="กดค้างแล้วพูด ปล่อยเพื่อส่ง">🎙️</button>`:""}<button class="btn" id="chGo" aria-label="ส่ง">${ic("send")}</button></form>`,sh=>{
     chPaint(CHAT.busy); chMicBind();
     $("chForm").onsubmit=e=>{ e.preventDefault(); const f=$("chTxt"), v=f.value; f.value=""; chSend(v); };
-    sh.onclick=async e=>{ const b=e.target.closest("[data-chip],[data-ok],[data-no],[data-undo],[data-stkgo]"); if(!b) return;
+    sh.onclick=async e=>{ const b=e.target.closest("[data-chip],[data-ok],[data-no],[data-undo],[data-stkgo],[data-fingo]"); if(!b) return;
+      if(b.dataset.fingo) return finGo(b.dataset.fingo);
       if(b.dataset.stkgo!=null) return chStkGo(b.dataset.stkgo);
       if(b.dataset.chip) return chSend(b.dataset.chip);
       if(b.dataset.ok){ b.disabled=true; await chRun(b.dataset.ok); CHAT.mood="cheer"; chirp("tap"); chPaint(); return; }
       if(b.dataset.no){ const a=CHAT.acts[b.dataset.no]; if(a&&a.st==="ask"){ a.st="no"; chPush("bot","ได้เลย ไม่ปรับนะ บอกใหม่ได้ตลอด"); CHAT.mood="happy"; } chPaint(); return; }
       if(b.dataset.undo){ b.disabled=true; await chUndo(b.dataset.undo); CHAT.mood="happy"; chPaint(); } };
-    getSample().then(sm=>{ const s=$("chSub"); if(s&&sm) s.innerHTML="คุยกับวาวาได้เสมอนะ · <b>AI</b>"; });
+    getSample().then(sm=>{ const s=$("chSub"); if(s) s.innerHTML=(CHAT.from==="fin"?"วิเคราะห์การเงินจากตัวเลขจริงในแอป":"คุยกับวาวาได้เสมอนะ")+(sm?" · <b>AI</b>":""); });
     if(pre) chSend(pre); else if(matchMedia("(pointer:fine)").matches) setTimeout(()=>{ const f=$("chTxt"); if(f) f.focus(); },120);
   });
 }
@@ -3294,7 +3306,7 @@ function renderHist(){
 $("histBox").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 
 /* ================== ME ================== */
-const APPV="13.51";
+const APPV="13.52";
 /* copy text, with a fallback for browsers that block the clipboard API */
 async function copyTxt(t,ok){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); toast(ok); return true; } }catch(e){}
@@ -9015,20 +9027,22 @@ function fBoxHtml(){
     if(x.t==="zero") return `<button class="li" data-fz="${x.k}">${jic(x.k)}<span class="mid"><b>${esc(j.s)} ยังไม่มีงบ (0%)</b><p>${x.v?"ใช้ไปแล้ว "+fmt(x.v)+" บาท · ":""}แตะเพื่อตั้งงบต่อเดือน แอปจะหาเงินจากกระปุกที่เหมาะให้</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>`;
     const h=fOverHist(x.k);
     return `<button class="li" data-fo="${x.k}">${jic(x.k)}<span class="mid"><b>${esc(j.s)} ใช้เกินงบ ${fmt(x.v)} บาท</b><p>${h.n>=2?`เกินมาแล้ว ${h.n} จาก ${h.seen} เดือนก่อน น่าจะเป็นรายจ่ายประจำ แตะเพื่อปรับงบถาวร`:md==="off"?"โหมดควบคุมเอง: แอปไม่เปลี่ยนให้ แตะเพื่อดูทางเลือก":"แตะเพื่อดูแผนโยกเงินจากกระปุกอื่นในเดือนนี้"}</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>`; };
-  return `<div class="sec"><h2>ผู้ช่วยการเงิน</h2></div><div class="list">${I.map(line).join("")}
+  return `<div class="sec"><h2>ผู้ช่วยการเงิน</h2></div><div class="list">
+    <button class="li" id="fChat">${ic("bulb")}<span class="mid"><b>คุยกับ AI วิเคราะห์การเงิน</b><p>ถามได้เลย เช่น ทำไมเงินไม่พอ ควรลดอะไรก่อน · AI ใช้ตัวเลขจริงจากแอป</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>${I.map(line).join("")}
     <button class="li" id="fOpen">${ic("pie")}<span class="mid"><b>ภาพรวมและคาดการณ์การเงิน</b><p>ทรัพย์สินสุทธิ · เงินจะเหลือเท่าไร · เงินรั่วไหล · หนี้ · เงินฉุกเฉิน</p></span><svg class="ic chev"><use href="#i-right"/></svg></button></div>`;
 }
 function renderFinBox(){ const b=$("finBox"); if(b) b.innerHTML=S.income?fBoxHtml():""; }
-document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("#finBox [data-fz],#finBox [data-fo],#finBox #fOpen"); if(!t) return;
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("#finBox [data-fz],#finBox [data-fo],#finBox #fOpen,#finBox #fChat"); if(!t) return;
+  if(t.id==="fChat") return chatOpen("วิเคราะห์การเงินของฉัน","fin");
   if(t.id==="fOpen") return finSheet(); if(t.dataset.fz) return fSetSheet(t.dataset.fz); fOverSheet(t.dataset.fo); });
-function fOverSheet(k){
+function fOverSheet(k,back){
   const j=fJar(k), m=curM(), over=spentBy(m)[k]-alloc(m)[k], h=fOverHist(k); if(!j||over<=0) return;
   if(h.n>=2){ const add=Math.ceil(Math.max(over,h.avg)/100)*100;
-    return fPlanPct2(k,add,`${j.s} ใช้เกินงบ ${h.n} จาก ${h.seen} เดือนก่อน (เฉลี่ย ${fmt(h.avg)} บาท) และเดือนนี้เกิน ${fmt(over)} บาท จึงน่าจะเป็นรายจ่ายประจำ ปรับงบถาวรเดือนละ ${fmt(add)} บาท`); }
+    return fPlanPct2(k,add,`${j.s} ใช้เกินงบ ${h.n} จาก ${h.seen} เดือนก่อน (เฉลี่ย ${fmt(h.avg)} บาท) และเดือนนี้เกิน ${fmt(over)} บาท จึงน่าจะเป็นรายจ่ายประจำ ปรับงบถาวรเดือนละ ${fmt(add)} บาท`,"",back); }
   const pl=fPlanMove(k,over,m);
-  fPlanSheet(pl,"โยกเงินให้ "+j.s,`${j.s} ใช้เกินงบเดือนนี้ ${fmt(over)} บาท เป็นครั้งแรกในช่วงที่มีข้อมูล จึงโยกเงินที่เหลือจากกระปุกอื่นเฉพาะเดือนนี้ เพื่อให้ยอดรวมยังไม่เกินรายได้`);
+  fPlanSheet(pl,"โยกเงินให้ "+j.s,`${j.s} ใช้เกินงบเดือนนี้ ${fmt(over)} บาท เป็นครั้งแรกในช่วงที่มีข้อมูล จึงโยกเงินที่เหลือจากกระปุกอื่นเฉพาะเดือนนี้ เพื่อให้ยอดรวมยังไม่เกินรายได้`,back);
 }
-function fPlanPct2(k,add,why,src){ const pl=fPlanPct({[k]:add},{why,src}); if(pl.err) return toast(pl.err); fPlanSheet(pl,"ปรับงบ "+fJar(k).s,why); }
+function fPlanPct2(k,add,why,src,back){ const pl=fPlanPct({[k]:add},{why,src}); if(pl.err) return toast(pl.err); fPlanSheet(pl,"ปรับงบ "+fJar(k).s,why,back); }
 /* set a monthly budget for a jar, e.g. a fuel jar made with 0% */
 function fSetSheet(k){
   const j=fJar(k); if(!j) return; const inc=fInc(), cur=fBaht(inc,pcts()[k]||0), sp=spentBy(curM())[k]||0;
@@ -9042,13 +9056,134 @@ function fSetSheet(k){
     <p class="err" id="fsE"></p><button class="btn w" id="fsGo">ดูแผนก่อนเปลี่ยน</button>`,sh=>{
     sh.querySelectorAll("#fsS [data-s]").forEach(b=>b.addEventListener("click",()=>sh.querySelectorAll("#fsS [data-s]").forEach(c=>{ c.classList.toggle("on",c===b); c.setAttribute("aria-checked",String(c===b)); })));
     $("fsGo").addEventListener("click",()=>{ const v=Math.round(num($("fsA").value)); if(!(v>0)) return $("fsE").textContent="ใส่งบต่อเดือน";
-      if(v<=cur) { /* giving money back: the extra goes to saving */
-        const back=cur-v, P0=pcts(), bp={}; Object.keys(P0).forEach(x=>bp[x]=Math.round(P0[x]*100)); const t=Math.min(bp[k],Math.round(back/inc*10000)); bp[k]-=t; bp.save+=t;
-        const P1={}; Object.keys(bp).forEach(x=>P1[x]=bp[x]/100);
-        return fPlanSheet({k:"pct",inc,P0,P1,short:0,rows:[k,"save"].map(x=>({k:x,op:P0[x],np:P1[x],ob:fBaht(inc,P0[x]),nb:fBaht(inc,P1[x])})),imp:fImpact(P0,P1,inc)},"ตั้งงบ "+j.s,`ลดงบ ${j.s} เหลือเดือนละ ${fmt(v)} บาท ส่วนที่เหลือเข้าเงินออม`); }
-      const src=(sh.querySelector("#fsS .on")||{}).dataset.s||"";
-      fPlanPct2(k,v-cur,`ตั้งงบ ${j.s} เดือนละ ${fmt(v)} บาท (เพิ่ม ${fmt(v-cur)} บาท)${src==="need"?" โดยย้ายจากค่าใช้จ่ายจำเป็น เพราะเป็นรายจ่ายจำเป็นเหมือนกัน":""}`,src); });
+      fSetPlan(k,v,(sh.querySelector("#fsS .on")||{}).dataset.s||""); });
   });
+}
+/* a new monthly budget for one jar, shown as a plan to approve; src "need" takes it from essentials first */
+function fSetPlan(k,v,src,back){
+  const j=fJar(k), inc=fInc(); if(!j||!(v>0)) return; if(!(inc>0)) return toast("ยังไม่ได้ใส่รายได้ต่อเดือน แอปจึงคำนวณงบไม่ได้");
+  const cur=fBaht(inc,pcts()[k]||0);
+  if(v===cur) return toast("งบ "+j.s+" เป็น "+fmt(v)+" บาทอยู่แล้ว");
+  if(v<cur){ /* giving money back: the extra goes to saving */
+    const back2=cur-v, P0=pcts(), bp={}; Object.keys(P0).forEach(x=>bp[x]=Math.round(P0[x]*100)); const t=Math.min(bp[k],Math.round(back2/inc*10000)); bp[k]-=t; bp.save+=t;
+    const P1={}; Object.keys(bp).forEach(x=>P1[x]=bp[x]/100);
+    return fPlanSheet({k:"pct",inc,P0,P1,short:0,rows:[k,"save"].map(x=>({k:x,op:P0[x],np:P1[x],ob:fBaht(inc,P0[x]),nb:fBaht(inc,P1[x])})),imp:fImpact(P0,P1,inc)},"ตั้งงบ "+j.s,`ลดงบ ${j.s} เหลือเดือนละ ${fmt(v)} บาท ส่วนที่เหลือเข้าเงินออม`,back); }
+  fPlanPct2(k,v-cur,`ตั้งงบ ${j.s} เดือนละ ${fmt(v)} บาท (เพิ่ม ${fmt(v-cur)} บาท)${src==="need"?" โดยย้ายจากค่าใช้จ่ายจำเป็น เพราะเป็นรายจ่ายจำเป็นเหมือนกัน":""}`,src,back);
+}
+/* ---------- talk with the AI about your own money ----------
+   The AI gets only the numbers below, worked out by the app. It may suggest one plan; a plan only opens the same approval screen as everywhere else. */
+function finFacts(D){
+  const F=[], add=(k,v)=>F.push([k,String(v)]), m=curM(), a=alloc(m), sp=spentBy(m), P=pcts(), I=fIssues();
+  add("Month",mLabel(m)+", day "+D.d+" of "+D.dim);
+  add("Monthly income the person set (expected, not cash in hand)",fmt(D.inc)+" baht"+(D.c.ex?"; extra income received this month "+fmt(D.c.ex)+" baht":""));
+  add("Budget mode",{ask:"ask first",auto:"automatic moves within this month",off:"manual"}[S.bgt.mode]);
+  JARS.forEach(j=>add("Jar "+j.k+" \""+j.s+"\""+(KEEP.includes(j.k)?" (saving jar)":" (spending jar)")+(S.bgt.lock[j.k]?" LOCKED":""),
+    (P[j.k]||0)+"% · budget this month "+fmt(a[j.k]||0)+" baht · "+(KEEP.includes(j.k)?"put in ":"spent ")+fmt(sp[j.k]||0)+" baht"+(KEEP.includes(j.k)?"":" · left "+(a[j.k]-(sp[j.k]||0)<0?"-":"")+fmt(Math.abs(a[j.k]-(sp[j.k]||0)))+" baht")));
+  if(a.debt) add("Debt payment taken from the jars this month",fmt(a.debt)+" baht");
+  add("Spent this month (spending jars)",fmt(D.c.use)+" baht; average "+fmt(D.pace)+" baht a day");
+  add("Saved or invested this month",fmt(D.c.kept)+" baht");
+  add("Spending budget left this month",(D.leftNow<0?"-":"")+fmt(Math.abs(D.leftNow))+" baht"+(D.runOut!=null&&D.runOut<D.dim-D.d+1?"; at this pace it runs out in about "+D.runOut+" days, before month end":""));
+  add("Earlier months with records",D.past.length+(D.avgUse!=null?"; average spending "+fmt(D.avgUse)+" baht a month":""));
+  add("Days of records on this device",D.lk.days+(D.lk.days<14?" (too few to judge habits)":""));
+  add("Savings rate this month",D.sr!=null?D.sr.toFixed(1)+"% (saved ÷ income)":"unknown");
+  add("Debt payments ÷ income",D.dti!=null?D.dti.toFixed(1)+"%":"unknown");
+  if(D.monthNet!=null) add("Forecast money left per month if income arrives as set",(D.monthNet<0?"-":"")+fmt(Math.abs(D.monthNet))+" baht (income − average spending − debt payments); confidence "+{"สูง":"high","ปานกลาง":"medium","ต่ำ":"low"}[D.conf]);
+  else add("Forecast","not enough data yet");
+  add("Emergency fund",fmt(D.em)+" baht saved; goal "+fmt(D.emT)+" baht ("+S.emer.months+" months of essentials); missing "+fmt(D.gap)+" baht; suggested saving "+fmt(D.ec)+" baht a month"+(D.emMo&&D.emMo!==S.emer.months?"; profile suggests "+D.emMo+" months":""));
+  D.gl.forEach(x=>add("Goal \""+(x.g.n||x.g.name||"goal")+"\"","missing "+fmt(x.left)+" baht"+(x.need?"; needs "+fmt(x.need)+" baht a month":"")+(x.mo?"; "+x.mo+" months left":"")));
+  if(D.gl.length) add("All goals together","need "+fmt(D.needG)+" baht a month; saving jars get "+fmt(D.haveG)+" baht a month");
+  if(S.dl.length){ S.dl.forEach(d=>add("Debt \""+d.n+"\" ("+FDT[d.t]+")",fmt(d.b)+" baht at "+d.r+"% a year, minimum "+fmt(d.mp)+" baht a month"));
+    const mins=S.dl.reduce((t,d)=>t+d.mp,0), ex=Math.max(0,(+S.debt.pay||0)-mins), A=fPayoff(S.dl,ex,"small"), B=fPayoff(S.dl,ex,"rate");
+    add("Payoff paying "+fmt(mins+ex)+" baht a month","smallest first: "+(A.ok?A.mo+" months, interest "+fmt(A.int)+" baht":"not within 50 years")+"; highest interest first: "+(B.ok?B.mo+" months, interest "+fmt(B.int)+" baht":"not within 50 years")); }
+  else if(+S.debt.amt>0) add("Debt",fmt(S.debt.amt)+" baht at "+(+S.debt.rate||0)+"% a year, paying "+fmt(+S.debt.pay||0)+" baht a month");
+  else add("Debt","none recorded");
+  add("Investments (real portfolio)",D.port?fmt(D.port)+" baht":"none recorded");
+  add("Net worth (only what is recorded in the app)",(D.nw<0?"-":"")+fmt(Math.abs(D.nw))+" baht");
+  if(D.lk.days>=14) D.lk.out.forEach(x=>add("Leak: "+x.t,fmt(x.v)+" baht a day = "+fmt(x.v*30.44)+" baht a month"));
+  D.un.forEach(t=>add("Unusual increase",t));
+  D.rec.slice(0,6).forEach(r=>add("Repeats every month: "+r.n,"about "+fmt(r.avg)+" baht a month, jar "+r.j));
+  I.forEach(x=>add(x.t==="over"?"Over budget now":"Spending jar with no budget (0%)",fJar(x.k).s+(x.t==="over"?" by "+fmt(x.v)+" baht":x.v?", already spent "+fmt(x.v)+" baht":"")));
+  return F;
+}
+const FIN_Q=/แนะนำ|ทิป|สอน|ควร|ยังไง|ทำไม|ช่วย|ไหม|มั้ย|อะไร|เท่าไร|พอ|วิเคราะห์|\?/;
+const FIN_CHIPS=["ทำไมเงินไม่พอ","ควรลดอะไรก่อน","เงินฉุกเฉินพอไหม","ปลดหนี้ยังไงดี","สิ้นเดือนจะเหลือเท่าไร"];
+async function finReply(text){
+  const rec=/\d/.test(text)&&!FIN_Q.test(text);
+  let r=rec?await chLocal(text):null; if(r) return r;
+  const D=await finData();
+  r=await finChat(text,D); if(r) return r;
+  if(!FIN_Q.test(text)){ r=await chLocal(text); if(r) return r; }
+  return finLocal(D);
+}
+async function finChat(text,D){
+  if(Date.now()<chCool) return null;
+  const sm=await getSample(); if(!sm) return null;
+  const F=finFacts(D), hist=CHAT.m.slice(-7,-1).map(x=>(x.who==="me"?"User: ":"Assistant: ")+String(x.t).slice(0,220)).join("\n");
+  const prompt=`You are a careful personal-finance analyst speaking as วาวา (Wawa), the friendly mascot of the Thai money app "Aom-T". The user may be a child or an adult.
+DATA (worked out by the app from what the user recorded; this is ALL you know about their money):
+${F.map(z=>"- "+z[0]+": "+z[1]).join("\n")}
+RULES:
+- Use only the numbers above. Never invent income, balances, prices or dates. If you work out a new number, show the sum briefly (for example 11,000 − 9,000 = 2,000).
+- If something needed is missing, say what the user should record. With fewer than 14 days of records, do not judge long-term habits.
+- Expected income is not money in hand. The app is not linked to a bank and cannot see real balances.
+- You cannot move real money, buy anything or pay debts. You may suggest; changes happen only when the user confirms in the app.
+- Explain the most important 1–3 points first, each with its reason from the data. Be kind and practical, never shame.
+- Never name a specific stock or coin to buy and never promise returns.
+Recent chat:
+${hist||"(none)"}
+User now: ${JSON.stringify(String(text).slice(0,300))}
+Reply in simple Thai a 12-year-old can follow, at most 520 characters, plain text (you may start lines with • ), no markdown.
+JSON only: {"reply":"...","mood":"happy|cheer|think|wow|sad","next":["up to 3 short follow-up questions the user might ask, <= 28 Thai characters each"],"plan":null}
+"plan" may be ONE of these when it directly helps, otherwise null:
+{"type":"set_budget","jar":"<jar key>","amount":<new monthly budget in baht>,"from":"need"|"auto"}  ("need" = take it from essentials, for an essential cost)
+{"type":"cover","jar":"<jar key that is over budget now>"}
+{"type":"open","what":"overview"|"debts"|"settings"}`;
+  try{
+    let o;
+    if(typeof sm.json==="function") o=await withTimeout(sm.json(prompt),45000);
+    else { const a=await withTimeout(sm(prompt),45000); const mm=String(a&&a.text||"").match(/\{[\s\S]*\}/); o=mm?JSON.parse(mm[0]):null; }
+    if(!o||typeof o!=="object") return null;
+    /* clean line by line so the AI's points stay on their own lines */
+    const say=String(o.reply==null?"":o.reply).replace(/\\n/g,"\n").split(/\n+/).map(l=>{ const b=/^\s*[-*•]\s+/.test(l), c=lpClean(l); return c?(b?"• ":"")+c:""; }).filter(Boolean).join("\n").slice(0,560); if(!say) return null;
+    const mood=["happy","cheer","think","wow","sad"].includes(o.mood)?o.mood:"think";
+    const next=(Array.isArray(o.next)?o.next:[]).map(z=>lpS(z,40)).filter(Boolean).slice(0,3);
+    /* numbers the AI wrote that are in neither the data nor the question are flagged, never passed off as fact */
+    const src=(F.map(z=>z[1]).join(" ")+" "+text).replace(/,/g,"");
+    const bad=[...new Set((say.replace(/,/g,"").match(/\d+(\.\d+)?/g)||[]).filter(n=>n.length>=3&&!src.includes(n)))].slice(0,4);
+    return {say,mood,chips:next.length?next:FIN_CHIPS.slice(0,3),fin:finPlan(o.plan),warn:bad.length?"⚠️ ตัวเลข "+bad.join(", ")+" AI คำนวณเองหรือไม่มีในข้อมูลของแอป ตรวจก่อนใช้นะ":""};
+  }catch(e){ chCool=Date.now()+(e&&e.code==="rate_limited"?90000:e&&e.code==="not_granted"?36e5:15000); return null; }
+}
+/* an AI plan is checked before it becomes a button: real jar, sensible amount */
+function finPlan(p){
+  if(!p||typeof p!=="object") return null; const inc=fInc();
+  if(p.type==="set_budget"&&fJar(p.jar)){ const v=Math.round(+p.amount); if(!(v>0)||!(inc>0)||v>inc) return null; return JSON.stringify({t:"set",k:p.jar,v,src:p.from==="need"?"need":""}); }
+  if(p.type==="cover"&&fJar(p.jar)&&!KEEP.includes(p.jar)&&spentBy(curM())[p.jar]>alloc(curM())[p.jar]) return JSON.stringify({t:"cover",k:p.jar});
+  if(p.type==="open"&&["overview","debts","settings"].includes(p.what)) return JSON.stringify({t:"open",w:p.what});
+  return null;
+}
+function finBtn(f){ try{ const p=JSON.parse(f), j=p.k&&fJar(p.k);
+  if(p.t==="set") return "📋 ดูแผนตั้งงบ "+j.s+" เดือนละ "+fmt(p.v)+" บาท";
+  if(p.t==="cover") return "📋 ดูแผนโยกเงินให้ "+j.s;
+  return {overview:"📊 เปิดภาพรวมการเงิน",debts:"💳 เปิดแผนปลดหนี้",settings:"⚙️ ตั้งค่าผู้ช่วยปรับงบ"}[p.w]; }catch(e){ return ""; } }
+function finGo(f){ let p; try{ p=JSON.parse(f); }catch(e){ return; } const back=()=>chatOpen(null,"fin");
+  if(p.t==="set"&&fJar(p.k)) return fSetPlan(p.k,+p.v,p.src||"",back);
+  if(p.t==="cover"&&fJar(p.k)){ if(!(spentBy(curM())[p.k]>alloc(curM())[p.k])) return toast("กระปุกนี้ไม่ได้ใช้เกินงบแล้ว"); return fOverSheet(p.k,back); }
+  if(p.t==="open") return p.w==="debts"?fDebtSheet():p.w==="settings"?fSetupSheet():finSheet();
+}
+/* without the AI (on the website): a plain summary from the same numbers, labelled as not AI */
+function finLocal(D){
+  if(!(D.inc>0)) return {mood:"think",say:"ยังไม่ได้ใส่รายได้ต่อเดือน ฉันเลยวิเคราะห์ไม่ได้ พิมพ์บอกได้เลย เช่น \"เงินเดือน 15000\"",chips:["เงินเดือน 15000"]};
+  const L=[], I=fIssues(); let fin=null;
+  I.filter(x=>x.t==="over").forEach(x=>{ L.push("• "+fJar(x.k).s+" ใช้เกินงบ "+fmt(x.v)+" บาท"); fin=fin||JSON.stringify({t:"cover",k:x.k}); });
+  I.filter(x=>x.t==="zero").forEach(x=>{ L.push("• "+fJar(x.k).s+" ยังไม่มีงบ (0%)"+(x.v?" แต่ใช้ไปแล้ว "+fmt(x.v)+" บาท":"")); fin=fin||JSON.stringify({t:"open",w:"overview"}); });
+  if(D.runOut!=null&&D.runOut<D.dim-D.d+1) L.push("• ใช้วันละ "+fmt(D.pace)+" บาทแบบนี้ งบจะหมดในราว "+D.runOut+" วัน ก่อนสิ้นเดือน");
+  if(D.sr!=null) L.push("• อัตราการออมเดือนนี้ "+D.sr.toFixed(1)+"%"+(D.sr<10?" ยังต่ำกว่า 10% ลองเก็บก่อนใช้":""));
+  if(D.gap>0) L.push("• เงินฉุกเฉินที่เก็บแล้ว "+fmt(D.em)+" บาท ยังขาด "+fmt(D.gap)+" บาทจากเป้า "+fmt(D.emT)+" บาท");
+  if(D.dti!=null&&D.dti>40) L.push("• จ่ายหนี้ "+D.dti.toFixed(0)+"% ของรายได้ ถือว่าหนักมาก");
+  if(D.lk.days>=14&&D.lk.out.length){ const x=D.lk.out.slice().sort((a,b)=>b.v-a.v)[0]; L.push("• "+x.t+" ราว "+fmt(x.v*30.44)+" บาท/เดือน"); }
+  if(D.monthNet!=null) L.push("• ถ้ารายได้เข้าตามที่ตั้งไว้ น่าจะเหลือเดือนละราว "+(D.monthNet<0?"−":"")+fmt(Math.abs(Math.round(D.monthNet/100)*100))+" บาท");
+  if(!L.length) L.push("• ยังไม่พบเรื่องที่ต้องรีบแก้ บันทึกต่อไปเรื่อย ๆ จะวิเคราะห์ได้ละเอียดขึ้น");
+  return {mood:"think",say:"📊 สรุปจากตัวเลขในแอป (ไม่ใช่ AI · AI ใช้ได้เมื่อเปิดแอปใน Claude)\n"+L.slice(0,5).join("\n"),fin:fin||JSON.stringify({t:"open",w:"overview"}),chips:FIN_CHIPS.slice(0,3)};
 }
 /* after a record: in auto mode, cover an over-budget jar this month right away (with undo) */
 async function fAfterAdd(k,m){
@@ -9106,9 +9241,9 @@ function fUnusual(ms){
   return out;
 }
 function fEmMo(){ const j=S.inv&&S.inv.job, f=S.inv&&S.inv.fam; if(!j) return null; let mo=j==="var"?6:j==="none"?6:3; if(f==="1") mo+=1; if(f==="2") mo+=2; return Math.min(12,mo); }
-async function finSheet(){
-  sheet(`<h2>ภาพรวมการเงิน</h2>`,`<p class="sm mute">กำลังรวบรวมข้อมูล 4 เดือนล่าสุด…</p>`);
-  const ms=await fHist(4); if(!$("modal").classList.contains("on")) return;
+/* every number the overview and the AI chat use, worked out once from what the person recorded */
+async function finData(){
+  const ms=await fHist(4);
   const st=ms.map(fMonthStat), c=st[0], d=new Date().getDate(), dim=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
   const past=st.slice(1).filter(s=>s.n>0), conf=past.length>=3?"สูง":past.length>=1?"ปานกลาง":"ต่ำ";
   const avgUse=past.length?past.reduce((t,s)=>t+s.use,0)/past.length:(d>=7?c.use/d*dim:null);
@@ -9125,8 +9260,15 @@ async function finSheet(){
   const emMo=fEmMo(), emT=emTarget(), gap=Math.max(0,emT-em), ec=emContrib();
   const gl=(S.goals||[]).filter(g=>(g.target||0)>(g.saved||0)).map(g=>{ const left=g.target-g.saved; let mo=null; if(g.date){ mo=Math.max(1,Math.ceil((new Date(g.date+"T23:59:59")-new Date())/(864e5*30.44))); } return {g,left,need:g.monthly||(mo?Math.ceil(left/mo):0),mo}; });
   const needG=gl.reduce((t,x)=>t+x.need,0), haveG=KEEP.reduce((t,k)=>t+(alloc()[k]||0),0);
+  return {ms,st,c,d,dim,past,conf,avgUse,inc,incAll,debtPay,o,port,gsv,em,dl,nw,sr,dti,rec,lk,un,leftNow,pace,runOut,upc,monthNet,H,emMo,emT,gap,ec,gl,needG,haveG};
+}
+async function finSheet(){
+  sheet(`<h2>ภาพรวมการเงิน</h2>`,`<p class="sm mute">กำลังรวบรวมข้อมูล 4 เดือนล่าสุด…</p>`);
+  const D=await finData(); if(!$("modal").classList.contains("on")) return;
+  const {ms,st,c,d,dim,past,conf,avgUse,inc,incAll,debtPay,o,port,gsv,em,dl,nw,sr,dti,rec,lk,un,leftNow,pace,runOut,upc,monthNet,H,emMo,emT,gap,ec,gl,needG,haveG}=D;
   const kv=(l,v,s)=>`<div class="kv"><span>${l}${s?`<br><span class="xs mute">${s}</span>`:""}</span><b>${v}</b></div>`;
   sheet(`<h2>ภาพรวมการเงิน</h2>`,`
+    <button class="btn w soft" id="fAsk" style="margin-bottom:12px">💬 ถาม AI ให้วิเคราะห์ตัวเลขชุดนี้</button>
     <div class="card"><h3>📌 เดือนนี้ (${mLabel(curM())})</h3>
       ${kv("รายรับ",fmt(incAll)+" บาท",c.ex?"รายได้ "+fmt(inc)+" + พิเศษ "+fmt(c.ex):"รายได้ที่ตั้งไว้ต่อเดือน")}
       ${kv("ใช้จ่ายแล้ว",fmt(c.use)+" บาท",d+" วันแรกของเดือน")}
@@ -9164,6 +9306,7 @@ async function finSheet(){
       <button class="li" id="fDebt">${ic("card")}<span class="mid"><b>แผนปลดหนี้หลายก้อน</b><p>${S.dl.length?S.dl.length+" ก้อน · รวม "+fmt(dl)+" บาท":"เทียบวิธีปิดก้อนเล็กก่อน กับดอกเบี้ยสูงก่อน"}</p></span><svg class="ic chev"><use href="#i-right"/></svg></button>
       <button class="li" id="fSet">${ic("swap")}<span class="mid"><b>ผู้ช่วยปรับงบ</b><p>โหมด: ${FMODE.find(z=>z[0]===S.bgt.mode)[1]} · ล็อกกระปุก · ขั้นต่ำ · ประวัติการเปลี่ยน</p></span><svg class="ic chev"><use href="#i-right"/></svg></button></div>
     <p class="hint">ตัวเลขทั้งหมดคำนวณจากรายการที่คุณบันทึก ไม่ได้เดา · แอปไม่ได้เชื่อมบัญชีธนาคาร จึงไม่รู้ยอดเงินจริงในบัญชี</p>`,sh=>{
+    $("fAsk").addEventListener("click",()=>{ closeSheet(); setTimeout(()=>chatOpen("วิเคราะห์การเงินของฉัน","fin"),300); });
     const e=$("fEm"); if(e) e.addEventListener("click",()=>{ S.emer.months=+e.dataset.n; S.emer.target=null; changed(); toast("ตั้งเป้าเงินฉุกเฉิน "+e.dataset.n+" เดือนแล้ว"); finSheet(); });
     $("fDebt").addEventListener("click",()=>fDebtSheet()); $("fSet").addEventListener("click",()=>fSetupSheet());
   });
@@ -10695,7 +10838,7 @@ setTimeout(()=>{ if(store&&ntfOn()&&ladList().length) stkLoad(); else if(store) 
 setInterval(()=>{ if(document.hidden||!store||!navigator.onLine) return; mkLoad().then(ok=>{ if(!ok&&$("lMkt")&&tab==="stk") renderMkCard(); }); },60e3);
 window.addEventListener("online",()=>{ if(!store) return; toast("กลับมาออนไลน์แล้ว กำลังอัปเดตข้อมูล"); mkLoad(true); LBC.at=0; if(SV.dirty.size) flushAll().then(()=>{ if(!SV.failed) banner(""); }); });
 /* new version: say what is new once, and offer a refresh when a newer one is published while the app is open */
-const NEWS={"13.51":"🧠 ผู้ช่วยการเงิน (หน้าหลัก ใต้กระปุก): กระปุกที่ยังไม่มีงบหรือใช้เกินงบ แอปเสนอแผนพร้อมเหตุผล เห็นงบเดิม งบใหม่ และผลกระทบต่อเป้าหมายก่อนกดใช้ · ย้อนกลับได้ทุกครั้งพร้อมประวัติ · เลือกโหมดถามก่อน อัตโนมัติ (โยกเงินเฉพาะเดือนนี้) หรือปิด ล็อกกระปุกและตั้งขั้นต่ำได้ · พิมพ์บันทึกแล้วแอปเดากระปุกให้และจำเมื่อคุณแก้ · กันบันทึกซ้ำ · ภาพรวมการเงิน: อัตราการออม ภาระหนี้ ทรัพย์สินสุทธิ คาดการณ์เงินเหลือ 7 วันถึง 1 ปี เงินรั่วไหล รายจ่ายประจำ เงินฉุกเฉินตามความมั่นคงของงาน · แผนปลดหนี้หลายก้อน เทียบก้อนเล็กก่อนกับดอกเบี้ยสูงก่อน · แอปไม่โอนเงินจริงและไม่ได้เชื่อมบัญชีธนาคาร","13.50":"📈 วางแผนการลงทุนด้วยข้อมูลจริง: โปรไฟล์นักลงทุนตอบทีละข้อ · พอร์ตจริงพร้อมตรวจสุขภาพและทดสอบความเสียหาย · บันทึกการลงทุนส่งออก CSV ได้ · เปรียบเทียบหุ้นด้วยตัวเลขจริง · จำลองเงินลงทุน 3 สถานการณ์พร้อมเงินเฟ้อและค่าธรรมเนียม · คณะกรรมการ AI พร้อมฝ่ายค้าน (เมื่อเปิดใน Claude) · พิมพ์ / ในแชทเพื่อดูคำสั่งลัด","13.49":"🧾 หน้าต่างกรอกข้อมูลใช้ง่ายขึ้น: ปุ่มบันทึกติดอยู่ด้านล่างเสมอ ไม่ต้องเลื่อนลงไปหา · หัวข้อและปุ่มปิดอยู่ด้านบนตลอด · เลือกแอปธนาคารแล้วเห็นเครื่องหมายถูกชัดเจน ปุ่มบอกชื่อแอปที่จะเชื่อม · ข้อความเด้งย้ายไปด้านบนขณะกรอก จะไม่บังปุ่ม","13.48":"🌐 แหล่งข่าวเพิ่ม: ธนาคารกลางอังกฤษ ญี่ปุ่น ออสเตรเลีย แคนาดา และสำนักงานสถิติเศรษฐกิจสหรัฐฯ (BEA) จากเว็บทางการ มติดอกเบี้ยขึ้นสีแดงทันที · หัวข่าวจากสำนักข่าวทั่วโลกอีกกว่า 50 แห่ง เช่น Nikkei Asia, South China Morning Post, The Economic Times, Bangkok Post ค้นพบผ่าน GDELT ฐานข้อมูลข่าวแบบเปิด ทุกข่าวบอกชื่อสำนักข่าวและลิงก์ต้นฉบับ · ข่าวเรื่องเดียวกันจากหลายแหล่งยังรวมเป็นข่าวเดียว","13.47":"🌍 ข่าวหุ้นทั่วโลก: เพิ่มหัวข่าวจาก Yahoo Finance ตามหุ้น ดัชนี ทอง น้ำมัน และคริปโต (ข้อความต้นฉบับไม่ดัดแปลง พร้อมลิงก์) และข่าวญี่ปุ่น จีน เกาหลี ไต้หวัน อินเดีย อังกฤษ เยอรมนี ฝรั่งเศส แคนาดา ออสเตรเลีย ตลาดเกิดใหม่ · ข่าวเดียวกันจากหลายสำนักข่าวรวมเป็นข่าวเดียว เห็นทุกแหล่งพร้อมลิงก์ · ค้นหาข่าวด้วยชื่อบริษัท ชื่อหุ้น ประเทศ หรืออุตสาหกรรม · กรองตามประเทศ หมวดใหม่ ข่าวบริษัท คริปโต พลังงาน ตลาดเกิดใหม่ · เรียงสำคัญก่อนหรือล่าสุดก่อน · สรุปข่าวเด่น 5 อันดับ ภาพรวมตลาดโลก และเรื่องที่ควรจับตา · บอกประเทศ อุตสาหกรรม เวลาเผยแพร่ และเวลาที่แอปได้รับข่าว · เลือกดูเวลาไทย นิวยอร์ก ลอนดอน โตเกียว หรือฮ่องกง · เลือกเรื่องที่อยากให้เตือนข่าวสีเหลืองและเขียวได้ · คำแปลไทยโดย AI จะขึ้นเมื่อผู้ดูแลเปิดใช้ แยกจากเนื้อหาของสำนักข่าวชัดเจน","13.46":"✨ หน้าตาใหม่ทั้งแอป: ตัวอักษร ระยะห่าง มุมโค้ง และปุ่มเป็นมาตรฐานเดียวกันทุกหน้า อ่านภาษาไทยสบายตาขึ้น ปุ่มใหญ่กดง่ายขึ้น · หน้าหลักเรียงสิ่งสำคัญก่อน: เงินเดือนนี้ ทางลัด ขั้นต่อไป กระปุก รายการล่าสุด แล้วจึงแนะนำวันนี้ · หน้า ฉัน จัดกลุ่มใหม่ ตั้งค่าอยู่ใกล้มือ เหรียญย่อไว้ดูทั้งหมดได้ · บนคอมพิวเตอร์ เมนูย้ายไปด้านซ้าย หน้ากว้างขึ้น · ข้อความเด้งจะไม่บังหน้าที่กำลังกรอก · ดัชนีหุ้น SET, S&P 500, Nasdaq และ Dow บนเว็บอัปเดตตามข้อมูลรายวัน บอกวันที่และแหล่งข้อมูล · หน้าหุ้นเหลือพี่ทุนตัวเดียว อ่านง่ายขึ้น","13.45":"⚡ ข่าวหุ้นเร็วขึ้น: ดึงข่าวใหม่ทุก 5 นาทีตลอดวัน (เดิมทุก 25 นาที) และแอปเช็กข่าวใหม่ทุก 3 นาทีขณะเปิดหน้า ข่าว · เพิ่มแหล่งข่าวทางการฟรี: ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) ข่าวมติดอกเบี้ยขึ้นสีแดงทันทีจากเว็บทางการ · ถ้าแหล่งหลักขัดข้อง แอปอ่านสำเนาสำรองเอง","13.44":"📰 แอปแยกเป็น 2 ส่วนชัดเจน: แท็บ <b>ข่าว</b> กับแท็บ <b>เกม</b> · หน้า ข่าวหุ้นประจำวัน รวมข่าวจริงจากสำนักข่าว ทุกข่าวมีชื่อสำนักข่าว เวลาไทย และลิงก์ต้นฉบับ · จัดระดับความสำคัญ 3 สี 🔴 สำคัญ ควรรู้ 🟡 ปานกลาง 🟢 ทั่วไป สีบอกความสำคัญเท่านั้น ไม่ใช่สัญญาณซื้อขาย ผลบวกหรือลบแสดงแยก · กรองตามสี หุ้นสหรัฐฯ ไทย ยุโรป เอเชีย ทองคำ ETF เศรษฐกิจโลก เทคโนโลยีและ AI อุตสาหกรรม · แบ่งข่าวก่อนตลาดเปิด ระหว่างตลาดเปิด หลังตลาดปิด และสรุปวันนี้ · ข่าวแดงใหม่มีจุดแดงเตือน ปรับการแจ้งเตือนเองได้ · Morningstar รอเชื่อมต่อเมื่อได้สัญญาและกุญแจ API · เกมทั้งหมดอยู่ในแท็บ เกม ส่วนเครื่องคำนวณย้ายไปหน้า ฉัน","13.43":"🧭 เกมเส้นทางชีวิตใกล้ชีวิตจริงขึ้น: ทุกเหตุการณ์มีป้าย 🟢 เรื่องจริง / 🟡 ดัดแปลงจากเรื่องจริง / ⚪ สถานการณ์สมมติ แตะดูแหล่งข่าวและกฎหมายที่ใช้ได้ · มีเรื่องจริงของสังคมไทย เช่น คลินิกแก้หนี้ ถูกเลิกจ้าง ค้ำประกัน แก๊งคอลเซ็นเตอร์ น้ำท่วมปี 54 · แตะตัวเลือกแล้วต้องกดยืนยันก่อน กดยกเลิกเลือกใหม่ได้ · หลังตัดสินใจมีการ์ดสอนว่าทำไมผลเป็นแบบนี้ ข้อดี ข้อเสีย ความเสี่ยง และทำอย่างไรในชีวิตจริง · ผลบางอย่างตามมาในอีกหลายเดือนหรือหลายปี · ผลเสี่ยงคิดจากสถานการณ์ของตัวละคร ไม่ใช่การสุ่ม · หนี้ ความเครียด หรือความเหงาไม่ทำให้ชีวิตจบอีกต่อไป แต่จะเข้าช่วงฟื้นฟูพร้อมทางช่วยเหลือจริง · แก้ตัวเลขให้ตรงกฎหมายปัจจุบัน: เงินว่างงานกรณีถูกเลิกจ้าง 60% และฐานค่าจ้างประกันสังคมสูงสุด 17,500 บาท","13.42":"🇬🇧 แอปมีภาษาอังกฤษแล้ว! เลือกที่หน้า ฉัน → ตั้งค่า หรือแตะ 🌐 English ตอนเข้าสู่ระบบ ทุกหน้า เกมชีวิต บทเรียน และคำตอบของ AI เป็นภาษาอังกฤษ วันที่ใช้ปี ค.ศ. · ข่าวหุ้นภาษาไทยและชื่อบริษัทไทยยังเป็นภาษาไทยตามต้นฉบับ · วาวาเข้าใจคำสั่งที่พิมพ์เป็นภาษาไทย ปุ่มลัดในแชทใช้ได้ทั้งสองภาษา","13.41":"🇹🇭 ปุ่มทองคำเปิดราคาทองไทย 96.5% ของสมาคมค้าทองคำ (ขายออก รับซื้อคืน ส่วนต่าง เวลาประกาศ) พร้อมกราฟแท่งเทียนย้อนหลังจากสมาคมเอง ข่าว บทเรียน และวางไม้ช้อนเป็นเงินบาท ไม้ละ 50 บาทตามประกาศ นับเป็นเศษบาททองคำได้ · แตะไปดูทองคำโลกได้ในหน้าเดียวกัน · ปุ่ม ปิด ในหน้าตลาดกดปิดได้แล้ว","13.40":"🥇🛢️🪙 หน้าหุ้นเหลือแค่ 3 ปุ่ม ทองคำ น้ำมัน คริปโต พร้อมราคาล่าสุด แตะแล้วดูกราฟที่ขยับตามราคา (อัปเดตทุก 15 วินาที) ข่าว บทเรียน และวางไม้ช้อนได้เลย ทองกับน้ำมันเป็นแผนราคาตามราคาโลก ซื้อจริงผ่านกองทุน ETF หรือทองแท่ง","13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
+const NEWS={"13.52":"💬 คุยกับ AI วิเคราะห์การเงินได้แล้ว: แตะ คุยกับ AI วิเคราะห์การเงิน ที่หน้าหลัก หรือพิมพ์ วิเคราะห์การเงิน ในแชทกับวาวา · ถามได้เลย เช่น ทำไมเงินไม่พอ ควรลดอะไรก่อน เงินฉุกเฉินพอไหม · AI ตอบจากตัวเลขจริงในแอปเท่านั้น ตัวเลขที่ไม่มีในข้อมูลจะมีป้ายเตือน · AI เสนอแผนได้ แต่จะเปลี่ยนงบก็ต่อเมื่อคุณกดยืนยัน · AI ใช้ได้เมื่อเปิดแอปใน Claude บนเว็บจะได้สรุปจากตัวเลขแทน (บอกชัดว่าไม่ใช่ AI)","13.51":"🧠 ผู้ช่วยการเงิน (หน้าหลัก ใต้กระปุก): กระปุกที่ยังไม่มีงบหรือใช้เกินงบ แอปเสนอแผนพร้อมเหตุผล เห็นงบเดิม งบใหม่ และผลกระทบต่อเป้าหมายก่อนกดใช้ · ย้อนกลับได้ทุกครั้งพร้อมประวัติ · เลือกโหมดถามก่อน อัตโนมัติ (โยกเงินเฉพาะเดือนนี้) หรือปิด ล็อกกระปุกและตั้งขั้นต่ำได้ · พิมพ์บันทึกแล้วแอปเดากระปุกให้และจำเมื่อคุณแก้ · กันบันทึกซ้ำ · ภาพรวมการเงิน: อัตราการออม ภาระหนี้ ทรัพย์สินสุทธิ คาดการณ์เงินเหลือ 7 วันถึง 1 ปี เงินรั่วไหล รายจ่ายประจำ เงินฉุกเฉินตามความมั่นคงของงาน · แผนปลดหนี้หลายก้อน เทียบก้อนเล็กก่อนกับดอกเบี้ยสูงก่อน · แอปไม่โอนเงินจริงและไม่ได้เชื่อมบัญชีธนาคาร","13.50":"📈 วางแผนการลงทุนด้วยข้อมูลจริง: โปรไฟล์นักลงทุนตอบทีละข้อ · พอร์ตจริงพร้อมตรวจสุขภาพและทดสอบความเสียหาย · บันทึกการลงทุนส่งออก CSV ได้ · เปรียบเทียบหุ้นด้วยตัวเลขจริง · จำลองเงินลงทุน 3 สถานการณ์พร้อมเงินเฟ้อและค่าธรรมเนียม · คณะกรรมการ AI พร้อมฝ่ายค้าน (เมื่อเปิดใน Claude) · พิมพ์ / ในแชทเพื่อดูคำสั่งลัด","13.49":"🧾 หน้าต่างกรอกข้อมูลใช้ง่ายขึ้น: ปุ่มบันทึกติดอยู่ด้านล่างเสมอ ไม่ต้องเลื่อนลงไปหา · หัวข้อและปุ่มปิดอยู่ด้านบนตลอด · เลือกแอปธนาคารแล้วเห็นเครื่องหมายถูกชัดเจน ปุ่มบอกชื่อแอปที่จะเชื่อม · ข้อความเด้งย้ายไปด้านบนขณะกรอก จะไม่บังปุ่ม","13.48":"🌐 แหล่งข่าวเพิ่ม: ธนาคารกลางอังกฤษ ญี่ปุ่น ออสเตรเลีย แคนาดา และสำนักงานสถิติเศรษฐกิจสหรัฐฯ (BEA) จากเว็บทางการ มติดอกเบี้ยขึ้นสีแดงทันที · หัวข่าวจากสำนักข่าวทั่วโลกอีกกว่า 50 แห่ง เช่น Nikkei Asia, South China Morning Post, The Economic Times, Bangkok Post ค้นพบผ่าน GDELT ฐานข้อมูลข่าวแบบเปิด ทุกข่าวบอกชื่อสำนักข่าวและลิงก์ต้นฉบับ · ข่าวเรื่องเดียวกันจากหลายแหล่งยังรวมเป็นข่าวเดียว","13.47":"🌍 ข่าวหุ้นทั่วโลก: เพิ่มหัวข่าวจาก Yahoo Finance ตามหุ้น ดัชนี ทอง น้ำมัน และคริปโต (ข้อความต้นฉบับไม่ดัดแปลง พร้อมลิงก์) และข่าวญี่ปุ่น จีน เกาหลี ไต้หวัน อินเดีย อังกฤษ เยอรมนี ฝรั่งเศส แคนาดา ออสเตรเลีย ตลาดเกิดใหม่ · ข่าวเดียวกันจากหลายสำนักข่าวรวมเป็นข่าวเดียว เห็นทุกแหล่งพร้อมลิงก์ · ค้นหาข่าวด้วยชื่อบริษัท ชื่อหุ้น ประเทศ หรืออุตสาหกรรม · กรองตามประเทศ หมวดใหม่ ข่าวบริษัท คริปโต พลังงาน ตลาดเกิดใหม่ · เรียงสำคัญก่อนหรือล่าสุดก่อน · สรุปข่าวเด่น 5 อันดับ ภาพรวมตลาดโลก และเรื่องที่ควรจับตา · บอกประเทศ อุตสาหกรรม เวลาเผยแพร่ และเวลาที่แอปได้รับข่าว · เลือกดูเวลาไทย นิวยอร์ก ลอนดอน โตเกียว หรือฮ่องกง · เลือกเรื่องที่อยากให้เตือนข่าวสีเหลืองและเขียวได้ · คำแปลไทยโดย AI จะขึ้นเมื่อผู้ดูแลเปิดใช้ แยกจากเนื้อหาของสำนักข่าวชัดเจน","13.46":"✨ หน้าตาใหม่ทั้งแอป: ตัวอักษร ระยะห่าง มุมโค้ง และปุ่มเป็นมาตรฐานเดียวกันทุกหน้า อ่านภาษาไทยสบายตาขึ้น ปุ่มใหญ่กดง่ายขึ้น · หน้าหลักเรียงสิ่งสำคัญก่อน: เงินเดือนนี้ ทางลัด ขั้นต่อไป กระปุก รายการล่าสุด แล้วจึงแนะนำวันนี้ · หน้า ฉัน จัดกลุ่มใหม่ ตั้งค่าอยู่ใกล้มือ เหรียญย่อไว้ดูทั้งหมดได้ · บนคอมพิวเตอร์ เมนูย้ายไปด้านซ้าย หน้ากว้างขึ้น · ข้อความเด้งจะไม่บังหน้าที่กำลังกรอก · ดัชนีหุ้น SET, S&P 500, Nasdaq และ Dow บนเว็บอัปเดตตามข้อมูลรายวัน บอกวันที่และแหล่งข้อมูล · หน้าหุ้นเหลือพี่ทุนตัวเดียว อ่านง่ายขึ้น","13.45":"⚡ ข่าวหุ้นเร็วขึ้น: ดึงข่าวใหม่ทุก 5 นาทีตลอดวัน (เดิมทุก 25 นาที) และแอปเช็กข่าวใหม่ทุก 3 นาทีขณะเปิดหน้า ข่าว · เพิ่มแหล่งข่าวทางการฟรี: ธนาคารกลางสหรัฐฯ (Fed) และธนาคารกลางยุโรป (ECB) ข่าวมติดอกเบี้ยขึ้นสีแดงทันทีจากเว็บทางการ · ถ้าแหล่งหลักขัดข้อง แอปอ่านสำเนาสำรองเอง","13.44":"📰 แอปแยกเป็น 2 ส่วนชัดเจน: แท็บ <b>ข่าว</b> กับแท็บ <b>เกม</b> · หน้า ข่าวหุ้นประจำวัน รวมข่าวจริงจากสำนักข่าว ทุกข่าวมีชื่อสำนักข่าว เวลาไทย และลิงก์ต้นฉบับ · จัดระดับความสำคัญ 3 สี 🔴 สำคัญ ควรรู้ 🟡 ปานกลาง 🟢 ทั่วไป สีบอกความสำคัญเท่านั้น ไม่ใช่สัญญาณซื้อขาย ผลบวกหรือลบแสดงแยก · กรองตามสี หุ้นสหรัฐฯ ไทย ยุโรป เอเชีย ทองคำ ETF เศรษฐกิจโลก เทคโนโลยีและ AI อุตสาหกรรม · แบ่งข่าวก่อนตลาดเปิด ระหว่างตลาดเปิด หลังตลาดปิด และสรุปวันนี้ · ข่าวแดงใหม่มีจุดแดงเตือน ปรับการแจ้งเตือนเองได้ · Morningstar รอเชื่อมต่อเมื่อได้สัญญาและกุญแจ API · เกมทั้งหมดอยู่ในแท็บ เกม ส่วนเครื่องคำนวณย้ายไปหน้า ฉัน","13.43":"🧭 เกมเส้นทางชีวิตใกล้ชีวิตจริงขึ้น: ทุกเหตุการณ์มีป้าย 🟢 เรื่องจริง / 🟡 ดัดแปลงจากเรื่องจริง / ⚪ สถานการณ์สมมติ แตะดูแหล่งข่าวและกฎหมายที่ใช้ได้ · มีเรื่องจริงของสังคมไทย เช่น คลินิกแก้หนี้ ถูกเลิกจ้าง ค้ำประกัน แก๊งคอลเซ็นเตอร์ น้ำท่วมปี 54 · แตะตัวเลือกแล้วต้องกดยืนยันก่อน กดยกเลิกเลือกใหม่ได้ · หลังตัดสินใจมีการ์ดสอนว่าทำไมผลเป็นแบบนี้ ข้อดี ข้อเสีย ความเสี่ยง และทำอย่างไรในชีวิตจริง · ผลบางอย่างตามมาในอีกหลายเดือนหรือหลายปี · ผลเสี่ยงคิดจากสถานการณ์ของตัวละคร ไม่ใช่การสุ่ม · หนี้ ความเครียด หรือความเหงาไม่ทำให้ชีวิตจบอีกต่อไป แต่จะเข้าช่วงฟื้นฟูพร้อมทางช่วยเหลือจริง · แก้ตัวเลขให้ตรงกฎหมายปัจจุบัน: เงินว่างงานกรณีถูกเลิกจ้าง 60% และฐานค่าจ้างประกันสังคมสูงสุด 17,500 บาท","13.42":"🇬🇧 แอปมีภาษาอังกฤษแล้ว! เลือกที่หน้า ฉัน → ตั้งค่า หรือแตะ 🌐 English ตอนเข้าสู่ระบบ ทุกหน้า เกมชีวิต บทเรียน และคำตอบของ AI เป็นภาษาอังกฤษ วันที่ใช้ปี ค.ศ. · ข่าวหุ้นภาษาไทยและชื่อบริษัทไทยยังเป็นภาษาไทยตามต้นฉบับ · วาวาเข้าใจคำสั่งที่พิมพ์เป็นภาษาไทย ปุ่มลัดในแชทใช้ได้ทั้งสองภาษา","13.41":"🇹🇭 ปุ่มทองคำเปิดราคาทองไทย 96.5% ของสมาคมค้าทองคำ (ขายออก รับซื้อคืน ส่วนต่าง เวลาประกาศ) พร้อมกราฟแท่งเทียนย้อนหลังจากสมาคมเอง ข่าว บทเรียน และวางไม้ช้อนเป็นเงินบาท ไม้ละ 50 บาทตามประกาศ นับเป็นเศษบาททองคำได้ · แตะไปดูทองคำโลกได้ในหน้าเดียวกัน · ปุ่ม ปิด ในหน้าตลาดกดปิดได้แล้ว","13.40":"🥇🛢️🪙 หน้าหุ้นเหลือแค่ 3 ปุ่ม ทองคำ น้ำมัน คริปโต พร้อมราคาล่าสุด แตะแล้วดูกราฟที่ขยับตามราคา (อัปเดตทุก 15 วินาที) ข่าว บทเรียน และวางไม้ช้อนได้เลย ทองกับน้ำมันเป็นแผนราคาตามราคาโลก ซื้อจริงผ่านกองทุน ETF หรือทองแท่ง","13.39":"🌏 ค้นหาได้ทั่วโลกแล้ว! หุ้น 15 ตลาด (ญี่ปุ่น จีน ฮ่องกง เกาหลี ไต้หวัน อินเดีย อังกฤษ ยุโรป ออสเตรเลีย แคนาดา สิงคโปร์) ดัชนี ทอง น้ำมัน สินค้าเกษตร และคริปโต พิมพ์ไทยได้ เช่น โตโยต้า ทองคำ หุ้นญี่ปุ่น · ทุกตัวบอกตลาดกับสกุลเงิน ราคาเป็นบาทบอกอัตราและที่มาเสมอ · ไม้ช้อนคิดค่าเงินให้ ถ้าไม่มีอัตราจะไม่เดา · ทองโลกแยกจากทองไทยชัดเจน · กราฟเพิ่ม Bollinger","13.38":"👋 ตอนสมัครแอปบอกชัดว่าผู้พัฒนาเห็นอะไรบ้าง (ชื่อเล่นและภาพรวมแบบปัดตัวเลข) ปิดได้ทุกเมื่อที่หน้า ฉัน · คนที่ไม่ได้ตั้งชื่อเล่นจะขึ้นชื่อผู้ใช้แทน","13.37":"🛠️ แดชบอร์ดผู้พัฒนาเห็นคนสมัครใหม่บนเว็บแล้ว! เปิด aom-t.github.io/#dev ใส่รหัสผู้พัฒนาครั้งเดียว เห็นจำนวนบัญชีทั้งหมดและคนใหม่ใน 24 ชม. แอปเปิดอยู่เด้งบอกทุกนาทีเมื่อมีคนสมัครเพิ่ม กดเปิดแจ้งเตือนแล้วปิดแอปก็ยังเด้งบอกได้ · ในลิงก์ Claude ซ่อนปุ่มไมค์ที่ใช้ไม่ได้","13.36":"🕯️ แท็บ TradingView ฝังในแอปแล้ว และเป็นข้อมูลของหุ้นที่ค้นหาเท่านั้น ทั้งหุ้นไทย DR และหุ้นอเมริกา แท่งเทียนรายวัน รายสัปดาห์ รายเดือน ปริมาณซื้อขาย เส้นเฉลี่ย RSI MACD เส้นไม้ช้อน ลากเลื่อน ถ่างนิ้วซูม แตะดูราคาแต่ละวันได้ (บนเว็บ aom-t.github.io) หุ้นอเมริกากด 📡 ราคาสด TradingView ได้ด้วย","13.35":"📈 แก้กราฟหุ้นให้ตรงตัวเสมอ! กราฟราคาวาดจากข้อมูลของหุ้นตัวที่เปิดเท่านั้น บอกตลาด สกุลเงิน แหล่งข้อมูล และวันที่ทุกครั้ง เลือกช่วง 1 เดือน ถึง 1 ปี เปิดเส้นเฉลี่ย แนวรับ/ต้าน RSI MACD และเทียบกับหุ้นตัวอื่นได้ · 🎓 แตะพี่ทุนในหน้าหุ้นเพื่อเรียนรู้หุ้นตัวนั้นทีละเรื่อง กดค้างเพื่อถามต่อ · 🎙️ ในแชทกดค้างปุ่มไมค์แล้วพูดได้","13.34":"🔔 ราคาลงถึงไม้ช้อนแล้ว มือถือเด้งเตือนได้! ไปที่หน้า หุ้น กด เปิดแจ้งเตือน (ใช้บนเว็บ aom-t.github.io เพิ่มไปหน้าจอหลักจะดีที่สุด) เริ่มเตือนหลังกด ✓ ไม้แรก แตะแจ้งเตือนแล้วเปิดหุ้นตัวนั้นให้เลย","13.33":"💌 ทักแชทหาผู้พัฒนาผ่านวาวาได้แล้ว! พิมพ์บอกวาวาว่า \"ทักผู้พัฒนา\" หรือ \"แจ้งบัค\" หรือกดที่หน้า ฉัน ผู้พัฒนาตอบกลับในแอป และวาวาจะบอกเมื่อมีคำตอบ · 🛠️ แดชบอร์ดผู้พัฒนาใหม่: ภาพรวม คนใช้แต่ละวัน ใครใช้ส่วนไหน และกล่องข้อความ · ⚔️ เส้นทางชีวิตมีเหตุการณ์ใหม่: Headhunter ทักมา ระบบ AI เข้ามาในงาน หมดไฟ เพื่อนร่วมงานขอให้ปิดความผิด บัญชีม้า และยื่นภาษี","13.32":"💼 เส้นทางชีวิตมีระบบอาชีพแล้ว! เลือกได้ 10 สาย พร้อมบทวิเคราะห์ว่าสายไหนเหมาะกับคุณ · ตำแหน่งไม่ขึ้นเอง ต้องขอเลื่อน ต่อรองเงินเดือน สอบใบอนุญาต สมัครงานที่อื่น ทำงานเสริม หรือลาออก · มีโดนเลิกจ้างพร้อมค่าชดเชยและเงินว่างงานตามกฎหมาย · 🏅 ความสำเร็จใหม่ 10 อย่าง · สรุปชีวิตทุก 5 เดือน","13.31":"💳 ปุ่ม \"ยกเลิก / ลบรายการหนี้\" อยู่บนสุดของหน้าแผนปลดหนี้แล้ว เห็นทันทีไม่ต้องเลื่อน · พิมพ์ \"ลบหนี้\" หรือ \"ยกเลิกหนี้\" ในแชทก็ได้ ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.30":"⚔️ เส้นทางชีวิตเพิ่มอีก: 🧠 ทักษะ 6 ด้าน (บริหาร การตลาด การเงิน เจรจา กฎหมาย สุขภาพ) โตจากการลงมือทำจริง และเปลี่ยนผลในเกมจริง · 🏷️ มีคนมาเซ้งกิจการ ข้อมูลไม่ครบ ต้องจ้างตรวจสอบหรือเสี่ยงเจอหนี้ซ่อน · 🏗️ สร้างบ้านขายบนที่ดิน · หน้าเกมโชว์มูลค่าสุทธิ รายรับ รายจ่ายทุกเดือน · 💳 ลบรายการหนี้ได้แล้ว (ปุ่มล่างสุดในแผนปลดหนี้ หรือพิมพ์ \"ลบหนี้\" ในแชท) ลบผิดพิมพ์ \"เอาหนี้คืน\"","13.29":"💳 จัดพอร์ตปลดหนี้ให้อัตโนมัติ! จดหนี้ในแชทแล้วแอปหักค่างวดจากกระปุกให้เองตามลำดับความสำคัญ: ลงทุน → ความสุข → พัฒนาตัวเอง → ทำบุญ → ครึ่งหนึ่งของเงินออม ไม่แตะเงินจำเป็น · หน้าหลักขึ้นแถว \"จ่ายหนี้\" ทุกหน้าอัปเดตตาม · พิมพ์ \"จ่ายหนี้แล้ว\" หรือแตะแถวหนี้เพื่อบันทึก ยอดหนี้ลดลงทันที ย้อนกลับได้ · ปิดหักอัตโนมัติได้ในหน้าหนี้","13.28":"💳 จดหนี้ในแชทแล้ว หน้าหลักขึ้นการ์ดหนี้ทันที แตะเพื่อวางแผนปลดหนี้ · บอกแค่ \"หนี้บัตรเครดิต 2200\" วาวาใช้ดอก 16% ตามเพดานกฎหมายและบอกยอดขั้นต่ำให้","13.27":"⚔️ แรงค์เส้นทางชีวิตแบบสุดโหด: 1 เหตุการณ์ = 1 เดือน มี 4 หลอดชีวิต (เพิ่มความมั่นคง) ทุกหลอดขยับพร้อมเหตุผล · เปิดธุรกิจ จ้างคน กู้ธนาคาร · ซื้อคอนโด ที่ดิน ปล่อยเช่า · คนรอบตัวมีความลับและจำสิ่งที่คุณทำ · เศรษฐกิจขึ้นลง ดอกเบี้ยเปลี่ยน · ภารกิจหลัก รอง ลับ · 📒 บัญชีชีวิตบอกทุกบาท · ประเมินชีวิตหลายมิติและมรดกตอนจบ · แตะตัวละครได้ความรู้ไม่ซ้ำ กดค้างคุยเรื่องชีวิตนี้","13.26":"📰 ข่าวหุ้น 5 วันย้อนหลัง สรุปให้ว่าข่าวดีหรือควรระวัง แยกรายวัน อัปเดตบ่อยขึ้น พร้อมปุ่มข่าวสดตอนนี้ · 💵 กราฟกระแสเงินสด · 🏦 กราฟทรัพย์สิน หนี้สิน และทุน · 📋 เช็กลิสต์ก่อนตัดสินใจ · พี่ทุนมีความรู้เรื่องงบและข่าวเพิ่ม","13.25":"🐃 พบกับพี่ทุน ควายใส่สูทผู้ช่วยลงทุนในหน้าหุ้น! แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้งพร้อมเสียงร้องมอ~ กดค้างจนวงรอบตัวเต็มเพื่อคุยถามหุ้น · หน้าเรียนรู้เหลือแต่เกมและคำถาม หุ้นอยู่ที่แท็บหุ้นที่เดียว","13.24":"📈 หุ้นมีหน้าของตัวเองแล้ว! มีพี่ทุนใส่สูทช่วยสอนลงทุน แตะเบา ๆ ได้ความรู้ใหม่ทุกครั้ง กดค้างเพื่อคุย · ไม้ช้อนเลื่อนตามราคาจริง ซื้อแล้วล็อกราคา · กราฟสด · ⚔️ แรงค์ชีวิต: เหตุการณ์ไม่ซ้ำ ถอนเงินออม ขายลงทุนได้ หนี้มีกฎหมายจริง และดูแลตัวเองได้","13.23":"🌏 หุ้นของฉันค้นหาได้ทุกตัวแล้ว! หุ้นไทยทุกตัว DR และหุ้นอเมริกากว่า 5,000 ตัว เช่น NVDA, Apple, VOO · หุ้นอเมริกาคิดไม้ช้อนเป็นดอลลาร์ งบเป็นบาท ซื้อเศษหุ้นได้ · หุ้นตัวไหนมี DR ในไทย วาวาบอกให้ด้วย","13.22":"📈 หุ้นของฉัน (หน้าเรียนรู้): ค้นหาหุ้นไทย กดใส่ แล้ววาวาแบ่งไม้ช้อน 3–5 ไม้ตามแนวรับและความผันผวน พร้อมสุขภาพบริษัท งบการเงิน ความเสี่ยงและข่าว กดซื้อแล้วไปแอป Dime! หรือ Webull ได้เลย ราคาอัปเดตอัตโนมัติ ถึงไม้ไหนวาวาเตือน · ตลาดวันนี้อัปเดตเองทุก 2 ชั่วโมง · คุยกับวาวาว่า \"หุ้น PTT\" ก็ได้","13.21":"🐸 แตะวาวาเบา ๆ ได้ความรู้ใหม่ทุกครั้ง ไม่มีวันหมด (มีเรื่องจากเงินของคุณเองด้วย) · กดค้างที่ตัววาวาเพื่อคุยให้ช่วยจดเงิน","13.20":"⚔️ แรงค์เส้นทางชีวิตโหดของจริง: เริ่มอายุ 20 ทักษะ 15 เงิน 0 ปรับไม่ได้ พลังชีวิตลดง่าย สุขภาพ ความสุข หรือครอบครัว/เพื่อนหมด = แพ้ · 💬 แตะตัววาวาที่หน้าหลักเพื่อคุยได้เสมอ","13.19":"ใหม่! คุยกับวาวา 💬 แตะหน้าวาวาบนหัวจอ พิมพ์เหมือนคุยกับเพื่อน เช่น \"กินข้าว 60\" \"เงินเดือน 20000\" \"อยากได้จักรยาน 3000 ใน 5 เดือน\" วาวาจดและปรับกระปุกให้เอง ย้อนกลับได้ทุกครั้ง","13.18":"ชื่อใหม่ Aom-T ✨ · ท็อป 10 แรงค์โชว์รูปโปรไฟล์ของตัวเอง · ราชาขึ้นรูปตัวเองตอนประกาศ · เข้าสู่ระบบด้วย Google + PIN (เมื่อเปิดใช้)","13.17":"⚔️ โหมดแรงค์ใหม่! ตอบคำถามโหด ๆ และเส้นทางชีวิตแบบยาก แยกตารางอันดับ ใครได้ที่ 1 เป็นราชา 👑 ใครโค่นใครรู้ทันที","13.16":"แอปบอกเองเมื่อมีรุ่นใหม่ · ข้อมูลอัปเดตสด","13.15":"บัญชีออนไลน์ เข้าจากลิงก์ไหนก็เจอ · พิมพ์คำตอบเองในเกมชีวิต · ข้อมูลตรงกันทุกเครื่องแบบสด"};
 function newVer(){
   const seen=lsGet("aomt:ver"); lsSet("aomt:ver",APPV);
   if(seen&&seen!==APPV&&NEWS[APPV]) toast("✨ อัปเดตเป็นรุ่น "+APPV+" แล้ว: "+NEWS[APPV]);
