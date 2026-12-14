@@ -129,6 +129,9 @@ check(j["src"]["of"]["ok"] is False and j["src"]["of"]["err"] and j["src"]["gn"]
 check(N.parse_official(FEDX.replace("https://www.federalreserve.gov/", "https://evil.example/"), "Federal Reserve", ["macro"], int(time.time()), "", "www.federalreserve.gov") == [], "official feed: links to other sites are refused")
 check(N.MIN_GAP <= 5 * 60, "news refreshes at least every 5 minutes")
 check(P.plan([dict(row, al={})], {}, NW, news=False) == [], "price job can skip news alerts (only the news job sends them)")
+NWa = {"it": [dict(NW["it"][0], ai={"th": "เฟดขึ้นดอกเบี้ย"})]} if NW.get("it") else NW
+ms = P.news_msg(dict(row, al={}), {}, NWa) if NW.get("it") else None
+check(ms is not None and ms[2]["t"] == "🔴 ข่าวสำคัญ: เฟดขึ้นดอกเบี้ย", "phone alert uses the Thai headline when the AI wrote one")
 
 # ---- Yahoo Finance feeds ----
 pdn = email.utils.formatdate(time.time() - 600, usegmt=True)
