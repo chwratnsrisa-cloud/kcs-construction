@@ -128,6 +128,7 @@ a.btn{text-decoration:none}
 .ist{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.ist:first-of-type{border-top:0}.ist .mid{flex:1;min-width:0}
 .ictw{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch}.ict{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}.ict th,.ict td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}.ict th:first-child{text-align:left;font-weight:600;min-width:96px}.ict thead th{text-align:right;white-space:nowrap}
 .ict.g{font-size:13px}.ict.g th:first-child{min-width:0;white-space:nowrap}.ict.g td,.ict.g th{padding:8px 4px}.ict.g td b{font-size:14px}
+.irt{align-self:center;flex:none;white-space:nowrap}
 .iai{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}
 .iad{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.iad summary{cursor:pointer;font-weight:600;font-size:14px;min-height:28px;display:flex;align-items:center}.iad[open] summary{margin-bottom:6px}.iad p{margin:4px 0}
 .bpick button{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px 12px;min-height:58px;text-align:left;color:var(--ink);font-size:16px;font-weight:600}
@@ -8567,7 +8568,7 @@ function invProfSheet(start){
   draw();
 }
 function invRiskHtml(R){
-  const tag=v=>v==null?`<span class="tag">ยังไม่รู้</span>`:`<span class="tag ${v===0?"bad":v===2?"acc":""}">${R.L[v]}</span>`;
+  const tag=v=>v==null?`<span class="tag irt">ยังไม่รู้</span>`:`<span class="tag irt ${v===0?"bad":v===2?"acc":""}">${R.L[v]}</span>`;
   return `<div class="kv"><span>ความสามารถรับความเสี่ยง<br><span class="xs mute">ชีวิตรับไหวแค่ไหน</span></span>${tag(R.a)}</div>
     <div class="kv"><span>ความเต็มใจรับความเสี่ยง<br><span class="xs mute">ใจรับไหวแค่ไหน</span></span>${tag(R.w)}</div>
     <div class="kv"><span>ความจำเป็นต้องรับความเสี่ยง<br><span class="xs mute">เป้าหมายต้องการผลตอบแทนเท่าไร</span></span>${tag(R.n)}</div>
