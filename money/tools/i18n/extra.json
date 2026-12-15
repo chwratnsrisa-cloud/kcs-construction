@@ -1362,5 +1362,5 @@
 "ตอบถูกสะสม": "Correct answers so far",
 "สอบผ่าน": "Tests passed",
 "ถามประจำวันถูก": "Daily questions right",
-"หน้าเกมโล่งขึ้น: รวมคำถามประจำวันกับสถิติเป็นการ์ดเดียว และเอาการ์ดสอนใช้แอปที่ซ้ำออก (ยังเปิดได้ที่หน้าหลักและหน้าฉัน)": "A cleaner Games page: the daily question and your stats are now one card, and the repeated app guide card is gone (it is still on Home and Me)"
+"หน้าเกมโล่งขึ้น: เอาการ์ดสรุปสถิติ คำถามประจำวัน และสอนใช้แอปออกจากหน้าเกม คำถามประจำวันอยู่หน้าหลักจนกว่าจะตอบ สอนใช้แอปอยู่หน้าหลักและหน้าฉัน": "A cleaner Games page: the stats, daily question and app guide cards are gone from it. The daily question waits on Home until you answer it, and the app guide is on Home and Me"
 }
