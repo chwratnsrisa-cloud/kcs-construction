@@ -707,7 +707,8 @@ body:has(#modal.on) .toast.on{transform:translate(-50%,0)}
 .chatb svg{width:32px;height:32px;animation:none}
 .pill{background:none;min-height:40px;padding:8px}.top .pill.ok{padding:0 6px}
 /* every page mascot is the same size and sits still until touched */
-.pal:not(.free) .masc{width:44px!important;height:44px!important}
+.pal .masc{width:44px!important;height:44px!important}
+.emi{display:inline-block;vertical-align:-5px}
 .pal:not(.held):not(.hop):not(.land) .masc{animation:none}
 /* the "talk to Wawa" hint is one quiet line, not a speech bubble */
 .chtag{background:none;padding:4px 0;margin-top:4px;border-radius:0;font-weight:400;color:var(--mute);font-size:13px;line-height:1.5}
@@ -786,7 +787,7 @@ body:has(#modal.on) .toast.on{transform:translate(-50%,0)}
 <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12v3"/><circle cx="16" cy="13.5" r="1.3"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5L17 4"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-12 0v-2.5a1.5 1.5 0 0 1 3 0"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18h16M5 15l-1-8 5 4 3-6 3 6 5-4-1 8z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 13l18-7-6 15-3-6z"/><path d="M12 15l9-9"/></symbol><symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="10" r="1.8"/><circle cx="17" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1.4C10 19 8 19 8 17z"/></symbol><symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-6h5l3 6M14 6h3l-2 4"/></symbol><symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="6"/><path d="M9.5 5.5L12 3l2.5 2.5L12 8.5z"/></symbol><symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 11h.01M14.5 11h.01M9.5 15c1.4 1.2 3.6 1.2 5 0M12 4c-1 1.5 0 3 1.5 2.5"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1-4-6-4-5-1 .5 1.2 3 1 5 1zM12 9c1-4 6-4 5-1-.5 1.2-3 1-5 1z"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-40 12 12)"/><path d="M9.5 9.5l5 5"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5L17 4"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-12 0v-2.5a1.5 1.5 0 0 1 3 0"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
@@ -1052,6 +1053,9 @@ const EMOX=/[©®™↔▶◀]/u, EMOQ=/[\p{Extended_Pictographic}\p{Regional_In
   EMOG=/(?:[\p{Extended_Pictographic}\p{Regional_Indicator}](?:\uFE0F|\u20E3|\u200D|[\u{1F3FB}-\u{1F3FF}])*)+|\uFE0F|\u20E3|\u200D/gu,
   EMOT={"✅":"✓","✔":"✓","☑":"✓","❌":"✕","✖":"✕","❎":"✕","➡":"→","⬆":"↑","⬇":"↓","⬅":"←"},
   SDOT={"🔴":"r","🟠":"o","🟡":"y","🟢":"g","⚪":"w","⚫":"k","🔵":"b","⚠":"y"}, SDQ=/[🔴🟠🟡🟢⚪⚫🔵⚠]\uFE0F?/u, SDG=/[🔴🟠🟡🟢⚪⚫🔵⚠]\uFE0F?/gu;
+/* a spot that holds only one picture (a jar or goal icon the user picked, an icon-only button) shows the same idea as a line icon */
+const EMOICON={"🎙":"mic","🎤":"mic","🎲":"dice","👑":"crown","🧠":"bulb","🧬":"quiz","☁":"cloud","💬":"chat","🎯":"goal","✈":"plane","🎓":"learn","🐶":"paw","🎮":"game","🏍":"bike","💍":"ring","👶":"baby","🎁":"gift","🏠":"home","💻":"laptop","🌱":"leaf","🚗":"car","💊":"pill","🙏":"give","🎸":"music","💰":"wallet","🏦":"bank","📈":"invest","📚":"book","🛡":"save","❤":"give","⭐":"star","🏆":"trophy","🔒":"lock","📅":"cal","☕":"cup","🔥":"flame","📱":"phone","💡":"bulb","🔔":"bell","📰":"news","💳":"card"};
+function emoIcon(t){ const c=[...t.trim().replace(/[\uFE0F\u200D]/g,"")]; return c.length===1?EMOICON[c[0]]:null; }
 function noEmo(s){
   if(typeof s!=="string"||!EMOQ.test(s)) return s;
   const o=s.replace(EMOG,m=>{ const c=[...m.replace(/[\uFE0F\u20E3\u200D]/g,"")][0]||""; return EMOT[c]||(EMOX.test(c)&&[...m].length<=2?c:"\x01"); });
@@ -1093,6 +1097,10 @@ const TRA=["placeholder","aria-label","title","alt"];
 const uiNeed=v=>EMOQ.test(v)||(EN&&I18N.map&&TRX.test(v)), uiFix=v=>noEmo(EN&&I18N.map&&TRX.test(v)?trS(v):v);
 function uiText(x){
   const v=x.data; if(!v||!uiNeed(v)) return;
+  const pa=x.parentNode; if(pa&&pa.closest&&pa.closest(".pemo,.avx,.emok")) return; /* a profile picture the person chose stays theirs */
+  const ik=EMOQ.test(v)&&emoIcon(v);
+  if(ik&&pa){ const g=document.createElementNS("http://www.w3.org/2000/svg","svg"); g.setAttribute("class","ic emi"); g.setAttribute("aria-hidden","true");
+    const u=document.createElementNS("http://www.w3.org/2000/svg","use"); u.setAttribute("href","#i-"+ik); g.appendChild(u); pa.replaceChild(g,x); pa.classList.remove("emo0"); return; }
   if(SDQ.test(v)&&x.parentNode){
     const f=document.createDocumentFragment(); let at=0, m; SDG.lastIndex=0;
     while((m=SDG.exec(v))){ const t=v.slice(at,m.index); if(t) f.appendChild(document.createTextNode(uiFix(t)));
@@ -5692,7 +5700,7 @@ function lpMixOK(r){
   return r.mix;
 }
 const lpPxT=(k,p)=>k==="btc"?fmt(Math.round(p/100)*100)+" ดอลลาร์":k==="gold"?fmt(Math.round(p/50)*50)+" บาท":k==="fund"?"หน่วยละ "+(Math.round(p*100)/100).toFixed(2)+" บาท":fmt(p)+" จุด";
-const lpMixT=r=>{ lpMixOK(r); return Object.entries(r.mix).sort((a,b)=>b[1]-a[1]).map(([k,v])=>LAS[k].e+" "+Math.round(v*100)+"%").join(" · "); };
+const lpMixT=r=>{ lpMixOK(r); return Object.entries(r.mix).sort((a,b)=>b[1]-a[1]).map(([k,v])=>LAS[k].n+" "+Math.round(v*100)+"%").join(" · "); };
 const lpEarly=r=>r.m-r.start*12<30; /* the first years of a life happen in today's real market */
 /* a few months of markets: every asset moves, the player's money moves with their mix */
 function lpMkt(r,mo,N){
