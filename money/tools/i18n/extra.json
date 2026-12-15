@@ -1344,5 +1344,18 @@
 "มีรูปแล้ว: ตลาดวันนี้มีรูปประจำแต่ละหมวด (ธงไทย ลูกโลก ทองคำ บิตคอยน์ ค่าเงิน ดอกเบี้ย) ปุ่มทองคำ น้ำมัน คริปโต มีรูปของตัวเอง หุ้นแต่ละตัวมีวงกลมสีพร้อมชื่อย่อ และธงเล็ก ๆ บอกว่าเป็นหุ้นไทยหรือหุ้นอเมริกา รูปทั้งหมดวาดขึ้นใหม่ ไม่ใช่โลโก้ของบริษัท": "Pictures added: each Market today card has its own picture (Thai flag, globe, gold, bitcoin, currency, interest), the gold, oil and crypto buttons have their own pictures, and each stock has a coloured circle with its short name plus a small flag showing Thai or US stock. All pictures are drawn new, not company logos",
 "โหมดแรงค์ในหน้าเกมมีรูปแล้ว: แรงค์ตอบคำถามเป็นหลอดไฟสายฟ้าสีแดง แรงค์เส้นทางชีวิตเป็นถนนคดเคี้ยวมีธงเส้นชัย และการ์ดแรงค์ใช้สีเดียวกับการ์ดอื่นในหน้า ไม่เป็นก้อนดำแล้ว": "Ranked modes on the Games page now have pictures: the quiz rank is a red light bulb with a lightning bolt, the life path rank is a winding road with a finish flag, and the ranked card uses the same colour as the other cards instead of a black block",
 "ย้ายการ์ดแจ้งเตือนไม้ช้อนจากหน้าหุ้นไปไว้ที่หน้า ฉัน (ใต้การเงินของฉัน) หน้าหุ้นโล่งขึ้น การทำงานของแจ้งเตือนเหมือนเดิม": "The spoon-price alert card moved from the Stocks page to the Me page (under My money), so Stocks is less crowded. Alerts work the same as before",
-"รวมแถบราคาเป็นแถบเดียว: หุ้นไทย หุ้นโลก ทองคำ น้ำมัน คริปโต ค่าเงิน และดอกเบี้ย อยู่ในแถบตลาดวันนี้ด้านบนหน้าหุ้น เลื่อนดูได้ แตะเพื่อดูกราฟ ข่าว และวางแผนไม้ช้อน": "One price strip: Thai stocks, world stocks, gold, oil, crypto, currency and interest rates now sit together in the Market today strip at the top of Stocks. Swipe to see more, tap for the chart, news and spoon plan."
+"รวมแถบราคาเป็นแถบเดียว: หุ้นไทย หุ้นโลก ทองคำ น้ำมัน คริปโต ค่าเงิน และดอกเบี้ย อยู่ในแถบตลาดวันนี้ด้านบนหน้าหุ้น เลื่อนดูได้ แตะเพื่อดูกราฟ ข่าว และวางแผนไม้ช้อน": "One price strip: Thai stocks, world stocks, gold, oil, crypto, currency and interest rates now sit together in the Market today strip at the top of Stocks. Swipe to see more, tap for the chart, news and spoon plan.",
+"แรงค์เดือน": "Ranked for",
+"เริ่มใหม่ทุกต้นเดือน": "starts over every month",
+"เรียงตามคะแนนสูงสุดของเดือนนี้ (รวมทุกรุ่นในตระกูล)": "sorted by this month's top score (all generations in the family)",
+"เรียงตามแต้มสูงสุดของเดือนนี้ ยิ่งตอบเร็ว ยิ่งคอมโบ ยิ่งได้มาก": "sorted by this month's top points. Faster answers and longer combos earn more",
+"ยังไม่มีใครติดอันดับ": "No one is on the board yet",
+"อันดับเริ่มใหม่ทุกต้นเดือน เล่นแรงค์เส้นทางชีวิต แล้วขึ้นเป็นราชาคนแรกของเดือน": "The board starts over every month. Play Ranked Life Path and be the month's first king",
+"อันดับเริ่มใหม่ทุกต้นเดือน เล่นแรงค์ตอบคำถาม แล้วขึ้นเป็นราชาคนแรกของเดือน": "The board starts over every month. Play Ranked Quiz and be the month's first king",
+"สถิติสูงสุดตลอดกาล": "All-time records",
+"คะแนนดีที่สุดที่เคยทำได้ ไม่รีเซ็ต ใครทำลายสถิติได้ชื่อจะขึ้นมาอยู่ตรงนี้": "Best scores ever. They never reset. Break a record and your name goes here",
+"เดือนนี้": "This month",
+"สถิติสูงสุด": "Best ever",
+"ความรู้โหด ๆ แข่งกันจริง แยกตารางอันดับ ใครได้ที่ 1 ขึ้นเป็นราชา 👑 อันดับเริ่มใหม่ทุกต้นเดือน สถิติสูงสุดเก็บไว้ตลอด": "Tough questions, real competition, separate boards. Number 1 becomes king 👑 The boards start over every month; best-ever records are kept",
+"อันดับแรงค์เริ่มใหม่ทุกเดือนสำหรับทุกคน แต่สถิติสูงสุดของแต่ละคนเก็บไว้ในตาราง สถิติสูงสุดตลอดกาล ให้แข่งทำลายสถิติกัน": "Ranked boards now start over every month for everyone, while each player's best score ever stays on the All-time records board, so you can race to break records"
 }
