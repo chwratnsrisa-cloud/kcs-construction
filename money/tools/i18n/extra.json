@@ -1362,5 +1362,6 @@
 "ตอบถูกสะสม": "Correct answers so far",
 "สอบผ่าน": "Tests passed",
 "ถามประจำวันถูก": "Daily questions right",
-"หน้าเกมโล่งขึ้น: เอาการ์ดสรุปสถิติ คำถามประจำวัน และสอนใช้แอปออกจากหน้าเกม คำถามประจำวันอยู่หน้าหลักจนกว่าจะตอบ สอนใช้แอปอยู่หน้าหลักและหน้าฉัน": "A cleaner Games page: the stats, daily question and app guide cards are gone from it. The daily question waits on Home until you answer it, and the app guide is on Home and Me"
+"หน้าเกมโล่งขึ้น: เอาการ์ดสรุปสถิติ คำถามประจำวัน และสอนใช้แอปออกจากหน้าเกม คำถามประจำวันอยู่หน้าหลักจนกว่าจะตอบ สอนใช้แอปอยู่หน้าหลักและหน้าฉัน": "A cleaner Games page: the stats, daily question and app guide cards are gone from it. The daily question waits on Home until you answer it, and the app guide is on Home and Me",
+"หน้าตามีมิติขึ้น: การ์ดยอดเงินเป็นสีเขียวเข้มลายเส้นแบบธนบัตร ปุ่มโอน สแกน โยกเงินนูนเหมือนเหรียญ การ์ดแนะนำลอยจากพื้น มีเงานุ่ม ทั้งโหมดสว่างและมืด": "More depth: the balance card is deep green with fine banknote-style lines, the Transfer, Scan and Move buttons are raised like coins, and tip cards lift off the page with a soft shadow, in light and dark mode."
 }
