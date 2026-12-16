@@ -1382,5 +1382,16 @@
 "วาวาแนะนำตัวทุกครั้งที่เริ่มคุย พร้อมปุ่มบอกว่าทำอะไรได้ แตะแล้วเริ่มได้เลย": "Wawa now introduces herself whenever a chat starts, with buttons showing what she can do. Tap one to begin.",
 "เหลือเท่าไร": "What's left",
 "วิเคราะห์เงิน": "Analyze money",
-"เตือนไม้ช้อน": "Buy-level alerts"
+"เตือนไม้ช้อน": "Buy-level alerts",
+"นี่คือสิ่งที่ฉันทำให้ได้ แตะปุ่มเพื่อเริ่มเลย หรือพิมพ์คุยกับฉันเหมือนคุยกับเพื่อนก็ได้": "Here's what I can do for you. Tap a button to start, or just chat with me like a friend.",
+"ฉันวาวา ผู้ช่วยเรื่องเงินของคุณ": "I'm Wawa, your money helper.",
+"! ฉันวาวา ผู้ช่วยเรื่องเงินของคุณ": "! I'm Wawa, your money helper.",
+"ฉันช่วยได้ตามปุ่มด้านล่างนี้ แตะเพื่อเริ่ม หรือพิมพ์คุยกับฉันเหมือนเพื่อนก็ได้": "I can help with everything in the buttons below. Tap one to start, or just chat with me like a friend.",
+"พิมพ์ \"ย้อนกลับ\" ถ้าฉันทำผิด": "Type \"undo\" if I get something wrong.",
+"ข่าวทั้งหมด": "All news",
+"แหล่งข่าวและเวลา": "Sources and time",
+"ข่าวเด่นวันนี้": "Top stories today",
+"ภาพรวมตลาดโลก และเรื่องที่ควรจับตา": "World markets and what to watch",
+" อัปเดตล่าสุด ": " Last updated ",
+"จัดหน้าข่าวใหม่: ค้นหาและหมวดอยู่บนสุด สรุปวันนี้สั้นลง ตัวกรองอยู่ติดรายการข่าว สถานะแหล่งข่าวย้ายไปล่างสุด": "News page reorganized: search and topics on top, a shorter daily brief, filters right above the list, and source status moved to the bottom"
 }
