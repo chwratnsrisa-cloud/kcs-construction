@@ -1561,5 +1561,16 @@
 "นอนพักก่อนนะ พรุ่งนี้ค่อยมาดูต่อ": "Get some rest and check again tomorrow.",
 "หน้าโอนเงินและสแกนจ่ายมีการ์ดลายใหม่ของเรา: วาวาในวงแหวนเรืองแสง เครื่องบินกระดาษ เหรียญร่มชูชีพ ลายคลื่นบนพื้นเทาเข้มขอบเงิน การ์ดบอกกระปุกที่เลือก ยอดที่เหลือ และจำนวนเงินที่กำลังพิมพ์ ถ้าเกินงบวงแหวนเปลี่ยนเป็นสีแดง": "Transfer and scan now open with our own illustrated card: Wawa in a glowing ring, a paper plane, a coin on a parachute, soft waves on dark graphite with a silver edge. The card shows the jar picked, what it has left and the amount you type. Over budget turns the ring red.",
 "ต้องเก็บอีก": "Still to keep",
-"กระปุกหมดแล้ว": "Jar is empty"
+"กระปุกหมดแล้ว": "Jar is empty",
+"หน้าโอนเงินและสแกนจ่ายเปลี่ยนเป็นหน้าเข้มทั้งหน้า มีหัวข้อกลางจอ แถบชื่อบัตรกระปุก การ์ดลายเต็มใบที่วาดเองทั้งหมด (มือถือมือ เหรียญร่มชูชีพ เครื่องบิน AOM-T รถตุ๊กตุ๊ก พระปรางค์ วาวาในวงแหวนเรืองแสง) คำว่า โอนเงิน ตัวใหญ่สีเงิน และปุ่มกลมเขียว โยกเงิน": "Transfer and scan are now a full dark page: a centred title, a jar-card tab, a fully illustrated card drawn by us (a hand with a phone, a coin on a parachute, an AOM-T plane, a tuk-tuk, a Thai prang tower, Wawa in a glowing ring), a big silver word and a round green Move money button.",
+"บัตรกระปุก Aom-T": "Aom-T jar card",
+"ดูกระปุก": "See jar",
+"ใช้เงินจากกระปุก ": "Paying from the jar ",
+"ใช้เงินจากกระปุก": "Paying from the jar",
+"จ่ายจากกระปุก ": "Paying from the jar ",
+"จ่ายจากกระปุก": "Paying from the jar",
+"โอน": "Send",
+"เงิน": "money",
+"สแกน": "Scan",
+"จ่าย": "pay"
 }
