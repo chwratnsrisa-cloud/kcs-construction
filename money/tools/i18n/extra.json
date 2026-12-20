@@ -1572,5 +1572,13 @@
 "โอน": "Send",
 "เงิน": "money",
 "สแกน": "Scan",
-"จ่าย": "pay"
+"จ่าย": "pay",
+"หน้าโอน สแกนจ่าย และโยกเงิน ใช้การ์ดแบบเดียวกับการ์ดยอดเงินหน้าแรก แต่ลายน้อยลง มีวาวาในวงแหวน ยอดเงินตัวใหญ่ และบอกเงินที่เหลือในกระปุก แก้ตัวหนังสือรายรับพิเศษที่เบียดกันในรายการ": "Transfer, scan and move money now use the same card as the home balance card, with fewer drawings: Wawa in a ring, a big amount and what the jar has left. Fixed squashed text on extra-income rows.",
+"ยอดที่จะโอน": "Amount to send",
+"ยอดที่จะจ่าย": "Amount to pay",
+"ยอดที่จะโยก": "Amount to move",
+"ย้ายงบระหว่างกระปุก เงินรวมเท่าเดิม": "Move budget between jars; the total stays the same",
+"เกินที่มี ": "More than it has ",
+"เกินที่มี": "More than it has",
+" เหลือ ": " left "
 }
