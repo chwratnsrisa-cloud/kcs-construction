@@ -1590,5 +1590,11 @@
 "ต้องจ่ายเท่าไร ลดหย่อนได้แค่ไหน": "How much to pay and what you can deduct",
 "สูตร 6 ข้อ": "The 6 rules",
 "ผลคำนวณเป็นการประมาณ ข้อมูลภาษีเป็นความรู้ทั่วไป อาจเปลี่ยนตามประกาศของรัฐ": "Results are estimates. Tax facts are general knowledge and may change with government notices.",
-"หน้าโอน สแกนจ่าย และโยกเงิน แตะเลือกกระปุกไหน รูปบนการ์ดก็เปลี่ยนตาม กระปุกแต่ละใบมีเพื่อนและสีวงแหวนของตัวเอง เช่น จำเป็นเป็นหมูออม ทำบุญเป็นกระต่าย พัฒนาตัวเองเป็นนกฮูก เงินออมเป็นแฮมสเตอร์ ลงทุนเป็นพี่บูล ความสุขเป็นแมวส้ม กระปุกที่สร้างเองก็ได้เพื่อนประจำตัวด้วย": "On transfer, scan and move money, the card picture changes with the jar you tap. Each jar has its own friend and ring colour, and jars you made yourself get a friend too."
+"หน้าโอน สแกนจ่าย และโยกเงิน แตะเลือกกระปุกไหน รูปบนการ์ดก็เปลี่ยนตาม กระปุกแต่ละใบมีเพื่อนและสีวงแหวนของตัวเอง เช่น จำเป็นเป็นหมูออม ทำบุญเป็นกระต่าย พัฒนาตัวเองเป็นนกฮูก เงินออมเป็นแฮมสเตอร์ ลงทุนเป็นพี่บูล ความสุขเป็นแมวส้ม กระปุกที่สร้างเองก็ได้เพื่อนประจำตัวด้วย": "On transfer, scan and move money, the card picture changes with the jar you tap. Each jar has its own friend and ring colour, and jars you made yourself get a friend too.",
+"ข่าวหุ้นแต่ละข่าวมีรูปปกแล้ว ข่าวที่พูดถึงหุ้นตัวไหนใช้โลโก้บริษัทนั้น ข่าวอื่นใช้รูปตามหมวด เช่น ทอง น้ำมัน คริปโต ดอกเบี้ย ธงประเทศ ขอบรูปเป็นสีตามความสำคัญ รูปทั้งหมดเราทำเอง ไม่ได้เอารูปข่าวที่มีลิขสิทธิ์ของสำนักข่าวมาใช้": "Each news story now has a cover: the company logo when it names a stock, otherwise a topic picture such as gold, oil, crypto, rates or a country flag, ringed in its importance colour. We draw them ourselves and never copy a newsroom's licensed photos.",
+"ข่าวเกี่ยวกับ ": "News about ",
+"เศรษฐกิจและดอกเบี้ย": "Economy and rates",
+"ตลาดต่างประเทศ": "Foreign markets",
+"ตลาดหุ้น": "Stock market",
+"พลังงาน": "Energy"
 }
