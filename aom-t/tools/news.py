@@ -667,6 +667,13 @@ WM_FIND = {  # Commons categories per topic: many different pictures, so no two 
     "any": ["Stock exchanges", "Trading floors", "Stock tickers"],
 }
 WM_FIND_PER_RUN = 15
+WM_NEAR = {  # where to look next when a topic has run out, before any picture is used twice
+    "th": ["macro_th"], "macro_th": ["th"], "cc_cn": ["cc_hk", "asia"], "cc_hk": ["cc_cn", "asia"], "cc_in": ["em"], "em": ["cc_in"],
+    "cc_jp": ["asia"], "cc_kr": ["asia"], "cc_tw": ["asia"], "cc_au": ["asia"], "asia": ["cc_jp", "cc_hk", "cc_kr"],
+    "macro_us": ["us", "macro"], "us": ["macro_us"], "macro_asia": ["cc_jp", "asia"], "macro_eu": ["eu", "cc_uk"],
+    "eu": ["cc_uk", "cc_fr", "cc_de"], "cc_uk": ["eu"], "cc_fr": ["eu"], "cc_de": ["eu"], "cc_ca": ["us"], "macro": ["macro_us", "macro_eu"],
+}
+WM_PLACES = ["any", "us", "eu", "asia", "em", "th"] + [k for k in WM_FIND if k.startswith("cc_")]  # finance places, fine for any story
 CO_NAME = {}
 for _n, _t in US_NAMES.items():
     if _t and len(_n) > len(CO_NAME.get(_t, "")): CO_NAME[_t] = _n
@@ -814,7 +821,7 @@ def wm_assign(items, C):
         pool = pools.get(key, [])
         cands += [pool[(h + i) % len(pool)] for i in range(len(pool))]
         regions = [r for r in ("th", "us", "asia", "eu", "em") if r in (x.get("c") or []) and r != key]
-        for r in regions + ["any"]:
+        for r in WM_NEAR.get(key, []) + regions + ["any"] + WM_PLACES:
             cands += pools.get(r, [])
         cands = [m for m in cands if m]
         pick = next((m for m in cands if m["u"] not in used), None)
@@ -849,7 +856,7 @@ def wm_images(items, D, now, fetch=None):
         demand = {}
         for x in items: demand[wm_topic(x)] = demand.get(wm_topic(x), 0) + 1
         hollow = [q for k in WM_FIND for q in WM_FIND[k] if "s:" + q in C and not C["s:" + q].get("imgs") and "sub:" + q not in C]
-        for q in list(dict.fromkeys(hollow))[:4]:  # an empty category: look one level down, once
+        for q in list(dict.fromkeys(hollow))[:10]:  # an empty category: look one level down, once
             if fetch is wm_get and reqs: time.sleep(1)
             reqs += 1; subs = wm_subcats(fetch, q)
             C["sub:" + q] = {"at": now, "subs": subs, "img": 1 if subs else None}
