@@ -357,7 +357,7 @@ def wmfake(url):
             fn = {"Gold bar": "Gold_bars.jpg", "Nvidia": "Nvidia_HQ.jpg", "Bitcoin": "Bitcoin_logo.svg", "Oil platform": "Rig.jpg",
                   "Bullion": "Bullion.jpg"}.get(t)
             p = {"title": t}
-            if fn: p.update(thumbnail={"source": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/" + fn + "/500px-" + fn}, pageimage=fn)
+            if fn: p.update(thumbnail={"source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/x/" + fn + "/500px-" + fn + "?utm_source=en.wikipedia.org"}, pageimage=fn)
             pages.append(p)
         return json.dumps({"query": {"pages": pages}}).encode()
     if q.get("prop") == "imageinfo":
@@ -374,7 +374,7 @@ its = [{"id": "a1", "t": "Gold hits record", "c": ["gold"]}, {"id": "a2", "t": "
        {"id": "a3", "t": "Bitcoin falls", "c": ["crypto"]}, {"id": "a4", "t": "Oil up", "c": ["energy"]}, {"id": "a5", "t": "Tesla", "c": ["us"], "tk": ["TSLA.US"]}]
 st = N.wm_images(its, DW, 1_800_000_000, wmfake)
 check(st["ok"] and st["n_req"] <= N.WM_REQ, "wm: a few batched requests per run (%s)" % st["n_req"])
-check(its[0].get("img", {}).get("u", "").startswith("https://upload.wikimedia.org/") and its[0]["img"]["l"] in ("CC BY-SA 4.0", "CC0"), "wm: gold story gets a free-licence picture")
+check(its[0].get("img", {}).get("u", "").startswith("https://thumb.wikimedia.org/") and "?" not in its[0]["img"]["u"] and its[0]["img"]["l"] in ("CC BY-SA 4.0", "CC0"), "wm: gold story gets a free-licence picture")
 check(its[0]["img"]["a"] == "Jane Doe" and its[0]["img"]["p"].startswith("https://commons.wikimedia.org/"), "wm: author (HTML stripped) and file page kept for credit")
 check(its[1].get("img", {}).get("q") == "Nvidia", "wm: a story naming a company gets that company's page picture")
 check(not its[2].get("img"), "wm: logos (svg) are never used")
@@ -387,6 +387,6 @@ check(len(WMCALLS) - n0 <= N.WM_REQ, "wm: cached titles are not asked again")
 def wm429(url): raise OSError("HTTP Error 429: Too Many Requests")
 its3 = [{"id": "z", "t": "x", "c": ["gold"]}]; st3 = N.wm_images(its3, tempfile.mkdtemp(), 1_800_000_000, wm429)
 check(st3["ok"] is False and "429" in st3["err"] and not its3[0].get("img"), "wm: refused requests show as an error, no picture, no retry loop")
-check(json.load(open(os.path.join(DW, "wm.json"))), "wm: cache saved next to news.json")
+check(json.load(open(os.path.join(DW, "wm2.json"))), "wm: cache saved next to news.json")
 print(f"{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

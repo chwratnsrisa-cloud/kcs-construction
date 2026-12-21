@@ -618,7 +618,7 @@ def morningstar():
 # topic, so the app labels it "รูปประกอบ" and credits the author and licence with a link, as the licences ask.
 # Polite use: an identifying User-Agent, a few batched requests a run, results cached for days, and no retry on refusal.
 WM_API = "https://en.wikipedia.org/w/api.php"
-WM_UA = "AomT-news/1.0 (https://aom-t.github.io/; illustration pictures for a finance news list) python-urllib"
+WM_UA = "AomT-news/1.0 (https://aom-t.github.io/; illustration pictures for a finance news list)"
 WM_TTL, WM_NEG, WM_REQ, WM_SEARCH = 14 * 86400, 2 * 86400, 6, 3
 WM_OK_LIC = re.compile(r"^(CC0|CC BY(-SA)?( \d(\.\d)?)?|Public domain|PD\b|Attribution)", re.I)
 WM_TOPIC = {  # several pages per topic so stories on one topic do not all show one picture
@@ -676,7 +676,8 @@ def wm_pages(q, asked):
         while u in hop and n < 4: u = hop[u]; n += 1
         p = pg.get(u) or {}
         th = (p.get("thumbnail") or {}).get("source", "")
-        out[t] = (u, th if th.startswith("https://upload.wikimedia.org/") else "", p.get("pageimage", ""))
+        th = th.split("?")[0]  # drop the tracking query Wikimedia adds
+        out[t] = (u, th if th.startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")) else "", p.get("pageimage", ""))
     return out
 
 def wm_clean(v, n=80):
@@ -710,7 +711,7 @@ def wm_usable(name):
 def wm_images(items, D, now, fetch=None):
     """give each story an "img" from the cache, filling the cache with a few batched requests per run"""
     fetch = fetch or wm_get
-    cp = os.path.join(D, "wm.json"); C = jload(cp, {}) or {}
+    cp = os.path.join(D, "wm2.json"); C = jload(cp, {}) or {}  # wm.json held wrong "no picture" results from 13.85
     C = {k: v for k, v in C.items() if isinstance(v, dict) and now - v.get("at", 0) < (WM_TTL if v.get("img") else WM_NEG)}
     reqs, err = 0, ""
     def fill(titles):  # look up page images for titles, then the licence of their files

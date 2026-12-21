@@ -1603,5 +1603,6 @@
 "รูปประกอบ ไม่ใช่ภาพจากเหตุการณ์ในข่าว": "Illustration, not a photo of the event in the story",
 "ภาพโดย": "Picture by",
 "ไม่ระบุชื่อผู้สร้าง": "Author not stated",
-"Wikimedia Commons (รูปประกอบที่ใช้สัญญาอนุญาตเสรี)": "Wikimedia Commons (free-licence illustration pictures)"
+"Wikimedia Commons (รูปประกอบที่ใช้สัญญาอนุญาตเสรี)": "Wikimedia Commons (free-licence illustration pictures)",
+"แก้รูปประกอบข่าวจาก Wikimedia Commons ที่ไม่ขึ้น เพราะ Wikimedia ย้ายที่เก็บรูปย่อไปโดเมนใหม่ ตอนนี้รับรูปจากทั้งสองโดเมนของ Wikimedia แล้ว": "Fixed the Wikimedia Commons news pictures not showing: Wikimedia moved its thumbnails to a new address, and both of its addresses are now accepted."
 }
