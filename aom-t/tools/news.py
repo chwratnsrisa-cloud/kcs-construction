@@ -636,6 +636,11 @@ WM_TOPIC = {  # several pages per topic so stories on one topic do not all show 
     "asia": ["Tokyo Stock Exchange", "Hong Kong Stock Exchange", "Shanghai Stock Exchange", "Singapore Exchange"],
     "eu": ["Frankfurt Stock Exchange", "London Stock Exchange", "Euronext", "Canary Wharf"],
     "em": ["Bombay Stock Exchange", "B3 (stock exchange)", "Johannesburg Stock Exchange"],
+    "cc_jp": ["Tokyo Stock Exchange", "Bank of Japan"], "cc_cn": ["Shanghai Stock Exchange", "Shenzhen Stock Exchange"],
+    "cc_hk": ["Hong Kong Stock Exchange"], "cc_in": ["Bombay Stock Exchange", "National Stock Exchange of India"],
+    "cc_kr": ["Korea Exchange"], "cc_tw": ["Taiwan Stock Exchange"], "cc_uk": ["London Stock Exchange", "Bank of England"],
+    "cc_ca": ["Toronto Stock Exchange", "Bank of Canada"], "cc_au": ["Australian Securities Exchange", "Reserve Bank of Australia"],
+    "cc_fr": ["Euronext Paris", "Palais Brongniart"], "cc_de": ["Frankfurt Stock Exchange"],
     "any": ["Stock exchange", "Stock market", "Trading floor", "Stock market index"],
 }
 CO_NAME = {}
@@ -644,6 +649,9 @@ for _n, _t in US_NAMES.items():
 
 def wm_topic(x):
     c = x.get("c") or []
+    cc = [k for k in (x.get("cc") or []) if k not in ("us", "th", "eu", "em")]
+    if cc and "cc_" + cc[0] in WM_TOPIC and not any(k in c for k in ("gold", "crypto", "energy")):
+        return "cc_" + cc[0]  # a story about one country shows that country's exchange or central bank
     if "gold" in c: return "gold"
     if "crypto" in c: return "crypto"
     if "energy" in c: return "energy"
