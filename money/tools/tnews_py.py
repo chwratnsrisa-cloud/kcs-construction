@@ -346,7 +346,7 @@ WMCALLS = []
 def wmfake(url):
     WMCALLS.append(url)
     if url.startswith(N.WM_COMMONS):  # a Commons search: 50 pictures, some of them not usable
-        q = dict(_up.parse_qsl(url.split("?", 1)[1])); base = q["gsrsearch"].replace(" filetype:bitmap", "").replace(" ", "_")
+        q = dict(_up.parse_qsl(url.split("?", 1)[1])); assert q["generator"] == "categorymembers" and q["gcmtype"] == "file"; base = q["gcmtitle"][9:].replace(" ", "_")
         pages = []
         for i in range(50):
             name = "File:%s_%d.jpg" % (base, i); mime, w, h, lic = "image/jpeg", 1600, 1000, "CC BY 4.0"
@@ -407,7 +407,7 @@ DU = tempfile.mkdtemp(); many = [{"id": "g%d" % i, "t": "gold %d" % i, "c": ["go
 for r in range(6): N.wm_images(many, DU, 1_800_000_000 + r * 300, wmfake)
 us = [x["img"]["u"] for x in many if x.get("img")]
 check(len(us) == 100 and len(set(us)) == 100, "wm: 100 stories, 100 different pictures (%d of %d different)" % (len(set(us)), len(us)))
-check(all("gold" in x["img"]["q"].lower() or x["img"]["q"] in ("Gold bar", "Bullion") for x in many[:60]), "wm: gold stories get gold pictures")
+check(all("gold" in x["img"]["q"].lower() or "jewelry" in x["img"]["q"].lower() or "bullion" in x["img"]["q"].lower() or x["img"]["q"] in ("Gold bar", "Bullion") for x in many[:60]), "wm: gold stories get gold pictures")
 check(not any(re.search("logo", x["img"]["u"]) for x in many) and all(x["img"]["u"].startswith("https://upload.wikimedia.org/") and "?" not in x["img"]["u"] for x in many), "wm: no logos, no tall or non-free or non-JPEG files, clean links")
 before = {x["id"]: x["img"]["u"] for x in many}
 more = [{"id": "new", "t": "gold new", "c": ["gold"]}] + many
