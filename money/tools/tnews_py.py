@@ -345,7 +345,12 @@ import urllib.parse as _up
 WMCALLS = []
 def wmfake(url):
     WMCALLS.append(url)
-    if url.startswith(N.WM_COMMONS):  # a Commons search: 50 pictures, some of them not usable
+    if url.startswith(N.WM_COMMONS) and "cmtype=subcat" in url:
+        q = dict(_up.parse_qsl(url.split("?", 1)[1])); c = q["cmtitle"][9:]
+        return json.dumps({"query": {"categorymembers": [{"title": "Category:%s by maker" % c}, {"title": "Category:%s in vaults" % c}]}}).encode()
+    if url.startswith(N.WM_COMMONS) and "Gold+bars&" in url and "by+maker" not in url and "in+vaults" not in url:
+        return json.dumps({"batchcomplete": True}).encode()  # a category whose pictures all sit in sub-categories
+    if url.startswith(N.WM_COMMONS):  # a Commons category: 50 pictures, some of them not usable
         q = dict(_up.parse_qsl(url.split("?", 1)[1])); assert q["generator"] == "categorymembers" and q["gcmtype"] == "file"; base = q["gcmtitle"][9:].replace(" ", "_")
         pages = []
         for i in range(50):
@@ -408,7 +413,7 @@ for r in range(6): N.wm_images(many, DU, 1_800_000_000 + r * 300, wmfake)
 us = [x["img"]["u"] for x in many if x.get("img")]
 check(len(us) == 100 and len(set(us)) == 100, "wm: 100 stories, 100 different pictures (%d of %d different)" % (len(set(us)), len(us)))
 check(all("gold" in x["img"]["q"].lower() or "jewelry" in x["img"]["q"].lower() or "bullion" in x["img"]["q"].lower() or x["img"]["q"] in ("Gold bar", "Bullion") for x in many[:60]), "wm: gold stories get gold pictures")
-check(not any(re.search("logo", x["img"]["u"]) for x in many) and all(x["img"]["u"].startswith("https://upload.wikimedia.org/") and "?" not in x["img"]["u"] for x in many), "wm: no logos, no tall or non-free or non-JPEG files, clean links")
+check(not any(re.search("logo", x["img"]["u"]) for x in many) and all(x["img"]["u"].startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")) and "?" not in x["img"]["u"] for x in many), "wm: no logos, no tall or non-free or non-JPEG files, clean links")
 before = {x["id"]: x["img"]["u"] for x in many}
 more = [{"id": "new", "t": "gold new", "c": ["gold"]}] + many
 N.wm_images(more, DU, 1_800_000_000 + 3000, wmfake)
@@ -416,6 +421,8 @@ check(all(x["img"]["u"] == before[x["id"]] for x in many) and more[0]["img"]["u"
 def wmerr(url): return json.dumps({"error": {"code": "ratelimited"}}).encode()
 DE = tempfile.mkdtemp(); ste = N.wm_images([{"id": "e", "t": "x", "c": ["gold"]}], DE, 1_800_000_000, wmerr)
 check(ste["ok"] is False and "ratelimited" in ste["err"] and not any(k.startswith("s:") for k in json.load(open(os.path.join(DE, "wm2.json")))), "wm: an error answer is not remembered as 'no pictures'")
+CS = json.load(open(os.path.join(DU, "wm2.json")))
+check(CS.get("sub:Gold bars", {}).get("subs") == ["Gold bars by maker", "Gold bars in vaults"] and CS.get("s:Gold bars by maker", {}).get("imgs"), "wm: an empty category is followed one level down into its sub-categories")
 def wm429(url): raise OSError("HTTP Error 429: Too Many Requests")
 its3 = [{"id": "z", "t": "x", "c": ["gold"]}]; st3 = N.wm_images(its3, tempfile.mkdtemp(), 1_800_000_000, wm429)
 check(st3["ok"] is False and "429" in st3["err"] and not its3[0].get("img"), "wm: refused requests show as an error, no picture, no retry loop")

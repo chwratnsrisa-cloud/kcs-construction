@@ -773,10 +773,25 @@ def wm_search(fetch, cat):
 def wm_usable(name):
     return bool(name) and not re.search(r"logo|wordmark|icon|\.svg$", name, re.I)
 
+def wm_cats(C, key):
+    """a topic's categories, with the sub-categories found for those whose pictures all sit one level down"""
+    out = []
+    for q in WM_FIND.get(key, []):
+        for c in [q] + ((C.get("sub:" + q) or {}).get("subs") or []):
+            if c not in out: out.append(c)
+    return out
+
+def wm_subcats(fetch, cat):
+    raw = fetch(WM_COMMONS + "?" + urllib.parse.urlencode(dict(action="query", format="json", formatversion="2",
+        list="categorymembers", cmtitle="Category:" + cat, cmtype="subcat", cmlimit="12")))
+    d = json.loads(raw) or {}
+    if "error" in d or not ("query" in d or "batchcomplete" in d): raise RuntimeError("Commons: " + str(d.get("error", {}).get("code", "no result"))[:60])
+    return [m["title"][9:] for m in (d.get("query") or {}).get("categorymembers") or [] if m.get("title", "").startswith("Category:")][:8]
+
 def wm_pool(C, key):
-    """every picture for a topic: the Wikipedia page pictures first, then the Commons searches"""
+    """every picture for a topic: the Wikipedia page pictures first, then the Commons categories"""
     out = [(C.get("t:" + t) or {}).get("img") for t in WM_TOPIC.get(key, [])]
-    for q in WM_FIND.get(key, []): out += (C.get("s:" + q) or {}).get("imgs") or []
+    for q in wm_cats(C, key): out += (C.get("s:" + q) or {}).get("imgs") or []
     return [m for m in out if m]
 
 def wm_assign(items, C):
@@ -833,7 +848,12 @@ def wm_images(items, D, now, fetch=None):
             fill(need[:20]); need = need[20:]
         demand = {}
         for x in items: demand[wm_topic(x)] = demand.get(wm_topic(x), 0) + 1
-        todo = [q for k in sorted(WM_FIND, key=lambda k: -demand.get(k, 0)) for q in WM_FIND[k]]
+        hollow = [q for k in WM_FIND for q in WM_FIND[k] if "s:" + q in C and not C["s:" + q].get("imgs") and "sub:" + q not in C]
+        for q in list(dict.fromkeys(hollow))[:4]:  # an empty category: look one level down, once
+            if fetch is wm_get and reqs: time.sleep(1)
+            reqs += 1; subs = wm_subcats(fetch, q)
+            C["sub:" + q] = {"at": now, "subs": subs, "img": 1 if subs else None}
+        todo = [q for k in sorted(WM_FIND, key=lambda k: -demand.get(k, 0)) for q in wm_cats(C, k)]
         todo = [q for i, q in enumerate(todo) if q not in todo[:i] and "s:" + q not in C]
         for q in todo[:WM_FIND_PER_RUN]:  # the topics with the most stories first
             if fetch is wm_get and reqs: time.sleep(1)  # one request at a time, gently
@@ -856,7 +876,7 @@ def wm_images(items, D, now, fetch=None):
     return {"n": "Wikimedia Commons (รูปประกอบที่ใช้สัญญาอนุญาตเสรี)", "ok": not err, "at": iso(now) if not err else None,
             "n_img": n, "n_req": reqs, "err": err, "n_pics": len({m["u"] for k in WM_FIND for m in wm_pool(C, k)}),
             "n_diff": len({x["img"]["u"] for x in items if x.get("img")}),
-            "empty": sorted(q for k in WM_FIND for q in WM_FIND[k] if "s:" + q in C and not C["s:" + q].get("imgs"))[:20]}
+            "empty": sorted({q for k in WM_FIND for q in wm_cats(C, k) if "s:" + q in C and not C["s:" + q].get("imgs")})[:20]}
 
 def run(D, fetch=http_get, ai_call=None):
     now = int(time.time())
