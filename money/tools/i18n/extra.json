@@ -1581,5 +1581,13 @@
 "เกินที่มี ": "More than it has ",
 "เกินที่มี": "More than it has",
 " เหลือ ": " left ",
-"การ์ดยอดเงินหน้าแรกกลับมามีเพื่อน ๆ กระต่าย ลูกเจี๊ยบ หมี และเหรียญ เรียงเป็นแถวเรียบร้อย ไม่ทับตัวเลข หน้าโอน สแกนจ่าย และโยกเงินมีเพื่อนคนละตัว สีวงแหวนคนละสี และของประจำหน้าไม่ซ้ำกัน": "The home balance card has its friends back (bunny, chick, bear and a coin) in a tidy row that never covers the numbers. Transfer, scan and move money each have their own friend, ring colour and little prop."
+"การ์ดยอดเงินหน้าแรกกลับมามีเพื่อน ๆ กระต่าย ลูกเจี๊ยบ หมี และเหรียญ เรียงเป็นแถวเรียบร้อย ไม่ทับตัวเลข หน้าโอน สแกนจ่าย และโยกเงินมีเพื่อนคนละตัว สีวงแหวนคนละสี และของประจำหน้าไม่ซ้ำกัน": "The home balance card has its friends back (bunny, chick, bear and a coin) in a tidy row that never covers the numbers. Transfer, scan and move money each have their own friend, ring colour and little prop.",
+"ย้ายเครื่องมือคำนวณจากหน้า ฉัน ไปอยู่หน้า เป้าหมาย ใต้เป้าหมายของฉัน เรียงจากที่ใช้กับเป้าหมายบ่อยสุด เงินงอกเงยก่อน แล้วถ้าเลิกจ่ายสิ่งนี้ แผนปลดหนี้ ภาษี และสูตร 6 ข้อ": "The calculators moved from Me to Goals, under your goals, ordered by how often they help a goal: money growth first, then skip-this-spend, debt plan, tax and the 6 rules.",
+"เครื่องมือช่วยวางแผน": "Planning tools",
+"หาเงินเพิ่มให้เป้าหมาย": "Find more money for a goal",
+"หนี้จะหมดเมื่อไร": "When the debt is paid off",
+"คำนวณภาษี": "Tax calculator",
+"ต้องจ่ายเท่าไร ลดหย่อนได้แค่ไหน": "How much to pay and what you can deduct",
+"สูตร 6 ข้อ": "The 6 rules",
+"ผลคำนวณเป็นการประมาณ ข้อมูลภาษีเป็นความรู้ทั่วไป อาจเปลี่ยนตามประกาศของรัฐ": "Results are estimates. Tax facts are general knowledge and may change with government notices."
 }
