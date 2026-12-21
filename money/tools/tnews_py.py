@@ -423,6 +423,15 @@ DE = tempfile.mkdtemp(); ste = N.wm_images([{"id": "e", "t": "x", "c": ["gold"]}
 check(ste["ok"] is False and "ratelimited" in ste["err"] and not any(k.startswith("s:") for k in json.load(open(os.path.join(DE, "wm2.json")))), "wm: an error answer is not remembered as 'no pictures'")
 CS = json.load(open(os.path.join(DU, "wm2.json")))
 check(CS.get("sub:Gold bars", {}).get("subs") == ["Gold bars by maker", "Gold bars in vaults"] and CS.get("s:Gold bars by maker", {}).get("imgs"), "wm: an empty category is followed one level down into its sub-categories")
+# a topic that runs out borrows from a related one before any picture is used twice
+CN = {"t:" + t: {"at": 1, "img": None} for p in N.WM_TOPIC.values() for t in p}
+CN.update({"s:" + q: {"at": 1, "imgs": []} for k in N.WM_FIND for q in N.WM_FIND[k]})
+mk = lambda tag, n: [{"u": "https://upload.wikimedia.org/x/%s%d.jpg" % (tag, i), "a": "A", "l": "CC0", "lu": "", "p": "https://commons.wikimedia.org/wiki/F", "q": tag} for i in range(n)]
+CN["s:Stock Exchange of Thailand"]["imgs"] = mk("set", 3); CN["s:Bank of Thailand"]["imgs"] = mk("bot", 3); CN["s:New York Stock Exchange"]["imgs"] = mk("nyse", 10)
+ths = [{"id": "th%d" % i, "t": "x", "c": ["th"]} for i in range(12)]
+N.wm_assign(ths, CN)
+qs = [x["img"]["q"] for x in ths]
+check(len({x["img"]["u"] for x in ths}) == 12 and qs[:6].count("set") + qs[:6].count("bot") == 6 and "nyse" in qs, "wm: Thai stories use Thai pictures first, then Bank of Thailand, then other finance places; none twice")
 def wm429(url): raise OSError("HTTP Error 429: Too Many Requests")
 its3 = [{"id": "z", "t": "x", "c": ["gold"]}]; st3 = N.wm_images(its3, tempfile.mkdtemp(), 1_800_000_000, wm429)
 check(st3["ok"] is False and "429" in st3["err"] and not its3[0].get("img"), "wm: refused requests show as an error, no picture, no retry loop")
