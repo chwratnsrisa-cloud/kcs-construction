@@ -1605,5 +1605,6 @@
 "ไม่ระบุชื่อผู้สร้าง": "Author not stated",
 "Wikimedia Commons (รูปประกอบที่ใช้สัญญาอนุญาตเสรี)": "Wikimedia Commons (free-licence illustration pictures)",
 "แก้รูปประกอบข่าวจาก Wikimedia Commons ที่ไม่ขึ้น เพราะ Wikimedia ย้ายที่เก็บรูปย่อไปโดเมนใหม่ ตอนนี้รับรูปจากทั้งสองโดเมนของ Wikimedia แล้ว": "Fixed the Wikimedia Commons news pictures not showing: Wikimedia moved its thumbnails to a new address, and both of its addresses are now accepted.",
-"รูปประกอบข่าวที่โหลดไม่ขึ้นในครั้งแรก แอปจะลองโหลดใหม่อีกครั้ง ก่อนเปลี่ยนเป็นรูปที่เราวาดเอง": "A news picture that fails to load the first time is tried once more before our own drawing takes its place."
+"รูปประกอบข่าวที่โหลดไม่ขึ้นในครั้งแรก แอปจะลองโหลดใหม่อีกครั้ง ก่อนเปลี่ยนเป็นรูปที่เราวาดเอง": "A news picture that fails to load the first time is tried once more before our own drawing takes its place.",
+"รูปประกอบข่าวไม่ซ้ำกันแล้ว แต่ละข่าวได้รูปของตัวเองจาก Wikimedia Commons ตามหัวข้อและประเทศของข่าว ข่าวเดิมเก็บรูปเดิมไว้ ข่าวใหม่ได้รูปที่ยังไม่มีข่าวไหนใช้": "News pictures no longer repeat: each story gets its own Wikimedia Commons picture for its topic and country. Stories keep their picture, and a new story gets one no other story uses."
 }

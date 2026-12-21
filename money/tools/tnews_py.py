@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks for tools/news.py (no network): python3 tools/tnews_py.py"""
-import os, sys, json, time, tempfile, email.utils
+import os, sys, json, time, tempfile, email.utils, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import news as N
 
@@ -345,6 +345,20 @@ import urllib.parse as _up
 WMCALLS = []
 def wmfake(url):
     WMCALLS.append(url)
+    if url.startswith(N.WM_COMMONS):  # a Commons search: 50 pictures, some of them not usable
+        q = dict(_up.parse_qsl(url.split("?", 1)[1])); base = q["gsrsearch"].replace(" filetype:bitmap", "").replace(" ", "_")
+        pages = []
+        for i in range(50):
+            name = "File:%s_%d.jpg" % (base, i); mime, w, h, lic = "image/jpeg", 1600, 1000, "CC BY 4.0"
+            if i % 10 == 1: name = "File:%s_logo_%d.jpg" % (base, i)
+            if i % 10 == 2: w, h = 600, 900
+            if i % 10 == 3: lic = "All rights reserved"
+            if i % 10 == 4: mime = "image/png"
+            pages.append({"title": name, "imageinfo": [{"mime": mime, "width": w, "height": h,
+                "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/z/%s/500px-%s?utm=1" % (name[5:], name[5:]),
+                "descriptionurl": "https://commons.wikimedia.org/wiki/" + name,
+                "extmetadata": {"Artist": {"value": "Ann"}, "LicenseShortName": {"value": lic}}}]})
+        return json.dumps({"query": {"pages": pages}}).encode()
     assert url.startswith(N.WM_API), url
     q = dict(_up.parse_qsl(url.split("?", 1)[1]))
     if q.get("generator") == "search":
@@ -374,12 +388,13 @@ its = [{"id": "a1", "t": "Gold hits record", "c": ["gold"]}, {"id": "a2", "t": "
        {"id": "a3", "t": "Bitcoin falls", "c": ["crypto"]}, {"id": "a4", "t": "Oil up", "c": ["energy"]}, {"id": "a5", "t": "Tesla", "c": ["us"], "tk": ["TSLA.US"]}]
 st = N.wm_images(its, DW, 1_800_000_000, wmfake)
 check(st["ok"] and st["n_req"] <= N.WM_REQ, "wm: a few batched requests per run (%s)" % st["n_req"])
-check(its[0].get("img", {}).get("u", "").startswith("https://thumb.wikimedia.org/") and "?" not in its[0]["img"]["u"] and its[0]["img"]["l"] in ("CC BY-SA 4.0", "CC0"), "wm: gold story gets a free-licence picture")
-check(its[0]["img"]["a"] == "Jane Doe" and its[0]["img"]["p"].startswith("https://commons.wikimedia.org/"), "wm: author (HTML stripped) and file page kept for credit")
-check(not its[2].get("img"), "wm: logos (svg) are never used")
-check(not its[3].get("img"), "wm: a file without a free licence is never used")
+FREE = lambda m: bool(m) and m["u"].startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")) and "?" not in m["u"] and re.match(r"(CC|Public domain)", m["l"])
+check(FREE(its[0].get("img")), "wm: gold story gets a free-licence picture")
+check(N.wm_meta({"descriptionurl": "https://commons.wikimedia.org/wiki/File:X.jpg", "extmetadata": {"Artist": {"value": '<a href="//x">Jane <b>Doe</b></a>'}, "LicenseShortName": {"value": "CC BY 2.0"}}})["a"] == "Jane Doe" and its[0]["img"]["p"].startswith("https://commons.wikimedia.org/"), "wm: author (HTML stripped) and file page kept for credit")
+check(not any("svg" in (x.get("img") or {}).get("u", "").lower() or "logo" in (x.get("img") or {}).get("u", "").lower() for x in its), "wm: logos (svg) are never used")
+check(not any((x.get("img") or {}).get("q") == "Oil platform" or (x.get("img") or {}).get("l") == "All rights reserved" for x in its), "wm: a file without a free licence is never used")
 check(not (its[4].get("img") or {}).get("q") == "Banana", "wm: a search hit that does not match the company is dropped")
-for _ in range(4): N.wm_images([dict(x) for x in its], DW, 1_800_000_000 + 60, wmfake)  # later runs finish the topic list and the companies
+for _ in range(10): N.wm_images([dict(x) for x in its], DW, 1_800_000_000 + 60, wmfake)  # later runs finish the topic list and the companies
 its = [dict(x) for x in its]; N.wm_images(its, DW, 1_800_000_000 + 120, wmfake)
 check(its[1].get("img", {}).get("q") == "Nvidia", "wm: within a few runs a company story gets that company's picture")
 n0 = len(WMCALLS); its2 = [dict(x) for x in its]
@@ -387,6 +402,20 @@ st2 = N.wm_images(its2, DW, 1_800_000_000 + 300, wmfake)
 check(its2[0].get("img") == its[0].get("img"), "wm: the cache gives the same picture next run")
 check(len(WMCALLS) - n0 == 0, "wm: once everything is cached nothing is asked again")
 check(N.wm_topic({"c": ["asia"], "cc": ["jp"]}) == "cc_jp" and N.wm_topic({"c": ["gold"], "cc": ["jp"]}) == "gold" and N.wm_topic({"c": ["asia"]}) == "asia", "wm: a story about Japan gets a Japanese picture; gold stays gold")
+# no repeats: many stories on one topic each get their own picture
+DU = tempfile.mkdtemp(); many = [{"id": "g%d" % i, "t": "gold %d" % i, "c": ["gold"]} for i in range(60)] + [{"id": "t%d" % i, "t": "set %d" % i, "c": ["th"]} for i in range(40)]
+for r in range(6): N.wm_images(many, DU, 1_800_000_000 + r * 300, wmfake)
+us = [x["img"]["u"] for x in many if x.get("img")]
+check(len(us) == 100 and len(set(us)) == 100, "wm: 100 stories, 100 different pictures (%d of %d different)" % (len(set(us)), len(us)))
+check(all("gold" in x["img"]["q"].lower() or x["img"]["q"] in ("Gold bar", "Bullion") for x in many[:60]), "wm: gold stories get gold pictures")
+check(not any(re.search("logo", x["img"]["u"]) for x in many) and all(x["img"]["u"].startswith("https://upload.wikimedia.org/") and "?" not in x["img"]["u"] for x in many), "wm: no logos, no tall or non-free or non-JPEG files, clean links")
+before = {x["id"]: x["img"]["u"] for x in many}
+more = [{"id": "new", "t": "gold new", "c": ["gold"]}] + many
+N.wm_images(more, DU, 1_800_000_000 + 3000, wmfake)
+check(all(x["img"]["u"] == before[x["id"]] for x in many) and more[0]["img"]["u"] not in before.values(), "wm: stories keep their picture; a new story gets an unused one")
+def wmerr(url): return json.dumps({"error": {"code": "ratelimited"}}).encode()
+DE = tempfile.mkdtemp(); ste = N.wm_images([{"id": "e", "t": "x", "c": ["gold"]}], DE, 1_800_000_000, wmerr)
+check(ste["ok"] is False and "ratelimited" in ste["err"] and not any(k.startswith("s:") for k in json.load(open(os.path.join(DE, "wm2.json")))), "wm: an error answer is not remembered as 'no pictures'")
 def wm429(url): raise OSError("HTTP Error 429: Too Many Requests")
 its3 = [{"id": "z", "t": "x", "c": ["gold"]}]; st3 = N.wm_images(its3, tempfile.mkdtemp(), 1_800_000_000, wm429)
 check(st3["ok"] is False and "429" in st3["err"] and not its3[0].get("img"), "wm: refused requests show as an error, no picture, no retry loop")
