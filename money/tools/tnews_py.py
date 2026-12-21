@@ -386,6 +386,7 @@ n0 = len(WMCALLS); its2 = [dict(x) for x in its]
 st2 = N.wm_images(its2, DW, 1_800_000_000 + 300, wmfake)
 check(its2[0].get("img") == its[0].get("img"), "wm: the cache gives the same picture next run")
 check(len(WMCALLS) - n0 == 0, "wm: once everything is cached nothing is asked again")
+check(N.wm_topic({"c": ["asia"], "cc": ["jp"]}) == "cc_jp" and N.wm_topic({"c": ["gold"], "cc": ["jp"]}) == "gold" and N.wm_topic({"c": ["asia"]}) == "asia", "wm: a story about Japan gets a Japanese picture; gold stays gold")
 def wm429(url): raise OSError("HTTP Error 429: Too Many Requests")
 its3 = [{"id": "z", "t": "x", "c": ["gold"]}]; st3 = N.wm_images(its3, tempfile.mkdtemp(), 1_800_000_000, wm429)
 check(st3["ok"] is False and "429" in st3["err"] and not its3[0].get("img"), "wm: refused requests show as an error, no picture, no retry loop")
