@@ -619,7 +619,7 @@ def morningstar():
 # Polite use: an identifying User-Agent, a few batched requests a run, results cached for days, and no retry on refusal.
 WM_API = "https://en.wikipedia.org/w/api.php"
 WM_UA = "AomT-news/1.0 (https://aom-t.github.io/; illustration pictures for a finance news list)"
-WM_TTL, WM_NEG, WM_REQ, WM_SEARCH = 14 * 86400, 2 * 86400, 6, 3
+WM_TTL, WM_NEG, WM_REQ, WM_SEARCH = 14 * 86400, 2 * 86400, 8, 2
 WM_OK_LIC = re.compile(r"^(CC0|CC BY(-SA)?( \d(\.\d)?)?|Public domain|PD\b|Attribution)", re.I)
 WM_TOPIC = {  # several pages per topic so stories on one topic do not all show one picture
     "gold": ["Gold bar", "Gold coin", "Bullion", "Gold mining"],
@@ -714,23 +714,22 @@ def wm_images(items, D, now, fetch=None):
     cp = os.path.join(D, "wm2.json"); C = jload(cp, {}) or {}  # wm.json held wrong "no picture" results from 13.85
     C = {k: v for k, v in C.items() if isinstance(v, dict) and now - v.get("at", 0) < (WM_TTL if v.get("img") else WM_NEG)}
     reqs, err = 0, ""
-    def fill(titles):  # look up page images for titles, then the licence of their files
+    def fill(titles):  # one batch: page images for up to 20 titles, then the licence of their files (2 requests)
         nonlocal reqs
-        res = {}
-        for i in range(0, len(titles), 20):
-            if reqs >= WM_REQ: break
-            part = titles[i:i + 20]; reqs += 1
-            res.update(wm_pages(wm_q(fetch, titles="|".join(part), prop="pageimages", piprop="thumbnail|name",
-                                     pithumbsize="500", pilicense="free", pilimit="50", redirects="1"), part))
+        reqs += 1
+        res = wm_pages(wm_q(fetch, titles="|".join(titles), prop="pageimages", piprop="thumbnail|name",
+                            pithumbsize="500", pilicense="free", pilimit="50", redirects="1"), titles)
         files = sorted({f for _, th, f in res.values() if th and wm_usable(f)})
-        info, asked = {}, set()
-        for i in range(0, len(files), 20):
-            if reqs >= WM_REQ: break
-            reqs += 1; info.update(wm_info(fetch, files[i:i + 20])); asked.update(files[i:i + 20])
+        info = {}
+        if files: reqs += 1; info = wm_info(fetch, files)
         for t, (pt, th, f) in res.items():
-            if f in files and f not in asked: continue  # its licence was not read this run: ask again next run
             C["t:" + t] = {"at": now, "img": dict(info[f], u=th, q=pt) if th and f in info else None}
     try:
+        need = [t for pool in WM_TOPIC.values() for t in pool]
+        need += [v["t"] for k, v in C.items() if k.startswith("co:") and v.get("t")]
+        need = [t for i, t in enumerate(need) if t not in need[:i] and "t:" + t not in C]
+        while need and reqs + 2 <= WM_REQ:  # topics first, a whole batch at a time
+            fill(need[:20]); need = need[20:]
         want = []
         for x in items:
             tk = next((t for t in (x.get("tk") or []) if t in CO_NAME), None)
@@ -741,13 +740,6 @@ def wm_images(items, D, now, fetch=None):
             q = wm_q(fetch, generator="search", gsrsearch=name + " company", gsrlimit="1", gsrnamespace="0")
             pt = ((q.get("pages") or [{}])[0]).get("title", "")
             C["co:" + tk] = {"at": now, "t": pt if name.split()[0] in pt.lower() else "", "img": 1 if pt else None}
-        need = []
-        for k, v in list(C.items()):
-            if k.startswith("co:") and v.get("t") and "t:" + v["t"] not in C and v["t"] not in need: need.append(v["t"])
-        for pool in WM_TOPIC.values():
-            for t in pool:
-                if "t:" + t not in C and t not in need: need.append(t)
-        if need: fill(need)
     except Exception as e:
         err = (type(e).__name__ + ": " + str(e))[:160]
     jsave(cp, C)
