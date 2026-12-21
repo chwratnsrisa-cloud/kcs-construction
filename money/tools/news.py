@@ -613,6 +613,158 @@ def morningstar():
     # the endpoint and fields come with the licence; nothing is fetched until they are set here from Morningstar's documentation
     return {"n": "Morningstar", "ok": False, "wait": 1, "err": "มีกุญแจแล้ว รอตั้งค่าตัวเชื่อมตามเอกสาร API ของสัญญา"}
 
+# ---- 13.85 a free-licence picture for each story, from Wikimedia (Wikipedia's page images, files on Wikimedia Commons).
+# Never a newsroom's photo: those are licensed to the newsroom. A picture here only illustrates the story's company or
+# topic, so the app labels it "รูปประกอบ" and credits the author and licence with a link, as the licences ask.
+# Polite use: an identifying User-Agent, a few batched requests a run, results cached for days, and no retry on refusal.
+WM_API = "https://en.wikipedia.org/w/api.php"
+WM_UA = "AomT-news/1.0 (https://aom-t.github.io/; illustration pictures for a finance news list) python-urllib"
+WM_TTL, WM_NEG, WM_REQ, WM_SEARCH = 14 * 86400, 2 * 86400, 6, 3
+WM_OK_LIC = re.compile(r"^(CC0|CC BY(-SA)?( \d(\.\d)?)?|Public domain|PD\b|Attribution)", re.I)
+WM_TOPIC = {  # several pages per topic so stories on one topic do not all show one picture
+    "gold": ["Gold bar", "Gold coin", "Bullion", "Gold mining"],
+    "crypto": ["Bitcoin", "Cryptocurrency", "Ethereum", "Bitcoin ATM"],
+    "energy": ["Oil platform", "Oil refinery", "Oil tanker", "Pumpjack"],
+    "macro_us": ["Federal Reserve", "Marriner S. Eccles Federal Reserve Board Building", "United States Department of the Treasury"],
+    "macro_eu": ["European Central Bank", "Eurotower", "Bank of England"],
+    "macro_th": ["Bank of Thailand"],
+    "macro_asia": ["Bank of Japan", "People's Bank of China", "Reserve Bank of Australia"],
+    "macro": ["Central bank", "Federal Reserve", "European Central Bank", "Bank of Japan"],
+    "tech": ["Semiconductor", "Data center", "Wafer (electronics)", "Integrated circuit"],
+    "th": ["Stock Exchange of Thailand", "Bangkok", "Sathorn Road", "Silom Road"],
+    "us": ["New York Stock Exchange", "Wall Street", "Nasdaq", "Charging Bull"],
+    "asia": ["Tokyo Stock Exchange", "Hong Kong Stock Exchange", "Shanghai Stock Exchange", "Singapore Exchange"],
+    "eu": ["Frankfurt Stock Exchange", "London Stock Exchange", "Euronext", "Canary Wharf"],
+    "em": ["Bombay Stock Exchange", "B3 (stock exchange)", "Johannesburg Stock Exchange"],
+    "any": ["Stock exchange", "Stock market", "Trading floor", "Stock market index"],
+}
+CO_NAME = {}
+for _n, _t in US_NAMES.items():
+    if _t and len(_n) > len(CO_NAME.get(_t, "")): CO_NAME[_t] = _n
+
+def wm_topic(x):
+    c = x.get("c") or []
+    if "gold" in c: return "gold"
+    if "crypto" in c: return "crypto"
+    if "energy" in c: return "energy"
+    if x.get("ev") == "rate" or "macro" in c:
+        for r in ("th", "us", "eu", "asia"):
+            if r in c: return "macro_" + r
+        return "macro"
+    for r in ("th", "tech", "us", "asia", "eu", "em"):
+        if r in c: return r
+    return "any"
+
+def wm_get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": WM_UA, "Api-User-Agent": WM_UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read()
+
+def wm_q(fetch, **kw):
+    kw.update(action="query", format="json", formatversion="2")
+    return (json.loads(fetch(WM_API + "?" + urllib.parse.urlencode(kw))) or {}).get("query") or {}
+
+def wm_pages(q, asked):
+    """map each asked title to (page title, thumbnail url, file name), following normalisation and redirects"""
+    hop = {}
+    for k in ("normalized", "redirects"):
+        for r in q.get(k) or []: hop[r.get("from")] = r.get("to")
+    pg = {p.get("title"): p for p in q.get("pages") or []}
+    out = {}
+    for t in asked:
+        u, n = t, 0
+        while u in hop and n < 4: u = hop[u]; n += 1
+        p = pg.get(u) or {}
+        th = (p.get("thumbnail") or {}).get("source", "")
+        out[t] = (u, th if th.startswith("https://upload.wikimedia.org/") else "", p.get("pageimage", ""))
+    return out
+
+def wm_clean(v, n=80):
+    v = html.unescape(re.sub(r"<[^>]+>", " ", str(v or "")))
+    return re.sub(r"\s+", " ", v).strip()[:n]
+
+def wm_info(fetch, files):
+    """licence and author of each file; only free licences without trademark restrictions are kept"""
+    q = wm_q(fetch, titles="|".join("File:" + f for f in files), prop="imageinfo", iiprop="extmetadata|url",
+             iiextmetadatafilter="Artist|LicenseShortName|LicenseUrl|NonFree|Restrictions|Credit")
+    hop = {r.get("from"): r.get("to") for r in q.get("normalized") or []}
+    pg = {p.get("title"): p for p in q.get("pages") or []}
+    out = {}
+    for f in files:
+        k = "File:" + f; p = pg.get(hop.get(k, k)) or pg.get(k.replace("_", " ")) or {}
+        ii = (p.get("imageinfo") or [{}])[0]; m = ii.get("extmetadata") or {}
+        g = lambda key: (m.get(key) or {}).get("value", "")
+        lic = wm_clean(g("LicenseShortName"), 40)
+        if not lic or str(g("NonFree")).lower() == "true" or not WM_OK_LIC.match(lic): continue
+        if "trademark" in str(g("Restrictions")).lower(): continue
+        page = ii.get("descriptionurl", "")
+        if not page.startswith(("https://commons.wikimedia.org/", "https://en.wikipedia.org/")): continue
+        lu = str(g("LicenseUrl"))
+        out[f] = {"a": wm_clean(g("Artist")) or wm_clean(g("Credit")) or "ไม่ระบุชื่อผู้สร้าง", "l": lic,
+                  "lu": lu if lu.startswith(("https://", "http://creativecommons.org/")) else "", "p": page}
+    return out
+
+def wm_usable(name):
+    return bool(name) and not re.search(r"logo|wordmark|icon|\.svg$", name, re.I)
+
+def wm_images(items, D, now, fetch=None):
+    """give each story an "img" from the cache, filling the cache with a few batched requests per run"""
+    fetch = fetch or wm_get
+    cp = os.path.join(D, "wm.json"); C = jload(cp, {}) or {}
+    C = {k: v for k, v in C.items() if isinstance(v, dict) and now - v.get("at", 0) < (WM_TTL if v.get("img") else WM_NEG)}
+    reqs, err = 0, ""
+    def fill(titles):  # look up page images for titles, then the licence of their files
+        nonlocal reqs
+        res = {}
+        for i in range(0, len(titles), 20):
+            if reqs >= WM_REQ: break
+            part = titles[i:i + 20]; reqs += 1
+            res.update(wm_pages(wm_q(fetch, titles="|".join(part), prop="pageimages", piprop="thumbnail|name",
+                                     pithumbsize="500", pilicense="free", pilimit="50", redirects="1"), part))
+        files = sorted({f for _, th, f in res.values() if th and wm_usable(f)})
+        info, asked = {}, set()
+        for i in range(0, len(files), 20):
+            if reqs >= WM_REQ: break
+            reqs += 1; info.update(wm_info(fetch, files[i:i + 20])); asked.update(files[i:i + 20])
+        for t, (pt, th, f) in res.items():
+            if f in files and f not in asked: continue  # its licence was not read this run: ask again next run
+            C["t:" + t] = {"at": now, "img": dict(info[f], u=th, q=pt) if th and f in info else None}
+    try:
+        want = []
+        for x in items:
+            tk = next((t for t in (x.get("tk") or []) if t in CO_NAME), None)
+            if tk and "co:" + tk not in C and tk not in want: want.append(tk)
+        for tk in want[:WM_SEARCH]:
+            if reqs >= WM_REQ: break
+            reqs += 1; name = CO_NAME[tk]
+            q = wm_q(fetch, generator="search", gsrsearch=name + " company", gsrlimit="1", gsrnamespace="0")
+            pt = ((q.get("pages") or [{}])[0]).get("title", "")
+            C["co:" + tk] = {"at": now, "t": pt if name.split()[0] in pt.lower() else "", "img": 1 if pt else None}
+        need = []
+        for k, v in list(C.items()):
+            if k.startswith("co:") and v.get("t") and "t:" + v["t"] not in C and v["t"] not in need: need.append(v["t"])
+        for pool in WM_TOPIC.values():
+            for t in pool:
+                if "t:" + t not in C and t not in need: need.append(t)
+        if need: fill(need)
+    except Exception as e:
+        err = (type(e).__name__ + ": " + str(e))[:160]
+    jsave(cp, C)
+    n = 0
+    for x in items:
+        x.pop("img", None)
+        tk = next((t for t in (x.get("tk") or []) if "co:" + t in C), None)
+        cands = []
+        if tk and C["co:" + tk].get("t"): cands.append(C["co:" + tk]["t"])
+        pool = WM_TOPIC[wm_topic(x)]
+        h = int(hashlib.sha1(str(x.get("id", x.get("t", ""))).encode()).hexdigest()[:8], 16)
+        cands += [pool[(h + i) % len(pool)] for i in range(len(pool))]
+        for t in cands:
+            im = (C.get("t:" + t) or {}).get("img")
+            if im: x["img"] = im; n += 1; break
+    return {"n": "Wikimedia Commons (รูปประกอบที่ใช้สัญญาอนุญาตเสรี)", "ok": not err, "at": iso(now) if not err else None,
+            "n_img": n, "n_req": reqs, "err": err}
+
 def run(D, fetch=http_get, ai_call=None):
     now = int(time.time())
     old = jload(os.path.join(D, "news.json"), {}) or {}
@@ -692,6 +844,8 @@ def run(D, fetch=http_get, ai_call=None):
     src["of"] = {"n": "ธนาคารกลางและหน่วยงานสถิติ จากเว็บทางการ (Fed, ECB, อังกฤษ, ญี่ปุ่น, ออสเตรเลีย, แคนาดา, BEA สหรัฐฯ)", "ok": ofails < len(OFFICIAL),
                  "at": iso(now) if ofails < len(OFFICIAL) else po.get("at"), "err": oerr if ofails else ""}
     src["ms"] = morningstar()
+    try: src["wm"] = wm_images(items, D, now, None if fetch is http_get else fetch)
+    except Exception as e: src["wm"] = {"n": "Wikimedia Commons", "ok": False, "err": (type(e).__name__ + ": " + str(e))[:160]}
     out = {"v": 1, "at": iso(now), "src": src, "it": items}
     jsave(os.path.join(D, "news.json"), out)
     H = os.path.join(D, "news")

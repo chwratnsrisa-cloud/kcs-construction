@@ -339,5 +339,54 @@ def fake2(payload): return {"items": [dict(good, id=s["id"], th="ข่าวแ
 D6 = tempfile.mkdtemp(); j = N.run(D6, fetch=route3, ai_call=fake2)
 check(any(x.get("ai") for x in j["it"]) and all(x["ai"]["th"] for x in j["it"] if x.get("ai")), "run: AI notes stored with the stories")
 check(N.AI_MODEL and "anthropic" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "news.py")).read().split("def ai_call_sdk")[0].split("import json")[1][:200], "AI: the SDK is only imported when it is used")
+
+# ---- 13.85 Wikimedia pictures (mocked; the real API is reached only from the scheduled job)
+import urllib.parse as _up
+WMCALLS = []
+def wmfake(url):
+    WMCALLS.append(url)
+    assert url.startswith(N.WM_API), url
+    q = dict(_up.parse_qsl(url.split("?", 1)[1]))
+    if q.get("generator") == "search":
+        name = q["gsrsearch"].split()[0]
+        return json.dumps({"query": {"pages": [{"title": "Nvidia" if name == "nvidia" else "Banana"}]}}).encode()
+    if q.get("prop") == "pageimages":
+        assert q.get("pilicense") == "free", "only free page images are asked for"
+        ts = q["titles"].split("|"); pages = []
+        for t in ts:
+            fn = {"Gold bar": "Gold_bars.jpg", "Nvidia": "Nvidia_HQ.jpg", "Bitcoin": "Bitcoin_logo.svg", "Oil platform": "Rig.jpg",
+                  "Bullion": "Bullion.jpg"}.get(t)
+            p = {"title": t}
+            if fn: p.update(thumbnail={"source": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/" + fn + "/500px-" + fn}, pageimage=fn)
+            pages.append(p)
+        return json.dumps({"query": {"pages": pages}}).encode()
+    if q.get("prop") == "imageinfo":
+        pages = []
+        for t in q["titles"].split("|"):
+            lic = {"File:Gold_bars.jpg": "CC BY-SA 4.0", "File:Nvidia_HQ.jpg": "CC BY 2.0", "File:Rig.jpg": "All rights reserved", "File:Bullion.jpg": "CC0"}.get(t, "")
+            pages.append({"title": t.replace("_", " "), "imageinfo": [{"descriptionurl": "https://commons.wikimedia.org/wiki/" + t,
+                "extmetadata": {"Artist": {"value": '<a href="//x">Jane <b>Doe</b></a>'}, "LicenseShortName": {"value": lic},
+                                "LicenseUrl": {"value": "https://creativecommons.org/licenses/by-sa/4.0"}}}]})
+        return json.dumps({"query": {"normalized": [{"from": t, "to": t.replace("_", " ")} for t in q["titles"].split("|")], "pages": pages}}).encode()
+    raise OSError("unexpected")
+DW = tempfile.mkdtemp()
+its = [{"id": "a1", "t": "Gold hits record", "c": ["gold"]}, {"id": "a2", "t": "Nvidia beats", "c": ["us", "tech"], "tk": ["NVDA.US"]},
+       {"id": "a3", "t": "Bitcoin falls", "c": ["crypto"]}, {"id": "a4", "t": "Oil up", "c": ["energy"]}, {"id": "a5", "t": "Tesla", "c": ["us"], "tk": ["TSLA.US"]}]
+st = N.wm_images(its, DW, 1_800_000_000, wmfake)
+check(st["ok"] and st["n_req"] <= N.WM_REQ, "wm: a few batched requests per run (%s)" % st["n_req"])
+check(its[0].get("img", {}).get("u", "").startswith("https://upload.wikimedia.org/") and its[0]["img"]["l"] in ("CC BY-SA 4.0", "CC0"), "wm: gold story gets a free-licence picture")
+check(its[0]["img"]["a"] == "Jane Doe" and its[0]["img"]["p"].startswith("https://commons.wikimedia.org/"), "wm: author (HTML stripped) and file page kept for credit")
+check(its[1].get("img", {}).get("q") == "Nvidia", "wm: a story naming a company gets that company's page picture")
+check(not its[2].get("img"), "wm: logos (svg) are never used")
+check(not its[3].get("img"), "wm: a file without a free licence is never used")
+check(not (its[4].get("img") or {}).get("q") == "Banana", "wm: a search hit that does not match the company is dropped")
+n0 = len(WMCALLS); its2 = [dict(x) for x in its]
+st2 = N.wm_images(its2, DW, 1_800_000_000 + 300, wmfake)
+check(its2[0].get("img") == its[0].get("img"), "wm: the cache gives the same picture next run")
+check(len(WMCALLS) - n0 <= N.WM_REQ, "wm: cached titles are not asked again")
+def wm429(url): raise OSError("HTTP Error 429: Too Many Requests")
+its3 = [{"id": "z", "t": "x", "c": ["gold"]}]; st3 = N.wm_images(its3, tempfile.mkdtemp(), 1_800_000_000, wm429)
+check(st3["ok"] is False and "429" in st3["err"] and not its3[0].get("img"), "wm: refused requests show as an error, no picture, no retry loop")
+check(json.load(open(os.path.join(DW, "wm.json"))), "wm: cache saved next to news.json")
 print(f"{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)
