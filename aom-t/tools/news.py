@@ -619,7 +619,7 @@ def morningstar():
 # Polite use: an identifying User-Agent, a few batched requests a run, results cached for days, and no retry on refusal.
 WM_API = "https://en.wikipedia.org/w/api.php"
 WM_UA = "AomT-news/1.0 (https://aom-t.github.io/; illustration pictures for a finance news list)"
-WM_TTL, WM_NEG, WM_REQ, WM_SEARCH = 14 * 86400, 2 * 86400, 20, 2
+WM_TTL, WM_NEG, WM_REQ, WM_SEARCH = 14 * 86400, 2 * 86400, 24, 2
 WM_OK_LIC = re.compile(r"^(CC0|CC BY(-SA)?( \d(\.\d)?)?|Public domain|PD\b|Attribution)", re.I)
 WM_TOPIC = {  # several pages per topic so stories on one topic do not all show one picture
     "gold": ["Gold bar", "Gold coin", "Bullion", "Gold mining"],
@@ -643,30 +643,30 @@ WM_TOPIC = {  # several pages per topic so stories on one topic do not all show 
     "cc_fr": ["Euronext Paris", "Palais Brongniart"], "cc_de": ["Frankfurt Stock Exchange"],
     "any": ["Stock exchange", "Stock market", "Trading floor", "Stock market index"],
 }
-WM_FIND = {  # Commons searches per topic: many different pictures, so no two stories need to share one
-    "gold": ["gold bars", "gold bullion", "gold coins", "gold mine", "gold nugget", "gold jewelry shop"],
-    "crypto": ["bitcoin", "cryptocurrency", "bitcoin ATM", "cryptocurrency mining", "ethereum coin"],
-    "energy": ["oil refinery", "oil platform", "oil tanker ship", "pumpjack", "gas station", "LNG carrier"],
-    "macro_us": ["Federal Reserve building", "Eccles Building", "Treasury Building Washington", "US dollar banknotes"],
-    "macro_eu": ["European Central Bank", "euro banknotes", "Bank of England building"],
-    "macro_th": ["Bank of Thailand", "Thai baht banknotes", "Thai baht coins"],
-    "macro_asia": ["Bank of Japan building", "Japanese yen banknotes", "People's Bank of China building"],
-    "macro": ["central bank building", "banknotes currency", "coins money"],
-    "tech": ["semiconductor wafer", "data center servers", "integrated circuit", "computer chip", "server room"],
-    "th": ["Bangkok skyline", "Stock Exchange of Thailand", "Sathorn Bangkok", "Silom Bangkok", "Bangkok business district"],
-    "us": ["New York Stock Exchange", "Wall Street", "Nasdaq MarketSite", "Lower Manhattan skyline", "Charging Bull"],
-    "asia": ["Tokyo Stock Exchange", "Hong Kong skyline", "Singapore skyline", "Shanghai Lujiazui"],
-    "eu": ["Frankfurt skyline", "City of London skyline", "Euronext Paris", "Canary Wharf"],
-    "em": ["Bombay Stock Exchange", "Mumbai skyline", "Sao Paulo skyline", "Johannesburg skyline"],
-    "cc_jp": ["Tokyo Stock Exchange", "Marunouchi Tokyo"], "cc_cn": ["Shanghai Stock Exchange", "Shanghai Lujiazui", "Shenzhen skyline"],
-    "cc_hk": ["Exchange Square Hong Kong", "Hong Kong skyline"], "cc_in": ["Bombay Stock Exchange", "Mumbai skyline"],
-    "cc_kr": ["Korea Exchange", "Yeouido Seoul"], "cc_tw": ["Taipei 101", "Taiwan Stock Exchange"],
-    "cc_uk": ["London Stock Exchange", "City of London skyline"], "cc_ca": ["Toronto Stock Exchange", "Toronto financial district"],
-    "cc_au": ["Australian Securities Exchange", "Sydney skyline"], "cc_fr": ["Palais Brongniart", "La Defense Paris"],
-    "cc_de": ["Frankfurt Stock Exchange", "Frankfurt skyline"],
-    "any": ["stock exchange trading floor", "stock market display board", "financial district skyline", "stock ticker"],
+WM_FIND = {  # Commons categories per topic: many different pictures, so no two stories need to share one
+    "gold": ["Gold bars", "Gold bullion", "Gold coins", "Gold mines", "Gold nuggets", "Jewelry shops"],
+    "crypto": ["Bitcoin", "Cryptocurrency", "Bitcoin ATMs", "Cryptocurrency mining"],
+    "energy": ["Oil refineries", "Oil platforms", "Oil tankers", "Pumpjacks", "Filling stations", "LNG carriers"],
+    "macro_us": ["Marriner S. Eccles Federal Reserve Board Building", "Federal Reserve Bank of New York", "United States dollar banknotes"],
+    "macro_eu": ["European Central Bank headquarters", "Euro banknotes", "Bank of England"],
+    "macro_th": ["Bank of Thailand", "Banknotes of Thailand", "Coins of Thailand"],
+    "macro_asia": ["Bank of Japan", "Banknotes of Japan", "People's Bank of China"],
+    "macro": ["Central banks", "Banknotes"],
+    "tech": ["Semiconductor wafers", "Data centers", "Integrated circuits", "Server rooms"],
+    "th": ["Skyline of Bangkok", "Stock Exchange of Thailand", "Sathon Road", "Silom Road", "Skyscrapers in Bangkok"],
+    "us": ["New York Stock Exchange", "Wall Street", "Nasdaq MarketSite", "Skyline of Lower Manhattan", "Charging Bull"],
+    "asia": ["Tokyo Stock Exchange", "Skyline of Hong Kong", "Skyline of Singapore", "Lujiazui"],
+    "eu": ["Skyline of Frankfurt am Main", "Skyline of the City of London", "Euronext Paris", "Canary Wharf"],
+    "em": ["Bombay Stock Exchange", "Skyline of Mumbai", "Skyline of São Paulo", "Skyline of Johannesburg"],
+    "cc_jp": ["Tokyo Stock Exchange", "Marunouchi"], "cc_cn": ["Shanghai Stock Exchange", "Lujiazui", "Skyline of Shenzhen"],
+    "cc_hk": ["Exchange Square (Hong Kong)", "Skyline of Hong Kong"], "cc_in": ["Bombay Stock Exchange", "Skyline of Mumbai"],
+    "cc_kr": ["Korea Exchange", "Yeouido"], "cc_tw": ["Taipei 101", "Taiwan Stock Exchange"],
+    "cc_uk": ["London Stock Exchange", "Skyline of the City of London"], "cc_ca": ["Toronto Stock Exchange", "Financial District, Toronto"],
+    "cc_au": ["Australian Securities Exchange", "Skyline of Sydney"], "cc_fr": ["Palais Brongniart", "La Défense"],
+    "cc_de": ["Frankfurt Stock Exchange", "Skyline of Frankfurt am Main"],
+    "any": ["Stock exchanges", "Trading floors", "Stock tickers"],
 }
-WM_FIND_PER_RUN = 12
+WM_FIND_PER_RUN = 15
 CO_NAME = {}
 for _n, _t in US_NAMES.items():
     if _t and len(_n) > len(CO_NAME.get(_t, "")): CO_NAME[_t] = _n
@@ -748,15 +748,16 @@ WM_COMMONS = "https://commons.wikimedia.org/w/api.php"
 WM_BAD_NAME = re.compile(r"logo|wordmark|icon|\.svg|map|flag|chart|graph|diagram|seal|coat.of.arms|screenshot|signature|stamp|"
                          r"poster|nude|naked|porn|sex|portrait|selfie|crop", re.I)
 
-def wm_search(fetch, query):
-    """one request: up to 50 Commons pictures for a search, each with its thumbnail and credit; only free, wide photos"""
+def wm_search(fetch, cat):
+    """one request: up to 50 pictures from a Commons category (curated, and lighter for Wikimedia than a search),
+    each with its thumbnail and credit; only free, wide photos"""
     raw = fetch(WM_COMMONS + "?" + urllib.parse.urlencode(dict(
-        action="query", format="json", formatversion="2", generator="search", gsrnamespace="6",
-        gsrsearch=query + " filetype:bitmap", gsrlimit="50", prop="imageinfo", iiprop="url|extmetadata|mime|size",
+        action="query", format="json", formatversion="2", generator="categorymembers", gcmtitle="Category:" + cat,
+        gcmtype="file", gcmlimit="50", prop="imageinfo", iiprop="url|extmetadata|mime|size",
         iiurlwidth="500", iiextmetadatafilter="Artist|LicenseShortName|LicenseUrl|NonFree|Restrictions|Credit")))
     d = json.loads(raw) or {}
     if "error" in d or not ("query" in d or "batchcomplete" in d):  # refused or busy: try again next run, do not remember "none"
-        raise RuntimeError("Commons search: " + str(d.get("error", {}).get("code", "no result"))[:60])
+        raise RuntimeError("Commons: " + str(d.get("error", {}).get("code", "no result"))[:60])
     out = []
     for p in (d.get("query") or {}).get("pages") or []:
         ii = (p.get("imageinfo") or [{}])[0]; name = p.get("title", "")
@@ -853,7 +854,9 @@ def wm_images(items, D, now, fetch=None):
     jsave(cp, C)
     n = wm_assign(items, C)
     return {"n": "Wikimedia Commons (รูปประกอบที่ใช้สัญญาอนุญาตเสรี)", "ok": not err, "at": iso(now) if not err else None,
-            "n_img": n, "n_req": reqs, "err": err}
+            "n_img": n, "n_req": reqs, "err": err, "n_pics": len({m["u"] for k in WM_FIND for m in wm_pool(C, k)}),
+            "n_diff": len({x["img"]["u"] for x in items if x.get("img")}),
+            "empty": sorted(q for k in WM_FIND for q in WM_FIND[k] if "s:" + q in C and not C["s:" + q].get("imgs"))[:20]}
 
 def run(D, fetch=http_get, ai_call=None):
     now = int(time.time())
