@@ -1754,5 +1754,17 @@
 "เลือกได้ว่าอยากให้แอปบอกเรื่องอะไรบ้าง": "Choose what you want the app to tell you about",
 "แตะดูแผนปลดหนี้": "tap to see the payoff plan",
 "ใช้กับข่าวเหลืองและเขียว ไม่เลือกเลย = เตือนทุกเรื่อง (ข่าวแดงเตือนเสมอ)": "For yellow and green news. Choose none = alert on every topic (red news always alerts)",
-"หน้า ฉัน จัดใหม่ให้หาง่าย เรียงเป็นกลุ่ม: เงินของฉัน (รายได้ สัดส่วนกระปุก รายการ หนี้ เงินสดจริง แอปธนาคาร) → การแจ้งเตือน (ย้ายการตั้งค่าแจ้งเตือนข่าวมาไว้ที่นี่ เขียนให้อ่านง่ายขึ้น) → ตั้งค่าแอป → ช่วยเหลือและติดต่อ → บัญชีและข้อมูล ปุ่มลบบัญชีอยู่ล่างสุด · หน้าข่าวมีปุ่มพาไปตั้งค่าการแจ้งเตือน": "The Me page is reorganised so things are easy to find, in groups: My money (income, jar split, transactions, debt, real cash, banking app) → Alerts (news alert settings moved here, with simpler wording) → App settings → Help and contact → Account and data, with Delete account at the very bottom · The News page has a button that takes you to the alert settings"
+"หน้า ฉัน จัดใหม่ให้หาง่าย เรียงเป็นกลุ่ม: เงินของฉัน (รายได้ สัดส่วนกระปุก รายการ หนี้ เงินสดจริง แอปธนาคาร) → การแจ้งเตือน (ย้ายการตั้งค่าแจ้งเตือนข่าวมาไว้ที่นี่ เขียนให้อ่านง่ายขึ้น) → ตั้งค่าแอป → ช่วยเหลือและติดต่อ → บัญชีและข้อมูล ปุ่มลบบัญชีอยู่ล่างสุด · หน้าข่าวมีปุ่มพาไปตั้งค่าการแจ้งเตือน": "The Me page is reorganised so things are easy to find, in groups: My money (income, jar split, transactions, debt, real cash, banking app) → Alerts (news alert settings moved here, with simpler wording) → App settings → Help and contact → Account and data, with Delete account at the very bottom · The News page has a button that takes you to the alert settings",
+"1. เลือกเรื่องที่อยากสอบ": "1. Pick a topic",
+"2. แตะความยากเพื่อเริ่มสอบ": "2. Tap a level to start the test",
+"มีคำถาม ง่าย": "has questions: easy",
+"ข้อ สุ่มมาสอบครั้งละ 10 ข้อ": "· each test picks 10 at random",
+"ระดับไหนมีไม่ถึง 10 ข้อ จะเติมจากหมวดอื่น": "A level with fewer than 10 is topped up from other topics",
+"รวมเงินที่จดเข้ากระปุกเงินออมแล้ว": "Includes money recorded into the savings jar:",
+"จดเงินเข้ากระปุกเงินออม แอปนับเป็นเงินฉุกเฉินให้เอง": "Record money into the savings jar and the app counts it as emergency money for you",
+"รายได้ประจำเดือนละ": "Regular income of",
+"นับให้อัตโนมัติแล้ว ถ้าอันนี้คือก้อนเดียวกัน ไม่ต้องจดซ้ำ": "a month is already counted for you. If this is the same money, no need to record it again",
+"ถ้าเป็นเงินที่ได้เพิ่มจริง กดบันทึกอีกครั้ง": "if it really is extra money, tap Save again",
+"ตรวจทั้งแอปอีกรอบด้วยการกดทุกปุ่มในทุกหน้า: เงินที่จดเข้ากระปุกเงินออมนับเป็นเงินฉุกเฉินให้อัตโนมัติแล้ว (แก้หรือลบรายการ ยอดก็เปลี่ยนตาม) · จดเงินเดือนหรือค่าขนมซ้ำเป็นรายรับพิเศษ แอปจะเตือนก่อน เพราะรายได้ประจำนับให้แล้ว · เกมตอบคำถามให้เลือกเรื่องก่อนแล้วค่อยแตะความยาก และบอกว่าหมวดนั้นมีคำถามกี่ข้อ · ตัวเลขบนกราฟราคาใหญ่ขึ้น อ่านง่ายขึ้น": "Checked the whole app again by tapping every button on every page: money recorded into the savings jar now counts as emergency money automatically (edit or delete the item and the total follows) · Recording your salary or allowance again as extra income now warns you first, because regular income is already counted · The quiz asks for the topic first, then the level, and says how many questions that topic has · Numbers on price charts are bigger and easier to read",
+"หมวด": "Topic"
 }
