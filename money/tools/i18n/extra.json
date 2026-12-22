@@ -1766,5 +1766,10 @@
 "นับให้อัตโนมัติแล้ว ถ้าอันนี้คือก้อนเดียวกัน ไม่ต้องจดซ้ำ": "a month is already counted for you. If this is the same money, no need to record it again",
 "ถ้าเป็นเงินที่ได้เพิ่มจริง กดบันทึกอีกครั้ง": "if it really is extra money, tap Save again",
 "ตรวจทั้งแอปอีกรอบด้วยการกดทุกปุ่มในทุกหน้า: เงินที่จดเข้ากระปุกเงินออมนับเป็นเงินฉุกเฉินให้อัตโนมัติแล้ว (แก้หรือลบรายการ ยอดก็เปลี่ยนตาม) · จดเงินเดือนหรือค่าขนมซ้ำเป็นรายรับพิเศษ แอปจะเตือนก่อน เพราะรายได้ประจำนับให้แล้ว · เกมตอบคำถามให้เลือกเรื่องก่อนแล้วค่อยแตะความยาก และบอกว่าหมวดนั้นมีคำถามกี่ข้อ · ตัวเลขบนกราฟราคาใหญ่ขึ้น อ่านง่ายขึ้น": "Checked the whole app again by tapping every button on every page: money recorded into the savings jar now counts as emergency money automatically (edit or delete the item and the total follows) · Recording your salary or allowance again as extra income now warns you first, because regular income is already counted · The quiz asks for the topic first, then the level, and says how many questions that topic has · Numbers on price charts are bigger and easier to read",
-"หมวด": "Topic"
+"หมวด": "Topic",
+"เก็บไว้เพื่ออะไร": "What is it for?",
+"เก็บเพื่อ": "Saved for",
+"แล้ว ตอนนี้มี": "· now has",
+"ถ้าเป็นเงินที่ได้เพิ่มจริง แตะยืนยันด้านล่าง ฉันจะจดให้": "If it really is extra money, tap confirm below and I will record it",
+"ตอนจดเงินเข้ากระปุกเงินออม เลือกได้ว่าเก็บไว้เพื่ออะไร: เงินฉุกเฉินหรือเป้าหมายที่ตั้งไว้ เงินจะเข้าเป้าหมายนั้นให้เอง ไม่ต้องไปกดเติมเงินซ้ำ (แก้หรือลบรายการ ยอดเป้าหมายก็เปลี่ยนตาม) · บอกวาวาว่าได้เงินเดือน วาวาจะถามก่อนว่าใช่เงินเพิ่มจริงไหม เพราะรายได้ประจำนับให้แล้ว": "When you record money into the savings jar you can choose what it is for: emergency money or one of your goals. The money goes into that goal by itself, no need to top it up again (edit or delete the item and the goal follows) · Tell Wawa you got your salary and Wawa first asks whether it really is extra money, because regular income is already counted"
 }
