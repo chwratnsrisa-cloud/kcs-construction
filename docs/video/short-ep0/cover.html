@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css"><style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;font-family:Anuphan}
+#c{position:absolute;inset:0;background:linear-gradient(165deg,#4ade80 0%,#1f9d5c 42%,#0f2a1d 100%)}
+#c::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:72px 72px}
+.logo{position:absolute;left:50%;top:310px;transform:translateX(-50%);height:66px;border-radius:18px;background:rgba(11,15,13,.88);padding:8px 20px 8px 10px;display:flex;align-items:center;gap:12px;color:#fff;font:800 36px Outfit}
+.logo i{width:50px;height:50px;border-radius:14px;background:#4ade80;display:grid;place-items:center;color:#0b0f0d;font:800 30px Outfit;font-style:normal}.logo b{color:#4ade80}
+.t1{position:absolute;left:0;right:0;top:410px;text-align:center;font:800 104px/1.18 Anuphan;color:#fff;-webkit-text-stroke:18px #0b0f0d;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.3)}
+.t2{position:absolute;left:50%;top:690px;transform:translateX(-50%) rotate(-3deg);background:#e7b94c;border:10px solid #0b0f0d;border-radius:30px;padding:4px 44px 20px;white-space:nowrap;font:800 92px/1.2 Anuphan;color:#0b0f0d;box-shadow:0 12px 0 rgba(0,0,0,.3)}
+.t2 b{font:800 132px/1 Outfit;vertical-align:-8px;color:#ef4444;-webkit-text-stroke:6px #0b0f0d;paint-order:stroke fill}
+.w3{position:absolute;left:50%;top:930px;height:560px;transform:translateX(-46%) rotate(4deg);filter:drop-shadow(8px 0 0 #fff) drop-shadow(-8px 0 0 #fff) drop-shadow(0 8px 0 #fff) drop-shadow(0 -8px 0 #fff) drop-shadow(0 26px 24px rgba(0,0,0,.4))}
+.w2{position:absolute;left:70px;top:1180px;width:300px;height:300px;transform:rotate(-8deg)}
+.w2 svg{width:100%;height:100%;filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 18px 16px rgba(0,0,0,.35))}
+.c{position:absolute;height:170px;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)}
+.q{position:absolute;right:70px;top:1010px;font:800 230px Outfit;color:#fff;-webkit-text-stroke:14px #0b0f0d;paint-order:stroke fill;transform:rotate(14deg)}
+.coin{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#e7b94c 55%,#a16207);border:7px solid #a16207;display:grid;place-items:center;font:800 54px Outfit;color:#a16207}
+</style></head><body><div id="c">
+<div class="coin" style="left:80px;top:860px;transform:rotate(-20deg)">฿</div><div class="coin" style="right:110px;top:900px;transform:rotate(18deg)">฿</div>
+<div class="logo"><i>A</i><span>Aom-<b>T</b></span></div>
+<div class="t1">เงินเดือนออกทีไร<br>หายทุกที?</div>
+<div class="t2">ช่วยได้ <b>14</b> อย่าง</div>
+<div class="q">?</div>
+<img class="w3" src="img/w3_party.png">
+<div class="w2" id="w2"></div>
+<img class="c" src="img/aom_cheer.png" style="right:70px;top:1360px;transform:rotate(8deg)">
+<img class="c" src="img/buff_happy.png" style="left:330px;top:1420px;height:150px;transform:rotate(-6deg)">
+</div><script>/* ---------- 2D Wawa rig (same drawing as the app's wawa(), split into moving parts) ---------- */
+function eye1(x,y){return `<ellipse cx="${x}" cy="${y}" rx="5" ry="6.4" fill="#3b2314"/><ellipse cx="${x}" cy="${y+2.2}" rx="3.6" ry="3.4" fill="#8a5a33"/><circle cx="${x+1.7}" cy="${y-2.3}" r="2.3" fill="#fff"/><circle cx="${x-1.6}" cy="${y+2.6}" r="1.05" fill="#fff"/>`;}
+const arc=(x,y,up)=>`<path d="M${x-6} ${y}q6 ${up?-7:6} 12 0" stroke="#0a0a0a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+function eyes(m,blink){const y=62,l=47,r=73;
+  if(m==='cheer')return arc(l,y,1)+arc(r,y,1);
+  if(blink)return arc(l,y-1,0)+arc(r,y-1,0)+(m==='sad'?`<path d="M${l-7} ${y-8}l9 3M${r+7} ${y-8}l-9 3" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/>`:'');
+  if(m==='hi')return eye1(l,y)+arc(r,y+1,1);
+  if(m==='think')return eye1(l,y)+`<path d="M${r-5} ${y}h10" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/>`;
+  if(m==='sad')return eye1(l,y+1)+eye1(r,y+1)+`<path d="M${l-7} ${y-8}l9 3M${r+7} ${y-8}l-9 3" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(m==='wow')return eye1(l,y)+eye1(r,y)+`<path d="M${l-5} ${y-11}q5-3 10 0M${r-5} ${y-11}q5-3 10 0" stroke="#0a0a0a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return eye1(l,y)+eye1(r,y);}
+function mouth(m,o){
+  if(m==='wow')return `<ellipse cx="60" cy="80" rx="${5+o}" ry="${6+4*o}" fill="#7f1d1d" stroke="#0a0a0a" stroke-width="2"/>`;
+  if(m==='sad')return o>0.25?`<ellipse cx="60" cy="81" rx="5" ry="${2+4*o}" fill="#7f1d1d" stroke="#0a0a0a" stroke-width="2"/>`:`<path d="M53 81q7-6 14 0" stroke="#0a0a0a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(m==='think')return o>0.25?`<ellipse cx="60" cy="79" rx="4.5" ry="${2+4*o}" fill="#7f1d1d" stroke="#0a0a0a" stroke-width="2"/>`:`<path d="M54 78h11" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>`;
+  const d=4+13*o;return `<path d="M${51-2*o} 73q${9+2*o} ${d} ${18+4*o} 0z" fill="#7f1d1d" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round"/>`+(o>0.35?`<ellipse cx="60" cy="${73+d*0.42}" rx="${4+o*2}" ry="${1.5+o*2}" fill="#fb7185"/>`:'');}
+function arm(px,py,ang){return `<g transform="translate(${px} ${py}) rotate(${ang})"><ellipse cx="0" cy="11" rx="7" ry="12" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/></g>`;}
+function armPose(p,k){const s=Math.sin(k*3)*4;
+  switch(p){case'cheer':return[150+Math.sin(k*12)*12,-150-Math.sin(k*12+1)*12,0];
+    case'wave':return[25+s,-150+Math.sin(k*13)*28,0];
+    case'pointup':return[140+Math.sin(k*5)*5,-25-s,0];
+    case'pointdown':return[25+s,-20+Math.sin(k*6)*10,1];
+    case'think':return[25+s,-155,1];
+    case'thumb':return[25+s,-125+Math.sin(k*4)*6,0];
+    case'worry':return[-25,25,1];
+    case'give':return[25+s,-95+Math.sin(k*3)*4,1];
+    default:return[25+s,-25-s,0];}}
+function rigSVG(m,blink,o,pose,k){const [aL,aR,front]=armPose(pose,k);const lf=Math.sin(k*2.6)*6;
+  const arms=arm(32,70,aL)+arm(88,70,aR);
+  const extra=m==='sad'?`<path d="M90 44q5 8 0 10q-5-2 0-10z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>`:m==='think'?`<circle cx="100" cy="28" r="11" fill="#fff" stroke="#14532d" stroke-width="2.5"/><path d="M96.5 25.5a3.6 3.6 0 1 1 5 3.3c-1 .5-1.5 1.2-1.5 2.2M100 35v.5" stroke="#14532d" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:m==='cheer'?`<path d="M14 22l3 5M106 22l-3 5M60 4v6" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>`:'';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" overflow="visible">
+  <g transform="rotate(${lf} 60 34)"><path d="M60 34C55 18 40 13 31 19c4 12 16 17 29 15z" fill="#22c55e" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/></g>
+  <g transform="rotate(${-lf} 60 34)"><path d="M60 34c5-16 20-21 29-15-4 12-16 17-29 15z" fill="#4ade80" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/></g>
+  ${front?'':arms}
+  <ellipse cx="46" cy="106" rx="9" ry="6" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><ellipse cx="74" cy="106" rx="9" ry="6" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+  <circle cx="60" cy="70" r="37" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+  <ellipse cx="45" cy="48" rx="12" ry="6.5" fill="#fff" opacity=".4" transform="rotate(-28 45 48)"/>
+  <ellipse cx="60" cy="94" rx="17" ry="10" fill="#dcfce7"/>
+  <circle cx="60" cy="95" r="6.5" fill="#facc15" stroke="#a16207" stroke-width="2"/><path d="M60 92v6" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>
+  ${eyes(m,blink)}
+  <ellipse cx="37" cy="74" rx="6" ry="3.5" fill="#fb7185" opacity=".6"/><ellipse cx="83" cy="74" rx="6" ry="3.5" fill="#fb7185" opacity=".6"/>
+  ${mouth(m,o)}${front?arms:''}${extra}</svg>`;}
+document.getElementById('w2').innerHTML=rigSVG('wow',false,0.6,'cheer',0.4);</script></body></html>
