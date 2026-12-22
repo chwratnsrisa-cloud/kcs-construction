@@ -1,6 +1,6 @@
 # Timeline for the "ไม้ช้อน" short (พี่ทุน leads). Times follow vo.wav (Whisper-timed, no speed change).
 import json, wave, numpy as np
-FPS=30; TOTAL=40.0
+FPS=30; TOTAL=41.0
 # captions: 1-3 words per beat. "!" prefix = red (price falls / warnings), "~" prefix = white (plain info), else gold.
 LINES=[
  (0.00,3.28,["ทุ่มเงินซื้อ","ทีเดียว","!แล้วร่วงต่อ..."]),
@@ -13,8 +13,8 @@ LINES=[
  (21.72,24.76,["ซื้อไม้แรก","กดติ๊ก","ไม้ที่เหลือ","ล็อกไว้รอ"]),
  (24.76,28.32,["ราคาลงถึงไม้ไหน","มือถือเด้งเตือน","ไม่ต้องเฝ้าจอ"]),
  (28.32,31.84,["ก่อนซื้อ","ดูสุขภาพบริษัท","ข่าว","เช็กลิสต์"]),
- (31.84,35.53,["!ไม่ใช่คำแนะนำ","~ซื้อจริงในแอปโบรกเกอร์","~ใช้เงินเย็น"]),
- (35.53,38.16,["คอมเมนต์","คำว่า ช้อน","เดี๋ยวส่งลิงก์ให้!"]),
+ (31.84,36.69,["!ไม่ใช่คำแนะนำ","~ซื้อจริงในแอปโบรกเกอร์","~ใช้เงินเย็น"]),
+ (36.85,39.46,["คอมเมนต์","คำว่า ช้อน","เดี๋ยวส่งลิงก์ให้!"]),
 ]
 CAP=[]
 for a,b,ws in LINES:
@@ -89,7 +89,7 @@ S.append(dict(t0=31.84,bg="cream",tr="whip",g="warn",actors=[
   B(540,1750,400,inn="rise",at=0.05,moods=[[0,"happy"]],arms=[[0,"idle"],[1.0,"pointup"],[2.6,"idle"]]),
 ]))
 # 11 CTA + end card: 3D and 2D พี่ทุน together, Wawa winks with her spoon
-S.append(dict(t0=35.53,bg="coins",tr="circle",g="cta",actors=[
+S.append(dict(t0=36.85,bg="coins",tr="circle",g="cta",actors=[
   B(250,1730,340,inn="pop",at=0.1,moods=[[0,"cheer"],[1.2,"happy"]],arms=[[0,"cheer"],[1.2,"spoonup"]],z=30),
   I("t_wink",790,1740,470,inn="rise",at=0.2,anim="wink",z=30),
   W(530,1770,220,inn="peek",at=0.5,moods=[[0,"hi"]],arms=[[0,"wave"]],z=31),

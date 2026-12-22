@@ -60,10 +60,16 @@ out*=vm*10**(-6.5/20)/sm
 db=lambda a:20*np.log10(a)
 print('voice median %.1f dB, loudest sfx window %.1f dB, gap %.1f dB'%(db(vm),db(np.max(wr(out))),db(vm)-db(np.max(wr(out)))))
 with wave.open('sfx.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out,-1,1)*32767).astype(np.int16).tobytes())
-fc=(f"[0:a]aformat=channel_layouts=stereo,volume={VG},apad=whole_dur={T}[vo];[vo]asplit[v1][v2];"
-    f"[1:a]aformat=channel_layouts=stereo,volume=0.68,atrim=0:{T},afade=t=in:d=0.3,afade=t=out:st={T-1.5}:d=1.5[m];"
-    f"[m][v2]sidechaincompress=threshold=0.04:ratio=2:attack=20:release=220[md];"
+import os
+MV=float(os.environ.get('MV','0.7'))
+VCH=("highpass=f=85,equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=7500:t=q:w=1:g=2.5,"
+     "acompressor=threshold=-22dB:ratio=3.5:attack=6:release=120:makeup=4dB")
+fc=(f"[0:a]{VCH},aformat=channel_layouts=stereo,volume={VG},apad=whole_dur={T}[vo];[vo]asplit=3[v1][v2][v3];"
+    f"[v3]aecho=0.8:0.6:27|41:0.22|0.17,highpass=f=350,lowpass=f=6000,volume=0.45,adelay=0|11[wet];"
+    f"[1:a]aformat=channel_layouts=stereo,volume={MV},atrim=0:{T},equalizer=f=2800:t=q:w=0.9:g=-8,equalizer=f=6500:t=q:w=1:g=-5,"
+    f"afade=t=in:d=0.3,afade=t=out:st={T-1.5}:d=1.5[m];"
+    f"[m][v2]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=320:knee=4[md];"
     f"[2:a]aformat=channel_layouts=stereo[s];"
-    f"[v1][md][s]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    f"[v1][wet][md][s]amix=inputs=4:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 subprocess.run(['ffmpeg','-y','-v','error','-i','vo.wav','-i','aud/pocket.wav','-i','sfx.wav','-filter_complex',fc,'-map','[a]','-ar','48000','mix.wav'],check=True)
 json.dump(EV,open('sfx_events.json','w'),ensure_ascii=False); print('ok')
