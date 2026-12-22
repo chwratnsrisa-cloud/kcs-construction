@@ -61,8 +61,8 @@ db=lambda a:20*np.log10(a)
 print('voice median %.1f dB, loudest sfx window %.1f dB, gap %.1f dB'%(db(vm),db(np.max(wr(out))),db(vm)-db(np.max(wr(out)))))
 with wave.open('sfx.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out,-1,1)*32767).astype(np.int16).tobytes())
 fc=(f"[0:a]aformat=channel_layouts=stereo,volume={VG},apad=whole_dur={T}[vo];[vo]asplit[v1][v2];"
-    f"[1:a]aformat=channel_layouts=stereo,volume=0.22,atrim=0:{T},afade=t=in:d=0.3,afade=t=out:st={T-1.5}:d=1.5[m];"
-    f"[m][v2]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=220[md];"
+    f"[1:a]aformat=channel_layouts=stereo,volume=0.68,atrim=0:{T},afade=t=in:d=0.3,afade=t=out:st={T-1.5}:d=1.5[m];"
+    f"[m][v2]sidechaincompress=threshold=0.04:ratio=2:attack=20:release=220[md];"
     f"[2:a]aformat=channel_layouts=stereo[s];"
     f"[v1][md][s]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 subprocess.run(['ffmpeg','-y','-v','error','-i','vo.wav','-i','aud/pocket.wav','-i','sfx.wav','-filter_complex',fc,'-map','[a]','-ar','48000','mix.wav'],check=True)
