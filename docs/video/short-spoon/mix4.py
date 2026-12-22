@@ -66,8 +66,8 @@ VCH=("highpass=f=85,equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=4
      "acompressor=threshold=-22dB:ratio=3.5:attack=6:release=120:makeup=4dB")
 fc=(f"[0:a]{VCH},aformat=channel_layouts=stereo,volume={VG},apad=whole_dur={T}[vo];[vo]asplit=3[v1][v2][v3];"
     f"[v3]aecho=0.8:0.6:27|41:0.22|0.17,highpass=f=350,lowpass=f=6000,volume=0.45,adelay=0|11[wet];"
-    f"[1:a]aformat=channel_layouts=stereo,volume={MV},atrim=0:{T},equalizer=f=2800:t=q:w=0.9:g=-8,equalizer=f=6500:t=q:w=1:g=-5,"
-    f"afade=t=in:d=0.3,afade=t=out:st={T-1.5}:d=1.5[m];"
+    f"[1:a]aformat=channel_layouts=stereo,atrim=start=4.15:duration={T},asetpts=PTS-STARTPTS,volume={MV},volume='if(lt(t,4.1),1.41,1)':eval=frame,equalizer=f=2800:t=q:w=0.9:g=-8,equalizer=f=6500:t=q:w=1:g=-5,"
+    f"afade=t=in:d=0.04,afade=t=out:st={T-1.5}:d=1.5[m];"
     f"[m][v2]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=320:knee=4[md];"
     f"[2:a]aformat=channel_layouts=stereo[s];"
     f"[v1][wet][md][s]amix=inputs=4:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
