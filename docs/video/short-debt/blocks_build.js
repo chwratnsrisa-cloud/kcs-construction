@@ -1,0 +1,23 @@
+  if(s.g==='dhook'){const B=[['บัตรเครดิต','30,000','#2563eb'],['สินเชื่อบุคคล','50,000','#ef4444'],['บัตรใบสอง','8,000','#a855f7']];el.rot=[-6,4,-2];
+    el.bills=B.map(b=>{const d=H('div','paper',g,{width:'540px',padding:'0 0 22px',overflow:'hidden'});
+      d.innerHTML=`<div style="background:${b[2]};color:#fff;font:800 46px/1.2 Anuphan;padding:10px 0 16px">${b[0]}</div><div style="font:600 32px Anuphan;color:#6b7a70;margin-top:10px">ยอดค้าง</div><div style="font:800 100px/1.1 Outfit;color:#0b0f0d">${b[1]}<span style="font:700 40px Anuphan"> บาท</span></div>`;return d;});
+    el.cal=H('div','sticker',g,{left:'540px',top:'880px',background:'#fff',fontSize:'52px'});
+    el.stamp=H('div','stamp',g,{left:'540px',top:'560px'});el.stamp.textContent='หมดเมื่อไร?';
+    el.ex=H('div','',g,{position:'absolute',left:'540px',top:'232px',transform:'translateX(-50%)',font:'600 28px Anuphan',color:'#fff',background:'#0b0f0d',padding:'6px 18px 9px',borderRadius:'999px',whiteSpace:'nowrap'});el.ex.textContent='หนี้ตัวอย่าง';}
+  if(s.g==='dtitle'){el.ttl=H('div','',g,{position:'absolute',left:'540px',top:'400px',textAlign:'center',width:'1000px'});
+    el.ttl.innerHTML=`<div style="font:800 62px Anuphan;color:#fff">วาวา <span style="color:#4ade80">+</span> พี่ทุน</div><div style="font:800 158px/1.15 Anuphan;color:#facc15;-webkit-text-stroke:14px #0b0f0d;paint-order:stroke fill">แผนปลดหนี้</div><div class="sub" style="display:inline-block;margin-top:14px;font:700 56px Anuphan;color:#0b0f0d;background:#fff;border:7px solid #0b0f0d;border-radius:26px;padding:6px 32px 14px">ใส่หนี้ แล้วรู้วันหมด</div>`;}
+  if(s.g==='dorder'){el.stk=H('div','sticker',g,{left:'540px',top:'985px',background:'#ef4444',color:'#fff'});el.stk.textContent='ดอก 25% สูงสุด โปะก่อน';}
+  if(s.g==='dsum'){const T=[['หนี้รวม','88,000','บาท','#fff'],['ขั้นต่ำ/เดือน','5,540','บาท','#fff'],['เทียบรายได้','28%','ยังไหว','#dcfce7']];
+    el.tiles=T.map((x,i)=>{const d=H('div','paper',g,{left:(55+i*330)+'px',top:'285px',width:'310px',padding:'14px 0 18px',background:x[3],border:'6px solid #0b0f0d'});
+      d.innerHTML=`<div style="font:700 34px Anuphan;color:#3f4b44">${x[0]}</div><div style="font:800 84px/1.1 Outfit;color:#0b0f0d">${x[1]}</div><div style="font:700 36px Anuphan;color:${i===2?'#15803d':'#3f4b44'}">${x[2]}</div>`;return d;});}
+  if(s.g==='dpay'){el.big=H('div','',g,{position:'absolute',left:'540px',top:'290px',textAlign:'center',width:'1000px'});
+    el.big.innerHTML=`<div style="font:700 60px Anuphan;color:#fff">หนี้หมดใน</div><div class="n" style="font:800 170px/1.15 Anuphan;color:#facc15;-webkit-text-stroke:14px #0b0f0d;paint-order:stroke fill">0 เดือน</div><div style="font:600 40px Anuphan;color:#e5e7eb">ถ้าจ่ายเดือนละ 5,540 บาท ตามแผน</div>`;
+    el.bar=H('div','',g,{position:'absolute',left:'140px',top:'720px',width:'800px',height:'46px',borderRadius:'23px',background:'rgba(255,255,255,.2)',border:'5px solid #0b0f0d',overflow:'hidden'});el.fill=H('div','',el.bar,{height:'100%',width:'0%',background:'#4ade80'});}
+  if(s.g==='dvs'){const P=[['ดอกสูงก่อน','#16a34a','16,060','1 ปี 5 เดือน','ประหยัดกว่า'],['ก้อนเล็กก่อน','#7c3aed','17,054','8 เดือน','เห็นหนี้หายเร็ว']];
+    el.pan=P.map((p,i)=>{const d=H('div','paper',g,{left:(50+i*500)+'px',top:'270px',width:'480px',padding:'0 0 24px',overflow:'visible',border:'6px solid #0b0f0d'});
+      d.innerHTML=`<div style="background:${p[1]};color:#fff;font:800 50px/1.2 Anuphan;padding:10px 0 16px;border-radius:20px 20px 0 0">${p[0]}</div>
+       <div style="font:600 32px Anuphan;color:#6b7a70;margin-top:12px">ดอกรวมที่จ่าย</div><div style="font:800 80px/1.1 Outfit">${p[2]}</div><div class="pl" style="font:800 40px/1.3 Anuphan;color:${i?'#dc2626':'#15803d'};opacity:0">${i?'จ่ายเพิ่ม 994 บาท':'น้อยกว่า 994 บาท'}</div>
+       <div class="r2" style="margin:8px 20px 0;border-radius:18px;padding:4px 0 10px"><div style="font:600 32px Anuphan;color:#6b7a70">ก้อนแรกหมดใน</div><div style="font:800 58px/1.2 Anuphan">${p[3]}</div></div>
+       <div class="bd" style="position:absolute;left:50%;bottom:-40px;font:800 40px Anuphan;background:${i?'#facc15':'#4ade80'};border:6px solid #0b0f0d;border-radius:20px;padding:4px 22px 10px;white-space:nowrap">${p[4]}</div>`;return d;});
+    el.vs=H('div','',g,{position:'absolute',left:'540px',top:'440px',width:'110px',height:'110px',borderRadius:'50%',background:'#0b0f0d',color:'#fff',font:'800 50px Outfit',display:'grid',placeItems:'center',border:'6px solid #fff',zIndex:12});el.vs.textContent='VS';
+    el.ok=H('div','sticker',g,{left:'540px',top:'1290px',background:'#fff',zIndex:70});el.ok.textContent='เลือกได้ทั้ง 2 แบบ';}
