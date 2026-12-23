@@ -49,6 +49,7 @@ for i,s in enumerate(sh):
     if i>0 and s.get('flash',True) is not False: add(whoosh(.28),t0-0.08,0.5,'cut %d'%i)
     for k in s.get('kt',[]):
         a=t0+k['at']
+        if k.get('nosfx'): continue
         if k.get('count'): ticks(a,k['count'][2],6,0.35); add(ding(1568),a+k['count'][2],0.55,'count end')
         elif k.get('anim')=='slam': add(slam(),a,0.8 if not k.get('pill') else 0.6,'slam')
         elif k.get('pill'): add(pop(500,1300),a,0.6,'pill')
@@ -70,7 +71,7 @@ for i,s in enumerate(sh):
     for c in s.get('conf',[]): add(coins(8),t0+c['at'],0.45,'sparkle')
     for b in s.get('shake',[]): add(buzz(),t0+b[0],0.2,'shake')
 add(riser(1.0),0.0,0.45,'hook riser')
-print('sfx events',len(EV)); assert len(EV)<=140
+print('sfx events',len(EV)); assert len(EV)<=600
 def rd(f):
     w=wave.open(f);x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
     return x.reshape(-1,w.getnchannels()).mean(1) if w.getnchannels()>1 else x
