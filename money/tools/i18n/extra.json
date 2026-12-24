@@ -1902,5 +1902,15 @@
 "เงินที่ลดคือรายจ่ายที่ลืมจด ให้บันทึกเป็นรายจ่ายจริงแทน (นับในสรุปรายจ่าย ไม่สร้างรายการปรับยอดซ้ำ)":"The amount removed is spending I forgot to log: save it as real spending instead (counted in spending, no extra adjustment entry)",
 "บันทึกเป็นรายการปรับยอดกระปุก ไม่นับเป็นรายรับหรือรายจ่าย ดูย้อนหลังได้ในหน้าประวัติและในกระปุกนั้น":"Saved as a jar balance adjustment. Not counted as income or spending. See it later in History and in that jar",
 "ตอนนี้":"now",
-"แก้ยอดกระปุกได้แล้ว! แตะตัวเลขของกระปุกใบไหนก็ได้ (มีรูปดินสอ) เพื่อกำหนดยอดใหม่ เพิ่มเงิน หรือลดเงิน หรือกด \"ปรับยอดทั้งหมด\" ปรับทุกกระปุกในครั้งเดียว ก่อนยืนยันเห็นยอดเดิม ยอดใหม่ และส่วนต่าง ย้อนกลับได้ และมีประวัติทุกครั้ง ไม่นับเป็นรายรับรายจ่าย บอกวาวาก็ได้ เช่น \"เติมเงินเข้ากระปุกลงทุน 500\" หรือ \"โอนจากกระปุกช้อปปิ้งไปเงินออม 200\"":"You can now edit jar balances! Tap any jar's amount (the pencil) to set a new balance, add money or remove money, or tap \"Adjust all\" to fix every jar at once. Before confirming you see the old balance, the new one and the difference. You can undo, every change is kept in history, and it is not counted as income or spending. You can also tell Wawa, e.g. \"add 500 to the investing jar\" or \"move 200 from shopping to savings\"."
+"แก้ยอดกระปุกได้แล้ว! แตะตัวเลขของกระปุกใบไหนก็ได้ (มีรูปดินสอ) เพื่อกำหนดยอดใหม่ เพิ่มเงิน หรือลดเงิน หรือกด \"ปรับยอดทั้งหมด\" ปรับทุกกระปุกในครั้งเดียว ก่อนยืนยันเห็นยอดเดิม ยอดใหม่ และส่วนต่าง ย้อนกลับได้ และมีประวัติทุกครั้ง ไม่นับเป็นรายรับรายจ่าย บอกวาวาก็ได้ เช่น \"เติมเงินเข้ากระปุกลงทุน 500\" หรือ \"โอนจากกระปุกช้อปปิ้งไปเงินออม 200\"":"You can now edit jar balances! Tap any jar's amount (the pencil) to set a new balance, add money or remove money, or tap \"Adjust all\" to fix every jar at once. Before confirming you see the old balance, the new one and the difference. You can undo, every change is kept in history, and it is not counted as income or spending. You can also tell Wawa, e.g. \"add 500 to the investing jar\" or \"move 200 from shopping to savings\".",
+"มีอะไรใหม่ในแอป":"What's new in the app",
+"วาวาสรุปทุกอัปเดตให้อ่าน":"Wawa sums up every update for you",
+"ตอนนี้ Aom-T รุ่น":"Aom-T is now version",
+"ดูทุกอัปเดตได้ที่หน้า ฉัน → มีอะไรใหม่ในแอป":"See every update at Me → What's new in the app",
+"📣 Aom-T อัปเดตเป็นรุ่น":"📣 Aom-T has been updated to version",
+"แล้ว วาวาสรุปให้นะ":"Here's Wawa's summary",
+"วาวามีอัปเดตมาบอก":"Wawa has an update for you",
+"ตอนนี้ใช้ Aom-T รุ่น":"You're using Aom-T version",
+"ถามวาวา":"Ask Wawa",
+"วาวาบอกอัปเดตให้ทุกครั้ง! พอแอปมีรุ่นใหม่ วาวาจะเด้งมาสรุปว่ามีอะไรใหม่ และเล่าซ้ำในแชทให้ มีจุดแดงที่ปุ่มวาวาจนกว่าจะอ่าน บอกครั้งเดียวต่อบัญชี เปลี่ยนเครื่องก็ไม่บอกซ้ำ ดูอัปเดตย้อนหลังได้ที่หน้า ฉัน → มีอะไรใหม่ในแอป หรือพิมพ์ถามวาวาว่า \"มีอะไรใหม่\"":"Wawa now tells you about every update! When the app gets a new version, Wawa pops up to sum up what is new and repeats it in the chat. A red dot stays on Wawa's button until you read it. You are told once per account, so switching phones does not repeat it. See past updates at Me → What's new in the app, or ask Wawa \"what's new\"."
 }
