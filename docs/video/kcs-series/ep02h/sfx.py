@@ -1,0 +1,5 @@
+water(0,.36,.5);add(0,whoosh(.36,400,5600),.5);add(.34,thump(.7,120,30,.2),1.2);add(.36,ding(),.2)
+b=T(1.15);add(.42,np.sin(2*np.pi*(70+8*b)*b)*np.minimum(1,b/.2)*np.exp(-b/1.2),.22)
+add(1.32,riser(.26),.34);add(1.58,whoosh(.26,3400,400),.35);add(1.83,thump(.6,96,34,.16),1.1);water(1.83,.45,.34);add(2.0,whoosh(.36,400,5600),.42);add(2.5,thump(.5,120,40,.12),1.0)
+for i,a in enumerate([2.7,2.95,3.2]):add(a,boing(),.26-.04*i);add(a,thump(.3,90,45,.08),.5)
+add(3.4,whoosh(.3,500,6000),.36)

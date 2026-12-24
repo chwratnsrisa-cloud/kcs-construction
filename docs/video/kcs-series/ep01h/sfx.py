@@ -1,0 +1,5 @@
+add(0,riser(.3),.4)
+for i in range(4):add(i*.07,clack(),.25)
+add(.3,thump(.8,110,32,.2),1.3);add(.3,lp(nz(.7),2600.)*np.exp(-T(.7)/.12),1.2);add(.34,whoosh(.45,300,5600),.5)
+for i in range(6):add(.5+i*.09,clack(),.16)
+add(1.02,whoosh(.36,400,5600),.45);add(1.42,thump(.6,96,34,.16),1.2);add(1.42,lp(nz(.4),1100.)*np.exp(-T(.4)/.07),.8);add(1.9,whoosh(.3,300,3800),.3);add(2.28,whoosh(.26,400,5200),.4);add(2.5,thump(.5,130,42,.12),1.2);add(2.5,clack(),.7);add(2.55,whoosh(.4,500,6000),.5)
