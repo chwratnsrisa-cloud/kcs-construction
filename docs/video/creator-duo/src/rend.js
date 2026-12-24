@@ -4,7 +4,7 @@ const [mode,a,b,out]=process.argv.slice(2);
 (async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1920}});
  const errs=[];p.on('pageerror',e=>errs.push(String(e)));
  await p.goto('file://'+D+'/stage.html');await p.evaluate(async tl=>{await init(tl);for(const w of [500,600,700,800,900])await document.fonts.load(w+' 60px K');await document.fonts.ready},tl);
- const wait=()=>p.evaluate(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))));
+ const wait=()=>p.evaluate(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>window.__pre||0).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
  if(mode==='prev'){fs.mkdirSync(D+'/prev',{recursive:true});for(const t of a.split(',').map(Number)){await p.evaluate(t=>S(t),t);await wait();
    await p.screenshot({path:`${D}/prev/p${t}.jpg`,type:'jpeg',quality:80});}}
  else{const f0=+a,f1=+b;

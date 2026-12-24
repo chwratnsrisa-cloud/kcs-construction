@@ -80,6 +80,6 @@ add(4.55,revswell(.33),.55)   # swell, then hard stop before reveal
 add(4.9,boom(1.3,62),.9); add(4.92,sparkle(),.45)
 for k in range(5): add(4.95+k*0.08,click(),.18)
 add(6.7,riser(1.0),.5); add(6.7,whoosh(.4),.3)
-add(7.7,boom(1.0,70),.8); add(7.72,sparkle(),.5); add(7.75,pop(),.4)
+add(7.7,boom(1.0,70),.8); add(8.5,whoosh(.45),.4); add(7.72,sparkle(),.5); add(7.75,pop(),.4)
 for nm,y in [('voice.wav',voice),('sfx.wav',sfx)]:
   o=wave.open(nm,'wb');o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes());o.close()
