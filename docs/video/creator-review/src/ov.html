@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Anuphan,'Noto Sans Thai',sans-serif}
+#root{position:absolute;inset:0}
+.cap{position:absolute;left:60px;right:60px;top:1235px;text-align:center}
+.cap span.t{display:inline-block;background:rgba(15,23,42,.78);color:#fff;font-weight:800;font-size:62px;line-height:1.35;padding:10px 30px 14px;border-radius:22px;
+ box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.cap b{color:#FFD400;font-weight:800}
+.pill{position:absolute;left:0;right:0;top:92px;text-align:center}
+.pill span{display:inline-block;background:#16a34a;color:#fff;font-weight:800;font-size:44px;padding:12px 34px 16px;border-radius:999px;border:5px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.brand{position:absolute;left:34px;top:34px;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 16px 8px;font-weight:800;font-size:30px;color:#15803d}
+.brand i{font-style:normal;display:inline-block;background:#16a34a;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px}
+.foot{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:23px;font-weight:600;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #000}
+.pop{position:absolute;width:270px;height:270px;right:28px;top:200px}
+.pop img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.hook{position:absolute;left:50px;right:50px;top:300px;text-align:center}
+.hook .l{display:block;font-weight:900;font-size:104px;line-height:1.25;color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill}
+.hook .y{color:#FFD400}
+.blurnote{position:absolute;left:90px;right:90px;top:760px;background:rgba(255,255,255,.95);border-radius:36px;padding:40px 30px 46px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.blurnote .a{font-weight:900;font-size:62px;color:#14532d;line-height:1.3}
+.blurnote .b{font-weight:600;font-size:34px;color:#475569;margin-top:16px;line-height:1.45}
+.end{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#22c55e,#14532d 75%)}
+.end .card{position:absolute;left:90px;right:90px;top:430px;background:#fff;border-radius:44px;padding:50px 30px 56px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.end .k{font-weight:800;font-size:56px;color:#111}
+.end .w{display:inline-block;margin:24px 0 18px;background:#FFD400;border:8px solid #111;border-radius:30px;padding:14px 60px 26px;font-weight:900;font-size:150px;color:#111;line-height:1.1}
+.end .s{font-weight:700;font-size:42px;color:#166534}
+.end .m{position:absolute;bottom:230px;width:380px}
+.end .d{position:absolute;left:70px;right:70px;bottom:70px;text-align:center;color:#ecfdf5;font-size:27px;font-weight:600;line-height:1.5}
+</style></head><body><div id="root"></div>
+<script>
+let T;const R=document.getElementById('root');
+const eo=t=>1-Math.pow(1-t,3), sp=t=>t>=1?1:1-Math.pow(2,-9*t)*Math.cos(11*t), cl=x=>Math.max(0,Math.min(1,x));
+const md=s=>s.replace(/\*([^*]+)\*/g,'<b>$1</b>');
+function cur(arr,t){let r=null;for(const a of arr){if(a[0]<=t)r=a;else break}return r}
+async function init(tl){T=tl;const imgs=[...new Set(tl.pop.map(p=>p[1])),'w3_party','t_thumb'];
+ await Promise.all(imgs.map(n=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='img/'+n+'.png'})));}
+function S(t){let h='';
+ if(t<T.end){
+  h+=`<div class="brand"><i>A</i>Aom-T</div>`;
+  // hook
+  if(t<7.7){const a=cl(t/0.35),b=cl((t-4.9)/0.35),fade=cl((7.7-t)/0.3);
+   h+=`<div class="hook" style="opacity:${fade}"><span class="l" style="transform:scale(${0.6+0.4*sp(a)})">จับจังหวะหุ้น</span><span class="l y" style="transform:scale(${0.6+0.4*sp(cl((t-2)/0.35))});opacity:${t>=2?1:0}">โคตรยาก!?</span>`+
+      (t>=4.9?`<span class="l" style="font-size:84px;transform:scale(${0.6+0.4*sp(b)})">แต่ผม <span class="y">ชิว</span> เพราะ...</span>`:'')+`</div>`;}
+  // section pill
+  const s=cur(T.sec,t); if(s&&s[1]){const a=cl((t-s[0])/0.4);h+=`<div class="pill" style="transform:translateY(${(1-sp(a))*-60}px) scale(${0.85+0.15*sp(a)});opacity:${cl(a*3)}"><span>${s[1]}</span></div>`;}
+  // mascot pops (2.4 s)
+  for(const p of T.pop){const d=t-p[0];if(d>=0&&d<2.4){const a=cl(d/0.45),o=cl((2.4-d)/0.35);
+    h+=`<div class="pop" style="transform:translateX(${(1-sp(a))*320}px) rotate(${(1-sp(a))*18}deg) scale(${0.6+0.4*Math.min(sp(a),1.1)});opacity:${o}"><img src="img/${p[1]}.png"></div>`;}}
+  // blur note
+  if(t>=T.blur[0]&&t<T.blur[1]){const a=cl((t-T.blur[0])/0.4),o=cl((T.blur[1]-t)/0.3);
+    h+=`<div class="blurnote" style="transform:scale(${0.8+0.2*sp(a)});opacity:${Math.min(cl(a*3),o)}"><div class="a">เปิดแอปโบรกเกอร์<br>ที่คุณใช้อยู่</div><div class="b">Aom-T ไม่ได้ซื้อขายหุ้นแทนคุณ<br>(ภาพแอปภายนอกถูกเบลอไว้)</div></div>`;}
+  // caption
+  for(const c of T.caps){if(t>=c[0]&&t<c[1]&&c[2]){const a=cl((t-c[0])/0.18);
+    h+=`<div class="cap"><span class="t" style="transform:scale(${0.88+0.12*sp(a)})">${md(c[2])}</span></div>`;break}}
+  h+=`<div class="foot">ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน · หน้าจอแอปจริง · มาสคอตสร้างด้วย AI</div>`;
+ } else { const d=t-T.end,a=cl(d/0.5);
+  h+=`<div class="end" style="opacity:${cl(d/0.35)}"><div class="card" style="transform:scale(${0.7+0.3*sp(a)})"><div class="k">อยากได้แอปแบบนี้</div><div class="w">ออม</div><div class="k">คอมเมนต์คำว่า <b style="color:#16a34a">ออม</b></div><div class="s" style="margin-top:14px">หรือค้นหา Aom-T</div></div>
+   <img class="m" src="img/w3_party.png" style="left:${-40+ (1-sp(cl((d-0.3)/0.5)))*-300}px"><img class="m" src="img/t_thumb.png" style="right:${-30+(1-sp(cl((d-0.45)/0.5)))*-300}px">
+   <div class="d">ข้อมูลเพื่อการศึกษา ผู้ลงทุนควรประเมินความเสี่ยงก่อนตัดสินใจ · ไม่ใช่คำแนะนำการลงทุน · มาสคอตสร้างด้วย AI</div></div>`;}
+ R.innerHTML=h;}
+function Rf(f){S(f/T.fps)}
+</script></body></html>
