@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;src:url(fonts/Kanit-Medium.ttf);font-weight:500}
+@font-face{font-family:K;src:url(fonts/Kanit-SemiBold.ttf);font-weight:600}
+@font-face{font-family:K;src:url(fonts/Kanit-Bold.ttf);font-weight:700}
+@font-face{font-family:K;src:url(fonts/Kanit-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:K;src:url(fonts/Kanit-Black.ttf);font-weight:900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b3d24;font-family:K,sans-serif}
+#bgw{position:absolute;inset:0;overflow:hidden}#bg{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 45%}
+#root{position:absolute;inset:0}
+.st{-webkit-text-stroke:12px #111;paint-order:stroke fill}
+.cap{position:absolute;left:40px;right:40px;text-align:center;z-index:5}
+.cap .t{display:inline-block;color:#fff;font-weight:800;font-size:70px;line-height:1.3;-webkit-text-stroke:13px #111;paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.cap b{color:#FFE135;font-weight:900}
+.tag{display:inline-block;font-weight:800;font-size:34px;color:#fff;padding:4px 22px 8px;border-radius:999px;border:4px solid #fff;margin-bottom:8px}
+.W{background:#16a34a}.T{background:#1e3a8a}
+.pill{position:absolute;left:0;right:0;top:104px;text-align:center}
+.pill span{display:inline-block;background:#fff;color:#14532d;font-weight:800;font-size:42px;padding:10px 34px 14px;border-radius:999px;box-shadow:0 10px 0 #16a34a,0 14px 30px rgba(0,0,0,.35)}
+.brand{position:absolute;left:34px;top:34px;background:#fff;border-radius:16px;padding:4px 16px 8px;font-weight:800;font-size:30px;color:#15803d;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.prog{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#22c55e,#FFE135)}
+.foot{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:23px;font-weight:500;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #000}
+.hook{position:absolute;left:40px;right:40px;top:290px;text-align:center}
+.hook .l{display:block;font-weight:900;font-size:112px;line-height:1.2;color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill}
+.y{color:#FFE135}.r{color:#ff4d4d}.g{color:#22c55e}
+.pop{position:absolute;right:20px;top:210px;width:300px;text-align:center}
+.pop img{width:300px;height:300px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}
+.bub{display:inline-block;background:#fff;color:#111;font-weight:800;font-size:40px;padding:8px 24px 12px;border-radius:26px;border:5px solid #111;margin-bottom:-6px;white-space:nowrap}
+.scene{position:absolute;inset:0;overflow:hidden}
+.ray{position:absolute;left:50%;top:38%;width:3000px;height:3000px;margin:-1500px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 10deg,transparent 10deg 20deg)}
+.ch{position:absolute;bottom:150px;height:600px;transform-origin:50% 100%}
+.ch img{height:600px}
+.phone{position:absolute;left:250px;top:180px;width:580px;height:700px;border-radius:56px;background:#111;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.phone .in{width:100%;height:100%;border-radius:40px;overflow:hidden;background:#fff;position:relative}
+.phone .in img{position:absolute;left:0;width:100%}
+.lbl{position:absolute;left:0;right:0;top:902px;text-align:center;color:#fff;font-weight:600;font-size:26px;opacity:.95}
+.lbl span{background:rgba(0,0,0,.45);padding:6px 18px 9px;border-radius:12px}
+.badge{position:absolute;font-weight:900;color:#111;background:#FFE135;border:7px solid #111;border-radius:30px;padding:4px 30px 14px;box-shadow:0 10px 0 #111}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill}
+.row{position:absolute;left:110px;right:110px;height:170px;border-radius:36px;background:#fff;display:flex;align-items:center;gap:30px;padding:0 40px;font-weight:900;font-size:66px;color:#111;box-shadow:0 12px 0 rgba(0,0,0,.35)}
+.row .ic{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.card{position:absolute;left:90px;right:90px;top:190px;background:#fff;border-radius:44px;padding:44px 30px 50px;text-align:center;box-shadow:0 18px 0 rgba(0,0,0,.3)}
+.card .k{font-weight:800;font-size:56px;color:#111}
+.card .w{display:inline-block;margin:20px 0 14px;background:#FFE135;border:8px solid #111;border-radius:30px;padding:6px 64px 22px;font-weight:900;font-size:160px;color:#111;line-height:1.1}
+.card .s{font-weight:700;font-size:42px;color:#166534}
+.disc{position:absolute;left:80px;right:80px;top:775px;background:rgba(0,0,0,.5);border-radius:28px;padding:22px 30px 28px;text-align:center;color:#fff;font-weight:600;font-size:34px;line-height:1.45}
+#wipe{position:absolute;top:-200px;height:2400px;width:1500px;background:linear-gradient(90deg,#16a34a,#22c55e 40%,#FFE135 41%,#FFE135 47%,#16a34a 48%);transform:skewX(-14deg)}
+#flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+</style></head><body><div id="bgw"><img id="bg"></div><div id="root"></div><div id="wipe"></div><div id="flash"></div>
+<script>
+let T;const R=document.getElementById('root'),BG=document.getElementById('bg'),WP=document.getElementById('wipe'),FL=document.getElementById('flash');
+const eo=t=>1-Math.pow(1-t,3),sp=t=>t>=1?1:1-Math.pow(2,-9*t)*Math.cos(11*t),cl=x=>Math.max(0,Math.min(1,x));
+const md=s=>s.replace(/\*([^*]+)\*/g,'<b>$1</b>');
+const SEC=[[7.7,'แอป Aom-T (ออมที)'],[11.7,''],[21.69,'ไม้ช้อนหุ้น · งบ 10,000 บาท'],[42.79,''],[54.66,'จัดการเงิน · กรอกเลข ให้ AI จัดงบ'],[66.56,''],[68.78,'เกมสอนการเงิน'],[77.63,'']];
+const POP=[[8.0,'w3_wave','แอปอะไรน้า?'],[33.3,'t_phone','ติ๊ง! ถึงไม้ 2'],[63.16,'w3_point','ง่ายจัง!'],[72.93,'t_thumb','เล่นไป รู้ไป']];
+const LBL='หน้าจอแอปจริง · บัญชีทดลอง · ข้อมูลวันที่ 24 ธ.ค. 2569';
+function cur(arr,t){let r=null;for(const a of arr){if(a[0]<=t)r=a;else break}return r}
+async function init(tl){T=tl;T.ai=new Set();
+ const imgs=['w3_wave','w3_worry','w3_shock','w3_think','w3_party','w3_point','t_explain','t_spoon','t_thumb','t_phone','t_key','t_wink','t_shock','s_lad','s_health','s_news'];
+ await Promise.all(imgs.map(n=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='img/'+n+'.png'})));}
+function ch(side,img,active,t0,t,env){const a=sp(cl((t-t0)/0.5));const e=active?env:0;
+ const x=side==='L'?(-30-(1-a)*500):(1080-560+60+(1-a)*500);
+ const s=(active?1.0:0.86)*(1+0.05*e),ry=-26*e,rot=(side==='L'?-1:1)*3*e*Math.sin(t*20);
+ return `<div class="ch" style="left:${x}px;transform:translateY(${ry}px) rotate(${rot}deg) scale(${s});filter:${active?'none':'brightness(.7) saturate(.8)'};z-index:${active?3:2}"><img src="img/${img}.png"></div>`}
+function phone(src,lt,dur,from,to,inT){const a=sp(cl(lt/0.45)),p=eo(cl(lt/dur));const y=-(from+(to-from)*p);
+ return `<div class="phone" style="transform:translateY(${(1-a)*900}px) rotate(${(1-a)*-8}deg)"><div class="in"><img src="img/${src}.png" style="top:${y}px"></div></div><div class="lbl" style="opacity:${cl(lt/0.4)}"><span>${LBL}</span></div>`}
+function aiScene(sh,t){const L=sh.lines;let li=L[0];for(const l of L)if(t>=l.t0-0.05)li=l;const lt=t-li.t0,st=t-sh.t0,i=li.i;
+ const env=(t>=li.t0&&t<li.t1)?(T.env[Math.round(t*30)]||0):0;
+ const bgs={0:'#7f1d1d,#ef4444',1:'#14532d,#22c55e',2:'#1e3a8a,#3b82f6',3:'#14532d,#22c55e',4:'#0f172a,#334155',5:'#581c87,#a855f7',6:'#14532d,#22c55e',7:'#14532d,#22c55e'};
+ let h=`<div class="scene" style="background:radial-gradient(circle at 50% 35%,${bgs[i].split(',')[1]},${bgs[i].split(',')[0]} 78%)"><div class="ray" style="transform:rotate(${t*12}deg)"></div>`;
+ let wi='w3_think',ti='t_explain';const sp_=li.spk;
+ if(i===0){wi=lt<1.4?'w3_shock':'w3_worry';ti='t_explain';
+  const pts=[[0,300],[90,180],[170,260],[260,90],[340,200],[420,420],[500,330],[600,560],[680,480],[780,640]];const n=cl(st/3.6)*pts.length;
+  let d='';pts.forEach((p,k)=>{if(k<=n)d+=(k?'L':'M')+(p[0]+150)+' '+(p[1]+230)});
+  h+=`<svg style="position:absolute;left:0;top:0" width="1080" height="1100"><path d="${d}" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  if(lt>1.9)h+=`<div class="badge" style="left:120px;top:230px;font-size:80px;transform:rotate(-6deg) scale(${sp(cl((lt-1.9)/0.4))})">กลัวตก!</div>`;
+  if(lt>3.3)h+=`<div class="badge" style="right:80px;top:700px;font-size:76px;background:#ff4d4d;color:#fff;transform:rotate(5deg) scale(${sp(cl((lt-3.3)/0.4))})">กลัวติดดอย!</div>`;}
+ if(i===1){ti=lt<1.2?'t_wink':'t_spoon';wi='w3_think';h+=phone('s_lad',lt,4.5,0,430);
+  if(lt>1.8)h+=`<div class="badge" style="right:40px;top:150px;font-size:96px;transform:rotate(8deg) scale(${sp(cl((lt-1.8)/0.4))})">5 ไม้</div>`;}
+ if(i===2){ti='t_explain';wi='w3_think';h+=phone('s_health',lt,3.8,0,200);
+  h+=`<div class="badge" style="left:30px;top:150px;font-size:60px;transform:rotate(-7deg) scale(${sp(cl((lt-0.5)/0.4))})">เช็กก่อนช้อน</div>`;}
+ if(i===3){wi=lt<1.4?'w3_point':'w3_party';ti='t_thumb';const sw=lt>1.9;
+  h+=sw?phone('s_news',lt-1.9,2.1,0,250):phone('s_health',lt+3.8,5.7,0,370);
+  h+=`<div class="badge" style="left:30px;top:150px;font-size:60px;transform:rotate(-7deg) scale(${sp(cl((lt-(sw?1.9:0.3))/0.4))})">${sw?'ข่าวล่าสุด':'สุขภาพบริษัท'}</div>`;}
+ if(i===4){ti='t_key';wi='w3_think';
+  const r1=sp(cl((lt-0.9)/0.4)),r2=sp(cl((lt-2.0)/0.4));
+  h+=`<div class="big" style="top:200px;font-size:80px">จำไว้นะ...</div>`;
+  h+=`<div class="row" style="top:400px;transform:scale(${r1})"><div class="ic" style="background:#16a34a"><svg width="70" height="70"><path d="M8 38 L28 58 L62 14" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>ช่วยวางแผน</div>`;
+  h+=`<div class="row" style="top:620px;transform:scale(${r2})"><div class="ic" style="background:#dc2626"><svg width="70" height="70"><path d="M12 12 L58 58 M58 12 L12 58" stroke="#fff" stroke-width="13" stroke-linecap="round"/></svg></div>ไม่ได้ทายราคา</div>`;}
+ if(i===5){wi='w3_think';ti='t_explain';const a=sp(cl(lt/0.4));
+  h+=`<div class="big" style="top:170px;font-size:300px;color:#FFE135;transform:scale(${a}) rotate(${Math.sin(t*6)*6}deg)">?</div><div class="big" style="top:620px;font-size:76px;opacity:${cl(lt/0.3)}">ไม่รู้เรื่องการเงินเลย?</div>`;}
+ if(i>=6){wi='w3_party';ti='t_thumb';const a=sp(cl((t-L[0].t0)/0.5));
+  h+=`<div class="card" style="transform:scale(${0.7+0.3*a})"><div class="k">อยากได้แอปแบบนี้</div><div class="w" style="transform:scale(${1+0.04*Math.sin(t*8)})">ออม</div><div class="k">คอมเมนต์คำว่า <span style="color:#16a34a">ออม</span></div><div class="s" style="margin-top:12px">หรือค้นหา Aom-T</div></div>`;
+  if(i===7)h+=`<div class="disc" style="opacity:${cl(lt/0.3)}">ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน<br>ผู้ลงทุนควรประเมินความเสี่ยงก่อนตัดสินใจ<br>Aom-T ไม่ได้ซื้อขายหุ้นแทนคุณ</div>`;}
+ h+=ch('L',wi,sp_==='W',sh.t0,t,env)+ch('R',ti,sp_==='T',sh.t0+0.12,t,env)+'</div>';return h}
+function S(t){let h='';const sh=T.shots.find(s=>t>=s.t0&&t<s.t1)||T.shots[T.shots.length-1];
+ // footage
+ if(sh.k==='his'){const f=Math.min(Math.round(t*30),T.lastFrame);BG.style.display='block';const src='fr/'+String(f).padStart(5,'0')+'.jpg';if(BG.getAttribute('src')!==src)BG.src=src;
+  const d=t-sh.t0,z=1+0.09*(1-eo(cl(d/0.35)))+0.015*Math.sin(t*0.7);let sx=0,sy=0;
+  if(t>2.0&&t<2.6){sx=Math.sin(t*90)*16;sy=Math.cos(t*70)*12}
+  BG.style.transform=`translate(${sx}px,${sy}px) scale(${z})`;}
+ else {BG.style.display='none';h+=aiScene(sh,t)}
+ h+=`<div class="prog" style="width:${1080*t/T.total}px"></div><div class="brand">Aom-T</div>`;
+ if(sh.k==='his'){
+  if(t<7.7){const fade=cl((7.7-t)/0.3);
+   h+=`<div class="hook" style="opacity:${fade}"><span class="l" style="transform:scale(${0.6+0.4*sp(cl(t/0.35))})">จับจังหวะหุ้น</span><span class="l y" style="transform:scale(${0.6+0.4*sp(cl((t-2)/0.35))}) rotate(-3deg);opacity:${t>=2?1:0}">โคตรยาก!?</span>`+
+    (t>=4.9?`<span class="l" style="font-size:88px;transform:scale(${0.6+0.4*sp(cl((t-4.9)/0.35))})">แต่ผม <span class="g">ชิว</span> เพราะ...</span>`:'')+`</div>`;}
+  const s=cur(SEC,t);if(s&&s[1]){const a=cl((t-s[0])/0.45);h+=`<div class="pill" style="transform:translateY(${(1-sp(a))*-80}px) scale(${0.8+0.2*sp(a)})"><span>${s[1]}</span></div>`;}
+  for(const p of POP){const d=t-p[0];if(d>=0&&d<2.6){const a=cl(d/0.45),o=cl((2.6-d)/0.3);
+   h+=`<div class="pop" style="transform:translateX(${(1-sp(a))*360}px) rotate(${(1-sp(a))*20}deg);opacity:${o}"><div class="bub">${p[2]}</div><img src="img/${p[1]}.png"></div>`;}}}
+ for(const c of T.caps){if(t>=c[0]&&t<c[1]){const a=cl((t-c[0])/0.16);const top=sh.k==='his'?1235:1072;
+  const tg=c[3]==='W'?'<div class="tag W">วาวา</div><br>':c[3]==='T'?'<div class="tag T">พี่ทุน</div><br>':'';
+  h+=`<div class="cap" style="top:${top-(tg?62:0)}px">${tg}<span class="t" style="transform:scale(${0.8+0.2*sp(a)}) rotate(${(1-sp(a))*-4}deg)">${md(c[2])}</span></div>`;break}}
+ h+=`<div class="foot">ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน · หน้าจอแอปจริง · เสียงและภาพตัวละครสร้างด้วย AI</div>`;
+ R.innerHTML=h;
+ // transitions
+ let wx=-3000,fo=0;
+ for(let k=1;k<T.shots.length;k++){const b=T.shots[k].t0,pa=T.shots[k-1].k,na=T.shots[k].k;
+  if(pa!==na){const u=(t-b+0.2)/0.4;if(u>=0&&u<=1)wx=-1600+u*3200;}
+  else{const d=t-b;if(d>=0&&d<0.15)fo=0.55*(1-d/0.15);}}
+ WP.style.left=wx+'px';FL.style.opacity=fo;}
+function Rf(f){S(f/30)}
+</script></body></html>
