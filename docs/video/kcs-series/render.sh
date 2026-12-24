@@ -1,6 +1,6 @@
 #!/bin/bash
 # bash render.sh 01 WORKDIR ["0 44 88 ..."] : renders 44-frame parts (all, or only those listed), four browsers at a time, joins them with WORKDIR/mix.wav
-N=$1;D=$2;M=$(python3 -c "import re;print(round(float(re.search(r'END:([\d.]+)',open('ep$N/scene.js').read())[1])*30))");L=${3:-$(seq 0 44 $((M-1)))};mkdir -p $D/fr
+N=$1;D=$2;M=$(python3 -c "import re;print(round(float(re.search(r'END[:=]([\d.]+)',open('ep$N/scene.js').read())[1])*30))");L=${3:-$(seq 0 44 $((M-1)))};mkdir -p $D/fr
 for i in $L;do e=$((i+44));[ $e -gt $M ]&&e=$M;echo $(printf %04d $i) $i $e;done|xargs -P4 -L1 bash -c 'node rend.js "ep.html?ep='$N'" full '$D'/fr/$0.mp4 $1-$2 >'$D'/fr/$0.log 2>&1'
 grep -L "page errors 0" $D/fr/*.log
 for p in $(ls $D/fr/*.mp4);do echo "file '$p'";done >$D/l.txt
