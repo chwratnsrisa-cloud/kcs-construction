@@ -1,23 +1,37 @@
 <!doctype html><html><head><meta charset=utf-8><style>
 @font-face{font-family:K;src:url(fonts/Kanit-Bold.ttf);font-weight:700}
 @font-face{font-family:K;src:url(fonts/Kanit-Black.ttf);font-weight:900}
-*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:K;position:relative;background:#3b0606}
-.bg{position:absolute;inset:0;background:linear-gradient(160deg,#b91c1c 0%,#450a0a 48%,#14532d 52%,#16a34a 100%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:90px 90px}
-.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill;line-height:1.05}
-.me{position:absolute;left:-60px;top:-1056px;width:1674px;height:2976px;filter:drop-shadow(0 0 4px rgba(255,220,150,.8)) drop-shadow(0 24px 30px rgba(0,0,0,.6))}
-.me img{width:100%;height:100%}
-.ph{position:absolute;right:26px;top:1290px;width:270px;border:12px solid #111;border-radius:46px;overflow:hidden;transform:rotate(7deg);box-shadow:0 0 0 5px #4ade80,0 30px 50px rgba(0,0,0,.55)}
-.ph img{width:100%;display:block}
-.tag{position:absolute;left:40px;top:44px;background:#fff;color:#15803d;font-weight:900;font-size:44px;padding:4px 26px 10px;border-radius:20px}
-.ft{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;font-weight:700;font-size:26px;text-shadow:0 2px 6px #000}
+@font-face{font-family:K;src:url(fonts/Kanit-SemiBold.ttf);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:K;position:relative;background:#3b0606}
+.red{position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,#b91c1c,#3b0606 70%)}
+.grn{position:absolute;inset:0;background:radial-gradient(circle at 80% 55%,#22c55e,#052e16 75%);clip-path:polygon(100% 30%,100% 100%,0 100%,0 80%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);background-size:90px 90px}
+.t{position:absolute;font-weight:900;color:#fff;-webkit-text-stroke:18px #111;paint-order:stroke fill;line-height:1.05;text-align:center;left:0;right:0}
+.pres{position:absolute;left:-360px;top:0;width:1080px;height:1920px;transform:scale(1.62);transform-origin:50% 100%;filter:drop-shadow(0 0 4px rgba(255,220,150,.8)) drop-shadow(24px 20px 24px rgba(0,0,0,.6))}
+.card{position:absolute;left:600px;top:600px;width:330px;width:350px;padding:26px 24px 20px;background:rgba(5,46,22,.88);border:5px solid #4ade80;border-radius:28px;transform:rotate(3deg);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.row{display:flex;align-items:center;gap:12px;height:54px}
+.row i{flex:1;border-top:7px dashed #bbf7d0}
+.row b{font-weight:700;color:#052e16;background:#4ade80;border-radius:30px;padding:0 16px 4px;font-size:30px}
+.lab{font-weight:900;color:#FFE135;font-size:50px;text-align:center;-webkit-text-stroke:10px #111;paint-order:stroke fill;margin-top:8px}
+.logo{position:absolute;left:44px;top:60px;background:#fff;border-radius:22px;padding:6px 24px 12px;font-weight:900;font-size:46px;color:#15803d}
+.dis{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#fff;font-weight:600;font-size:26px;opacity:.85}
 </style></head><body>
-<div class=bg></div><div class=grid></div>
-<div class=tag>Aom-T</div>
-<div class=t style="top:170px;font-size:150px">จับจังหวะหุ้น</div>
-<div class=t style="top:340px;font-size:190px;color:#ff3b3b;transform:rotate(-4deg)">โคตรยาก!?</div>
-<div class=me><img src="co/00063.webp"></div>
-<div class=ph><img src="img/a_home.jpg"></div>
-<div class=t style="top:585px;font-size:110px;transform:rotate(2deg)">แต่ผม <span style="color:#4ade80;font-size:170px">ชิว</span></div>
-<div class=ft>ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน · หน้าจอแอปจริง (บัญชีทดลอง)</div>
+<div class=red></div><div class=grn></div><div class=grid></div>
+<svg style="position:absolute;left:0;top:90px;transform:scale(.82);transform-origin:0 600px" width=1080 height=1920>
+<g stroke="#111" stroke-width="5">
+<rect x="70" y="600" width="46" height="80" rx="6" fill="#22c55e"/><rect x="132" y="560" width="46" height="70" rx="6" fill="#ef4444"/>
+<rect x="194" y="620" width="46" height="90" rx="6" fill="#ef4444"/><rect x="256" y="690" width="46" height="100" rx="6" fill="#ef4444"/>
+<rect x="318" y="770" width="46" height="110" rx="6" fill="#ef4444"/><rect x="380" y="860" width="46" height="120" rx="6" fill="#ef4444"/>
+<rect x="442" y="960" width="46" height="120" rx="6" fill="#ef4444"/></g>
+<path d="M60 570 L470 1060" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+<path d="M418 1040 L478 1072 L452 1000 Z" fill="#fff"/></svg>
+<div class=logo>Aom-T</div>
+<div class=t style="top:255px;font-size:124px">จับจังหวะหุ้น</div>
+<div class=t style="top:400px;font-size:196px;color:#ff3b3b;transform:rotate(-5deg)">โคตรยาก!?</div>
+<div class=card>
+ <div class=row><i></i><b>ไม้ 1</b></div><div class=row><i></i><b>ไม้ 2</b></div><div class=row><i></i><b>ไม้ 3</b></div><div class=row><i></i><b>ไม้ 4</b></div><div class=row><i></i><b>ไม้ 5</b></div>
+ <div class=lab>แบ่งซื้อ 5 ไม้</div></div>
+<img class=pres src="co/00105.webp">
+<div class=dis>ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน</div>
 </body></html>
