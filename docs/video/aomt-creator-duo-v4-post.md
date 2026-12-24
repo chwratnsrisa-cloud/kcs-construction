@@ -1,7 +1,8 @@
 # Aom-T creator duo v4: ชุดโพสต์
 
 - วิดีโอ: `aomt-creator-duo-v4.mp4` (1080×1920, 1:29)
-- หน้าปก (แนะนำ): `aomt-creator-duo-v4-thumbnail-cartoon.png` (1080×1920) ตัวคนวาดใหม่เป็นการ์ตูนด้วย AI จากเฟรมจริงในคลิป
+- หน้าปก (แนะนำ): `aomt-creator-duo-v4-thumbnail-suit.png` (1080×1920) ตัวคนเต็มตัวในชุดสูท วาดเป็นการ์ตูนด้วย AI จากเฟรมจริงในคลิป
+- หน้าปกการ์ตูนครึ่งตัว: `aomt-creator-duo-v4-thumbnail-cartoon.png`
 - หน้าปกแบบภาพจริง: `aomt-creator-duo-v4-thumbnail.png` (1080×1920)
 
 ## ข้อความหน้าปก
