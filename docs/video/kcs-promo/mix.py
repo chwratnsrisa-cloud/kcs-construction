@@ -26,6 +26,6 @@ with wave.open('aud/sfx.wav','wb') as w:w.setnchannels(1);w.setsampwidth(2);w.se
 off=int(t['off']*1000)
 fc=(f"[0:a]adelay={off},apad=whole_dur={T},highpass=f=80,equalizer=f=3000:t=q:w=1.2:g=3,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=3dB,asplit=2[v][key];"
     f"[1:a]apad=whole_dur={T}[s];[s][key]sidechaincompress=threshold=0.04:ratio=6:attack=4:release=220[sd];"
-    f"[v][sd]amix=inputs=2:normalize=0:weights=1 0.62,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[a]")
-subprocess.run(['ffmpeg','-y','-v','error','-i','aud/vo.wav','-i','aud/sfx.wav','-filter_complex',fc,'-map','[a]','-ar','48000','-t',str(T),'aud/mix.wav'],check=True)
+    f"[v][sd]amix=inputs=2:normalize=0:weights=1 0.62,loudnorm=I=-16:TP=-2:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[a]")
+subprocess.run(['ffmpeg','-y','-v','error','-i','aud/vo2.wav','-i','aud/sfx.wav','-filter_complex',fc,'-map','[a]','-ar','48000','-t',str(T),'aud/mix.wav'],check=True)
 json.dump(EV,open('sfx_events.json','w'),ensure_ascii=False);print('ok')

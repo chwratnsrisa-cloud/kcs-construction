@@ -33,7 +33,9 @@ canvas#bg{position:absolute;inset:0}
 #stamp .a{font-weight:800;font-size:58px}
 #stamp .n{font-family:Kanit;font-weight:800;font-size:190px;line-height:1;color:#FFD400}
 #stamp .b{font-family:Kanit;font-weight:800;font-size:72px}
-#end{left:430px;right:50px;top:250px}
+#end{left:430px;right:50px;top:470px}
+#brand{left:60px;right:60px;top:110px}#brand .h{font-family:Kanit;font-weight:800;font-size:104px;line-height:1.1;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+#end .logo{display:none}
 #end .logo{width:170px;height:170px;border-radius:36px}
 #end .t{font-family:Kanit;font-weight:800;font-size:64px;line-height:1.15;margin-top:18px}
 #end .k{font-weight:700;font-size:40px;color:#d9dde1;margin-top:36px}
@@ -50,8 +52,8 @@ canvas#bg{position:absolute;inset:0}
 <div id="lbl" class="L">ภาพแบบบ้านจากแอป K.C.S</div>
 <div id="phone" class="L"><div id="scr"><img id="scrI"></div></div>
 <div id="card" class="L card"></div>
-<div id="stamp" class="L"><div class="a">รับประกันงาน</div><div class="n">1 ปี</div><div class="b">เต็ม</div></div>
-<div id="end" class="L"><div><img class="logo" src="img/logo.png"></div><div class="t">K.C.S<br>ช่างก่อสร้าง</div><div class="k">โทร</div><div class="p">083 431 7893</div><div class="k">LINE ID</div><div class="l">0834317893</div><div class="r">เพจ K.C.S ช่างก่อสร้าง<br>รับงานทั่วประเทศ · ทุกวัน 08:00–18:00</div></div>
+<div id="stamp" class="L"><div class="a">รับประกันงาน</div><div class="n">1 ปี</div><div class="b">เต็ม</div><div class="a" style="font-size:40px;color:#c5cbd0;margin-top:8px">หลังส่งมอบงาน</div></div>
+<div id="brand" class="L"><div class="h">จะสร้างบ้าน<br>นึกถึง <span class="y">K.C.S</span></div></div><div id="end" class="L"><div><img class="logo" src="img/logo.png"></div><div class="t">K.C.S<br>ช่างก่อสร้าง</div><div class="k">โทร</div><div class="p">083 431 7893</div><div class="k">LINE ID</div><div class="l">0834317893</div><div class="r">เพจ K.C.S ช่างก่อสร้าง<br>รับงานทั่วประเทศ · ทุกวัน 08:00–18:00</div></div>
 <div id="masc" class="L"></div>
 <div id="head" class="L"><div class="h"></div><div class="s"></div></div>
 <div id="chip" class="L"><span></span></div>
@@ -84,7 +86,7 @@ function mascot(t,k,x,y,s,lt){pose(k);const e=T.env[Math.round((t-T.off)*T.fps)]
  const by=Math.sin(t*5.2)*7-e*16,sq=1+e*.035;tf($('#masc'),x,y+by+(1-ent)*260,s*sq,Math.sin(t*2.1)*1.5,cl(lt*6))}
 function headline(h,s,lt){$('#head .h').innerHTML=h;$('#head .s').innerHTML=s||'';const k=spr(lt*1.6);tf($('#head'),0,(1-k)*-40,1,0,cl(lt*7))}
 function R(f){const t=f/T.fps;let si=T.shots.findIndex(s=>t>=s.t0&&t<s.t1);if(si<0)si=T.shots.length-1;const S=T.shots[si],lt=t-S.t0,du=S.t1-S.t0;
- hide($('#ph'),$('#frame'),$('#lbl'),$('#phone'),$('#card'),$('#stamp'),$('#end'),$('#chip'),$('#head'),$('#masc'));$('#ph').style.opacity=0;
+ hide($('#brand'),$('#ph'),$('#frame'),$('#lbl'),$('#phone'),$('#card'),$('#stamp'),$('#end'),$('#chip'),$('#head'),$('#masc'));$('#ph').style.opacity=0;
  let W=1,sh=0;bg(t);
  // punch-in on every cut (hides the edit), extra shake on hook2
  const pin=lt<.55?lerp(1.12,1,eo(lt/.55)):1;W=pin;
@@ -92,7 +94,7 @@ function R(f){const t=f/T.fps;let si=T.shots.findIndex(s=>t>=s.t0&&t<s.t1);if(si
   if(S.k==='hook1'){headline('จะสร้างบ้าน<br>ทั้งที…','',lt);mascot(t,'shock',240,880,1,lt+.4)}
   else{headline('กลัว<br><span class="y">โดนทิ้งงาน?</span>','',lt);$('#head .h').style.fontSize='150px';mascot(t,'shock',240,880,1.08,9);if(lt<.3)sh=(1-lt/.3)*18}}
  else $('#head .h').style.fontSize='';
- if(S.k==='hello'){mascot(t,'wave',240,760,1.15,lt);headline('K.C.S <span class="y">ช่างก่อสร้าง</span>','สร้างบ้านให้คุณ เหมือนสร้างบ้านให้คนในครอบครัว',lt)}
+ if(S.k==='hello'){mascot(t,'wave',240,760,1.15,lt);headline('K.C.S <span class="y">ช่างก่อสร้าง</span>','รับสร้างบ้าน ทั่วประเทศ',lt)}
  if(S.k==='phone'||S.k==='calc'){const sd=S.side?1:0,px=sd?1080-60-500:60,k=spr(lt*1.3);setImg($('#scrI'),'img/'+S.img+'.jpg');
   tf($('#phone'),px+(1-k)*(sd?420:-420),300,1,(1-k)*(sd?6:-6),1);
   const z=S.zoom||[1,1.06,.5,.5],zk=eo(lt/du);$('#scrI').style.transformOrigin=`${z[2]*100}% ${z[3]*100}%`;$('#scrI').style.transform=`scale(${lerp(z[0],z[1],zk)})`;
@@ -108,10 +110,10 @@ function R(f){const t=f/T.fps;let si=T.shots.findIndex(s=>t>=s.t0&&t<s.t1);if(si
   tf($('#lbl'),12,0,1,0,cl(lt*4));$('#chip span').textContent=S.chip;const ck=spr((lt-.2)*1.6);tf($('#chip'),0,0,lerp(.6,1,cl(ck)),0,cl((lt-.2)*8))}
  if(S.k==='warranty'){const p=$('#ph');p.style.opacity=1;setImg($('#phB'),'img/ph_022.jpg');$('#phB').style.filter='blur(16px) brightness(.4)';tf($('#phB'),0,0,1.12+lt*.02);
   mascot(t,'thumb',-20,820,1.1,lt);const k=spr((lt-.15)*1.3);tf($('#stamp'),0,0,lerp(2.2,1,cl(k)),lerp(-24,-8,cl(k)),cl((lt-.15)*8));if(lt>.3&&lt<.55)sh=(1-(lt-.3)/.25)*14}
- if(S.k==='end'){mascot(t,'call',-60,800,1.0,lt);const e=$('#end');tf(e,0,0,1+lt*.006,0,1);const kids=[...e.children],at=[0,.2,.35,.45,1.95,2.1,3.0];
+ if(S.k==='end'){{const k=spr(lt*1.5);tf($('#brand'),0,(1-k)*-50,1,0,cl(lt*6))}mascot(t,'call',-60,800,1.0,lt);const e=$('#end');tf(e,0,0,1+lt*.006,0,1);const kids=[...e.children],at=[0,.2,.35,.45,1.95,2.1,3.0];
   kids.forEach((c,i)=>{const k=spr((lt-at[i])*1.6);c.style.transform=`translateX(${(1-cl(k))*120}px) scale(${lerp(.9,1,cl(k))})`;c.style.opacity=cl((lt-at[i])*6)})}
  // subtitle chunk
- const sb=T.subs.find(s=>t>=s.t0&&t<s.t1);if(sb){$('#sub span').innerHTML=md(sb.txt);const k=cl((t-sb.t0)/.12);tf($('#sub'),0,0,lerp(.9,1,eo(k)),0,1)}else $('#sub').style.opacity=0;
+ const sb=T.subs.find(s=>t>=s.t0&&t<s.t1);if(sb){$('#sub span').innerHTML=md(sb.txt);const k=cl((t-sb.t0)/.12),fo=sb.fade?cl((sb.t1-t)/.15):1;tf($('#sub'),0,0,lerp(.9,1,eo(k)),0,fo)}else $('#sub').style.opacity=0;
  // amber flash on chosen cuts
  const fl=T.shots.filter(s=>['hook2','hello','price','photo','warranty','end'].includes(s.k)).map(s=>s.t0);let fo=0;for(const a of fl){const d=t-a+.27;if(d>=0&&d<.5)fo=d<.27?d/.27*.55:(1-(d-.27)/.23)*.55}$('#flash').style.opacity=fo;
  $('#W').style.transform=`translate(${sh?Math.sin(t*91)*sh*.5:0}px,${sh?Math.cos(t*77)*sh*.5:0}px) scale(${W})`}
