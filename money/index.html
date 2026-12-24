@@ -141,6 +141,10 @@ a.btn{text-decoration:none}
 .jar .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .jar .t b{font-weight:600}
 .jar .t .amt{font-weight:600;white-space:nowrap}
+.jar .adjb{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;margin:-6px -8px;border-radius:10px;cursor:pointer}
+.jar .adjb .pen{width:13px;height:13px;opacity:.5}.jar .adjb:active{background:rgba(127,127,127,.18)}
+.adjrow{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}
+.adjrow input{width:100%;text-align:right}.adjn{display:flex;align-items:center;gap:10px}.adjn>span:last-child{display:flex;flex-direction:column;line-height:1.3}.adjsum .kv b.up{color:var(--good)}.adjsum .kv b.dn{color:var(--bad)}
 .jar .s{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:8px}
 .bar{height:8px;border-radius:999px;background:var(--card2);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;border-radius:999px;background:var(--ink);transition:width .5s cubic-bezier(.2,.8,.2,1)}
@@ -1251,7 +1255,7 @@ html.hidebal .hmn{font-size:0!important}html.hidebal .hmn::after{content:"••
     <div id="homeTips" style="margin-top:12px"></div>
     <div class="sec"><h2>ภาพรวมเดือนนี้</h2><span class="xs mute" id="ovwM"></span></div>
     <div class="card ovw" id="homeOvw"></div>
-    <div class="sec"><h2 id="jarsH">กระปุก 6 ใบ</h2><button class="link" id="editPct">ปรับกระปุก</button></div>
+    <div class="sec"><h2 id="jarsH">กระปุก 6 ใบ</h2><span><button class="link" id="adjAll">ปรับยอดทั้งหมด</button> · <button class="link" id="editPct">ปรับกระปุก</button></span></div>
     <div class="jars" id="jars"></div>
     <div class="sec"><h2>เงินออมและการลงทุน</h2></div>
     <div class="hsi" id="homeSI"></div>
@@ -2311,8 +2315,14 @@ function debtTake(m,a){
   return a;
 }
 const debtFromTxt = a => Object.entries(a.debtFrom||{}).map(([k,v])=>jarBy(k).s+" "+fmt(v)).join(" · ");
+/* a balance adjustment ("ปรับยอดกระปุก") is stored as a move whose source is F_ADJ: it changes one jar by a signed amount
+   (a = new - old). It is never income or spending, so totals, charts and analysis that skip moves never count it twice. */
+const F_ADJ="adj";
+const isAdj = x => !!x&&x.j==="mv"&&x.f===F_ADJ;
 const alloc = (m,skip) => { m=m||curM(); const a=debtTake(m,split(mIncome(m)+extraIn(m)));
-  items(m).forEach(x=>{ const f=jkey(x.f), t=jkey(x.to); if(x.j==="mv"&&x.id!==skip&&f in a&&t in a&&f!==t){ const v=+x.a||0; a[f]-=v; a[t]+=v; } }); return a; };
+  items(m).forEach(x=>{ if(x.j!=="mv"||x.id===skip) return; const t=jkey(x.to);
+    if(x.f===F_ADJ){ if(t in a&&JARS.some(j=>j.k===t)) a[t]+=(+x.a||0); return; }
+    const f=jkey(x.f); if(f in a&&t in a&&f!==t){ const v=+x.a||0; a[f]-=v; a[t]+=v; } }); return a; };
 const spentBy = m => { const o={}; JARS.forEach(j=>o[j.k]=0); items(m).forEach(x=>{ const k=jkey(x.j); if(k in o) o[k]+=(+x.a||0); }); return o; };
 const useJars = JARS.filter(j=>!KEEP.includes(j.k));
 const emMonthlyAuto = () => Math.round(mIncome()*(pcts().need/100));
@@ -2820,6 +2830,7 @@ $("mPrev").onclick=async()=>{ viewM=shiftM(viewM,-1); await loadMonth(viewM); re
 $("mNext").onclick=async()=>{ if(viewM>=curM()) return; viewM=shiftM(viewM,1); await loadMonth(viewM); renderHome(); };
 $("editIncome").onclick=()=>incomeSheet();
 $("editPct").onclick=()=>pctSheet();
+$("adjAll").onclick=()=>adjAllSheet();
 /* the debt row under the buckets: how much goes to debt this month, where it came from, and whether it is paid */
 function debtRowHtml(a){
   const d=S.debt; if(!(+d.amt>0)&&!a.debt) return "";
@@ -2856,7 +2867,7 @@ function renderHome(){
   $("jars").innerHTML=JARS.map(j=>{
     const dg=(a.debtFrom||{})[j.k]||0, keep=KEEP.includes(j.k), used=sp[j.k], rest=a[j.k]-used, pct=a[j.k]?Math.min(100,used/a[j.k]*100):(used?100:0), over=!keep&&rest<0, done=keep&&a[j.k]>0&&rest<=0;
     return `<button class="jar press" data-jar="${j.k}">${jic(j.k)}<span class="mid">
-      <span class="t"><b>${j.n}</b><span class="amt">${fmt(a[j.k])}</span></span>
+      <span class="t"><b>${j.n}</b><span class="amt adjb" data-adj="${j.k}" role="button" tabindex="0" aria-label="แก้ยอด ${esc(j.n)}">${fmt(a[j.k])}<svg class="ic pen" aria-hidden="true"><use href="#i-edit"/></svg></span></span>
       <span class="bar${over?" over":done?" done":""}"><i style="width:${pct}%"></i></span>
       <span class="s"><span>${p[j.k]}%${dg?` · <b style="color:var(--bad)">−${fmt(dg)} จ่ายหนี้</b>`:""} · ${keep?(used?"เก็บแล้ว "+fmt(used):"ยังไม่ได้เก็บ"):"ใช้ไป "+fmt(used)}</span><span style="${over?"color:var(--bad);font-weight:600":done?"color:var(--good);font-weight:600":""}">${keep?(rest>0?"อีก "+fmt(rest):"ครบแล้ว"):(over?"เกิน "+fmt(-rest):"เหลือ "+fmt(rest))}</span></span>
     </span></button>`; }).join("")+debtRowHtml(a);
@@ -2980,7 +2991,8 @@ function alertSheet(){
     sh.onclick=e=>{ const b=e.target.closest("[data-al]"); if(!b) return; const f=L[+b.dataset.al][3]; closeSheet(); setTimeout(f,220); }; });
 }
 $("ntfBtn").addEventListener("click",()=>{ buzz(); alertSheet(); });
-$("jars").addEventListener("click",e=>{ const b=e.target.closest("[data-jar]"); if(b) jarSheet(b.dataset.jar); });
+$("jars").addEventListener("click",e=>{ const p=e.target.closest("[data-adj]"); if(p){ e.stopPropagation(); buzz(); return adjSheet(p.dataset.adj); } const b=e.target.closest("[data-jar]"); if(b) jarSheet(b.dataset.jar); });
+$("jars").addEventListener("keydown",e=>{ const p=e.target.closest&&e.target.closest("[data-adj]"); if(p&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); e.stopPropagation(); adjSheet(p.dataset.adj); } });
 $("recent").addEventListener("click",e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); });
 $("seeAll").addEventListener("click",()=>{ histM=viewM; go("hist"); });
 $("histBack").addEventListener("click",()=>go("home"));
@@ -2997,10 +3009,11 @@ function jarSheet(k){
     </div>
     <div class="tip" style="margin-top:12px">${ic("bulb")}<div>${j.tip}</div></div>
     <div class="jacts"><button class="btn sm" id="jTr">${ic("send")} ${keep?"โอนเก็บ":"โอน"}</button>${keep?"":`<button class="btn sm" id="jQr">${ic("qr")} สแกน</button>`}<button class="btn sm soft" id="jMv">${ic("swap")} โยก</button></div>
+    <button class="btn w soft" style="margin-top:8px" id="jAdj">${ic("edit")} ปรับยอดกระปุกนี้</button>
     <button class="btn w soft" style="margin-top:8px" id="jAdd">${ic("plus")} ${keep?"บันทึกว่าเก็บเงินแล้ว":"จดรายจ่ายเอง (เงินสด)"}</button>
     <div class="day"><span>รายการเดือน${mLabel(viewM)}</span><span>${list.length} รายการ</span></div>
     ${list.length?`<div class="list">${list.map(x=>rowHtml(x,k)).join("")}</div>`:`<p class="empty sm">ยังไม่มีรายการ</p>`}`,sh=>{
-    $("jAdd").onclick=()=>addSheet(null,k); $("jTr").onclick=()=>paySheet("tr",k); if($("jQr")) $("jQr").onclick=()=>paySheet("qr",k); $("jMv").onclick=()=>moveSheet(null,k);
+    $("jAdd").onclick=()=>addSheet(null,k); $("jAdj").onclick=()=>adjSheet(k); $("jTr").onclick=()=>paySheet("tr",k); if($("jQr")) $("jQr").onclick=()=>paySheet("qr",k); $("jMv").onclick=()=>moveSheet(null,k);
     sh.onclick=e=>{ const r=e.target.closest("[data-item]"); if(r) addSheet(r.dataset.item); };
   });
 }
@@ -3204,6 +3217,101 @@ function payDone(it,kind,b,opened,copied){
   });
 }
 
+
+/* ================== ปรับยอดกระปุก ================== */
+/* the jar's current figure is the big number on its row: its share of this month's money after moves and adjustments */
+const jarBal = (k,m) => Math.round((alloc(m||viewM)[k]||0)*100)/100;
+/* add one adjustment entry (or several, one per jar) to a month; ids are made by the caller so a second tap can't add twice */
+async function adjApply(m,L,by,why){
+  await loadMonth(m); if(!LOG[m]) LOG[m]=[];
+  const d=m===curM()?today():m+"-01", t=Date.now(), b=L.length>1?uid8():undefined, out=[];
+  L.forEach(r=>{ if(LOG[m].some(x=>x.id===r.id)) return; const it={id:r.id,j:"mv",f:F_ADJ,to:r.k,a:Math.round((r.nb-r.o)*100)/100,o:r.o,nb:r.nb,n:String(why||"").slice(0,80),by,d,t};
+    if(b) it.b=b; LOG[m].push(it); out.push(it); });
+  if(out.length){ markDay(d); changed(m); } return out;
+}
+/* undo = one more adjustment the other way, so the history keeps both and later entries are untouched */
+async function adjUndo(id,by){
+  const f=findItem(id); if(!f||!isAdj(f.x)||f.x.u) return null; const x=f.x, k=x.to, now=jarBal(k,f.m);
+  const r=await adjApply(f.m,[{id:uid8(),k,o:now,nb:Math.round((now-(+x.a||0))*100)/100}],by||"me","ย้อนกลับรายการ "+fmt(x.o)+" → "+fmt(x.nb));
+  if(r.length){ r[0].rv=x.id; x.u=1; changed(f.m); } return r[0]||null;
+}
+function adjDoneSheet(m,L,undoIds){
+  sheet(`<h2>ปรับยอดแล้ว</h2>`,`<div class="card adjsum">${L.map(r=>`<div class="kv"><span>${esc(jarBy(r.k).s)} ${fmt(r.o)} → ${fmt(r.nb)}</span><b class="${r.nb>=r.o?"up":"dn"}">${r.nb>=r.o?"+":"−"}${fmt(Math.abs(r.nb-r.o))}</b></div>`).join("")}</div>
+    <p class="hint" style="margin-top:8px">บันทึกเป็นรายการปรับยอดกระปุก ไม่นับเป็นรายรับหรือรายจ่าย ดูย้อนหลังได้ในหน้าประวัติและในกระปุกนั้น</p>
+    <div class="row" style="gap:8px;margin-top:12px"><button class="btn soft" id="adU">${ic("left")} ย้อนกลับ</button><button class="btn" id="adOk" data-close>เสร็จ</button></div>`,()=>{
+    $("adU").onclick=async()=>{ const b=$("adU"); b.disabled=true; let n=0; for(const id of undoIds){ if(await adjUndo(id,"me")) n++; } closeSheet(); toast(n?"ย้อนกลับแล้ว":"ย้อนกลับไม่ได้"); }; });
+}
+function adjSheet(k,mode){
+  const J=jarBy(k); if(!JARS.some(j=>j.k===k)) return; const m=viewM, old=jarBal(k,m), id=uid8(); mode=mode||"set";
+  const keep=KEEP.includes(k), used=spentBy(m)[k]||0;
+  sheet(`<div><h2>ปรับยอด ${esc(J.n)}</h2><p class="mute sm">ให้ตรงกับเงินจริง${m!==curM()?" · เดือน "+esc(mLabel(m)):""}</p></div>`,`
+    <div class="card"><div class="kv"><span>ยอดปัจจุบัน</span><b>${fmt(old)} บาท</b></div><div class="kv"><span>${keep?"เก็บแล้ว":"ใช้ไปแล้ว"}</span><b>${fmt(used)} บาท</b></div></div>
+    <div class="seg" id="adM" style="margin-top:12px"><button data-m="set">กำหนดยอดใหม่</button><button data-m="add">เพิ่มเงิน</button><button data-m="sub">ลดเงิน</button></div>
+    <div class="amtbox"><input id="adA" inputmode="decimal" placeholder="0" aria-label="จำนวนเงิน"><span>บาท</span></div>
+    <div class="card adjsum" id="adP"></div>
+    <label class="f" for="adW">เหตุผล (ไม่ใส่ก็ได้)</label><input class="in" id="adW" maxlength="80" placeholder="เช่น ลืมจด, นับเงินจริงแล้ว">
+    <label class="f" id="adXl" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px" hidden><input type="checkbox" id="adX" style="margin-top:4px"><span>เงินที่ลดคือรายจ่ายที่ลืมจด ให้บันทึกเป็นรายจ่ายจริงแทน (นับในสรุปรายจ่าย ไม่สร้างรายการปรับยอดซ้ำ)</span></label>
+    <p class="err" id="adE"></p>
+    <div class="row" style="gap:8px"><button class="btn soft" data-close>ยกเลิก</button><button class="btn" id="adGo">ยืนยันการปรับยอด</button></div>`,()=>{
+    const calc=()=>{ const v=num($("adA").value); if(!$("adA").value.trim()) return null; return Math.round((mode==="set"?v:mode==="add"?old+v:old-v)*100)/100; };
+    const paint=()=>{ [...$("adM").children].forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+      $("adA").placeholder=mode==="set"?"ยอดใหม่":mode==="add"?"เพิ่มกี่บาท":"ลดกี่บาท";
+      const nb=calc(), dl=nb==null?0:nb-old;
+      $("adP").innerHTML=`<div class="kv"><span>ยอดเดิม</span><b>${fmt(old)} บาท</b></div><div class="kv"><span>ยอดใหม่</span><b>${nb==null?"–":fmt(nb)+" บาท"}</b></div><div class="kv"><span>${dl>=0?"เพิ่มขึ้น":"ลดลง"}</span><b class="${dl>0?"up":dl<0?"dn":""}">${fmt(Math.abs(dl))} บาท</b></div>`;
+      $("adXl").hidden=!(nb!=null&&dl<0&&!keep); $("adE").textContent=""; };
+    $("adM").onclick=e=>{ const b=e.target.closest("[data-m]"); if(!b) return; mode=b.dataset.m; paint(); };
+    $("adA").oninput=paint; paint(); setTimeout(()=>{ const f=$("adA"); if(f) f.focus(); },80);
+    $("adGo").onclick=async()=>{ const g=$("adGo"); if(g.disabled) return; const raw=$("adA").value.trim(), v=num(raw), nb=calc();
+      if(!raw||!isFinite(v)||v<0) return $("adE").textContent="ใส่ตัวเลขที่ถูกต้อง (0 ขึ้นไป)";
+      if(nb==null||nb<0) return $("adE").textContent="ยอดใหม่ติดลบไม่ได้ กระปุกนี้มีอยู่ "+fmt(old)+" บาท";
+      if(nb>1e9) return $("adE").textContent="ตัวเลขเยอะเกินไป";
+      if(Math.abs(nb-old)<0.005) return $("adE").textContent="ยอดใหม่เท่ากับยอดเดิม ไม่ต้องปรับ";
+      g.disabled=true; const why=$("adW").value.trim();
+      try{
+        if(!$("adXl").hidden&&$("adX").checked){ await loadMonth(m); if(!LOG[m]) LOG[m]=[];
+          if(!LOG[m].some(x=>x.id===id)){ const d=m===curM()?today():m+"-01"; LOG[m].push({id,j:k,a:Math.round((old-nb)*100)/100,n:(why||"รายจ่ายที่ลืมจด").slice(0,60),d,t:Date.now()}); markDay(d); changed(m); }
+          closeSheet(); toast("บันทึกเป็นรายจ่าย "+fmt(old-nb)+" บาทแล้ว"); return; }
+        const r=await adjApply(m,[{id,k,o:old,nb}],"me",why); closeSheet(); chirp("up"); adjDoneSheet(m,[{k,o:old,nb}],r.map(x=>x.id));
+      }catch(e){ g.disabled=false; $("adE").textContent="บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"; }
+    };
+  });
+}
+/* all jars on one page: type what each jar really has, check the summary, confirm once */
+function adjAllSheet(){
+  const m=viewM, cur={}; JARS.forEach(j=>cur[j.k]=jarBal(j.k,m)); const ids={}; JARS.forEach(j=>ids[j.k]=uid8());
+  sheet(`<div><h2>ปรับยอดทุกกระปุก</h2><p class="mute sm">กรอกยอดที่ควรเป็นจริง ช่องที่ไม่แก้จะไม่ถูกปรับ</p></div>`,`
+    <div class="card">${JARS.map(j=>`<div class="adjrow"><span class="adjn">${jic(j.k)}<span><b>${esc(j.s)}</b><small class="mute">ตอนนี้ ${fmt(cur[j.k])}</small></span></span><input class="in" inputmode="decimal" data-k="${j.k}" value="${Math.round(cur[j.k]*100)/100}" aria-label="ยอดใหม่ ${esc(j.s)}"></div>`).join("")}</div>
+    <h3 style="margin:14px 0 6px">สรุปก่อนบันทึก</h3><div class="card adjsum" id="aaP"></div>
+    <label class="f" for="aaW">เหตุผล (ไม่ใส่ก็ได้)</label><input class="in" id="aaW" maxlength="80" placeholder="เช่น ไม่ได้จดหลายวัน นับเงินจริงแล้ว">
+    <p class="err" id="aaE"></p>
+    <div class="row" style="gap:8px"><button class="btn soft" data-close>ยกเลิก</button><button class="btn" id="aaGo">ยืนยันทั้งหมด</button></div>`,sh=>{
+    const read=()=>{ const L=[]; let bad=""; sh.querySelectorAll("input[data-k]").forEach(i=>{ const k=i.dataset.k, raw=i.value.trim(), v=num(raw);
+        if(!raw||!isFinite(v)) { bad=bad||"กรอกตัวเลขให้ครบทุกช่อง"; return; } if(v<0) { bad=bad||"ยอดติดลบไม่ได้"; return; }
+        const nb=Math.round(v*100)/100; if(Math.abs(nb-cur[k])>=0.005) L.push({id:ids[k],k,o:cur[k],nb}); }); return {L,bad}; };
+    const paint=()=>{ const {L,bad}=read(); $("aaE").textContent=bad;
+      $("aaP").innerHTML=L.length?L.map(r=>`<div class="kv"><span>${esc(jarBy(r.k).s)} ${fmt(r.o)} → ${fmt(r.nb)}</span><b class="${r.nb>=r.o?"up":"dn"}">${r.nb>=r.o?"+":"−"}${fmt(Math.abs(r.nb-r.o))}</b></div>`).join(""):`<p class="mute sm">ยังไม่มีกระปุกที่เปลี่ยน</p>`; };
+    sh.oninput=paint; paint();
+    $("aaGo").onclick=async()=>{ const g=$("aaGo"); if(g.disabled) return; const {L,bad}=read(); if(bad) return $("aaE").textContent=bad; if(!L.length) return $("aaE").textContent="ยังไม่มีกระปุกที่เปลี่ยน";
+      g.disabled=true; try{ const r=await adjApply(m,L,"me",$("aaW").value.trim()); closeSheet(); chirp("up"); adjDoneSheet(m,L,r.map(x=>x.id)); }
+      catch(e){ g.disabled=false; $("aaE").textContent="บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"; } };
+  });
+}
+function adjInfoSheet(id){
+  const f=findItem(id); if(!f||!isAdj(f.x)) return; const x=f.x, v=+x.a||0, dt=new Date(+x.t||0);
+  const rv=x.rv?findItem(x.rv):null;
+  sheet(`<h2>ปรับยอดกระปุก</h2>`,`<div class="card adjsum">
+      <div class="kv"><span>วันที่</span><b>${dLabel(x.d)}${x.t?" "+String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0")+" น.":""}</b></div>
+      <div class="kv"><span>กระปุก</span><b>${esc(jarBy(x.to).n)}</b></div>
+      <div class="kv"><span>ยอดเดิม</span><b>${fmt(x.o)} บาท</b></div><div class="kv"><span>ยอดใหม่</span><b>${fmt(x.nb)} บาท</b></div>
+      <div class="kv"><span>${v>=0?"เพิ่มขึ้น":"ลดลง"}</span><b class="${v>=0?"up":"dn"}">${fmt(Math.abs(v))} บาท</b></div>
+      <div class="kv"><span>ปรับโดย</span><b>${x.by==="wawa"?"วาวา (ผู้ใช้กดยืนยัน)":"เจ้าของบัญชี"}</b></div>
+      ${x.n?`<div class="kv"><span>เหตุผล</span><b>${esc(x.n)}</b></div>`:""}${rv?`<div class="kv"><span>เป็นการย้อนกลับของ</span><b>${fmt(rv.x.o)} → ${fmt(rv.x.nb)}</b></div>`:""}
+    </div>
+    <p class="hint" style="margin-top:8px">ไม่นับเป็นรายรับหรือรายจ่าย ถ้ากรอกผิด กดย้อนกลับ ระบบจะเพิ่มรายการปรับกลับให้ และเก็บประวัติไว้ทั้งคู่</p>
+    ${x.u?`<p class="mute sm" style="margin-top:10px">รายการนี้ย้อนกลับแล้ว</p>`:`<button class="btn w soft" id="aiU" style="margin-top:12px">${ic("left")} ย้อนกลับรายการนี้</button>`}`,()=>{
+    const b=$("aiU"); if(b) b.onclick=async()=>{ b.disabled=true; const r=await adjUndo(id,"me"); closeSheet(); toast(r?"ย้อนกลับแล้ว":"ย้อนกลับไม่ได้"); }; });
+}
+
 function moveSheet(editId,preFrom){
   const f=editId?findItem(editId):null, x=f?f.x:null; if(editId&&!x) return;
   const m=x?f.m:viewM; let from=x?x.f:(preFrom||"fun"), to=x?x.to:(from==="need"?"fun":"need");
@@ -3272,6 +3380,8 @@ $("bankRow").addEventListener("click",()=>bankSheet());
 function rowTime(x){ if(!x.t) return ""; const d=new Date(x.t), ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   return ds===x.d?" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+(EN?"":" น."):""; }
 function rowHtml(x,jk,tm){
+  if(isAdj(x)){ const t=jarBy(x.to), v=+x.a||0;
+    return `<button class="li" data-item="${esc(x.id)}">${jic("mv")}<span class="mid"><b>ปรับยอดกระปุก${x.u?" (ย้อนกลับแล้ว)":""}</b><p>${dLabel(x.d)}${tm?rowTime(x):""} · ${esc(t.s)} ${fmt(x.o)} → ${fmt(x.nb)}${x.n?" · "+esc(x.n):""}</p></span><span class="r${v>=0?" gn":""}">${v>=0?"+":"−"}${fmt(Math.abs(v))}</span></button>`; }
   if(x.j==="mv"){ const f=jarBy(x.f), t=jarBy(x.to), sg=jk?(x.f===jk?"−":x.to===jk?"+":""):"";
     return `<button class="li" data-item="${esc(x.id)}">${jic("mv")}<span class="mid"><b>โยกเงิน</b><p>${dLabel(x.d)}${tm?rowTime(x):""} · ${esc(f.s)} → ${esc(t.s)}</p></span><span class="r${sg==="+"?" gn":""}">${sg}${fmt(x.a)}</span></button>`; }
   const j=jarBy(x.j), inc=x.j==="inc";
@@ -3282,6 +3392,7 @@ function findItem(id){ for(const m in LOG){ const i=LOG[m].findIndex(x=>x.id===i
 function addSheet(editId,preJar){
   const f=editId?findItem(editId):null, x=f?f.x:null;
   if(editId&&!x) return;
+  if(isAdj(x)) return adjInfoSheet(editId);
   if(x&&x.j==="mv") return moveSheet(editId);
   let j=x?x.j:(preJar||"need"), kind=j==="inc"?"in":"out", lastJar=j==="inc"?"need":j;
   const defDate = x?x.d:(viewM===curM()?today():viewM+"-01");
@@ -3712,6 +3823,46 @@ function chStk(t){
   for(const z of SQK) if(z[0].test(lo)){ const k=z[1].find(has); if(k) return k; }   /* "หุ้นโตโยต้า", "ทองคำ" */
   return "";
 }
+
+/* ----- jar balances by chat: add, reduce, set, move. Each one shows old → new and waits for "ตกลง" ----- */
+const CH_JN={need:/ค่าใช้จ่ายจำเป็น|จำเป็น/,give:/ทำบุญ|แบ่งปัน/,learn:/พัฒนาตัวเอง/,save:/เงินออม|ฉุกเฉิน|ออม/,invest:/ลงทุน/,fun:/ช้อปปิ้ง|ช็อปปิ้ง|ช้อป|ช็อป|ความสุข/};
+/* jars named in the text, in the order they are written */
+function chJarHits(t){ const lo=t.toLowerCase(), H=[];
+  JARS.forEach(j=>{ let i=-1; const names=[j.s,...String(j.n).split("/")].map(x=>x.trim().toLowerCase()).filter(x=>x.length>=2);
+    names.forEach(n=>{ const p=lo.indexOf(n); if(p>=0&&(i<0||p<i)) i=p; });
+    const re=CH_JN[j.k]; if(re){ const mm=lo.match(re); if(mm&&(i<0||mm.index<i)) i=mm.index; }
+    if(i>=0) H.push({k:j.k,i}); });
+  return H.sort((a,b)=>a.i-b.i); }
+function chAdjIntent(t,lo,big){
+  if(!big) return null; const H=chJarHits(t); if(!H.length) return null;
+  const jarWord=/กระปุก|ยอด/.test(lo);
+  if(/(โอน|โยก|ย้าย)\s*(เงิน)?.{0,30}จาก/.test(lo)&&H.length>=2){
+    const fi=lo.indexOf("จาก"), aft=H.filter(h=>h.i>fi); const from=(aft[0]||H[0]).k, to=(H.find(h=>h.k!==from&&h.i>(aft[0]||H[0]).i)||H.find(h=>h.k!==from)).k;
+    return {kind:"mv",from,to,v:big}; }
+  const k=H[0].k;
+  if(/(ปรับ|แก้|ตั้ง)\s*(ยอด)?.*(ให้เป็น|เป็น|ให้เหลือ)|เหลือ\s*\d/.test(lo)&&(jarWord||/ปรับ|แก้/.test(lo))) return {kind:"set",k,v:big};
+  if(/^(วาวา\s*)?(เติม|เพิ่ม|ใส่)(เงิน)?\s*(เข้า)?/.test(lo.trim())&&(jarWord||/เพิ่ม|เข้า/.test(lo))||/(เติม|ใส่)(เงิน)?\s*เข้า\s*(กระปุก)?/.test(lo)) return {kind:"add",k,v:big};
+  if(/^(วาวา\s*)?(ลด|หัก|เอาออก|ถอน)/.test(lo.trim())&&(jarWord||/ลด/.test(lo))) return {kind:"sub",k,v:big};
+  return null;
+}
+function chAdj(I){
+  const m=curM();
+  if(I.kind==="mv"){ const a=alloc(m), sp=spentBy(m), F=jarOf(I.from), T=jarOf(I.to), rf=a[I.from]-sp[I.from];
+    if(I.from===I.to) return {mood:"think",say:"บอกกระปุกต้นทางกับปลายทางให้ต่างกันนะ เช่น \"โอนจากกระปุกช้อปปิ้งไปเงินออม 200\""};
+    if(I.v>rf+0.001) return {mood:"think",say:"กระปุก"+F.s+" มีให้ย้ายได้ "+fmt(Math.max(0,rf))+" บาท ย้าย "+fmt(I.v)+" ไม่ได้ ลองตัวเลขที่น้อยกว่านี้นะ"};
+    const id=chAct({txt:"โยก "+fmt(I.v)+" บาท จาก"+F.s+" ("+fmt(a[I.from])+" → "+fmt(a[I.from]-I.v)+") ไป"+T.s+" ("+fmt(a[I.to])+" → "+fmt(a[I.to]+I.v)+")",
+      run:async()=>{ await loadMonth(m); const it={id:uid8(),j:"mv",f:I.from,to:I.to,a:I.v,n:"วาวาโยกให้",by:"wawa",d:today(),t:Date.now()}; LOG[m].push(it); changed(m);
+        return async()=>{ const i=(LOG[m]||[]).findIndex(x=>x.id===it.id); if(i>=0){ LOG[m].splice(i,1); changed(m); } }; }});
+    return {mood:"think",act:id,say:"โยกเงินระหว่างกระปุกนะ เงินรวมเท่าเดิม ไม่นับเป็นรายรับรายจ่าย\nตรวจตัวเลขแล้วแตะ \"ตกลง\" ได้เลย"}; }
+  const k=I.k, J=jarOf(k), old=jarBal(k,m), nb=Math.round((I.kind==="set"?I.v:I.kind==="add"?old+I.v:old-I.v)*100)/100;
+  if(nb<0) return {mood:"think",say:"กระปุก"+J.s+" มีอยู่ "+fmt(old)+" บาท ลด "+fmt(I.v)+" แล้วจะติดลบ ลองตัวเลขที่ไม่เกิน "+fmt(old)+" นะ"};
+  if(Math.abs(nb-old)<0.005) return {mood:"happy",say:"กระปุก"+J.s+" เป็น "+fmt(old)+" บาทอยู่แล้ว ไม่ต้องปรับจ้า"};
+  const dl=nb-old, why=I.kind==="set"?"ปรับยอดให้ตรงเงินจริง":I.kind==="add"?"เติมเงินเข้ากระปุก":"ลดเงินในกระปุก";
+  const id=chAct({txt:"ปรับยอด "+J.n+": เดิม "+fmt(old)+" → ใหม่ "+fmt(nb)+" ("+(dl>0?"+":"−")+fmt(Math.abs(dl))+" บาท)",
+    run:async()=>{ await loadMonth(m); const o=jarBal(k,m), n2=I.kind==="set"?nb:Math.round((I.kind==="add"?o+I.v:o-I.v)*100)/100; if(n2<0) throw new Error("neg");
+      const r=await adjApply(m,[{id:uid8(),k,o,nb:n2}],"wawa",why); const x=r[0]; return async()=>{ if(x) await adjUndo(x.id,"wawa"); }; }});
+  return {mood:"think",act:id,say:why+" ใช่ไหม?\nเป็นการปรับยอดกระปุก ไม่นับเป็นรายรับหรือรายจ่าย ถ้าเป็นรายจ่ายจริง พิมพ์จดรายจ่ายแทน เช่น \"กินข้าว 60\"\nตรวจตัวเลขแล้วแตะ \"ตกลง\""};
+}
 async function chLocal(raw){
   const t=chNorm(raw), lo=t.toLowerCase(), N=chNums(t), A=N.filter(x=>x.k==="amt"&&x.v>0), P=N.find(x=>x.k==="pct"), MO=N.find(x=>x.k==="mon");
   const big=A.length?Math.max(...A.map(x=>x.v)):0, wait=CHAT.wait; CHAT.wait=null;
@@ -3735,6 +3886,8 @@ async function chLocal(raw){
   if(P){ const k=chJar(t.slice(0,P.i))||chJar(t); if(k){ const n=chShift(k,P.v-pcts()[k]);
       if(!n) return {mood:"think",say:"ปรับ "+jarOf(k).s+" เป็น "+P.v+"% ไม่ได้ เพราะกระปุกจำเป็นต้องเหลืออย่างน้อย 30% ลองตัวเลขที่น้อยกว่านี้นะ"};
       return chSplitAsk(n,jarOf(k).s+" "+chPct(n[k])+"%"); } }
+  /* jar balances: add / reduce / set / move between jars (asks before it changes anything) */
+  { const I=chAdjIntent(t,lo,big); if(I) return chAdj(I); }
   /* a Thai stock: open it with its buy-the-dip ladder */
   if(/หุ้น|ไม้ช้อน|ช้อนซื้อ|stock/i.test(lo)&&!/(ลงทุน|กระปุก)\s*\d+\s*%/.test(lo)){ const sy=chStk(t);
     if(sy){ const x=stkX(sy);
@@ -4274,7 +4427,8 @@ function entriesCsv(logs){
   const cell=v=>{ if(typeof v==="number") return String(v); let t=String(v==null?"":v); if(/^[=+\-@\t\r]/.test(t)) t="'"+t; return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
   const rows=[["วันที่","ประเภท","กระปุก","รายการ","จำนวนเงิน (บาท)"]];
   Object.keys(logs||{}).sort().forEach(m=>(logs[m]||[]).slice().sort((a,b)=>String(a.d).localeCompare(String(b.d))||(a.t||0)-(b.t||0)).forEach(x=>{
-    if(x.j==="mv") rows.push([x.d,"โยกเงิน",jarBy(x.f).s+" → "+jarBy(x.to).s,x.n||"",+x.a||0]);
+    if(isAdj(x)) rows.push([x.d,"ปรับยอดกระปุก",jarBy(x.to).s+" "+(+x.o||0)+" → "+(+x.nb||0)+(x.by==="wawa"?" (วาวา)":""),x.n||"",+x.a||0]);
+    else if(x.j==="mv") rows.push([x.d,"โยกเงิน",jarBy(x.f).s+" → "+jarBy(x.to).s,x.n||"",+x.a||0]);
     else { const j=jarBy(x.j); rows.push([x.d,x.j==="inc"?"เงินเข้า":KEEP.includes(x.j)?"เก็บ/ลงทุน":"รายจ่าย",x.j==="inc"?"":j.s,x.n||j.n,(x.j==="inc"||KEEP.includes(x.j)?1:-1)*(+x.a||0)]); } }));
   return rows.map(r=>r.map(cell).join(",")).join("\r\n");
 }
