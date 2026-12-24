@@ -44,13 +44,32 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b3d24
 .disc{position:absolute;left:80px;right:80px;top:775px;background:rgba(0,0,0,.5);border-radius:28px;padding:22px 30px 28px;text-align:center;color:#fff;font-weight:600;font-size:34px;line-height:1.45}
 #wipe{position:absolute;top:-200px;height:2400px;width:1500px;background:linear-gradient(90deg,#16a34a,#22c55e 40%,#FFE135 41%,#FFE135 47%,#16a34a 48%);transform:skewX(-14deg)}
 #flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+
+.dim{position:absolute;left:0;right:0;top:0;height:1150px;background:linear-gradient(180deg,rgba(6,20,12,.72),rgba(6,20,12,.45) 60%,rgba(6,20,12,0))}
+.mk{position:absolute;width:330px;height:700px;border-radius:46px;background:#111;padding:12px;box-shadow:0 40px 70px rgba(0,0,0,.55);overflow:hidden}
+.mk .sc{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:#fff}
+.mk .sc img{position:absolute;left:0;top:0;width:100%}
+.sweep{position:absolute;top:-20%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
+.fcard{position:absolute;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.fcard img{display:block;width:100%}
+.mlbl{position:absolute;font-weight:600;font-size:24px;color:#fff;background:rgba(0,0,0,.55);padding:4px 14px 7px;border-radius:10px;white-space:nowrap}
+.cnt{position:absolute;left:0;right:0;text-align:center}
+.cnt .n{display:inline-block;font-weight:900;color:#FFE135;-webkit-text-stroke:14px #111;paint-order:stroke fill}
+.chip{position:absolute;background:#16a34a;color:#fff;font-weight:800;border:5px solid #fff;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:nowrap}
+.noti{position:absolute;background:rgba(250,250,250,.97);border-radius:34px;box-shadow:0 24px 50px rgba(0,0,0,.45);padding:22px 26px 24px;display:flex;gap:20px;align-items:flex-start}
+.noti img{width:78px;height:78px;border-radius:18px;flex:none}
+.noti .a{font-size:24px;color:#64748b;font-weight:500}.noti .b{font-size:36px;font-weight:800;color:#111;line-height:1.3;font-family:K,'Noto Color Emoji'}
+.noti .c{font-size:27px;color:#334155;font-weight:500;line-height:1.4;margin-top:4px}
+.ring{position:absolute;border:8px solid #FFE135;border-radius:26px;box-shadow:0 0 0 6px rgba(0,0,0,.35),0 0 30px #FFE135}
+.sbar{position:absolute;left:110px;right:110px;height:130px;background:#fff;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:flex;align-items:center;padding:0 40px;gap:24px;font-weight:800;font-size:62px;color:#111}
+.spark{position:absolute;width:24px;height:24px;background:#FFE135;transform:rotate(45deg);border-radius:4px;box-shadow:0 0 14px #FFE135}
 </style></head><body><div id="bgw"><img id="bg"></div><div id="root"></div><div id="wipe"></div><div id="flash"></div>
 <script>
 let T;const R=document.getElementById('root'),BG=document.getElementById('bg'),WP=document.getElementById('wipe'),FL=document.getElementById('flash');
 const eo=t=>1-Math.pow(1-t,3),sp=t=>t>=1?1:1-Math.pow(2,-9*t)*Math.cos(11*t),cl=x=>Math.max(0,Math.min(1,x));
 const md=s=>s.replace(/\*([^*]+)\*/g,'<b>$1</b>');
 const SEC=[[7.7,'แอป Aom-T (ออมที)'],[11.7,''],[21.69,'ไม้ช้อนหุ้น · งบ 10,000 บาท'],[42.79,''],[54.66,'จัดการเงิน · กรอกเลข ให้ AI จัดงบ'],[66.56,''],[68.78,'เกมสอนการเงิน'],[77.63,'']];
-const POP=[[8.0,'w3_wave','แอปอะไรน้า?'],[33.3,'t_phone','ติ๊ง! ถึงไม้ 2'],[63.16,'w3_point','ง่ายจัง!'],[72.93,'t_thumb','เล่นไป รู้ไป']];
+const POP=[[40.3,'t_phone','ตัดสินใจเองนะ',560],[63.16,'w3_point','ง่ายจัง!',210],[75.6,'t_thumb','เล่นไป รู้ไป',210]];
 const LBL='หน้าจอแอปจริง · บัญชีทดลอง · ข้อมูลวันที่ 24 ธ.ค. 2569';
 function cur(arr,t){let r=null;for(const a of arr){if(a[0]<=t)r=a;else break}return r}
 async function init(tl){T=tl;T.ai=new Set();
@@ -94,18 +113,19 @@ function aiScene(sh,t){const L=sh.lines;let li=L[0];for(const l of L)if(t>=l.t0-
 function S(t){let h='';const sh=T.shots.find(s=>t>=s.t0&&t<s.t1)||T.shots[T.shots.length-1];
  // footage
  if(sh.k==='his'){const f=Math.min(Math.round(t*30),T.lastFrame);BG.style.display='block';const src='fr/'+String(f).padStart(5,'0')+'.jpg';if(BG.getAttribute('src')!==src)BG.src=src;
-  const d=t-sh.t0,z=1+0.09*(1-eo(cl(d/0.35)))+0.015*Math.sin(t*0.7);let sx=0,sy=0;
-  if(t>2.0&&t<2.6){sx=Math.sin(t*90)*16;sy=Math.cos(t*70)*12}
-  BG.style.transform=`translate(${sx}px,${sy}px) scale(${z})`;}
+  const d=t-sh.t0,c=cam(t),pz=1+0.06*(1-eo(cl(d/0.3)));let sx=Math.sin(t*1.7)*4+Math.sin(t*3.1)*2,sy=Math.cos(t*1.3)*4;
+  if(t>2.0&&t<2.6){sx+=Math.sin(t*90)*16;sy+=Math.cos(t*70)*12}
+  BG.style.transformOrigin=`${c[1]*100}% ${c[2]*100}%`;BG.style.transform=`translate(${sx}px,${sy}px) rotate(${c[3]}deg) scale(${c[0]*pz})`;}
  else {BG.style.display='none';h+=aiScene(sh,t)}
  h+=`<div class="prog" style="width:${1080*t/T.total}px"></div><div class="brand">Aom-T</div>`;
  if(sh.k==='his'){
-  if(t<7.7){const fade=cl((7.7-t)/0.3);
+  if(t<7.7){const fade=cl((7.6-t)/0.3);
    h+=`<div class="hook" style="opacity:${fade}"><span class="l" style="transform:scale(${0.6+0.4*sp(cl(t/0.35))})">จับจังหวะหุ้น</span><span class="l y" style="transform:scale(${0.6+0.4*sp(cl((t-2)/0.35))}) rotate(-3deg);opacity:${t>=2?1:0}">โคตรยาก!?</span>`+
     (t>=4.9?`<span class="l" style="font-size:88px;transform:scale(${0.6+0.4*sp(cl((t-4.9)/0.35))})">แต่ผม <span class="g">ชิว</span> เพราะ...</span>`:'')+`</div>`;}
   const s=cur(SEC,t);if(s&&s[1]){const a=cl((t-s[0])/0.45);h+=`<div class="pill" style="transform:translateY(${(1-sp(a))*-80}px) scale(${0.8+0.2*sp(a)})"><span>${s[1]}</span></div>`;}
+  h+=fx(t);
   for(const p of POP){const d=t-p[0];if(d>=0&&d<2.6){const a=cl(d/0.45),o=cl((2.6-d)/0.3);
-   h+=`<div class="pop" style="transform:translateX(${(1-sp(a))*360}px) rotate(${(1-sp(a))*20}deg);opacity:${o}"><div class="bub">${p[2]}</div><img src="img/${p[1]}.png"></div>`;}}}
+   h+=`<div class="pop" style="top:${p[3]}px;transform:translateX(${(1-sp(a))*360}px) rotate(${(1-sp(a))*20}deg);opacity:${o}"><div class="bub">${p[2]}</div><img src="img/${p[1]}.png"></div>`;}}}
  for(const c of T.caps){if(t>=c[0]&&t<c[1]){const a=cl((t-c[0])/0.16);const top=sh.k==='his'?1235:1072;
   const tg=c[3]==='W'?'<div class="tag W">วาวา</div><br>':c[3]==='T'?'<div class="tag T">พี่ทุน</div><br>':'';
   h+=`<div class="cap" style="top:${top-(tg?62:0)}px">${tg}<span class="t" style="transform:scale(${0.8+0.2*sp(a)}) rotate(${(1-sp(a))*-4}deg)">${md(c[2])}</span></div>`;break}}
@@ -117,5 +137,63 @@ function S(t){let h='';const sh=T.shots.find(s=>t>=s.t0&&t<s.t1)||T.shots[T.shot
   if(pa!==na){const u=(t-b+0.2)/0.4;if(u>=0&&u<=1)wx=-1600+u*3200;}
   else{const d=t-b;if(d>=0&&d<0.15)fo=0.55*(1-d/0.15);}}
  WP.style.left=wx+'px';FL.style.opacity=fo;}
+
+// camera keyframes [t, scale, cx, cy, rot]; equal times = hard step
+const CAM=[[0,1.02,.45,.75,0],[1.9,1.03,.45,.75,0],[2.1,1.13,.45,.78,-1.5],[2.7,1.07,.45,.75,0],[7.7,1.11,.45,.72,0],
+[7.7,1.0,.5,.5,0],[8.9,1.04,.5,.55,0],[9.2,1.12,.45,.38,0],[10.8,1.1,.5,.4,1],[11.7,1.02,.5,.6,0],
+[21.69,1.14,.4,.8,0],[25.2,1.02,.45,.6,0],[25.9,1.1,.4,.38,0],[28,1.11,.35,.42,-1],[31,1.12,.3,.38,0],[34,1.1,.3,.35,1],[35.6,1.0,.4,.6,0],[42.79,1.12,.5,.8,0],
+[54.66,1.0,.5,.6,-2],[57.3,1.06,.5,.6,0],[58.2,1.12,.45,.42,0],[62,1.12,.5,.45,1],[66.56,1.07,.5,.5,0],
+[68.78,1.1,.5,.8,0],[70.8,1.0,.5,.6,0],[71.6,1.12,.5,.42,0],[78,1.1,.5,.45,-1],[78.5,1.0,.5,.6,0],[83.53,1.12,.5,.8,0]];
+function cam(t){let a=CAM[0],b=CAM[0];for(let k=0;k<CAM.length-1;k++){if(CAM[k][0]<=t&&t<CAM[k+1][0]){a=CAM[k];b=CAM[k+1];break}if(t>=CAM[CAM.length-1][0]){a=b=CAM[CAM.length-1]}}
+ const u=b[0]>a[0]?(t-a[0])/(b[0]-a[0]):0,e=u*u*(3-2*u);return [0,1,2,3,4].map(i=>i?a[i]+(b[i]-a[i])*e:t).slice(1).reduce((r,v)=>(r.push(v),r),[])}
+const L2='หน้าจอแอปจริง · บัญชีทดลอง';
+function win(t,a,b,fi,fo){return Math.min(cl((t-a)/fi),cl((b-t)/fo))}
+function mock(src,x,y,rx,ry,rz,s,o,sw,lbl){return `<div style="position:absolute;left:${x}px;top:${y}px;perspective:1400px;opacity:${o}"><div class="mk" style="position:relative;transform:rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})"><div class="sc"><img src="img/${src}"></div><div class="sweep" style="left:${sw}%"></div></div>${lbl?`<div class="mlbl" style="left:20px;top:${700*s+24}px">${L2}</div>`:''}</div>`}
+function fcard(src,x,y,w,rz,s,o,extra){return `<div class="fcard" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rz}deg) scale(${s});opacity:${o}"><img src="img/${src}">${extra||''}</div>`}
+function fx(t){let h='';let dim=0;
+ // A: teaser + app reveal (6.7-9.3)
+ if(t>=7.3&&t<9.4){dim=win(t,7.3,9.4,.3,.3);const a=sp(cl((t-7.35)/0.5)),f=sp(cl((t-7.7)/0.6)),out=eo(cl((t-8.9)/0.45));
+  const x=560-200*f+ (1-a)*0 +out*600,y=260+(1-a)*1400-out*200,ry=-25+25*f-60*out,rz=-8+8*f;
+  h+=mock('a_home.jpg',x,y,6*(1-f),ry,rz,0.95+0.12*f,1,-60+cl((t-7.8)/0.7)*260,t>7.8&&t<8.9);
+  if(t>7.75&&t<8.9){const b=sp(cl((t-7.75)/0.4));h+=`<div style="position:absolute;left:30px;top:190px;transform:scale(${b}) rotate(-6deg);font-weight:900;font-size:76px;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill">Aom-T</div>`;}}
+ // C: NVDA search card + budget counter (21.7-25.4) and HUD chip (26-33)
+ if(t>=21.7&&t<25.5){dim=Math.max(dim,win(t,21.7,25.5,.3,.3));const a=sp(cl((t-21.8)/0.5)),o=eo(cl((t-25.0)/0.4));
+  h+=`<div style="position:absolute;left:0;top:0;perspective:1200px">`+fcard('s_search.png',150+(1-a)*900-o*1100,190,780,-4+4*a+(Math.sin(t*2)*1.2),1,1)+`</div><div class="mlbl" style="left:170px;top:${190+605}px;opacity:${1-o}">${L2}</div>`;}
+ if(t>=24.95&&t<26.1){const a=sp(cl((t-24.99)/0.35)),n=Math.round(10000*eo(cl((t-24.99)/0.8)));
+  h+=`<div class="cnt" style="top:820px;transform:scale(${0.6+0.4*a})"><span class="n" style="font-size:130px">${n.toLocaleString('en-US')} บาท</span></div>`;}
+ if(t>=25.9&&t<33.2){const a=sp(cl((t-25.9)/0.45));h+=`<div class="chip" style="right:30px;top:200px;font-size:38px;padding:6px 26px 10px;transform:scale(${a}) rotate(3deg);opacity:${cl((33.2-t)/0.3)}">งบ 10,000 บาท · 5 ไม้</div>`;}
+ // D: clean ladder PiP + ring on rung 2 (27.8-33.2)
+ if(t>=27.8&&t<33.2){const a=sp(cl((t-27.8)/0.5)),o=cl((33.2-t)/0.3);const ring=t>30.0;
+  h+=`<div style="position:absolute;left:${690+(1-a)*500}px;top:300px;transform:rotate(${3-3*a+Math.sin(t*1.6)}deg);opacity:${o}"><div class="fcard" style="position:relative;width:360px;height:560px"><img src="img/s_lad.png" style="width:360px;margin-top:-70px"></div>`+
+   (ring?`<div class="ring" style="left:-10px;top:${-70+(360/1092)*540}px;width:360px;height:${(360/1092)*270}px;transform:scale(${1+0.06*Math.sin((t-30)*9)})"></div><div class="chip" style="left:-60px;top:${-70+(360/1092)*540-60}px;font-size:34px;padding:4px 20px 8px;background:#FFE135;color:#111;border-color:#111">ไม้ 2</div>`:'')+
+   `<div class="mlbl" style="left:0;top:576px">ภาพชัดจากแอป · บัญชีทดลอง</div></div>`;}
+ // E: real alert format (example) 33.3-42.8
+ if(t>=33.29&&t<42.75){const a=sp(cl((t-33.29)/0.5)),g=eo(cl((t-35.7)/0.6)),o=cl((42.75-t)/0.3);dim=Math.max(dim,g*0.9*o);
+  const y=-260+(1-0)*0+a*(300)+g*160, sc=0.86+0.14*g;
+  h+=`<div class="noti" style="left:50px;right:50px;top:${y}px;transform:scale(${sc}) rotate(${-1.5*g+Math.sin(t*1.5)*0.6*g}deg);opacity:${o}"><img src="img/logo.png"><div><div class="a">Aom-T · ตอนนี้</div><div class="b">🥄 NVDA ลงมาถึงไม้ที่ 2 แล้ว</div><div class="c">ราคา 126.15 ดอลลาร์ (ไม้ที่ 2 ตั้งไว้ 126.15) อ่านข่าวกับงบก่อนตัดสินใจ ซื้อแล้วกด ✓ ในแอป</div></div></div>`+
+   `<div class="mlbl" style="left:70px;top:${y+300*sc}px;opacity:${o*cl((t-35.9)/0.4)}">ตัวอย่างการแจ้งเตือน · ข้อความรูปแบบจริงของแอป · แอปไม่ได้ซื้อให้</div>`;
+  if(t>37.9&&t<40.3){const b=sp(cl((t-37.9)/0.35));h+=`<div class="big" style="top:640px;font-size:110px;color:#FFE135;transform:scale(${b}) rotate(-4deg)">ถึงไม้ 2 แล้ว!</div>`;}}
+ // F: home mockup flip in (54.7-57.5)
+ if(t>=54.7&&t<57.6){dim=Math.max(dim,win(t,54.7,57.6,.3,.3));const a=sp(cl((t-54.75)/0.6)),out=eo(cl((t-57.15)/0.4));
+  h+=mock('a_home.jpg',375,200,8,-90+70*a+18*Math.sin(t*0.8)*a+out*90,-4,1,1,-60+cl((t-55.4)/0.7)*260,a>0.9&&out<0.1);
+  h+=`<div class="big" style="top:250px;left:40px;right:auto;font-size:200px;color:#FFE135;transform:scale(${sp(cl((t-54.9)/0.4))}) rotate(-10deg)">?</div>`;}
+ // G: clean add-sheet card (59.3-63.1) + AI sparkle (64.9-66.5)
+ if(t>=59.3&&t<63.1){const a=sp(cl((t-59.3)/0.5)),o=cl((63.1-t)/0.3);
+  h+=`<div style="opacity:${o}">`+fcard('a_add.jpg',720+(1-a)*420,230,320,4-4*a+Math.sin(t*1.4),1,1)+`<div class="mlbl" style="left:720px;top:${230+688+16}px">${L2}</div></div>`;}
+ if(t>=64.9&&t<66.6){const a=sp(cl((t-64.95)/0.4)),o=cl((66.6-t)/0.25);let sk='';for(let k=0;k<10;k++){const an=k*0.628+t*0.8,r=150+60*eo(cl((t-64.95)/0.6));sk+=`<div class="spark" style="left:${540+Math.cos(an)*r*1.6-12}px;top:${330+Math.sin(an)*r-12}px;opacity:${o}"></div>`}
+  h+=sk+`<div class="chip" style="left:50px;top:250px;font-size:56px;padding:8px 34px 14px;background:#7c3aed;transform:scale(${a});opacity:${o}">AI ช่วยจัดงบ</div>`;}
+ // H: learn mockup (68.8-71.2) + topic chips (72.9-75.2)
+ if(t>=68.8&&t<71.3){dim=Math.max(dim,win(t,68.8,71.3,.3,.3));const a=sp(cl((t-68.85)/0.55)),out=eo(cl((t-70.8)/0.45));
+  h+=mock('a_learn.jpg',375+(1-a)*800-out*900,190,4,-20+20*a,3-3*a,1,1,-60+cl((t-69.4)/0.7)*260,a>0.9&&out<0.1);}
+ if(t>=72.9&&t<75.3){const ws=[['หนี้สิน',72.93,60,240,-5],['ทรัพย์สิน',73.15,560,220,4],['กฎหมาย',73.6,90,370,3],['ภาษี',73.85,660,370,-4]];const o=cl((75.3-t)/0.3);
+  for(const w of ws){const a=sp(cl((t-w[1])/0.4));if(t>=w[1])h+=`<div class="chip" style="left:${w[2]}px;top:${w[3]}px;font-size:54px;padding:6px 34px 12px;transform:scale(${a}) rotate(${w[4]}deg);opacity:${o}">${w[0]}</div>`;}}
+ // J: wall of app screens (77.7-81.7) then search typing (81.8-83.5)
+ if(t>=77.7&&t<83.55){dim=Math.max(dim,win(t,77.7,83.55,.3,.2));const W=[['a_home.jpg',40,170,-8,77.75],['a_stk.jpg',290,130,-2,77.9],['a_news.jpg',540,150,5,78.05],['a_learn.jpg',790,190,10,78.2],['a_add.jpg',160,560,4,78.35],['s_lad.png',660,560,-5,78.5]];
+  const fade=t>81.7?1-0.65*eo(cl((t-81.7)/0.4)):1;let wh=`<div style="opacity:${fade};transform:translateX(${-(t-77.7)*14}px)">`;
+  for(const w of W){const a=sp(cl((t-w[4])/0.5));if(t>=w[4])wh+=fcard(w[0],w[1],w[2]+(1-a)*900,250,w[3]*a+Math.sin(t*1.5+w[1])*1.5,0.9+0.1*a,1);}
+  h+=wh+`</div><div class="mlbl" style="left:40px;top:1060px;opacity:${fade}">${L2}</div>`;
+  if(t>=81.8){const a=sp(cl((t-81.8)/0.4)),txt='Aom-T',n=Math.min(5,Math.floor((t-82.15)/0.12)+1);const cur=(Math.floor(t*3)%2)?'|':'&nbsp;';
+   h+=`<div class="sbar" style="top:420px;transform:scale(${a})"><svg width="70" height="70"><circle cx="30" cy="30" r="20" stroke="#111" stroke-width="9" fill="none"/><path d="M45 45 L64 64" stroke="#111" stroke-width="10" stroke-linecap="round"/></svg><span>${t>=82.15?txt.slice(0,n):'<span style="color:#94a3b8;font-weight:600;font-size:48px">ค้นหา</span>'}<span style="color:#16a34a">${cur}</span></span></div>`;}}
+ return (dim>0?`<div class="dim" style="opacity:${dim}"></div>`:'')+h}
 function Rf(f){S(f/30)}
 </script></body></html>
