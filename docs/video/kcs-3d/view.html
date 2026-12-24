@@ -1,0 +1,10 @@
+<body style="margin:0"><canvas id=c width=1500 height=900></canvas><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><script type="module">
+import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {makeK,V} from './rig.js';
+const r=new T.WebGLRenderer({canvas:c,antialias:true});r.shadowMap.enabled=true;r.toneMapping=T.NeutralToneMapping;const s=new T.Scene();s.background=new T.Color(0x8fb4cf);s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.5;
+const k=new T.PerspectiveCamera(28,1500/900,.1,100);k.position.set(0,1.7,10);k.lookAt(0,1.45,0);const d=new T.DirectionalLight(0xfff0dd,2.6);d.position.set(3,6,5);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.camera.left=-5;d.shadow.camera.right=5;s.add(d);
+const f=new T.Mesh(new T.PlaneGeometry(30,30),new T.MeshStandardMaterial({color:0x9a8f80}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
+const base={yaw:0,hy:.72,lean:0,twist:0,roll:0,hp:0,hyaw:0,hr:0,blink:0,brow:0,mo:.8,mw:.19,ms:1,FR:{x:-.26,y:0,z:0,yaw:-.25},FL:{x:.26,y:0,z:0,yaw:.25}};
+const rest={w:[.66,.02,.12],e:[1,0,-.6],d:[.3,-1,.1],n:[-1,0,.2],c:[.35,.35,.35,.2]};
+const A=[{yaw:0,R:{w:[.8,.72,.12],e:[1,-.6,0],d:[.25,1,.1],n:[0,0,1],c:[0,0,0,0]},L:rest},{yaw:-.7,R:{w:[.55,.5,.62],e:[1,-.5,0],d:[0,1,.2],n:[0,0,1],c:[0,0,0,0]},L:rest,mt:'o',brow:1},{yaw:.6,R:rest,L:{w:[.95,.62,.25],e:[.2,-1,-.2],d:[1,.25,.1],n:[0,-.2,1],c:[0,1,1,1]},blink:1,happy:1},{yaw:3.14,R:rest,L:rest}];
+const ks=[];for(let i=0;i<4;i++){const K=await makeK();K.pose({...base,...A[i],pos:V(-3+i*2,0,0)});s.add(K.root)}r.render(s,k);window.ok=1;
+</script>

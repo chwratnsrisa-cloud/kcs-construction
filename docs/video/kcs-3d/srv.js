@@ -1,0 +1,4 @@
+const http=require('http'),fs=require('fs'),path=require('path');const TH=process.env.THREE_DIR||'/tmp/claude-0/s/186562664521/scratchpad/three/node_modules/three';
+exports.serve=port=>http.createServer((q,a)=>{let u=decodeURIComponent(q.url.split('?')[0]);const f=u.startsWith('/three/')?TH+u.slice(6):u.startsWith('/fonts/')?require('os').homedir()+'/.fonts'+u.slice(6):u.startsWith('/promo/')?path.join(__dirname,'../kcs-promo',u.slice(7)):path.join(__dirname,u);
+ fs.readFile(f,(e,b)=>{if(e){a.statusCode=404;return a.end()}a.setHeader('content-type',{'.js':'text/javascript','.html':'text/html; charset=utf-8','.json':'application/json'}[path.extname(f)]||'application/octet-stream');a.end(b)})}).listen(port);
+exports.args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'];
