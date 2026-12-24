@@ -32,6 +32,15 @@ def riser(d=.5):
     t=T(d);return whoosh(d,250,3600)*(t/d)
 def coin():
     t=T(.8);return (np.sin(2*np.pi*1046*t)+.6*np.sin(2*np.pi*1568*t)+.3*np.sin(2*np.pi*2637*t))*np.exp(-t/.16)*.5
+def fin(a): # the end card, the same in every episode
+    add(a-.14,whoosh(.34,300,4600),.26);add(a+.38,thump(.55,96,38,.12),.75);add(a+1.35,whoosh(.3,300,3000),.2);add(a+1.52,thump(.3,110,50,.08),.35);add(a+2.1,pop(640),.2);add(a+2.5,coin(),.16)
+    for i in range(3):add(a+.55+i*.28,clack(),.32);add(a+.55+i*.28,pop(900),.13)
+def cut(*L):
+    for a in L:add(a-.13,whoosh(.32,300,4200),.24)
+def num(*L):
+    for a in L:add(a,shut(),.3);add(a,pop(760),.22)
+def water(a,d,g=.1):
+    t=T(d);n=lp(nz(d),2600.);n-=lp(n,500.);add(a,n/abs(n).max()*np.minimum(1,np.minimum(t/.06,(d-t)/.08))*(1+.3*np.sin(2*np.pi*9*t)),g)
 exec(open(sys.argv[1]+'/sfx.py').read())
 fx=np.tanh(fx)*.72;fx.astype(np.float32).tofile(S+'fx.f32')
 r=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar','48000','-ac','1','-i',S+'vo.f32','-f','f32le','-ar','48000','-ac','1','-i',S+'fx.f32','-filter_complex','[0]acompressor=threshold=0.12:ratio=2.5:attack=6:release=120,asplit[a][k];[1][k]sidechaincompress=threshold=0.04:ratio=6:attack=4:release=220[f];[a][f]amix=normalize=0:weights=1 0.62,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,pan=stereo|c0=0.708*c0|c1=0.708*c0','-c:a','pcm_s16le',S+'mix.wav']);print('mix',r.returncode)

@@ -5,3 +5,5 @@
 2. `ep01/scene.js` = scenes, camera, text; `ep01/sfx.py` = effects; `python3 mix.py ep01 WORK`
 3. `bash prev.sh "ep.html?ep=01" "0 30 60" out.jpg 3` previews frames
 4. `bash real.sh raw.mp4`, then `bash render.sh 01 WORK` makes `kcs-ep01.mp4`; `node cover.js 01` makes the cover
+
+`lib.js` holds the parts shared by EP.2 on (subtitles, camera moves, phone, end card, props). `bash all.sh SCRATCH "02 03"` renders several episodes in a row.

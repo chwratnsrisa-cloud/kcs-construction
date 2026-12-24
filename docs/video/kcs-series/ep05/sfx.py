@@ -1,0 +1,6 @@
+add(0,whoosh(.5,300,4600),.3);add(.55,thump(.55,96,38,.13),.95);add(.55,clack(),.45);add(1.5,pop(620),.2);add(.3,pop(520),.16);add(2.85,boing(),.16);cut(3.89,7.25,12.19,16.03,19.99);num(8.42,12.32,16.17);fin(25.9)
+for a in [5.2,5.95,6.55]:add(a-.1,whoosh(.24,400,3000),.16);add(a+.1,pop(480),.16)
+for i,a in enumerate([9.6,9.85,10.1,10.35]):add(a,ding()[:int(.3*SR)],.12);add(a,clack(),.26)
+add(8.4,thump(.3,120,60,.07),.4);add(12.4,thump(.3,130,60,.07),.35);add(12.6,thump(.3,120,60,.07),.35);add(16.15,thump(.3,120,60,.07),.4);add(17.5,shut(),.3);add(17.95,pop(360),.24)
+b=T(1.7);add(17.95,np.sin(2*np.pi*(430+40*np.sin(2*np.pi*5*b))*b)*np.sign(np.sin(2*np.pi*215*b))*np.sin(np.pi*b/1.7),.03)
+add(21.1,whoosh(.3,300,3400),.2);add(21.75,skid(),.12);add(23.35,skid(),.12);add(24.12,ding(),.16)
