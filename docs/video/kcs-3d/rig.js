@@ -95,9 +95,10 @@ export async function makeK(){const root=new T.Group(),hips=new T.Group(),head=n
   hips.position.set(p.hx||0,p.hy,p.hz||0);hips.rotation.set(p.lean,p.twist,p.roll,'YXZ');const q=p.sq||1;hips.scale.set(1/Math.sqrt(q),q,1/Math.sqrt(q));
   head.rotation.set(p.hp,p.hyaw,p.hr,'YXZ');hel.rotation.set(p.helx||0,0,p.helz||0);hel.position.y=.27+(p.hely||0);
   eyes.forEach((e,i)=>{const b=cl(p.blink);e.o.visible=b<.8;e.o.scale.set(p.eye||1,(p.eye||1)*(1-b*.92),1);e.lid.visible=b>=.8;e.lid.rotation.z=p.happy?0:Math.PI;e.bg.position.y=.212+p.brow*.035;e.bg.rotation.z=e.s*(p.browA||0);e.o.position.set((p.gx||0)*.02,(p.gy||0)*.02,0);e.bg.visible=true});
-  mouth(p.mo,p.mw,p.ms,p.mt);root.updateMatrix();hips.updateMatrix();
+  mouth(p.mo,p.mw,p.ms,p.mt);root.updateMatrix();hips.updateMatrix();const rInv=root.matrix.clone().invert();
   arm.forEach((a,i)=>{const t=i?p.L:p.R,s=a.s;const sh0=V(s*.36,.48,.0).applyMatrix4(hips.matrix),w=V(s*t.w[0],t.w[1],t.w[2]).applyMatrix4(hips.matrix);
-   const L=.36,d=w.clone().sub(sh0);let l=d.length();const mx=L*2*1.12;if(l>mx){w.copy(sh0).addScaledVector(d,mx/l);d.setLength(mx);l=mx}
+   if(t.wk){const yy=V(s*t.d[0],t.d[1],t.d[2]).transformDirection(hips.matrix),q=t.W.clone().applyMatrix4(rInv).addScaledVector(yy,-(t.tip??.38));w.lerp(q,t.wk)}
+   const L=.36*(1+((t.st||1)-1)*(t.wk||0)),d=w.clone().sub(sh0);let l=d.length();const mx=L*2*1.12;if(l>mx){w.copy(sh0).addScaledVector(d,mx/l);d.setLength(mx);l=mx}
    const h=Math.sqrt(Math.max(0,L*L-l*l/4)),dn=d.clone().normalize(),pole=V(s*t.e[0],t.e[1],t.e[2]).transformDirection(hips.matrix);pole.addScaledVector(dn,-pole.dot(dn)).normalize();
    const el=sh0.clone().addScaledVector(d,.5).addScaledVector(pole,h);a.slv.set(sh0,el,w);a.fore.set(sh0,el,w);
    const y=V(s*t.d[0],t.d[1],t.d[2]).transformDirection(hips.matrix),z=V(s*t.n[0],t.n[1],t.n[2]).transformDirection(hips.matrix);z.addScaledVector(y,-z.dot(y)).normalize();const x=y.clone().cross(z);
