@@ -59,5 +59,7 @@ add(33.56,whoosh(.34,300,4200),.24);add(33.95,whoosh(.85,250,2400),.17);add(34.7
 add(35.7,boing(),.12);add(36.06,thump(.6,96,38,.13),.95);add(36.06,lp(nz(.4),1100.)*np.exp(-T(.4)/.06),.8);add(36.2,ding(),.18)
 add(37.68,whoosh(.34,300,4200),.24);add(38.2,thump(.3,110,50,.08),.4);add(39.35,pop(620),.12)
 add(40.72,whoosh(.36,300,4600),.26);add(41.2,thump(.7,92,36,.15),.9);add(41.2,lp(nz(.5),900.)*np.exp(-T(.5)/.09),.9);add(41.62,ding(),.22);add(42.08,whoosh(.3,300,3000),.18);add(42.3,pop(640),.16);add(45.0,coin(),.16);add(45.32,thump(.6,84,38,.16),.55);add(45.35,ding(),.2)
+for t in [12.62,13.24,13.84,14.52,15.72,16.66,17.22,32.36]:add(t,shut(),.36)
+for t in [16.66,17.22]:add(t,thump(.25,130,60,.06),.4)
 fx=np.tanh(fx)*.72;fx.astype(np.float32).tofile(S+'fx.f32')
 r=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar','48000','-ac','1','-i',S+'vo.f32','-f','f32le','-ar','48000','-ac','1','-i',S+'fx.f32','-filter_complex','[0]acompressor=threshold=0.12:ratio=2.5:attack=6:release=120,asplit[a][k];[1][k]sidechaincompress=threshold=0.04:ratio=6:attack=4:release=220[f];[a][f]amix=normalize=0:weights=1 0.62,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,pan=stereo|c0=0.708*c0|c1=0.708*c0','-c:a','pcm_s16le',S+'mix.wav']);print('mix',r.returncode)
