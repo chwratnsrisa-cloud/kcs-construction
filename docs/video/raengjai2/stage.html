@@ -1,0 +1,95 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Kn;src:url(fonts/Kanit-Black.ttf)}@font-face{font-family:Km;src:url(fonts/Kanit-SemiBold.ttf)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#070d0a}svg{position:absolute;inset:0}text{font-family:Kn}.m{font-family:Km}
+</style><svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script>
+const C='#f6ecd2',B='#080f0b',Y='#f2b632',RD='#ff4b36',D='#5d6a60',G='#d9a02a';let T,A=0,F=0;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-(1-cl(x))**3,sp=x=>x<=0?0:1-2**(-9*x)*Math.cos(11*x),mix=(a,b,k)=>a+(b-a)*k,rnd=i=>{const x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x)};
+const L=(p,c=C,w=10,f='none',x='')=>`<path d="${p}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const g=(s,t,x='')=>`<g transform="${t}" ${x}>${s}</g>`;
+const tx=(x,y,s,z,c=C,e='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="middle" ${e}>${s}</text>`;
+const ink=`stroke="${B}" stroke-linejoin="round" paint-order="stroke"`;
+const SZ={s0:[864,1112],s2:[846,1112],s3:[840,1112],m0:[914,1132],m1:[822,1132],m2:[840,1132],m3:[732,1132]};
+// a character stands on (x,bottom); mouth follows the voice when it is speaking
+function ch(n,x,y,s,o={}){const[w,h]=SZ[n],a=o.sp===false?0:A;let k=n+'a';
+ if(n=='s0')k='s0'+(a<.14?'a':a<(o.loud?.3:.62)?'b':'c');if(n=='s3')k='s3'+(a<.16?'a':'b');if(n=='m1'||n=='m3')k=n+(a<.18?'a':'b');if(n=='m0')k='m0b';
+ const br=1+Math.sin(F/17+x)*.006,bob=o.sp===false?0:a*8;
+ return g(`<image href="p_${k}.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}" ${o.dim?`opacity="${o.dim}"`:''}/>`,`translate(${x} ${y-bob}) rotate(${(o.r||0)+(o.sp===false?0:Math.sin(F/5)*a*.9)}) scale(${s*(o.flip?-1:1)} ${s*br})`)}
+const S_=(t,o={})=>ch(o.n||'s0',o.x||540,(o.y||1990)+(1-eo(t*5))*(o.d??70),o.s||1.17,o);
+const M_=(n,t,o={})=>ch(n,(o.x||540)+(1-eo(t*5))*(o.dx??90),o.y||1935,o.s||1.14,o);
+const rays=(x,y,c,t,n=30,o=.45,r=520)=>{let s='';for(let i=0;i<n;i++){const a=i/n*6.283+rnd(i)*.12,q=r+160*rnd(i+Math.floor(t*10)*31),w=.008+rnd(i+9)*.02;s+=`<path d="M${x+Math.cos(a)*q} ${y+Math.sin(a)*q}L${x+Math.cos(a-w)*1700} ${y+Math.sin(a-w)*1700}L${x+Math.cos(a+w)*1700} ${y+Math.sin(a+w)*1700}Z" fill="${c}"/>`}return`<g opacity="${o}">${s}</g>`};
+const halo=(x,y,r,c=G,o=.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#h${c==RD?'r':'g'})" opacity="${o}"/>`;
+const dust=()=>{let s='';for(let i=0;i<34;i++){const y=(rnd(i)*1920-F*(.5+rnd(i+3)*1.6)+19200)%1920;s+=`<circle cx="${rnd(i+50)*1080+Math.sin(F/40+i)*18}" cy="${y}" r="${1.5+rnd(i+7)*3.5}" fill="${G}" opacity="${.15+rnd(i+20)*.4}"/>`}return s};
+// broken marble chips flying out
+const chips=(t,x,y,n=22)=>{t+=.17;let s='';for(let i=0;i<n;i++){const a=rnd(i)*6.28,v=500+rnd(i+4)*1300,X=x+Math.cos(a)*v*t,Yy=y+Math.sin(a)*v*t+900*t*t,z=14+rnd(i+8)*34;s+=g(`<path d="M${-z} ${-z*.4}L${z*.3} ${-z}L${z} ${z*.3}L${-z*.2} ${z*.8}Z" fill="${i%3?'#e9dcbc':G}" stroke="${B}" stroke-width="5"/>`,`translate(${X} ${Yy}) rotate(${i*50+t*500*(rnd(i+1)-.5)})`)}return s};
+const card=(x,y,w,h,s,k=1,r=0)=>g(`<rect x="${-w/2+12}" y="${-h/2+14}" width="${w}" height="${h}" rx="14" fill="#000" opacity=".5"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="14" fill="#efe2c1" stroke="${B}" stroke-width="7"/><rect x="${-w/2+14}" y="${-h/2+14}" width="${w-28}" height="${h-28}" rx="8" fill="none" stroke="${G}" stroke-width="4"/>`+s,`translate(${x} ${y}) rotate(${r}) scale(${k})`);
+const src=(a,b,t,y=1600)=>card(540,y,820,170,`<text class="m" y="-10" font-size="58" fill="${B}" text-anchor="middle"><tspan font-size="40" fill="#6a4c10">แนวคิดจาก </tspan>${a}</text>`+`<text class="m" y="50" font-size="37" fill="#6a4c10" text-anchor="middle">${b}</text>`,sp(t*3),-1.5);
+function glass(x,y,s,k){ // hourglass; k = share of sand gone
+ const q=170*(1-k),d=150*k;return g(`<path d="M-150 -260H150M-150 260H150" stroke="${G}" stroke-width="34" stroke-linecap="round"/><path d="M-120 -240C-120 -90 -18 -60 -18 0S-120 90 -120 240H120C120 90 18 60 18 0S120 -90 120 -240Z" fill="#17241c" stroke="${C}" stroke-width="12"/><clipPath id="gl"><path d="M-112 -234C-112 -90 -12 -60 -12 0S-112 90 -112 234H112C112 90 12 60 12 0S112 -90 112 -234Z"/></clipPath><g clip-path="url(#gl)"><rect x="-120" y="${-20-q}" width="240" height="${q+6}" fill="${Y}"/><path d="M-130 240L0 ${225-d*1.25}L130 240Z" fill="${Y}"/><path d="M0 -10V230" stroke="${Y}" stroke-width="8" stroke-dasharray="14 10" stroke-dashoffset="${-F*6}"/></g><path d="M-86 -205C-84 -130 -60 -100 -44 -76" stroke="#fff" stroke-width="9" fill="none" opacity=".5"/>`,`translate(${x} ${y}) scale(${s})`)}
+function years(t,mode){let s='';for(let i=0;i<30;i++){const x=130+(i%6)*164,y=770+Math.floor(i/6)*164,dead=mode||t*24>i,f=mode?0:cl(t*24-i);s+=g(`<rect x="-66" y="-66" width="132" height="132" rx="16" fill="${dead?'#141d18':Y}" stroke="${dead?D:B}" stroke-width="7"/>`+tx(0,24,i+1,66,dead?D:B)+(dead?L('M-44 -44L44 44M44 -44L-44 44',RD,9,'none',`opacity="${mode?.8:f}"`):''),`translate(${x} ${y}) scale(${1+.18*Math.sin(cl(f)*3.14)})`)}return s}
+const tag=(x,y,a,b,r,k=1,c=B)=>g(`<path d="M-190 -90L-120 -150H190V150H-120L-190 90Z" fill="#efe2c1" stroke="${B}" stroke-width="10" stroke-linejoin="round"/><circle cx="-130" cy="0" r="20" fill="${B}"/>`+`<text class="m" x="36" y="-44" font-size="50" fill="#6a4c10" text-anchor="middle">${a}</text>`+tx(40,64,b,b.length>4&&/\d/.test(b)?84:100,c),`translate(${x} ${y}) rotate(${r}) scale(${k})`);
+const shoe=(x,y,s)=>g(`<path d="M-300 60C-320 -40 -290 -150 -250 -190C-200 -160 -140 -160 -90 -200C-20 -110 90 -60 220 -40C310 -24 330 20 326 70Z" fill="#efe2c1" stroke="${B}" stroke-width="12" stroke-linejoin="round"/><path d="M-312 56H330C340 110 320 130 290 130H-270C-310 130 -322 96 -312 56Z" fill="${G}" stroke="${B}" stroke-width="12"/><path d="M-60 -160L-110 -90M-14 -122L-66 -54M40 -88L-14 -22M96 -62L46 6" stroke="${B}" stroke-width="13" stroke-linecap="round"/><path d="M-250 20C-150 -50 -60 40 180 20" stroke="${RD}" stroke-width="26" fill="none"/>`,`translate(${x} ${y}) scale(${s})`);
+const coin=(x,y,r,s='฿')=>g(`<circle r="${r}" fill="${Y}" stroke="${B}" stroke-width="8"/><circle r="${r*.74}" fill="none" stroke="#8a5c0a" stroke-width="5"/>`+tx(0,r*.36,s,r,'#5a3b05'),`translate(${x} ${y})`);
+const rain=(t,n=26)=>{let s='';for(let i=0;i<n;i++){const y=((rnd(i)*2100+t*(700+rnd(i+2)*700))%2300)-200,x=rnd(i+40)*1080;s+=g(`<rect x="-86" y="-42" width="172" height="84" rx="8" fill="#cdbb86" stroke="${B}" stroke-width="7"/><circle r="26" fill="none" stroke="#6a4c10" stroke-width="6"/>`,`translate(${x} ${y}) rotate(${Math.sin(t*4+i)*50}) scale(${.6+rnd(i+5)*.6} ${(.6+rnd(i+5)*.6)*Math.cos(t*5+i)})`)}return s};
+function days(t,mode){let s='';for(let i=0;i<6;i++){const x=220+(i%3)*320,y=930+Math.floor(i/3)*330,k=mode?sp(t*4-i*.12):1,h=mode==2?0:cl(t*9-i*.9);s+=g(`<rect x="-126" y="-120" width="252" height="250" rx="20" fill="${mode==2?Y:'#efe2c1'}" stroke="${B}" stroke-width="10"/><path d="M-126 -100a20 20 0 0 1 20 -20H106a20 20 0 0 1 20 20V-54H-126Z" fill="${mode==2?'#8a5c0a':RD}" stroke="${B}" stroke-width="8"/>`+tx(0,80,mode==3?'?':i+1,140,mode==3?RD:B)+(mode>1?'':g(`<rect x="-118" y="-38" width="236" height="76" rx="10" fill="#fff6dc" stroke="${RD}" stroke-width="10"/>`+tx(0,22,'ขายแล้ว',58,RD),`rotate(-14) scale(${h?2-h:0})`,`opacity="${h}"`)),`translate(${x} ${y}) scale(${k})`)}return s}
+const plate=(x,y,s)=>g(`<ellipse cy="40" rx="330" ry="84" fill="#efe2c1" stroke="${B}" stroke-width="12"/><ellipse cy="28" rx="230" ry="50" fill="none" stroke="${G}" stroke-width="7"/><path d="M-190 10C-120 -40 -40 -40 0 0C40 -40 120 -40 190 10V-150C120 -200 40 -200 0 -160C-40 -200 -120 -200 -190 -150Z" fill="#fff6dc" stroke="${B}" stroke-width="11" stroke-linejoin="round"/><path d="M0 -160V0M-150 -120C-110 -140 -70 -140 -35 -122M-150 -80C-110 -100 -70 -100 -35 -82M35 -122C70 -140 110 -140 150 -120M35 -82C70 -100 110 -100 150 -80" stroke="${B}" stroke-width="7" fill="none"/>`,`translate(${x} ${y}) scale(${s})`);
+const clock=(x,y,r,t)=>g(`<circle r="${r}" fill="#efe2c1" stroke="${G}" stroke-width="26"/><circle r="${r+16}" fill="none" stroke="${B}" stroke-width="8"/>`+[...Array(12)].map((_,i)=>L(`M0 ${-r+22}v${i%3?22:40}`,B,i%3?8:15,'none',`transform="rotate(${i*30})"`)).join('')+L(`M0 0V${-r*.5}`,B,20,'none',`transform="rotate(${t*60+300})"`)+L(`M0 0V${-r*.76}`,B,12,'none',`transform="rotate(${t*420})"`)+`<circle r="20" fill="${RD}"/>`,`translate(${x} ${y})`);
+const app=(t)=>{const q=sp(t*2.4);return g(`<rect x="-262" y="-512" width="524" height="1066" rx="62" fill="#000" stroke="${G}" stroke-width="14"/><image href="screen.png" x="-246" y="-497" width="492" height="1040" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>`,`translate(670 ${mix(2000,1130,q)}) rotate(3)`)+g(`<image href="wawa.png" x="-250" y="-260" width="500" height="516"/>`,`translate(${mix(-300,230,sp((t-.12)*2.4))} ${1420+Math.sin(t*6)*10}) rotate(${Math.sin(t*5)*4})`)+`<rect y="1690" width="1080" height="230" fill="${B}"/>`+tx(540,1762,'aom-t.github.io',62,Y)+`<text class="m" x="540" y="1814" font-size="32" fill="#c9bf9f" text-anchor="middle">จอแอปจริง · ข้อมูลตัวอย่าง</text>`};
+const eyes=(k,t,o={})=>g(ch('s0',540,1990,1.17,{loud:1,...o}),`translate(540 1060) scale(${k}) translate(-535 -905)`);
+const sm=(t,o={})=>ch('s0',850,1720,.5,{sp:false,...o});
+const S=[
+(t,k)=>rays(540,1050,RD,t,30,.5,300)+halo(540,1100,820,RD,.55)+eyes(mix(2.5,1.5,eo(t*2.6)),t)+(t<.6?chips(t,540,1100,16):''),
+(t,k)=>years(9,1)+halo(540,1200,900,RD,.5)+S_(t,{loud:1,s:1.25,d:0,y:2060})+chips(t,540,1000),
+(t,k)=>rays(540,1150,C,t,34,.5)+M_('m0',t,{s:1.32,x:540,y:2090,r:Math.sin(t*50)*2*Math.exp(-t*5)}),
+(t,k)=>halo(600,1100,760)+M_('m0',t,{s:mix(1.55,1.64,k),x:560,y:2420,dx:0}),
+(t,k)=>rays(540,1100,G,t)+S_(t,{loud:1,s:1.22,y:2030}),
+(t,k)=>years(t,0),
+(t,k)=>years(9,1)+S_(t,{x:560,y:2150,s:1.1,d:260}),
+(t,k)=>rays(540,1100,RD,t)+M_('m1',t,{s:1.4,x:580,y:2170,dx:0}),
+(t,k)=>halo(540,1000,760)+S_(t,{s:1.02,y:1830})+src('เซเนกา','นักปรัชญาโรมัน · จดหมายถึงลูซิลิอุส ฉบับที่ 1',t-.2),
+(t,k)=>{const n=Math.round(mix(2026,65,eo(t*1.9)));return rays(540,1120,G,t,26,.3)+g(tx(0,0,n<70?'ราว ค.ศ. 65':'ค.ศ. '+n,165,Y,ink+' stroke-width="30"'),'translate(540 1010)')+glass(540,1400,1,.5)},
+(t,k)=>halo(540,1150,760)+glass(540,1180,1.6,mix(.35,.8,k)),
+(t,k)=>halo(540,1150,800,RD,.45)+S_(t,{s:1.2,y:2020,d:0})+glass(540,1620,.62,.97),
+(t,k)=>rays(540,1100,C,t,30,.3)+M_('m1',t,{s:1.25,x:560,y:2060})+g(card(0,0,330,220,tx(0,-10,'ใบลาออก',64,B)+L('M-110 40h220M-110 70h150',B,7)),`translate(${mix(300,200,eo(t*2))} ${mix(1500,1000,eo(t*2))}) rotate(${-14-t*20})`),
+(t,k)=>rain(t+3,30)+M_('m0',t,{s:1.2,x:540,y:2010})+rain(t+9,9),
+(t,k)=>halo(540,1100,700)+S_(t,{n:'s2',s:1.22,y:2030,d:20,r:mix(0,-2,k)}),
+(t,k)=>halo(540,1250,620,G,.35)+g(`<ellipse cy="40" rx="330" ry="84" fill="#efe2c1" stroke="${B}" stroke-width="12"/><ellipse cy="28" rx="230" ry="50" fill="none" stroke="${G}" stroke-width="7"/>`,`translate(540 1300) scale(1.35)`)+tx(540,1160,'?',330,Y,ink+` stroke-width="26" transform="rotate(${Math.sin(t*8)*8} 540 1100)"`),
+(t,k)=>rays(540,1200,Y,t)+S_(t,{n:'s2',s:.98,y:1760,d:0})+plate(540,1590,mix(.2,1.12,sp(t*3))),
+(t,k)=>halo(540,1000,760)+S_(t,{s:1.02,y:1830})+src('วอร์เรน บัฟเฟตต์','พูดในรายการชาร์ลี โรส ปี 2017',t-.15),
+(t,k)=>rays(540,1150,G,t,26,.35)+[[300,860,'บ้าน',-8],[780,960,'รถ',7],[300,1230,'หุ้น',6],[780,1330,'เครื่องบิน',-6]].map((p,i)=>tag(p[0],p[1],p[2],'ซื้อได้',p[3],sp(t*3.2-i*.55)*1.12,'#1f6b3b')).join(''),
+(t,k)=>halo(540,1150,760,RD,.5)+clock(540,1130,330,t)+g(`<rect x="-330" y="-100" width="660" height="200" rx="22" fill="${B}" stroke="${RD}" stroke-width="18"/>`+tx(0,54,'ไม่มีขาย',150,RD),`translate(540 1160) rotate(-12) scale(${t>.4?mix(2,1,eo((t-.4)*6)):0})`),
+(t,k)=>rays(540,1100,C,t,30,.35)+M_('m1',t,{s:1.32,x:560,y:2120}),
+(t,k)=>halo(540,1100,700)+M_('m1',t,{s:1.1,x:690,y:1930,dx:0})+glass(230,1240,.95,mix(.2,.75,k))+[0,1,2].map(i=>coin(230+Math.sin(i*2+t*5)*70,1600-((t*.9+i/3)%1)*120,44)).join(''),
+(t,k)=>rays(540,1080,Y,t,32,.6)+S_(t,{loud:1,s:1.36,y:2190,d:0,r:Math.sin(t*50)*2*Math.exp(-t*5)})+chips(t,540,1050,14),
+(t,k)=>halo(540,1000,760)+S_(t,{s:1.02,y:1830})+src('เฮนรี เดวิด ธอโร','นักคิดอเมริกัน · หนังสือวอลเดน ค.ศ. 1854',t-.15),
+(t,k)=>rays(540,1200,G,t,26,.35)+tag(560,1150,'ราคา','฿฿฿',mix(-14,-6,sp(t*2))+Math.sin(t*5)*3,mix(1.8,1.95,k)),
+(t,k)=>rays(540,1200,RD,t,26,.45)+g(tag(0,0,'ราคาจริง','ชีวิต',0,1.9,RD),`translate(560 1150) rotate(${-6+Math.sin(t*5)*4}) scale(${mix(1,1.12,k)*Math.abs(Math.cos(cl(t*4)*3.14))||.01} 1)`),
+(t,k)=>halo(540,1200,760)+shoe(520,1290,mix(1.2,1.3,k))+tag(770,930,'ป้ายราคา','3,000',12,sp(t*3)*1.05),
+(t,k)=>halo(540,1150,700)+M_('m2',t,{s:1.12,x:640,y:1950,sp:false})+tag(270,1010,'ต่อวัน','500',-10,sp(t*3)*1.05)+[0,1,2,3,4].map(i=>coin(250,1560-i*46*cl(t*5-i*.7),64,'100')).join(''),
+(t,k)=>rays(540,1100,RD,t,30,.4)+S_(t,{loud:1,s:1.3,y:2120,d:0}),
+(t,k)=>days(t,1),
+(t,k)=>g(days(9,1),`translate(540 1100) scale(${mix(1.05,1.12,k)}) translate(-540 -1100) rotate(${Math.sin(t*50)*1.4*Math.exp(-t*5)} 540 1100)`)+halo(540,1100,900,RD,.35),
+(t,k)=>halo(540,1050,720)+M_('m2',t,{s:mix(1.2,1.27,k),x:540,y:2020}),
+(t,k)=>rays(540,1100,Y,t,30,.4)+days(t,2)+g('',''),
+(t,k)=>halo(540,1050,560,G,.35)+S_(t,{n:'s3',s:mix(1.18,1.24,k),y:2030,d:0}),
+(t,k)=>halo(540,1050,700)+S_(t,{n:'s3',s:.92,x:330,y:1790,d:0})+M_('m3',t,{s:.98,x:800,y:1800,sp:false}),
+(t,k)=>halo(540,1050,760)+M_('m3',t,{s:1.24,x:560,y:2060}),
+(t,k)=>days(9,3)+M_('m3',t,{s:.95,x:540,y:2060,dx:0}),
+(t,k)=>rays(540,1100,Y,t,30,.55)+S_(t,{loud:1,s:1.34,y:2170,d:0}),
+(t,k)=>halo(540,1100,700)+S_(t,{n:'s2',s:1.2,y:2010,d:0,r:Math.sin(t*6)*3}),
+(t)=>app(t),
+(t,k)=>halo(540,1100,760)+glass(540,1190,1.55,mix(.62,.68,k)),
+(t,k)=>halo(540,1100,760)+S_(t,{s:mix(1.1,1.16,k),y:1960,d:0}),
+(t,k)=>halo(540,1100,800,RD,mix(.1,.6,k))+eyes(mix(1.1,2.5,cl(k)**2),t)];
+window.R=f=>{F=f;const s=f/30;let i=T.q.length-1;while(i&&T.q[i].a>s+.001)i--;const q=T.q[i],t=s-q.a,k=cl(t/(q.z-q.a));A=T.amp[f]||0;
+ const b=S[i](t,k),n=q.t.length,big=n>14?118:n>11?138:n>8?160:n>5?196:230,z=.7+.3*sp(t*4.6+.12);
+ const hot={1:RD,3:Y,7:RD,11:RD,16:Y,19:RD,22:Y,25:RD,30:RD,32:Y,33:Y,37:Y,39:Y,42:RD}[i]||(q.w=='M'?'#fff':C);
+ const j=[0,1,2,4,7,22,28,30,37].includes(i)?`translate(${Math.sin(f*2.7)*20*Math.exp(-t*7)} ${Math.cos(f*3.3)*16*Math.exp(-t*7)})`:'',p=1+.05*(1-eo(t*4));
+ const y=q.s?500:450;
+ document.getElementById('v').innerHTML=`<defs><clipPath id="pc"><rect x="-246" y="-497" width="492" height="1040" rx="48"/></clipPath>${[['g','#e0a52c'],['r','#d8321c']].map(a=>`<radialGradient id="h${a[0]}"><stop stop-color="${a[1]}" stop-opacity=".75"/><stop offset=".5" stop-color="${a[1]}" stop-opacity=".22"/><stop offset="1" stop-color="${a[1]}" stop-opacity="0"/></radialGradient>`).join('')}<pattern id="hx" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 7H14" stroke="#24382c" stroke-width="2.4"/></pattern><linearGradient id="up" x2="0" y2="1"><stop stop-color="${B}"/><stop offset=".72" stop-color="${B}" stop-opacity=".82"/><stop offset="1" stop-color="${B}" stop-opacity="0"/></linearGradient><radialGradient id="vg" cy=".56" r=".75"><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".75"/></radialGradient></defs><rect width="1080" height="1920" fill="#0d1812"/><rect width="1080" height="1920" fill="url(#hx)" opacity=".8"/>${dust()}<g transform="${j} translate(540 1150) scale(${p}) translate(-540 -1150)">${b}</g><rect width="1080" height="1920" fill="url(#vg)"/><rect width="1080" height="690" fill="url(#up)" opacity="${[0,42].includes(i)?.8:.9}"/>`
+ +(q.s?`<text class="m" x="540" y="${big>200?285:310}" font-size="80" fill="${C}" text-anchor="middle" ${ink} stroke-width="20">${q.s}</text>`:'')+g(tx(0,0,q.t,big,hot,`${ink} stroke-width="34"`),`translate(540 ${y}) scale(${z})`)
+ +([26,27,29,30].includes(i)?`<text class="m" x="540" y="1700" font-size="34" fill="#c9bf9f" text-anchor="middle" ${ink} stroke-width="12">ตัวเลขสมมติ เพื่อให้เห็นภาพ</text>`:'')+(i==18?`<text class="m" x="540" y="1640" font-size="34" fill="#c9bf9f" text-anchor="middle">ภาพประกอบ</text>`:'')};
+window.COV=()=>{R(8);const v=document.getElementById('v'),A_=[...v.children].slice(0,3).map(e=>e.outerHTML).join('');A=.9;F=8;
+ v.innerHTML=A_+rays(540,1150,RD,1,34,.55,300)+halo(540,1150,900,RD,.6)+ch('s0',540,2150,1.42,{loud:1})+chips(.42,540,1100,18)+`<rect width="1080" height="1920" fill="url(#vg)"/><rect width="1080" height="780" fill="url(#up)"/>`+tx(540,360,'มึงตายไปแล้ว',168,C,ink+' stroke-width="34"')+tx(540,640,'30 ปี!',290,RD,ink+' stroke-width="42"')};
+const im=['screen','wawa',...'s0a s0b s0c s2a s3a s3b m0b m1a m1b m2a m3a m3b'.split(' ').map(x=>'p_'+x)];
+Promise.all([fetch('tl.json').then(r=>r.json()),document.fonts.load('80px Kn','ก'),document.fonts.load('80px Km','ก'),...im.map(s=>{const i=new Image;i.src=s+'.png';(window.K=window.K||[]).push(i);return i.decode()})]).then(async a=>{T=a[0];window.N=T.N;if(S.length!=T.q.length)console.log('scenes',S.length,T.q.length);R(0);await new Promise(r=>setTimeout(r,300));window.ok=1});
+</script>
