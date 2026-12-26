@@ -1,6 +1,7 @@
 // K.C.S AI ตัวกลาง (Cloudflare Worker) — วางทับโค้ดเดิมทั้งหมดได้เลย ไม่ต้องแก้อะไรในไฟล์นี้
 // รับข้อความจากแอพ K.C.S บน GitHub แล้วส่งให้ Gemini ตอบ
 // รหัส Gemini เก็บใน Secret ชื่อ GEMINI_KEY ของ Cloudflare เท่านั้น ห้ามใส่ในไฟล์นี้
+// (ถ้ามี) ที่เก็บแชท: D1 binding ชื่อ DB + Secret ชื่อ OWNER_KEY = รหัสที่เจ้าของใช้เปิดกล่องแชทในแอพ
 
 const ALLOW = [
   "https://chwratnsrisa-cloud.github.io",
@@ -37,20 +38,20 @@ function headers(origin) {
   if (origin) {
     h["Access-Control-Allow-Origin"] = origin;
     h["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
-    h["Access-Control-Allow-Headers"] = "Content-Type";
+    h["Access-Control-Allow-Headers"] = "Content-Type, X-Owner-Key";
     h["Vary"] = "Origin";
   }
   return h;
 }
 const json = (obj, status, origin) => new Response(JSON.stringify(obj), { status: status || 200, headers: headers(origin) });
 
-function tooMany(ip) {
+function tooMany(ip, max) {
   const now = Date.now();
   const list = (hits.get(ip) || []).filter(t => now - t < 60000);
   list.push(now);
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
-  return list.length > PER_MIN;
+  return list.length > (max || PER_MIN);
 }
 
 async function askGemini(key, prompt, model, think) {
@@ -77,6 +78,56 @@ async function askGemini(key, prompt, model, think) {
   }
 }
 
+// ---------- ที่เก็บแชท (D1) ----------
+let dbReady = false;
+async function dbInit(env) {
+  if (dbReady) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS docs (path TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)").run();
+  dbReady = true;
+}
+function sameKey(a, b) {
+  a = String(a || ""); b = String(b || "");
+  if (!a || !b || a.length !== b.length) return false;
+  let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return x === 0;
+}
+function cleanChat(d) {
+  d = d && typeof d === "object" ? d : {};
+  const msgs = (Array.isArray(d.msgs) ? d.msgs : []).slice(-200).map(m => {
+    const o = { id: String(m.id || "").slice(0, 40), r: ["u", "a", "d"].includes(m.r) ? m.r : "u", t: String(m.t || "").slice(0, 4000), at: +m.at || Date.now() };
+    if (m.img && String(m.img).length < 150000) o.img = String(m.img);
+    return o;
+  });
+  return Object.assign({}, d, { msgs });
+}
+async function handleDb(req, env, origin) {
+  if (!env.DB) return json({ error: "nostore" }, 503, origin);
+  await dbInit(env);
+  let b = {};
+  try { b = await req.json(); } catch (e) {}
+  const owner = !!env.OWNER_KEY && sameKey(req.headers.get("X-Owner-Key"), env.OWNER_KEY);
+  const op = String(b.op || ""), path = String(b.path || "");
+  if (op === "check") return json({ owner }, 200, origin);
+  if (op === "list") {
+    if (!owner) return json({ error: "owner" }, 403, origin);
+    if (path !== "chats") return json({ error: "path" }, 400, origin);
+    const r = await env.DB.prepare("SELECT path, data FROM docs WHERE path LIKE 'chats/%' ORDER BY at DESC LIMIT 300").all();
+    return json({ docs: (r.results || []).map(x => ({ id: x.path.slice(6), data: JSON.parse(x.data) })) }, 200, origin);
+  }
+  if (!/^chats\/[A-Za-z0-9_-]{8,64}$/.test(path)) return json({ error: "path" }, 400, origin);
+  if (op === "get") {
+    const r = await env.DB.prepare("SELECT data FROM docs WHERE path = ?").bind(path).first();
+    return json(r ? { exists: true, data: JSON.parse(r.data) } : { exists: false }, 200, origin);
+  }
+  if (op === "set") {
+    const text = JSON.stringify(cleanChat(b.data));
+    if (text.length > 900000) return json({ error: "big" }, 413, origin);
+    await env.DB.prepare("INSERT OR REPLACE INTO docs (path, data, at) VALUES (?, ?, ?)").bind(path, text, Date.now()).run();
+    return json({ ok: true }, 200, origin);
+  }
+  return json({ error: "op" }, 400, origin);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -95,12 +146,16 @@ export default {
         }
         return json({ ok: true, models: list, test: out }, 200);
       }
-      return json({ ok: true, name: "kcs-ai", v: 3, key: !!env.GEMINI_KEY, using: good }, 200, allowed ? origin : "");
+      return json({ ok: true, name: "kcs-ai", v: 4, key: !!env.GEMINI_KEY, store: !!env.DB, owner: !!env.OWNER_KEY, using: good }, 200, allowed ? origin : "");
     }
 
     if (!allowed) return json({ error: "origin" }, 403);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: headers(origin) });
     if (req.method !== "POST") return json({ error: "method" }, 405, origin);
+    if (new URL(req.url).pathname === "/db") {
+      if (tooMany("db:" + (req.headers.get("CF-Connecting-IP") || "?"), 40)) return json({ error: "busy" }, 429, origin);
+      try { return await handleDb(req, env, origin); } catch (e) { return json({ error: "db", msg: String(e && e.message || "").slice(0, 120) }, 500, origin); }
+    }
     if (!env.GEMINI_KEY) return json({ error: "nokey" }, 500, origin);
     if (tooMany(req.headers.get("CF-Connecting-IP") || "?")) return json({ error: "busy" }, 429, origin);
 
