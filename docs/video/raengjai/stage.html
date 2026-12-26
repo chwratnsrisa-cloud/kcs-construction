@@ -1,0 +1,101 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Kn;src:url(fonts/Kanit-Black.ttf)}@font-face{font-family:Km;src:url(fonts/Kanit-SemiBold.ttf)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0a1410}svg{position:absolute;inset:0}text{font-family:Kn}
+</style><svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script>
+const C='#fff6e0',B='#0a1410',Y='#ffd23f',G='#4ade80',RD='#ff5a45',D='#6d7f74';let T;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-(1-cl(x))**3,sp=x=>x<=0?0:1-2**(-9*x)*Math.cos(11*x),mix=(a,b,k)=>a+(b-a)*k;
+const col=n=>n<15?RD:n<45?Y:G;
+const L=(p,c=C,w=10,f='none',x='')=>`<path d="${p}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const limb=(p,c,f,w=50)=>L(p,c,w)+L(p,f,w-20);
+const g=(s,t)=>`<g transform="${t}">${s}</g>`;
+const tx=(x,y,s,z,c=C,e='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="middle" ${e}>${s}</text>`;
+function batt(x,y,w,h,n,c=col(n)){const k=(h-22)*Math.max(n,4)/100;return L(`M${x-w*.2} ${y-9}h${w*.4}`,C,14)+`<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="16" fill="${B}" stroke="${C}" stroke-width="9"/><rect x="${x-w/2+11}" y="${y+h-11-k}" width="${w-22}" height="${k}" rx="7" fill="${c}"/>`}
+function face(x,y,m,o=0,c=C){let s='';const e=62;
+ if(m=='dead')for(const k of[-1,1])s+=L(`M${x+k*40-15} ${y-15}l30 30m0 -30l-30 30`,c,9);
+ else if(m=='tired')for(const k of[-1,1])s+=L(`M${x+k*40-20} ${y-4}h40`,c,10)+L(`M${x+k*40-14} ${y+18}q14 10 28 0`,c,6);
+ else if(m=='happy')for(const k of[-1,1])s+=L(`M${x+k*40-20} ${y+6}q20 -34 40 0`,c,10);
+ else if(m=='mad')for(const k of[-1,1])s+=L(`M${x+k*66} ${y-38}L${x+k*22} ${y-18}`,c,13)+`<circle cx="${x+k*40}" cy="${y+4}" r="13" fill="${c}"/>`;
+ else if(m=='wide')for(const k of[-1,1])s+=`<circle cx="${x+k*40}" cy="${y-4}" r="22" fill="none" stroke="${c}" stroke-width="8"/><circle cx="${x+k*40}" cy="${y-4}" r="7" fill="${c}"/>`;
+ else for(const k of[-1,1])s+=`<circle cx="${x+k*40}" cy="${y}" r="12" fill="${c}"/>`;
+ const q=y+52;s+=o>0.12?`<ellipse cx="${x}" cy="${q}" rx="${24+o*18}" ry="${8+o*30}" fill="${c}"/>`:m=='happy'?L(`M${x-34} ${q-8}q34 40 68 0`,c,10):m=='tired'||m=='dead'?L(`M${x-24} ${q+4}q24 -16 48 0`,c,9):m=='fake'?L(`M${x-34} ${q}q12 -14 23 0t23 0t23 0`,c,9):L(`M${x-22} ${q}h44`,c,10);return s}
+// our person: sprout on the head, battery in the chest. feet at y=0
+function man(o){const c=o.c||C,f=o.f||B,h=o.h||[0,-585],p=o;let s='';
+ s+=limb(`M-34 -245L${p.ll||'-60 -120 -62 -14'}`,c,f)+limb(`M34 -245L${p.rl||'60 -120 62 -14'}`,c,f);
+ const a1=limb(`M-78 -425L${p.la||'-128 -330 -120 -230'}`,c,f,46),a2=limb(`M78 -425L${p.ra||'128 -330 120 -230'}`,c,f,46);
+ if(p.back)s+=a1+a2;
+ s+=`<path d="M-92 -400Q-92 -470 0 -470T92 -400L78 -232Q0 -206 -78 -232Z" fill="${f}" stroke="${c}" stroke-width="13" stroke-linejoin="round"/>`+batt(0,-408,96,150,o.n);
+ if(!p.back)s+=a1+a2;
+ s+=g(`<circle r="108" fill="${f}" stroke="${c}" stroke-width="13"/>`+L('M0 -108Q-4 -140 6 -166',o.leaf||G,12)+g(`<path d="M6 -164Q-66 -236 -92 -158Q-46 -128 6 -164ZM6 -164Q58 -252 104 -186Q66 -138 6 -164Z" fill="${o.leaf||G}" stroke="${c}" stroke-width="8" stroke-linejoin="round"/>`,`rotate(${o.droop||0} 6 -164)`)+face(0,0,o.m||'n',o.o,c),`translate(${h[0]} ${h[1]}) rotate(${o.t||0})`);
+ return g(s,`translate(${o.x} ${o.y}) rotate(${o.r||0}) scale(${o.s||1})`)}
+// the narrator: a loud plug
+function plug(o){const K='#1b1a10',m=o.m||'mad';let s=o.nocord?'':L(`M0 -20C-10 90 -150 40 -190 150S-60 330 -260 420`,C,34)+L(`M0 -20C-10 90 -150 40 -190 150S-60 330 -260 420`,Y,16);
+ s+=limb(`M-140 -190L${o.la||'-250 -120 -230 -10'}`,C,Y,54)+limb(`M140 -190L${o.ra||'250 -120 230 -10'}`,C,Y,54);
+ for(const k of[-1,1])s+=`<rect x="${k*66-23}" y="-492" width="46" height="130" rx="12" fill="#cfd8d2" stroke="${C}" stroke-width="10"/><circle cx="${k*66}" cy="-452" r="9" fill="${B}"/>`;
+ s+=`<path d="M-165 -330Q-165 -380 -115 -380H115Q165 -380 165 -330V-130Q165 -20 0 -14Q-165 -20 -165 -130Z" fill="${Y}" stroke="${C}" stroke-width="14"/>`;
+ const q=o.o||0;s+=g(face(0,-256,m,0,K).replace(/<path[^>]*M-22 -204h44[^>]*>/,'')+`<path d="M${-58-q*14} -196Q0 ${-212-q*8} ${58+q*14} -196Q${50+q*10} ${-176+q*86} 0 ${-172+q*96}Q${-50-q*10} ${-176+q*86} ${-58-q*14} -196Z" fill="${K}"/>`+(q>.25?`<path d="M-30 ${-178+q*78}Q0 ${-196+q*58} 30 ${-178+q*78}Q0 ${-166+q*92} -30 ${-178+q*78}Z" fill="${RD}"/>`:''),`scale(1.12) translate(0 24)`);
+ return g(s,`translate(${o.x} ${o.y}) rotate(${o.r||0}) scale(${o.s||1})`)}
+function phone(x,y,s,n,r=0,off){return g(`<rect x="-150" y="-300" width="300" height="600" rx="46" fill="${off?'#050a08':'#13241c'}" stroke="${C}" stroke-width="15"/>`+L('M-34 -268h68',C,9)+(off?L('M-60 60L20 -70M30 30L70 -30',D,8):batt(0,-130,120,220,n)+tx(0,190,n+'%',92,col(n))),`translate(${x} ${y}) rotate(${r}) scale(${s})`)}
+const rays=(x,y,c,t,n=22,o=.5)=>{let s='';for(let i=0;i<n;i++){const a=i/n*6.283+.1,q=430+90*((i*7+Math.floor(t*10))%4);s+=L(`M${x+Math.cos(a)*q} ${y+Math.sin(a)*q}L${x+Math.cos(a)*1500} ${y+Math.sin(a)*1500}`,c,5+i%3*5)}return`<g opacity="${o}">${s}</g>`};
+const floor=(y=1500,c=D)=>L(`M90 ${y}Q540 ${y+10} 990 ${y-4}`,c,8);
+const bub=(x,y,w,t,k=1,c=C)=>g(`<path d="M${-w/2} -60Q${-w/2} -92 ${-w/2+34} -92H${w/2-34}Q${w/2} -92 ${w/2} -60V10Q${w/2} 42 ${w/2-34} 42H20L-20 84L-26 42H${-w/2+34}Q${-w/2} 42 ${-w/2} 10Z" fill="${B}" stroke="${c}" stroke-width="10" stroke-linejoin="round"/>`+tx(0,2,t,66,c),`translate(${x} ${y}) scale(${k})`);
+const jar=(x,y,n,coin)=>{let s=`<path d="M-120 -330H120M-104 -330V-290Q-150 -270 -150 -220V-40Q-150 0 -110 0H110Q150 0 150 -40V-220Q150 -270 104 -290V-330" fill="#10231a" stroke="${C}" stroke-width="13" stroke-linejoin="round"/>`;for(let i=0;i<n;i++)s+=`<ellipse cx="${-60+i%3*60}" cy="${-34-Math.floor(i/3)*34}" rx="38" ry="17" fill="${Y}" stroke="${B}" stroke-width="5"/>`;return g(s,`translate(${x} ${y})`)};
+const meter=(n,k,y=1610)=>{let s='';const w=700;s+=`<rect x="190" y="${y-60}" width="${w}" height="92" rx="24" fill="${B}" stroke="${C}" stroke-width="10"/>`+L(`M904 ${y-34}v40`,C,20);for(let i=0;i<10;i++)if(i<n)s+=`<rect x="${208+i*67}" y="${y-42}" width="56" height="56" rx="10" fill="${col(12+n*8)}" ${i==n-1?`transform="translate(${236+i*67} ${y-14}) scale(${k}) translate(${-236-i*67} ${-y+14})"`:''}/>`;return s};
+const cord=(p,c=Y)=>L(p,C,36)+L(p,c,18);
+const S=[ // (t since cut, 0-1 progress, frame, mouth)
+(t,k,f,o)=>rays(540,1120,RD,t,22,.35)+phone(540,1110+Math.sin(t*38)*6*(t<.5),mix(1.35,1.45,k)*sp(t*4+.25),1,Math.sin(t*30)*3*Math.exp(-t*2))+(Math.floor(t*4)%2?`<circle cx="860" cy="760" r="34" fill="${RD}"/>`:''),
+(t,k,f)=>{const a=Math.sin(t*20),b=Math.cos(t*20);let s='';for(let i=0;i<9;i++)s+=L(`M${(i*260-t*2600%1300+2600)%1400-160} ${760+i*85}h${120+i%3*90}`,D,7);return s+floor()+man({x:540,y:1490-Math.abs(a)*40,s:1.12,r:10,n:12,m:'wide',o:.7,droop:-18,ll:`${-60+a*90} -140 ${-70+a*150} ${-30-Math.max(0,b)*90}`,rl:`${60-a*90} -140 ${50-a*150} ${-30-Math.max(0,-b)*90}`,la:`-150 -380 -210 ${-450+a*60}`,ra:`150 -400 250 -500`})+phone(840,870-Math.abs(a)*40,.3,1,12)},
+(t,k,f,o)=>rays(540,1200,Y,t)+plug({x:540,y:1500,s:mix(1.75,1.9,eo(t*3)),o,r:Math.sin(t*9)*3,la:'-220 -260 -190 -390',ra:'220 -260 190 -390'}),
+(t,k,f,o)=>floor()+man({x:760,y:1490,s:1,n:1,m:'tired',c:'#aab8ae',leaf:'#5b7a55',droop:60,t:8,h:[10,-575]})+plug({x:mix(-60,270,eo(t*3)),y:1440,s:1,o,ra:'260 -230 400 -250',r:4}),
+(t,k,f)=>{let s='';for(let i=0;i<8;i++){const q=(t*.9+i/8)%1,x=540+Math.cos(i*2.4)*(160+q*560),y=1080+Math.sin(i*2.4)*(160+q*560);s+=g(`<rect x="-55" y="-60" width="110" height="120" rx="14" fill="${B}" stroke="${D}" stroke-width="8"/>`+L('M-55 -26h110M-26 -74v24M26 -74v24',D,8)+tx(0,40,'X',58,D),`translate(${x} ${y}) rotate(${i*40+t*60}) scale(${.5+q})`)}return s+man({x:540,y:mix(1600,1700,k),s:mix(1.25,1.42,k),n:Math.floor(t*3)%2?1:0,m:'tired',c:'#d5ddd0',leaf:'#5b7a55',droop:60})},
+...[1,2].map(n=>(t,k,f)=>floor()+pile(n,t,'fake')),
+(t,k,f)=>floor()+pile(3,t,'fake'),(t,k)=>floor()+g(pile(3,9,'fake'),'translate(-190 0)')+bub(770,1010,400,'ไม่เป็นไร',sp(t*3)),(t,k)=>floor()+g(pile(3,9,'fake',Math.sin(t*50)*9),'translate(-190 0)')+bub(770,1010,360,'ยังไหว',sp(t*3)),
+(t,k,f,o)=>rays(540,1200,RD,t,26,.6)+plug({x:540+Math.sin(t*60)*8*Math.exp(-t*2),y:1640,s:mix(2.3,2.1,eo(t*4)),o:Math.max(o,.2),la:'-215 -270 -190 -400',ra:'215 -270 190 -400'}),
+(t,k,f)=>`<rect width="1080" height="1920" fill="${RD}" opacity="${.16+.14*Math.sin(t*9)}"/>`+floor()+man({x:540,y:1490,s:1.15,n:1,m:'dead',droop:70,c:'#ffd9cf',leaf:'#7a6a4a',r:Math.sin(t*7)*3})+L('M330 860a110 110 0 0 1 0 -150M270 900a190 190 0 0 1 0 -230M750 860a110 110 0 0 0 0 -150M810 900a190 190 0 0 0 0 -230',RD,14),
+(t)=>phone(540,1130,1.35,0,mix(0,-7,eo(t*3)),1),
+(t,k)=>man({x:330,y:1500,s:1.05,n:22,m:'wide',o:0,ra:'170 -430 210 -540',droop:-8})+tx(330,700,'!',150,Y)+phone(760,1190,.85,0,8,1)+floor(),
+(t,k)=>{const q=eo((t-.12)*3.2),n=t>.5?Math.round(mix(1,46,eo((t-.5)*1.6))):1,y=mix(1720,1560,q);return phone(540,1080,1.3,n)+cord(`M540 ${y+80}C540 ${y+260} 300 1800 60 1880`)+`<rect x="486" y="${y-20}" width="108" height="110" rx="18" fill="${Y}" stroke="${C}" stroke-width="12"/><rect x="512" y="${y-62}" width="56" height="44" fill="#cfd8d2" stroke="${C}" stroke-width="8"/>`+(t>.42&&t<.8?rays(540,1500,Y,t,14,.7).replace(/stroke-width="\d+"/g,'stroke-width="8"'):'')},
+(t)=>floor()+man({x:mix(540,780,eo(t*4)),y:mix(1490,1420,eo(t*4)),s:1.05,r:mix(0,-86,eo(t*4)**2),n:0,m:'dead',c:'#93a298',leaf:'#4a5f49',droop:70}).replace('scale(1.05)','scale(1.05)'),
+(t,k)=>floor()+lying()+shade(t,0),(t,k)=>floor()+lying()+shade(t,1)+rays(800,980,RD,t,18,.4),
+(t,k,f,o)=>rays(540,1200,Y,t,24,.6)+plug({x:540,y:mix(1760,1700,eo(t*3)),s:2.35,o,m:'n',la:'-215 -260 -200 -390',ra:'215 -260 200 -390'}),
+(t)=>floor()+plug({x:280,y:1440,s:.95,o:amp(t),m:'mad',ra:'250 -230 330 -300'})+man({x:760,y:1490,s:1,n:4,m:'n',droop:30}),
+(t,k)=>floor()+man({x:640,y:1490,s:1.1,n:4,m:'n',droop:30,la:'-160 -340 -190 -240',t:-10})+cord(`M640 1290C560 1480 420 1330 330 1420S200 1500 170 1390`)+g(`<rect x="-48" y="-50" width="96" height="100" rx="18" fill="${Y}" stroke="${C}" stroke-width="12"/>`+L('M-20 -58v-42M20 -58v-42',C,16),`translate(170 ${1340+Math.sin(t*6)*12}) rotate(${-12+Math.sin(t*6)*8})`)+tx(170,1130,'?',150,Y),
+(t)=>{const q=eo(t*3);return floor()+man({x:640,y:1490,s:1.1,n:4,m:'n',droop:20})+cord(`M640 1290C560 1480 420 1400 ${mix(100,250,q)} 1300`)+wall(150,1240)+g(`<rect x="-48" y="-50" width="96" height="100" rx="18" fill="${Y}" stroke="${C}" stroke-width="12"/>`,`translate(${mix(420,262,q)} 1240)`)+(t>.3&&t<.7?tx(330,1090,'ปุ๊บ!',100,Y):'')},
+(t)=>floor()+man({x:540,y:1490,s:1.15,n:100,m:'happy',la:'-190 -480 -170 -610',ra:'190 -480 170 -610'})+tx(540,1690,'100%',170,G)+(t>.62?L(`M190 720L${mix(190,890,eo((t-.62)*5))} ${mix(720,1480,eo((t-.62)*5))}M890 720L${mix(890,190,eo((t-.75)*5))} ${mix(720,1480,eo((t-.75)*5))}`,RD,40):''),
+(t)=>floor(1460)+man({x:540,y:1450,s:1.1,n:t>.45?10:4,m:t>.45?'happy':'n',droop:10,la:'-150 -330 -110 -300'})+meter(t>.45?2:1,sp((t-.45)*3)||1),
+(t)=>bed(t,0)+meter(2,1),(t)=>bed(t,1)+meter(3,sp(t*3))+plus(t,300,900),
+(t)=>walk(t)+meter(3,1),(t)=>walk(t+1)+meter(4,sp(t*3))+plus(t,830,860),
+(t)=>save(t,0)+meter(4,1),(t)=>save(t+1.2,1)+meter(5,sp(t*3))+plus(t,730,960),
+...[0,1].map(z=>(t,k,f)=>{let s=z?rays(720,880,G,t,24,.5):'';for(let i=0;i<5;i++){const h=80+i*90;s+=`<rect x="${70+i*190}" y="${1600-h}" width="180" height="${h}" rx="12" fill="${['#1d3a2b','#22503a','#28694a','#2f8a5e',G][i]}" stroke="${C}" stroke-width="11"/>`+tx(160+i*190,1600-h/2+22,i+1,70,i==4?B:C)}const q=z?1:eo(t/1.0),x=mix(160,920,q),j=z?Math.abs(Math.sin(t*7))*40:Math.abs(Math.sin(q*12.5))*50,st=1520-Math.round(q*4)*90;return s+man({x,y:st-j-6,s:.72,n:mix(20,80,q),m:'happy',la:'-190 -480 -170 -610',ra:'190 -480 170 -610',o:z?amp(t):0})}),
+(t)=>floor()+man({x:540,y:1490,s:1.1,n:40,m:'n',ra:'170 -350 70 -540',droop:0})+coins(t),
+(t)=>floor()+man({x:540,y:1490,s:1.1,n:40,m:'tired',ra:'150 -480 60 -640',la:'-150 -480 -60 -640',h:[0,-560],droop:20})+coins(t)+tx(220,1000,'?',170,Y)+tx(860,960,'?',210,Y,`transform="rotate(14 860 960)"`),
+(t)=>app(t,0),(t)=>app(t+1.2,1),
+(t)=>night()+floor()+man({x:540,y:1490,s:1.05,n:52,m:'n',droop:6}),
+(t)=>night()+floor()+man({x:360,y:1490,s:1.05,n:52,m:'n',ra:'190 -400 280 -420',droop:6})+phone(780,1080,.6,1,8)+cord(`M${mix(900,800,eo(t*2))} ${mix(1500,1300,eo(t*2))}C860 1480 960 1480 1100 1420`),
+(t)=>night()+floor()+man({x:540,y:1490,s:1.2,n:52,m:'n',t:12,ra:'170 -330 30 -320',droop:6}),
+(t,k,f,o)=>night()+plug({x:540,y:1660,s:2.1,o,m:'n',ra:'240 -230 290 -330',la:'-240 -230 -290 -330'}),
+(t,k,f,o)=>night()+(t<1.25?plug({x:540,y:1660,s:mix(2.1,2.2,t),o,m:'n',ra:'240 -230 290 -330',la:'-240 -230 -290 -330'}):man({x:540,y:1640,s:1.32,n:Math.floor(t*3)%2?52:46,m:'n',droop:6,ra:'150 -350 80 -330'}))];
+let A,cur;const amp=t=>A||0;
+const pile=(n,t,m,j=0)=>{let s=man({x:540,y:1490,s:.95,n:[30,20,10,6][n],m,back:0,ll:'-90 -110 -62 -14',rl:'90 -110 62 -14',la:'-170 -520 -120 -700',ra:'170 -520 120 -700',h:[0,-540],leaf:'#7c9a6c',droop:50});const q=['งาน','หนี้','บ้าน'];for(let i=0;i<n;i++){const y=(i==n-1?mix(300,790-i*0,eo(t*4)):790)-i*0;s+=g(`<rect x="-150" y="-62" width="300" height="118" rx="16" fill="#26382f" stroke="${C}" stroke-width="12"/>`+tx(0,24,q[i],76),`translate(${540+(i-1)*(i==0?0:0)+[0,18,-14][i]+j} ${(i==n-1?mix(500,790-0,eo(t*4)):790)-i*0+ -0}) translate(0 ${-i*0})`).replace(/translate\(0 0\)/,`translate(0 ${-(i)*124+ 0})`)}return g(s,`translate(0 ${n>2?0:0}) translate(540 1490) scale(1 ${1-n*.02}) translate(-540 -1490)`)};
+const lying=()=>man({x:650,y:1440,s:.78,r:-86,n:0,m:'dead',c:'#93a298',leaf:'#4a5f49',droop:70});
+const shade=(t,z)=>man({x:800,y:1400,s:mix(.9,1.12,eo(t*4)),n:0,m:'mad',o:z?.8:amp(t),c:RD,f:'#2a0f0c',leaf:RD,la:'-190 -400 -300 -330',ra:'150 -330 110 -250'}).replace(/translate\(800 1400\)/,'translate(840 1420)');
+const wall=(x,y)=>`<rect x="${x-70}" y="${y-90}" width="140" height="180" rx="24" fill="#1a2c23" stroke="${C}" stroke-width="12"/>`+L(`M${x+10} ${y-26}h24M${x+10} ${y+26}h24`,C,14);
+const plus=(t,x,y)=>g(tx(0,60,'+1',230,G,`stroke="${B}" stroke-width="26" paint-order="stroke"`),`translate(${x} ${y-t*30}) scale(${sp(t*3)}) rotate(-8)`);
+const moon=(x,y,r)=>`<path d="M${x} ${y-r}A${r} ${r} 0 1 0 ${x+r} ${y+r*.2}A${r*.8} ${r*.8} 0 0 1 ${x} ${y-r}Z" fill="${Y}" stroke="${C}" stroke-width="9"/>`;
+const night=()=>moon(890,790,70)+[[120,760],[260,900],[980,1010],[90,1130],[700,730]].map(p=>L(`M${p[0]-12} ${p[1]}h24M${p[0]} ${p[1]-12}v24`,D,6)).join('');
+const bed=(t,z)=>moon(860,820,64)+L('M120 1040V1440M960 1250V1440',C,18)+man({x:900,y:1210,s:.92,r:-84,n:12+z*8,m:z?'happy':'tired',droop:20})+`<path d="M400 1180Q560 1110 700 1160T960 1190V1370H130V1290H400Z" fill="#234a38" stroke="${C}" stroke-width="13" stroke-linejoin="round"/>`+L('M130 1370H960',C,16)+[0,1,2].map(i=>{const q=(t*.8+i/3)%1;return tx(360+q*170,1010-q*220,'Z',50+q*50,C,`opacity="${1-q}"`)}).join('');
+const walk=t=>{const a=Math.sin(t*8),b=Math.cos(t*8);let s=floor(1440);for(let i=0;i<4;i++){const x=(i*380-t*300%380+380)%1520-200;s+=L(`M${x} 1430v-150`,D,14)+`<circle cx="${x}" cy="1210" r="90" fill="#1c3a2b" stroke="${D}" stroke-width="9"/>`}return s+man({x:520,y:1430-Math.abs(a)*14,s:1,r:3,n:24,m:'happy',droop:-a*6,ll:`${-30+a*60} -130 ${-30+a*100} ${-14-Math.max(0,b)*40}`,rl:`${30-a*60} -130 ${30-a*100} ${-14-Math.max(0,-b)*40}`,la:`${-120-a*20} -330 ${-90-a*70} -240`,ra:`${120-a*20} -330 ${90-a*70} -240`})};
+const save=(t,z)=>floor(1440)+jar(730,1435,z?6:5)+man({x:330,y:1430,s:1,n:32,m:'happy',ra:'190 -470 290 -520'})+(z?'':g(`<circle r="58" fill="${Y}" stroke="${C}" stroke-width="11"/>`+tx(0,22,'20',62,B),`translate(${mix(640,730,eo(t))} ${t<.7?880:mix(880,1360,cl((t-.7)*3)**2)})`));
+const coins=t=>[0,1,2,3].map(i=>{const q=(t*.7+i/4)%1;return g(`<circle r="40" fill="${Y}" stroke="${C}" stroke-width="9"/>`+L('M-34 -14L-78 -44M34 -14L78 -44',C,9),`translate(${[180,900,250,830][i]+Math.sin(q*9)*20} ${1350-q*650}) scale(${1-q*.4})`)}).join('');
+const app=(t,z)=>{const q=sp(t*2.2);return g(`<rect x="-262" y="-512" width="524" height="1066" rx="62" fill="#000" stroke="${C}" stroke-width="16"/><image href="screen.png" x="-246" y="-497" width="492" height="1040" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>`,z?`translate(${mix(680,560,eo((t-1.2)*3))} ${mix(1140,1190,eo((t-1.2)*3))}) rotate(${mix(3,-2,eo((t-1.2)*3))}) scale(${mix(1,1.22,eo((t-1.2)*3))})`:`translate(680 ${mix(1900,1140,q)}) rotate(3)`)+g(`<image href="wawa.png" x="-250" y="-260" width="500" height="516"/>`,`translate(${mix(-300,z?165:240,sp((t-.15)*2))} ${(z?1590:1420)+Math.sin(t*5)*10}) scale(${z?.62:1}) rotate(${Math.sin(t*4)*3})`)+`<rect y="1690" width="1080" height="230" fill="${B}"/>`+tx(540,1762,'aom-t.github.io',60,Y)+`<text x="540" y="1812" font-size="30" fill="#b9c7be" text-anchor="middle" style="font-family:Km">จอแอปจริง · ข้อมูลตัวอย่าง</text>`};
+window.R=f=>{const s=f/30;let i=T.q.length-1;while(i&&T.q[i].a>s+.001)i--;const q=T.q[i],t=s-q.a,k=cl(t/(q.z-q.a));A=T.amp[f]||0;
+ let b=S[i](t,k,f,A);const big=q.t.length>14?112:q.t.length>10?136:q.t.length>7?164:200,z=.72+.28*sp(t*4.5+.12);
+ const hot={0:RD,2:Y,4:RD,10:RD,11:RD,14:Y,17:RD,18:Y,20:Y,22:G,23:G,25:G,27:G,29:G,30:G,31:G,34:G,40:Y}[i]||C;
+ const shake=[0,10,11,17,31].includes(i)?`translate(${Math.sin(f*2.7)*14*Math.exp(-t*7)} ${Math.cos(f*3.3)*12*Math.exp(-t*7)})`:'';
+ const punch=1+.06*(1-eo(t*4)); // each cut lands slightly closer
+ let h=q.t?tx(0,0,q.t,big,hot,`stroke="${B}" stroke-width="30" stroke-linejoin="round" paint-order="stroke"`):'';if(i==19)h+=L(`M-260 -48L${mix(-260,260,eo((t-.45)*5))} ${mix(-48,-62,eo((t-.45)*5))}`,RD,t>.45?26:0);
+ document.getElementById('v').innerHTML=`<defs><clipPath id="pc"><rect x="-246" y="-497" width="492" height="1040" rx="48"/></clipPath><filter id="w" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="2" seed="${Math.floor(f/5)%4+3}"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter><radialGradient id="bg" cy=".6"><stop stop-color="#15291f"/><stop offset="1" stop-color="${B}"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bg)"/><g ${i==34||i==35?'':'filter="url(#w)"'}><g transform="${shake} translate(540 1150) scale(${punch}) translate(-540 -1150)">${b}</g></g>`
+ +(q.s?`<text x="540" y="292" font-size="74" fill="${C}" text-anchor="middle" stroke="${B}" stroke-width="18" paint-order="stroke" style="font-family:Km">${q.s}</text>`:'')+g(h,`translate(540 ${q.s?478:430}) scale(${z})`)};
+window.COV=()=>{R(0);const e=document.querySelector('#v g');e.innerHTML=rays(540,1230,Y,1,24,.5)+man({x:800,y:1640,s:1.15,n:1,m:'tired',c:'#d5ddd0',leaf:'#7c9a6c',droop:55,t:8})+plug({x:290,y:1600,s:1.25,o:1,la:'-220 -260 -190 -390',ra:'240 -210 330 -240'});let n=e.nextSibling;while(n){const q=n.nextSibling;n.remove();n=q}
+ document.getElementById('v').insertAdjacentHTML('beforeend',tx(540,330,'มือถือ 1% รีบชาร์จ',104,C,`stroke="${B}" stroke-width="26" paint-order="stroke"`)+tx(540,560,'แล้วตัวมึงอะ?',176,Y,`stroke="${B}" stroke-width="34" paint-order="stroke"`))};
+Promise.all([fetch('tl.json').then(r=>r.json()),document.fonts.load('80px Kn','ก'),document.fonts.load('80px Km','ก'),...['screen.png','wawa.png'].map(s=>{const i=new Image;i.src=s;return i.decode()})]).then(a=>{T=a[0];window.N=T.N;if(S.length!=T.q.length)console.log('Error scenes',S.length,T.q.length);R(0);window.ok=1});
+</script>
