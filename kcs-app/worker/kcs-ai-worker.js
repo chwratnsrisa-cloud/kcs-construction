@@ -5,6 +5,7 @@
 
 const ALLOW = [
   "https://chwratnsrisa-cloud.github.io",
+  "https://kcs-construction.github.io",
 ];
 const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-flash-latest"]; // รุ่นที่ลองก่อน
 const THINK = [{ thinkingLevel: "minimal" }, { thinkingLevel: "low" }, { thinkingBudget: 0 }, null]; // ให้ตอบเร็ว ไม่คิดนาน
