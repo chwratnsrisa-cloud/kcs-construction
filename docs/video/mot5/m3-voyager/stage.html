@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:H;src:url(/fonts/ChakraPetch-Bold.ttf)}@font-face{font-family:M;src:url(/fonts/ChakraPetch-MediumItalic.ttf)}@font-face{font-family:K;src:url(/fonts/ChakraPetch-Medium.ttf)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#14143a}svg{position:absolute;inset:0}</style><svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script src="../engine.js"></script><script>
+const V='#14143a',V2='#0a0a22',C='#f3e6c8',O='#f0803c',Y='#f2b84b',Q='#2a8c8c';
+const sky=(v=1,c=V)=>full(c)+seq(110).map(i=>{const z=.3+rnd(i+200);return circ(((rnd(i)*1200-F*z*v)%1200+1200)%1200-60,rnd(i+50)*1920,1.2+z*2.2,C,`opacity="${.35+.5*Math.abs(sn(17,i))}"`)}).join('');
+const sun=(x,y,r)=>[1,.82,.64,.46].map((s,i)=>circ(x,y,r*s,[O,'#f59a45',Y,C][i])).join('');
+const earth=(x,y,r)=>g(circ(0,0,r*1.35,Q,'opacity=".25"')+circ(0,0,r,Q)+`<g clip-path="url(#ec)" transform="scale(${r/100})"><path d="M-90 -40C-40 -80 10 -70 0 -20C-20 20 -60 10 -90 20ZM20 10C70 -20 100 20 70 70C40 90 10 60 20 10Z" fill="${Y}"/><path d="M40 -120A130 130 0 0 1 40 120A90 120 0 0 0 40 -120" fill="${V2}" opacity=".5"/></g>`,`translate(${x} ${y})`);
+const waves=(x,y,a,t,n=5,c=Y,w=.42)=>seq(n).map(i=>{const r=((i/n+t*.45)%1)*900+60;return`<path d="M${x+Math.cos(a-w)*r} ${y+Math.sin(a-w)*r}A${r} ${r} 0 0 1 ${x+Math.cos(a+w)*r} ${y+Math.sin(a+w)*r}" stroke="${c}" stroke-width="10" fill="none" opacity="${1-r/960}" stroke-linecap="round"/>`}).join('');
+const sig=(y,f,c=O)=>L('M-20 '+(y+f(0))+seq(109).map(i=>`L${i*10} ${y+f(i)}`).join(''),c,9);
+const flat=y=>sig(y,()=>0),data=(y,k)=>sig(y,i=>i<k*108?(rnd(Math.floor(i/2)+Math.floor(F/3))-.5)*220:0,Y),sine=y=>sig(y,i=>Math.sin(i*.28-F*.3)*46,Y);
+const ship=(n,x,y,s,o={})=>fig(n,x,y+sn(26)*14,s,{still:1,r:sn(40)*2+(o.r||0),f:o.f,op:o.op});
+const lamp=(x,y,on)=>g((on?circ(0,0,92,Y,'opacity=".25"'):'')+circ(0,0,54,on?Y:'#2b2b5a',`stroke="${C}" stroke-width="7"`),`translate(${x} ${y})`);
+const cross=t=>L(`M-190 190L${mix(-190,190,eo(t*4-.6))} ${mix(190,-190,eo(t*4-.6))}`,O,38);
+const wrench=`<path d="M-40 170V-20A90 90 0 0 1 -60 -170L-22 -120H22L60 -170A90 90 0 0 1 40 -20V170A40 40 0 0 1 -40 170Z" fill="${C}"/>`,gear=seq(10).map(i=>`<rect x="-26" y="-160" width="52" height="70" fill="${C}" transform="rotate(${i*36})"/>`).join('')+circ(0,0,118,C)+circ(0,0,48,V);
+const ground=(c='#0a0a22')=>`<path d="M-20 1500Q540 1400 1100 1500V1960H-20Z" fill="${c}"/>`;
+const bub=(x,y,s,c,tc,w,k)=>g(`<rect x="${-w/2}" y="-70" width="${w}" height="140" rx="60" fill="${c}"/>`+tx(0,22,s,60,tc,'font-family="K"'),`translate(${x} ${y}) scale(${eo(k)})`);
+const note=s=>tx(540,1822,s,32,C,'font-family="K" opacity=".85"');
+const S=[
+(t,k)=>sky(.4,V2)+circ(540,860,430,O,'opacity=".9"')+ship(3,540,1270,mix(.92,.86,k),{f:`brightness(${t<.5?1:F%14<4?.9:mix(.95,.4,k)})`})+data(1420,1-eo(t*.9)),
+(t,k)=>sky(.5)+ship(2,mix(560,640,k),940,mix(1.1,.62,k))+earth(170,1290,26)+L(`M200 1270L600 850`,C,4,'none','stroke-dasharray="6 22"'),
+(t,k)=>full(V2)+flat(980),
+(t,k)=>sky(.6)+sun(540,860,450)+ship(1,540,1270,mix(.72,.8,k))+note('เหตุการณ์จริง ที่มา NASA'),
+(t,k)=>full(O)+seq(9).map(i=>`<rect x="-20" y="${980+i*58}" width="1120" height="${10+i*5}" fill="${V}"/>`).join('')+circ(540,980,330,Y)+g(`<path d="M0 -150C60 -90 60 20 44 90H-44C-60 20 -60 -90 0 -150Z" fill="${C}" stroke="${V}" stroke-width="10"/><path d="M-30 100L0 ${170+rnd(F)*50}L30 100Z" fill="${V}"/>`,`translate(860 ${mix(1250,380,k*k)}) rotate(8)`)+tx(540,1010,'1977',430,C,`font-family="H" stroke="${V}" stroke-width="26" paint-order="stroke"`),
+(t,k)=>sky(.3)+ship(3,540,1290,mix(.88,.92,k),{f:`brightness(${F%23<3?.5:.85})`})+note('บทพูดของยาน แต่งขึ้นเพื่อเล่าเรื่อง'),
+(t,k)=>sky(.3)+seq(6).map(i=>lamp(250+(i%3)*290,800+Math.floor(i/3)*280,t<.25+i*.26&&i<5||i==5)).join('')+note('บทพูดของยาน แต่งขึ้นเพื่อเล่าเรื่อง'),
+(t,k)=>sky(.5)+g(wrench,'translate(540 920) rotate(28) scale(1.7)')+g(cross(t),'translate(540 920) scale(1.7)'),
+(t,k)=>sky(.5)+g(gear,`translate(540 920) rotate(${F}) scale(1.5)`)+g(cross(t),'translate(540 920) scale(1.7)'),
+(t,k)=>sky(.6,V2)+ship(2,540,1060,mix(.7,.28,k)),
+(t,k)=>sky(.2)+waves(620,800,-.75,t)+ground()+fig(4,420,1600,.95,{still:1}),
+(t,k)=>sky(.4)+earth(190,1240,96)+ship(2,860,800,.5)+L('M270 1170L800 700',C,5,'none','stroke-dasharray="8 24"')+circ(mix(270,800,k),mix(1170,700,k),40,Y,'opacity=".35"')+circ(mix(270,800,k),mix(1170,700,k),17,C)+tx(540,1420,'ราว 25,900 ล้านกิโลเมตร',54,Y,'font-family="K"'),
+(t,k)=>sky(.3)+waves(700,760,2.3,t,6)+ship(2,700,1050,.86)+earth(120,1420,46),
+(t,k)=>full(V2)+sky(.2,V2)+sine(980),
+(t,k)=>sky(.2)+sun(780,700,180)+ground()+fig(5,540,1640,mix(.88,.93,k),{still:1}),
+(t,k)=>sky(.3)+sun(540,900,mix(200,480,eo(t)))+data(960,eo(t*.8))+fig(5,540,1760,.74,{still:1}),
+(t,k)=>sky(.4)+sun(540,860,470)+ship(3,540,1270,mix(.88,.93,k),{f:'brightness(1.12)'}),
+(t,k)=>sky(.2)+ground('#0e2f3a')+fig(6,540,1600,1.05,{still:1}),
+(t,k)=>full(V2)+sky(.2,V2)+ground('#101030')+fig(6,540,1640,mix(1.15,1.22,k),{still:1,f:'brightness(.6)'}),
+(t,k)=>sky(.3)+waves(760,980,-1.1,t,5,Y,.5)+ground('#0e2f3a')+fig(6,480,1620,1.12,{still:1}),
+(t,k)=>sky(.3)+bub(640,800,'วันนี้ไม่ไหวว่ะ',Y,V,640,t*4)+bub(430,1010,'อยู่ตรงนี้นะ',C,V,560,(t-1)*4)+fig(6,540,1640,.62,{still:1}),
+(t,k)=>sky(.3)+circ(540,900,430,Q)+phone(540,850+(1-eo(t*3))*600,.92,-4+sn(20)*2,C)+note(APP),
+(t,k)=>sky(.3)+circ(540,900,430,O)+phone(540,850,mix(.92,.97,k),4+sn(20)*2,C)+note(APP),
+(t,k)=>sky(1.4,V2)+ship(2,540,1020,mix(.8,.4,k)),
+(t,k)=>sky(.5)+ship(3,540,1280,.9,{f:'brightness(.7)',r:J(3,2)})+seq(9).map(i=>L(`M${540+(rnd(i+Math.floor(F/3))-.5)*500} ${1100+(rnd(i+9+Math.floor(F/3))-.5)*300}l${rnd(i)*60-30} ${rnd(i+3)*60-30}`,Y,8)).join(''),
+(t,k)=>sky(.3)+sun(860,560,150)+waves(620,800,-.75,t,7)+ground()+fig(4,420,1600,.95,{still:1}),
+(t,k)=>sky(.8)+sun(540,860,mix(420,900,k*k))+ship(1,540,1230,mix(.7,.82,k)),
+(t,k)=>sky(.3,V2)+circ(540,860,mix(430,470,k),O,'opacity=".9"')+ship(3,540,1270,mix(.86,.92,k))+(F%30<18?`<rect x="516" y="1395" width="48" height="16" fill="${Y}"/>`:'')];
+const cap=(q,t,i)=>{const z=fit('H',q.t,150,940),e=eo(t*2.6+.2),c=q.w=='S'?Y:C;return i==20?tx(540,440,q.s,64,Y,'font-family="M"')+tx(540,560,q.t,104,Y,`font-family="H" stroke="${V2}" stroke-width="20" paint-order="stroke"`):g((q.s?tx(0,-z*1.06-24,q.s,62,c,`font-family="${q.w=='S'?'M':'K'}" stroke="${V2}" stroke-width="18" paint-order="stroke"`):'')+tx(0,0,q.t,z,c,`font-family="H" stroke="${V2}" stroke-width="22" paint-order="stroke" stroke-linejoin="round"`),`translate(540 ${1690-(1-e)*-26})`,`opacity="${e}"`)};
+const defs=()=>`<clipPath id="ec"><circle r="100"/></clipPath><pattern id="gr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff"/><circle cx="5.5" cy="5" r="1" fill="#000"/></pattern><radialGradient id="vg" cy=".48" r=".85"><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".6"/></radialGradient>`;
+go({S,cap,defs,fonts:['H','M','K'],im:['c1','c2','c3','c4','c5','c6'],show:{'สิบสี่พฤศจิกายน':'14 พฤศจิกายน','วอยเอเจอร์หนึ่ง':'วอยเอเจอร์ 1','ปีหนึ่งเก้าเจ็ดเจ็ด':'ปี 1977','แปดธันวาคม':'8 ธันวาคม'},
+ post:()=>`<rect width="1080" height="1920" fill="url(#gr)" opacity=".10"/><rect width="1080" height="1920" fill="url(#vg)"/><rect x="26" y="26" width="1028" height="1868" fill="none" stroke="${C}" stroke-width="5" opacity=".5"/>`,
+ cov:()=>sky(0)+sun(540,960,480)+ship(3,540,1420,.93)+tx(540,300,'มันพังมาตลอดทาง',112,C,`font-family="H" stroke="${V2}" stroke-width="22" paint-order="stroke"`)+tx(540,430,'แต่ยังส่งสัญญาณกลับบ้าน',84,Y,`font-family="H" stroke="${V2}" stroke-width="22" paint-order="stroke"`)+tx(540,1720,'แล้วคุณล่ะ ยังอยู่ไหม?',96,C,`font-family="M" stroke="${V2}" stroke-width="22" paint-order="stroke"`)});
+</script>

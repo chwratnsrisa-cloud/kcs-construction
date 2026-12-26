@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:H;src:url(/fonts/Kanit-Black.ttf)}@font-face{font-family:M;src:url(/fonts/Kanit-ExtraBoldItalic.ttf)}@font-face{font-family:K;src:url(/fonts/Kanit-Bold.ttf)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#ffe600}svg{position:absolute;inset:0}</style><svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script src="../engine.js"></script><script>
+const Y='#ffe600',K_='#ff2e88',Q='#00c9c0',I='#17120f',W='#fff';talk={2:a=>a<.16?'c2':a<.5?'c3b':'c3',3:a=>a<.13?'c2':a<.5?'c3b':'c3'};
+const bg=(c,c2)=>full(c)+`<g transform="translate(540 1050) rotate(${F*.5})">`+seq(12).map(i=>{const a=i/12*6.283;return`<path d="M0 0L${Math.cos(a)*1700} ${Math.sin(a)*1700}L${Math.cos(a+.26)*1700} ${Math.sin(a+.26)*1700}Z" fill="${c2}"/>`}).join('')+'</g><rect width="1080" height="1920" fill="url(#dt)" opacity=".16"/>';
+const st=(s,w=26)=>`<g stroke="${W}" stroke-width="${w}" stroke-linejoin="round">${s}</g>${s}`;
+const shoe=(x,y,r,s)=>g(st(`<path d="M-190 -330C-60 -360 80 -340 100 -200C120 -60 90 20 110 160C120 320 -20 360 -90 340C-200 320 -210 180 -170 60C-140 -60 -250 -220 -190 -330Z" fill="${I}"/>`)+seq(8).map(i=>L(`M-130 ${-250+i*70}q60 -34 170 0`,'#5a5048',16)).join(''),`translate(${x} ${y}) rotate(${r}) scale(${s})`);
+const pow=(x,y,r,c)=>`<path d="M${seq(24).map(i=>{const a=i/24*6.283,q=r*(i%2?.62:1)*(.9+rnd(i)*.2);return`${x+Math.cos(a)*q} ${y+Math.sin(a)*q}`}).join('L')}Z" fill="${c}" stroke="${I}" stroke-width="16" stroke-linejoin="round"/>`;
+const box=(x,y,s,lab)=>g(`<rect x="-120" y="-100" width="240" height="200" fill="#d79a55" stroke="${I}" stroke-width="12"/><rect x="-26" y="-100" width="52" height="60" fill="#f2cf9a"/>`+(lab?tx(0,56,lab,56,I,'font-family="H"'):''),`translate(${x} ${y}) scale(${s})`);
+const press=(y,s)=>`<rect x="140" y="${y-420}" width="800" height="250" fill="#8f97a3" stroke="${I}" stroke-width="16"/><rect x="450" y="-60" width="180" height="${y-360}" fill="#b9c0ca" stroke="${I}" stroke-width="14"/><rect x="100" y="${y-190}" width="880" height="80" fill="#5d6570" stroke="${I}" stroke-width="16"/>`+tx(540,y-255,s,130,Y,`font-family="H" stroke="${I}" stroke-width="20" paint-order="stroke"`);
+const src=tx(540,1760,'ที่มา: Jayaram & Full · PNAS 2016',40,I,'font-family="K"');const base=`<rect x="60" y="1560" width="960" height="90" fill="#5d6570" stroke="${I}" stroke-width="16"/>`;
+const egg=t=>g(st(`<rect x="-230" y="-130" width="460" height="260" rx="110" fill="#8a4b20" stroke="${I}" stroke-width="14"/>`)+seq(8).map(i=>L(`M${-170+i*48} -110V110`,I,8)).join('')+`<path d="M-150 -128h40M-60 -128h80" stroke="#c97a3c" stroke-width="16"/>`+tx(290,-150,'z',110,W,`font-family="H" stroke="${I}" stroke-width="16" paint-order="stroke"`)+tx(370,-250,'Z',150,W,`font-family="H" stroke="${I}" stroke-width="16" paint-order="stroke"`),`translate(500 1200) rotate(${sn(6)*3}) scale(1.3)`);
+const sm=(n,y,s)=>seq(n).map(i=>fig(2,130+i*(820/(n-1)),y-Math.abs(Math.sin(F/5+i))*50,s,{still:1,flip:i%2})).join('');
+const sign=(x,y,s,c,r)=>g(st(`<path d="M-190 -60H140L210 0L140 60H-190Z" fill="${c}" stroke="${I}" stroke-width="12"/>`)+tx(-10,26,s,76,W,`font-family="H" stroke="${I}" stroke-width="12" paint-order="stroke"`),`translate(${x} ${y}) rotate(${r})`);
+const S=[
+(t,k)=>bg(K_,'#ff5ba3')+shoe(560,mix(-300,520,eo((t-.15)*3)),12,1.2)+fig(1,540,1880,mix(1.3,1.08,eo(t*4))*(1),{sy:t>.45&&t<.7?.72:1,b:12}),
+(t,k)=>bg(Y,'#ffd000')+fig(3,540,1960,mix(1.4,1.2,eo(t*4)),{b:14}),
+(t,k)=>bg(Q,'#25ddd4')+sm(5,1250,.27)+fig(1,540,1880,.98,{b:14}),
+(t,k)=>bg(Y,'#fff27a')+fig(7,540+J(3,14),1960,mix(1.45,1.3,eo(t*5)),{b:20,j:16}),
+(t,k)=>bg(K_,'#ff5ba3')+fig(7,330,1900,.92,{b:14,j:8})+fig(2,800,1900,.62,{hold:1,still:1}),
+(t,k)=>bg(Q,'#25ddd4')+fig(3,540,1960,mix(1.4,1.22,eo(t*4)),{b:14}),
+(t,k)=>bg(K_,'#ff5ba3')+pow(540,1250,560,Y)+fig(1,540,1880,1.05,{b:16}),
+(t,k)=>bg(Y,'#ffd000')+fig(3,540,1960,1.24,{r:-4,b:14}),
+(t,k)=>bg('#7cc4ff','#93d0ff')+box(200,1150,1.1)+box(880,1190,1.2,'0 ออเดอร์'.slice(0,1))+box(230,930,.9)+fig(6,540,1880,1.02,{b:8,j:4}),
+(t,k)=>bg('#7cc4ff','#93d0ff')+fig(6,540,1900,mix(1.08,1.18,k),{b:8,j:4})+g(st(`<path d="M-120 0V-240H60L130 -120L60 0Z" fill="${W}" stroke="${I}" stroke-width="12"/>`)+tx(-14,-90,'เลิก',86,K_,'font-family="H"'),'translate(850 900) rotate(9)'),
+(t,k)=>bg(Q,'#25ddd4')+fig(2,540,1960,1.2,{b:6}),
+(t,k)=>bg('#7cc4ff','#93d0ff')+tx(540,1330,'3',900,Y,`font-family="H" stroke="${I}" stroke-width="40" paint-order="stroke"`)+fig(6,540,1860,.6,{b:6}),
+(t,k)=>bg(K_,'#ff5ba3')+pow(540,1300,700,Y)+fig(3,540,1960,mix(1.7,1.32,eo(t*5)),{b:18}),
+(t,k)=>bg(Q,'#25ddd4')+egg(t)+fig(1,870,1890,.5,{b:14}),
+(t,k)=>bg('#dfe4ea','#eef1f5')+base+src+fig(4,540,1560,.82,{still:1,hold:1})+press(mix(760,1180,k),'?'),
+(t,k)=>bg('#dfe4ea','#eef1f5')+base+src+fig(4,540,1560,.86,{still:1,sy:mix(.95,.6,eo(t*2))})+press(mix(1180,1340,eo(t*2)),'เกือบ '+Math.round(900*eo(t*1.6))+' เท่า'),
+(t,k)=>bg('#dfe4ea','#eef1f5')+base+src+fig(4,540,1560,.86,{still:1,sy:.58+J(2,.02)})+press(1342+J(3,5),'เกือบ 900 เท่า'),
+(t,k)=>bg(Y,'#ffd000')+pow(540,1250,620,K_)+fig(4,540,1720,mix(.7,.96,eo(t*4)),{b:20,sy:1+sn(3)*.05}),
+(t,k)=>bg('#7cc4ff','#93d0ff')+fig(7,540,1960,1.24,{b:12}),
+(t,k)=>bg(Q,'#25ddd4')+fig(3,540,1960,1.2,{b:10,r:3}),
+(t,k)=>bg(K_,'#ff5ba3')+fig(4,540,1640,.95*(1+sn(3)*.12),{sy:(1-sn(3)*.12)/(1+sn(3)*.12),b:10}),
+(t,k)=>full('#4a3a2e')+seq(60).map(i=>{const r=Math.floor(i/5),x=(i%5)*240-(r%2)*120;return`<rect x="${x}" y="${r*160}" width="228" height="148" fill="${r%2?'#a5522f':'#b55f38'}"/>`}).join('')+`<rect x="-20" y="1230" width="1120" height="190" fill="${I}"/>`+fig(4,mix(-420,560,eo(t*.9)),1412,1.0,{sy:.27,b:3}),
+(t,k)=>bg(Y,'#ffd000')+`<rect x="800" y="860" width="34" height="900" fill="#8a4b20" stroke="${I}" stroke-width="10"/>`+sign(810,940,'ทางเดิม','#9a9a9a',-5)+(t>.6?sign(820,1130,'ทางใหม่',K_,4):'')+fig(1,380,1880,1.02,{b:14}),
+(t,k)=>bg(K_,'#ff5ba3')+g(st(`<path d="M0 260C-480 -60 -270 -420 0 -170C270 -420 480 -60 0 260Z" fill="#ff1744" stroke="${I}" stroke-width="16"/>`),`translate(540 1080) scale(${1.35+Math.abs(sn(4))*.1})`)+fig(3,540,1960,.86,{b:16}),
+(t,k)=>bg(Q,'#25ddd4')+phone(790,1250,.72,9,W)+fig(8,400,1890,1.05,{b:10})+tx(540,1866,APP,34,I,`font-family="K" stroke="${W}" stroke-width="12" paint-order="stroke"`),
+(t,k)=>bg(Y,'#ffd000')+phone(540,1200,1,-4+sn(6)*2,W)+pow(880,820,130,'#3ddc84')+L('M830 820L866 858L936 780',W,26)+tx(540,1866,APP,34,I,`font-family="K" stroke="${W}" stroke-width="12" paint-order="stroke"`),
+(t,k)=>bg(Y,'#ffd000')+phone(540,1200,1,4+sn(6)*2,W)+pow(200,820,130,K_)+L('M156 776L244 864M244 776L156 864',W,26)+tx(540,1866,APP,34,I,`font-family="K" stroke="${W}" stroke-width="12" paint-order="stroke"`),
+(t,k)=>bg(Q,'#25ddd4')+pow(540,1250,640,Y)+fig(3,540,1960,1.22,{b:14}),
+(t,k)=>bg('#ffb3d3','#ffc4dd')+seq(9).map(i=>g('<path d="M0 26C-48 -6 -27 -42 0 -17C27 -42 48 -6 0 26Z" fill="#ff2e88"/>',`translate(${rnd(i)*1000+40} ${1700-((rnd(i+4)*900+t*300)%900)}) scale(${1+rnd(i+2)*1.4})`)).join('')+fig(2,300,1900,.68,{still:1,hold:1})+fig(8,770,1890,1.0,{still:1}),
+(t,k)=>bg(K_,'#ff5ba3')+pow(560,1200,720,Y)+fig(8,540,1910,mix(1.6,1.3,eo(t*4)),{b:20,j:10}),
+(t,k)=>bg(Y,'#ffd000')+fig(5,540,1760,mix(1.25,1.1,eo(t*4)),{b:24,flip:0}),
+(t,k)=>bg(Q,'#25ddd4')+seq(5).map(i=>circ(mix(700,900,k)+i*70,1700-rnd(i)*60,46-i*6,W,`stroke="${I}" stroke-width="9"`)).join('')+fig(5,mix(620,-330,k*k),1760,.95,{b:30})+g(fig(8,0,0,.8,{b:16}),`translate(${mix(1300,820,eo(t*3))} 1890)`)];
+const cap=(q,t,i)=>{const rch=q.w=='R',n=q.t.length,z=fit('H',q.t,230,900),c=rch?Y:W,bgY=[1,7,17,22,25,26,30].includes(i),fc=bgY&&rch?K_:c,p=t<.16?mix(.3,1.16,t/.16):mix(1.16,1,eo((t-.16)*8)),r=[-5,4,-3,5][i%4];
+ const T2=(y,s,z,f,c)=>tx(0,y,s,z,c,`font-family="${f}" stroke="${W}" stroke-width="${z*.3}" paint-order="stroke" stroke-linejoin="round"`).replace(W,W)+tx(0,y,s,z,c,`font-family="${f}" stroke="${I}" stroke-width="${z*.17}" paint-order="stroke" stroke-linejoin="round"`);
+ return g(T2(0,q.t,z,'H',fc)+(q.s?T2(-z*1.12-26,q.s,84,'M',W):''),`translate(${540+J(7,A*8)} ${q.s?520:460}) rotate(${r}) scale(${p})`)};
+const defs=()=>`<pattern id="dt" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="15" cy="15" r="8" fill="#000"/></pattern>`;
+go({S,cap,defs,fonts:['H','M','K'],im:['c1','c2','c3','c3b','c4','c5','c6','c7','c8'],cam:(i,t)=>{const m=[0,3,12,16,29].includes(i)?26*Math.exp(-t*5)+A*5:0;return`translate(${J(5,m)} ${J(6,m)})`},
+ cov:()=>{A=1;const b=(y,s,z,c)=>tx(540,y,s,z,W,`font-family="H" stroke="${W}" stroke-width="${z*.32}" stroke-linejoin="round"`)+tx(540,y,s,z,c,`font-family="H" stroke="${I}" stroke-width="${z*.18}" paint-order="stroke" stroke-linejoin="round"`);return bg(K_,'#ff5ba3')+pow(540,1300,760,Y)+fig(3,540,1960,1.34)+b(290,'โดนเหยียบทีเดียว',116,W)+b(480,'จะเลิกแล้วเหรอ?',126,Y)}});
+</script>

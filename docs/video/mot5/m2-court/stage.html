@@ -1,0 +1,55 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:H;src:url(/fonts/Trirong-Black.ttf)}@font-face{font-family:M;src:url(/fonts/Trirong-BoldItalic.ttf)}@font-face{font-family:K;src:url(/fonts/Trirong-SemiBold.ttf)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#efe4cc}svg{position:absolute;inset:0}</style><svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script src="../engine.js"></script><script>
+const P='#efe4cc',N_='#1d2b4a',R_='#7c2136',I='#1a1712',G='#c89b3c';talk={2:a=>a<.22?'c2':'c3',3:a=>a<.22?'c2':'c3'};
+const paper=(c=P)=>full(c)+`<rect width="1080" height="1920" fill="url(#${c==P?'e1':'e2'})" opacity=".5"/>`;
+const wood=y=>`<rect x="-40" y="${y}" width="1160" height="900" fill="#5a3a22"/><path d="M-40 ${y}H1120" stroke="${I}" stroke-width="8"/>`+seq(9).map(i=>L(`M-40 ${y+40+i*60}C300 ${y+20+i*60+rnd(i)*30} 700 ${y+70+i*60-rnd(i+3)*30} 1120 ${y+44+i*60}`,'#46290f',4)).join('')+`<rect x="60" y="${y+70}" width="960" height="600" fill="none" stroke="#3b2412" stroke-width="10"/>`;
+const rays=(c,x=540,y=850)=>seq(40).map(i=>{const a=i/40*6.283,r=260+rnd(i)*80;return L(`M${x+Math.cos(a)*r} ${y+Math.sin(a)*r}L${x+Math.cos(a)*1400} ${y+Math.sin(a)*1400}`,c,3+i%3)}).join('');
+const col=()=>[70,1010].map(x=>`<rect x="${x-70}" y="150" width="140" height="1300" fill="#dccfae" stroke="${I}" stroke-width="6"/>`+seq(5).map(i=>L(`M${x-46+i*23} 170V1440`,'#9d8f6d',4)).join('')+`<rect x="${x-92}" y="110" width="184" height="56" fill="#dccfae" stroke="${I}" stroke-width="6"/>`).join('');
+const court=()=>paper()+col()+`<path d="M160 1300V500A380 380 0 0 1 920 500V1300Z" fill="#e3d5b3" stroke="${I}" stroke-width="5"/>`;
+const mirror=(n,cr,o={})=>g(`<ellipse rx="372" ry="500" fill="#7a5a26" stroke="${I}" stroke-width="10"/><ellipse rx="330" ry="455" fill="#c4cdc9"/><g clip-path="url(#mr)">${fig(n,0,Z[n][1]*(o.s||.98)-395,o.s||.98,{flip:1,j:6})}</g><ellipse rx="330" ry="455" fill="none" stroke="${I}" stroke-width="8"/>`+`<g clip-path="url(#mr)">`+seq(Math.floor(cr)).map(i=>{const a=rnd(i+2)*6.283;let x=20,y=-60,d=`M${x} ${y}`;for(let j=0;j<5;j++){x+=Math.cos(a+(rnd(i*7+j)-.5)*1.1)*120;y+=Math.sin(a+(rnd(i*7+j)-.5)*1.1)*120;d+=`L${x} ${y}`}return L(d,'#fff',9)+L(d,I,3)}).join('')+'</g>',`translate(540 ${o.y||820}) rotate(${o.r||0})`);
+const stamp=(s,t,x,y,c=R_)=>g(`<rect x="-250" y="-96" width="500" height="176" rx="18" fill="none" stroke="${c}" stroke-width="16"/>`+tx(0,38,s,128,c,'font-family="H"'),`translate(${x} ${y}) rotate(-11) scale(${mix(2.4,1,eo(t*5))})`,`opacity="${cl(t*6)}"`);
+const reel=(x)=>g(circ(0,0,120,I)+seq(3).map(i=>circ(Math.cos(i*2.094)*64,Math.sin(i*2.094)*64,30,P)).join('')+circ(0,0,20,P),`translate(${x} 0) rotate(${F*7})`);
+const recorder=()=>g(`<rect x="-360" y="-240" width="720" height="480" rx="24" fill="#8b8f86" stroke="${I}" stroke-width="12"/>`+reel(-165)+reel(165)+`<rect x="-90" y="150" width="180" height="56" fill="${P}" stroke="${I}" stroke-width="6"/>`+circ(280,185,22,F%20<10?R_:'#4a1420'),'translate(540 1020)');
+const files=k=>seq(Math.floor(3+k*13)).map(i=>`<rect x="${250+rnd(i)*60}" y="${1230-i*58}" width="560" height="50" fill="${i%3?'#d8c08c':'#b9523f'}" stroke="${I}" stroke-width="6"/><rect x="${640+rnd(i)*40}" y="${1240-i*58}" width="90" height="28" fill="${P}"/>`).join('');
+const cal=k=>seq(28).map(i=>{const x=190+(i%7)*117,y=560+Math.floor(i/7)*150;return`<rect x="${x-50}" y="${y-60}" width="100" height="130" fill="${P}" stroke="${I}" stroke-width="5"/>`+(i<k*40?L(`M${x-30} ${y-30}L${x+30} ${y+40}M${x+30} ${y-30}L${x-30} ${y+40}`,R_,12):'')}).join('');
+const study=()=>g(`<path d="M-380 -470L370 -480L384 470L-370 480Z" fill="#fbf4e2" stroke="${I}" stroke-width="8"/>`+tx(0,-360,'SELF-COMPASSION',66,I,'font-family="H"')+tx(0,-290,'INCREASES SELF-IMPROVEMENT',40,I,'font-family="K"')+tx(0,-236,'MOTIVATION',40,I,'font-family="K"')+tx(0,-160,'Breines และ Chen · PSPB 2012',36,R_,'font-family="K"')+seq(9).map(i=>L(`M-300 ${-80+i*56}H${i%4==3?90:300}`,i==3||i==4?G:'#a99c80',i==3||i==4?20:8)).join(''),'translate(540 800) rotate(-3)');
+const pot=k=>g(`<path d="M-120 0H120L90 190H-90Z" fill="${R_}" stroke="${I}" stroke-width="9"/>`+L(`M0 0C0 -120 ${mix(0,60,k)} ${mix(-250,-190,k)} ${mix(0,190,k)} ${mix(-330,-90,k)}`,'#4d6b3a',16)+g('<path d="M0 0C50 -60 130 -50 150 0C100 40 40 40 0 0Z" fill="#5f8447" stroke="#1a1712" stroke-width="6"/>',`translate(${mix(0,120,k)} ${mix(-220,-150,k)}) rotate(${mix(-30,80,k)})`),'translate(520 1040) scale(1.35)');
+const book=t=>g(`<path d="M0 -40C-120 -110 -300 -100 -400 -50V220C-300 170 -120 170 0 230C120 170 300 170 400 220V-50C300 -100 120 -110 0 -40Z" fill="#fbf4e2" stroke="${I}" stroke-width="10"/><path d="M0 -40V230" stroke="${I}" stroke-width="7"/>`+seq(5).map(i=>L(`M-340 ${0+i*36}C-240 ${-34+i*36} -120 ${-30+i*36} -40 ${4+i*36}M340 ${0+i*36}C240 ${-34+i*36} 120 ${-30+i*36} 40 ${4+i*36}`,'#a99c80',6)).join('')+g('<path d="M0 0C60 -90 190 -130 380 -90C300 -40 120 10 0 0Z" fill="#fbf4e2" stroke="#1a1712" stroke-width="6"/>',`scale(${Math.cos(t*5)} 1)`),'translate(540 960)');
+const sand=t=>g(`<path d="M-90 -140H90L14 0L90 140H-90L-14 0Z" fill="#fbf4e2" stroke="${I}" stroke-width="10"/><path d="M${-60} ${mix(-100,-60,cl(t/2))}H60L8 -8H-8Z" fill="${G}"/><path d="M-70 130L0 ${mix(110,40,cl(t/2))}L70 130Z" fill="${G}"/>`,'translate(540 610)');
+const zm=(t,a=1.06)=>mix(a+.12,a,eo(t*4));
+const S=[
+(t,k)=>court()+rays('#b9a77c')+fig(1,540,1400,1.08,{r:t<.5?mix(-7,3,eo(t*5)):0})+wood(1330),
+(t,k)=>`<rect width="545" height="1920" fill="${R_}"/><rect x="540" width="545" height="1920" fill="${N_}"/><rect width="1080" height="1920" fill="url(#e2)" opacity=".4"/>`+g(fig(6,280,1420,.95),'','clip-path="url(#l)"')+g(fig(7,800,1420,.82),'','clip-path="url(#r)"')+L('M540 0V1920',P,10),
+(t,k)=>paper()+rays('#b9a77c')+fig(5,540-(1-eo(t*2))*230,1420,1.0,{op:.75,f:'sepia(1) hue-rotate(300deg)'})+fig(5,540+(1-eo(t*2))*230,1420,1.0,{op:.8}),
+(t,k)=>court()+fig(4,600,1420,mix(1.12,1.05,eo(t*3)))+wood(1390),
+(t,k)=>paper(N_)+circ(800,420,120,'#efe4cc')+circ(850,395,105,N_)+seq(24).map(i=>circ(rnd(i)*1080,rnd(i+7)*800+100,3+rnd(i)*4,P)).join('')+fig(7,540,1400,1.05),
+(t,k)=>court()+files(k),
+(t,k)=>court()+fig(6,540,1470,zm(t),{j:4})+wood(1390),
+(t,k)=>court()+fig(4,860,1420,.72,{still:1})+recorder(),
+(t,k)=>paper('#33161e')+mirror(6,1,{s:1.0}),
+(t,k)=>paper('#33161e')+mirror(6,4,{s:1.12,r:J(3,1.2)}),
+(t,k)=>paper('#33161e')+mirror(6,9,{s:1.3,r:J(3,2)}),
+(t,k)=>court()+fig(2,540,1450,zm(t,1.1)),
+(t,k)=>paper(N_)+fig(5,540,2060,mix(1.7,1.8,k)),
+(t,k)=>paper(N_)+mirror(7,10,{s:1.02}),
+(t,k)=>paper()+rays('#b9a77c')+fig(5,330,1420,.95)+g(fig(5,0,0,.95,{flip:1,f:'hue-rotate(28deg) saturate(.75)'}),'translate(750 1420)')+(k>.4?g(`<path d="M-150 -90H150V60H30L0 110L-14 60H-150Z" fill="${R_}" stroke="${I}" stroke-width="8"/>`+tx(0,24,'แกมันโง่',72,P,'font-family="H"'),`translate(800 330) scale(${eo((k-.4)*6)})`):''),
+(t,k)=>court()+fig(2,540,1470,mix(1.15,1.22,k)),
+(t,k)=>paper(R_)+rays('#a8465c')+fig(6,540,1500,zm(t,1.2),{j:9}),
+(t,k)=>paper()+rays('#cdbb90')+fig(2,540,1470,mix(1.18,1.26,k)),
+(t,k)=>paper()+cal(k)+fig(7,540,1450,.62),
+(t,k)=>paper(N_)+seq(22).map(i=>tx(rnd(i)*1000+40,((rnd(i+4)*1500+t*620)%1500)-20,i%2?'โง่':'ห่วย',50+rnd(i+8)*60,i%3?'#5c6d95':'#b04a5e','font-family="H"')).join('')+fig(7,540,1420,1.0),
+(t,k)=>paper()+pot(eo(t*1.4)),
+(t,k)=>court()+study(),
+(t,k)=>paper('#e9d9ae')+rays('#cfae5c')+fig(8,540,1470,mix(1.16,1.22,k)),
+(t,k)=>paper()+g(`<path d="M-300 -400H300V400H-300Z" fill="#fbf4e2" stroke="${I}" stroke-width="8"/>`+seq(10).map(i=>L(`M-240 ${-300+i*64}H${100+rnd(i)*130}`,'#a99c80',9)).join(''),'translate(540 830) rotate(4)')+stamp('สอบตก',t,560,800),
+(t,k)=>court()+book(t)+sand(t),
+(t,k)=>court()+rays('#b9a77c')+fig(1,540,1400,1.12,{r:t<.5?mix(-7,3,eo(t*5)):0})+wood(1330),
+(t,k)=>paper('#e9d9ae')+rays('#cfae5c')+g('<path d="M0 330C-560 -60 -330 -500 0 -210C330 -500 560 -60 0 330Z" fill="#7c2136" stroke="#1a1712" stroke-width="12"/>',`translate(540 820) scale(${1.25+sn(4)*.03})`)+fig(8,540,1450,1.05),
+(t,k)=>court()+phone(430,840,.98,-4,I)+g(circ(0,0,150,G,`stroke="${I}" stroke-width="10"`)+circ(0,0,120,'none',`stroke="${I}" stroke-width="5"`)+tx(0,48,'10',136,I,'font-family="H"'),`translate(850 ${mix(300,980,eo(t*2.4))}) rotate(${t*60})`),
+(t,k)=>court()+phone(430,840,.98,-4,I)+stamp('ทำได้!',t,790,980,'#3f6a35'),
+(t,k)=>paper('#e9d9ae')+rays('#cfae5c')+fig(8,540,1640,mix(1.45,1.56,k)),
+(t,k)=>court()+fig(1,540,1400,1.15,{r:t<.5?mix(-9,3,eo(t*5)):0,still:1})+wood(1330)];
+const cap=(q,t,i)=>{const z=fit('H',q.t,118,860),c=q.w=='F'?R_:q.w=='H'?N_:I;return g(`<rect x="-478" y="-150" width="956" height="276" fill="#fbf4e2" stroke="${I}" stroke-width="7"/><rect x="-462" y="-134" width="924" height="244" fill="none" stroke="${c}" stroke-width="4"/>`+(q.s?tx(0,-66,q.s,58,I,'font-family="K"'):'')+tx(0,q.s?z*.5+18:z*.34-12,q.t,z,c,'font-family="H"'),`translate(540 ${1590+(1-eo(t*7+.35))*40})`)+([27,28].includes(i)?tx(540,1772,APP,33,I,`font-family="K" stroke="${P}" stroke-width="10" paint-order="stroke"`):'')};
+const defs=()=>`<clipPath id="mr"><ellipse rx="326" ry="450"/></clipPath><clipPath id="l"><rect width="538" height="1920"/></clipPath><clipPath id="r"><rect x="544" width="540" height="1920"/></clipPath>${[['e1','#c9b98f'],['e2','#000']].map(c=>`<pattern id="${c[0]}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(${c[0]=='e1'?38:-38})"><path d="M0 0V8" stroke="${c[1]}" stroke-width="2"/></pattern>`).join('')}<radialGradient id="vg" cy=".45" r=".85"><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-color="#2a1a08" stop-opacity=".6"/></radialGradient>`;
+go({S,cap,defs,show:{'ปีสองพันสิบสอง':'ปี 2012'},fonts:['H','M','K'],im:['c1','c2','c3','c4','c5','c6','c7','c8'],cam:(i,t,k)=>`translate(540 800) scale(${1+.035*(i%2?k:1-k)}) translate(-540 -800) translate(${[0,25,30].includes(i)?J(5,22*Math.exp(-t*7)):0} 0)`,post:()=>`<rect width="1080" height="1920" fill="url(#vg)"/>`,
+ cov:()=>court()+rays('#b9a77c')+g(fig(6,280,1520,.84),'','clip-path="url(#l)"')+g(fig(7,800,1520,.84),'','clip-path="url(#r)"')+L('M540 560V1500',R_,8)+wood(1500)+g(`<rect x="-500" y="-230" width="1000" height="400" fill="#fbf4e2" stroke="${I}" stroke-width="9"/>`+tx(0,-90,'คนร้ายกับเหยื่อ',122,I,'font-family="H"')+tx(0,80,'คือคนเดียวกัน',138,R_,'font-family="H"'),'translate(540 380)')});
+</script>

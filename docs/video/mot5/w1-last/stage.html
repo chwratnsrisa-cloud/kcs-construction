@@ -1,0 +1,63 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:H;src:url(/fonts/Kanit-SemiBold.ttf)}@font-face{font-family:M;src:url(/fonts/Kanit-Medium.ttf)}@font-face{font-family:X;src:url(/fonts/Kanit-BlackItalic.ttf)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#fff}svg{position:absolute;inset:0}</style><svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script src="../engine.js"></script><script>
+const I='#0d0d10',W='#fff';
+// blocks of the long page: p picture, y top, h height, z zoom, fx/fy focus 0..1, k background, q first phrase, run = footsteps
+const B=[
+{p:5,q:0,y:430,h:1040,z:1.05,fx:.42,fy:.45},
+{p:2,q:2,y:420,h:1110,z:1.12,fx:.5,fy:.55},
+{p:1,q:3,y:440,h:1200,z:.98,fx:.44,fy:.36,run:1},
+{p:6,q:5,y:420,h:1090,z:1.05,fx:.55,fy:.45,k:1},
+{p:3,q:7,y:440,h:1060,z:1.15,fx:.6,fy:.55,k:1,run:1},
+{p:2,q:10,y:640,h:660,z:1.75,fx:.42,fy:.3},
+{p:4,q:11,y:370,h:1200,z:1.05,fx:.45,fy:.45},
+{p:9,q:12,y:400,h:1130,z:1.02,fx:.5,fy:.6,run:1},
+{p:6,q:14,y:700,h:560,z:1.9,fx:.92,fy:.3,k:1},
+{p:8,q:15,y:560,h:860,z:1.15,fx:.5,fy:.35},
+{p:7,q:16,y:400,h:1120,z:1,fx:.45,fy:.5},
+{p:10,q:18,y:250,h:1420,z:1,fx:.52,fy:.5},
+{p:11,q:19,y:440,h:1040,z:1.02,fx:.55,fy:.45},
+{p:0,q:22,y:0,h:0},
+{p:12,q:24,y:380,h:1150,z:1,fx:.55,fy:.42},
+{p:5,q:25,y:560,h:860,z:1.9,fx:.12,fy:.62,k:1,f:'saturate(.35) brightness(.8)'}];
+B.forEach((b,i)=>b.Y=i*1920);const PW=1591,PH=1339;
+const blk=q=>{let i=B.length-1;while(B[i].q>q)i--;return i};
+const poly=(P,c=.55)=>{let d=`M${P[0]}`;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],mx=(a[0]+b[0])/2*c,my=(a[1]+b[1])/2*c;d+=`Q${mx.toFixed(1)} ${my.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`}return d+'Z'};
+// spiky shout balloon with concave sides, like printed action comics
+const spike=(w,h,sd,n=11)=>poly(seq(n).map(i=>{const a=i/n*6.283+.25+(rnd(i+sd)-.5)*.28,r=1.32+rnd(i+sd+30)*.42;return[Math.cos(a)*w*r,Math.sin(a)*h*r]}),.80);
+const lines=q=>q.s?[q.s,q.t]:[q.t];
+// q phrase, x,y centre in block, z size, k kind: y shout, o calm, b dark whisper
+function bub(j,x,y,z,k,tail){const q=T.q[j],t=F/30-(q.v||q.a);if(t<-.001)return'';const e=t<.1?mix(.5,1.12,t/.1):mix(1.12,1,eo((t-.1)*7)),L_=lines(q),w=Math.max(...L_.map(s=>{cx_.font=`${z}px H`;return cx_.measureText(s).width})),h=z*1.32*L_.length,big=k=='y'?J(4,2):0;
+ const bx=w/2+z*.35,by=h/2+z*.3,d=k=='y'?spike(bx*.98,by*1.22,j*7):k=='b'?spike(bx*.95,by*1.2,j*5+3,17):`M${-bx*1.16} 0A${bx*1.16} ${by*1.28} 0 1 1 ${bx*1.16} 0A${bx*1.16} ${by*1.28} 0 1 1 ${-bx*1.16} 0Z`;
+ const fg=k=='b'?W:I,bgc=k=='b'?'#08080c':W,tl=tail?`<path d="M${-34+tail[0]*.12} ${Math.sign(tail[1])*by*.9}L${tail[0]} ${tail[1]}L${34+tail[0]*.12} ${Math.sign(tail[1])*by*.9}Z" fill="${bgc}" stroke="${k=='b'?W:I}" stroke-width="7" stroke-linejoin="round"/>`:'';
+ return g(tl+`<path d="${d}" fill="${bgc}" stroke="${k=='b'?W:I}" stroke-width="7" stroke-linejoin="round"/>`+(tail?`<ellipse rx="${bx*.9}" ry="${by*.96}" fill="${bgc}"/>`:'')+L_.map((s,i)=>tx(0,-h/2+z*1.32*(i+.72)+z*.06,s,z,fg,`font-family="H" ${k=='y'?'transform="skewX(-7)"':''}`)).join(''),`translate(${x+big} ${y}) scale(${e})`)}
+// printed sound word: black ink, white halo, vertical shake blur
+const sfx=(s,x,y,z,r,at,o={})=>{const t=F/30-at;if(t<0||t>(o.d||9))return'';const e=t<.08?mix(1.7,1,t/.08):1,jx=J(x+y,o.j??3);return g(`<g filter="url(#vb)" opacity=".5">${tx(0,0,s,z,o.c||I,'font-family="X"')}</g>`+tx(0,0,s,z,o.c||I,`font-family="X" stroke="${o.h||W}" stroke-width="${z*.13}" paint-order="stroke" stroke-linejoin="round"`),`translate(${x+jx} ${y}) rotate(${r}) scale(${e*(o.sx||.86)} ${e*1.18})`)};
+const steps=(b,q0,q1,pos)=>{const a=T.q[q0].a,n=Math.floor((T.q[q1].z-a)/.34);return seq(n).map(i=>sfx(i%2?'ตึก':'ตึก',pos[i%pos.length][0],pos[i%pos.length][1],pos[i%pos.length][2],pos[i%pos.length][3],a+.1+i*.34,{d:.34*pos.length-.04})).join('')};
+const drops=(n,sd,y,h)=>seq(n).map(i=>{const t=(F/30*(.7+rnd(i+sd))+rnd(i+sd+5))%1,x=rnd(i+sd+9)*1080+t*140-70,yy=y+h*(.1+rnd(i+sd+2)*.7)+t*t*260-t*120;return`<ellipse rx="${5+rnd(i)*8}" ry="${9+rnd(i)*13}" transform="translate(${x} ${yy}) rotate(-30)" fill="#fff" opacity="${.9*(1-t)}"/>`}).join('');
+const speed=(cx,cy,r0,c,n=46,sd=0)=>seq(n).map(i=>{const a=(i+rnd(i+sd+Math.floor(F/3)))/n*6.283,r=r0*(1+rnd(i+Math.floor(F/3)*3)*.5),w=.008+rnd(i+7)*.014;return`<path d="M${cx+Math.cos(a)*r} ${cy+Math.sin(a)*r}L${cx+Math.cos(a-w)*1500} ${cy+Math.sin(a-w)*1500}L${cx+Math.cos(a+w)*1500} ${cy+Math.sin(a+w)*1500}Z" fill="${c}"/>`}).join('');
+const mm=(x,y)=>T.q[x].a+y;
+const fx=[
+()=>sfx('ปี๊นนน!',270,1440,170,-9,.04)+sfx('ตึก',930,1500,120,8,.35)+sfx('ตึก',820,1650,140,6,.7)+bub(0,470,300,92,'y')+bub(1,560,1700-10,0+88,'y'),
+()=>bub(2,540,1610,132,'y')+drops(9,3,420,1000)+sfx('แฮก',190,430,130,-8,3.3),
+()=>sfx('แฮก…',560,330,150,-6,mm(3,.12),{d:.86})+steps(2,3,4,[[880,470,150,8],[190,1330,170,-8],[900,1250,140,6],[200,620,130,-6]])+drops(12,20,330,1100)+bub(3,340,215,112,'y')+bub(4,640,1660,132,'y'),
+()=>bub(5,360,300,120,'b')+bub(6,590,1640,96,'b'),
+()=>sfx('แฮก',170,980,120,-6,mm(7,.2),{c:W,h:I})+sfx('แฮก',930,1180,130,8,mm(8,.2),{c:W,h:I})+bub(7,330,270,104,'b')+bub(8,740,480,104,'b')+bub(9,540,1640,98,'b'),
+()=>bub(10,540,1520,104,'y')+sfx('กึก!',860,560,150,8,mm(10,.15)),
+()=>drops(16,40,370,1100)+bub(11,540,1650,112,'y')+sfx('อ๊ากกก!',420,300,170,-7,mm(11,.35)),
+()=>sfx('ตึก!!',300,560,240,-10,mm(12,.02),{d:1.36})+sfx('ตึก!!',800,640,250,9,mm(13,0))+bub(12,420,270,118,'y')+bub(13,640,1630,132,'y'),
+()=>bub(14,540,1510,108,'b'),
+()=>bub(15,540,360,140,'y')+sfx('ตึกตัก',820,1540,130,6,mm(15,.75)),
+()=>bub(16,470,280,96,'y')+bub(17,600,1660,112,'y'),
+()=>drops(14,70,300,1200)+seq(34).map(i=>{const t=(F/30-T.q[18].a);return`<rect x="-20" y="-9" width="40" height="18" fill="#fff" stroke="${I}" stroke-width="2" transform="translate(${540+(rnd(i)-.5)*1300*eo(t*1.4)} ${1100+(rnd(i+5)-.7)*1300*eo(t*1.2)+t*t*260}) rotate(${i*40+F*9})"/>`}).join('')+sfx('พรึ่บ!!',800,360,220,8,mm(18,.04))+bub(18,430,1690,160,'y'),
+()=>sfx('แฮก…',210,1390,90,-8,mm(19,.1),{j:1})+bub(19,400,290,92,'o',[-10,330])+bub(20,760,1540,96,'o',[60,-260])+bub(21,300,1735,104,'o'),
+()=>{const t=F/30-T.q[22].a;return g(`<rect x="0" y="560" width="1080" height="820" fill="#ffe7c2"/>`+`<clipPath id="kp"><rect y="560" width="1080" height="820"/></clipPath><g clip-path="url(#kp)">`+speed(540,970,430,'#fff',50,3)+'</g>'+`<path d="M0 560H1080M0 1380H1080" stroke="${I}" stroke-width="9"/>`)+phone(540,960+(1-eo(t*3))*500,.93,-5+sn(24),'#111')+tx(540,1840,APP,34,'#555','font-family="M"')+bub(22,540,270,104,'o')+bub(23,540,1650,100,'y')},
+()=>bub(24,540,1660,96,'o'),
+()=>bub(25,540,1580,124,'b')+sfx('ปี๊น…',250,480,130,-8,mm(25,.2),{c:W,h:I})];
+function pic(b,i){if(!b.p)return'';const q1=i+1<B.length?B[i+1].q:T.q.length,a=T.q[b.q].a,z1=T.q[q1-1].z,s=F/30,k=cl((s-a)/(z1-a)),t=s-a,on=s>=a-.3&&s<=z1+.4,v=on?A:0,sh=on?26*Math.exp(-t*6)+v*7:0,bob=b.run?-Math.abs(Math.sin((t-.1)/.34*Math.PI))*26:0,sc=Math.max(1080/PW,b.h/PH)*b.z*1.06*(1+.07*k),w=PW*sc,h=PH*sc,x=cl(540-b.fx*w,1080-w+20,-20),y=cl(b.h/2-b.fy*h,b.h-h+14,-40);
+ return`<clipPath id="k${i}"><rect x="0" y="${b.y}" width="1080" height="${b.h}"/></clipPath><g clip-path="url(#k${i})"><image href="p${String(b.p).padStart(2,'0')}.jpg" x="${x+J(i,sh)}" y="${b.y+y+bob+J(i+9,sh)}" width="${w}" height="${h}" preserveAspectRatio="none" ${b.f?`style="filter:${b.f}"`:''}/>${t<.3&&t>=0?speed(540,b.y+b.h/2,430,b.k?'#000':'#fff',40,i):''}</g><path d="M-9 ${b.y}H1089M-9 ${b.y+b.h}H1089" stroke="${b.k?'#000':I}" stroke-width="10"/>`}
+const page=(cam)=>B.map((b,i)=>b.Y+1920<cam-10||b.Y>cam+1930?'':`<g transform="translate(0 ${b.Y-cam})"><rect y="-2" width="1080" height="1924" fill="${b.k?'#08080c':W}"/>${pic(b,i)}</g>`).join('')+B.map((b,i)=>b.Y+2300<cam||b.Y>cam+2300?'':g(fx[i](),`translate(0 ${b.Y-cam})`)).join('');
+const scene=()=>{const s=F/30;let c=0,i=0;for(let j=1;j<B.length;j++){const a=T.q[B[j].q].a;const e=cl((s-a+.12)/.3);c=e>0?mix(B[j-1].Y,B[j].Y,e<.5?4*e*e*e:1-(2-2*e)**3/2):c;if(s>=a)i=j;}
+ const a=T.q[B[i].q].a,z=i+1<B.length?T.q[B[i+1].q].a:T.N/30,k=cl((s-a)/(z-a));return page(c+mix(-26,26,k)*(i==0?.5:1))+(i==11&&s-a<.2?full(W,1-(s-a)/.2):'')};
+go({S:Array(26).fill(scene),cap:()=>'',fonts:['H','M','X'],im:seq(12).map(i=>`p${String(i+1).padStart(2,'0')}.jpg`),show:{'เลิกเถอะ':'เลิกเถอะ…'},
+ defs:()=>`<filter id="vb" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="3 26"/></filter>`,
+ cov:()=>{F=0;A=0;const c=(y,s,z,f,e='')=>tx(540,y,s,z,f,`font-family="X" stroke="${I}" stroke-width="${z*.2}" paint-order="stroke" stroke-linejoin="round" ${e}`);const w=1590,h=1339;return full(W)+`<image href="p04.jpg" x="${540-w*.49}" y="400" width="${w}" height="${h}" preserveAspectRatio="none"/><path d="M0 400H1080M0 1739H1080" stroke="${I}" stroke-width="12"/>`+g(`<path d="${spike(355,140,4,12)}" fill="#fff" stroke="${I}" stroke-width="9"/>`+tx(0,-22,'เขาเก็บเส้นชัยแล้ว',78,I,'font-family="H"')+tx(0,92,'มึงจะวิ่งทำไม?',88,I,'font-family="H"'),'translate(540 290)')+c(1690,'กูไม่เลิกโว้ย!',176,W)}});
+</script>

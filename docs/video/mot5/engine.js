@@ -1,0 +1,14 @@
+// shared stage engine: every clip supplies scenes S[], captions cap(), a post layer and a cover
+let T,A=0,F=0,Z={};const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-(1-cl(x))**4,mix=(a,b,k)=>a+(b-a)*k,rnd=i=>{const x=Math.sin(i*91.7+1.3)*43758.5;return x-Math.floor(x)};
+const J=(i,a)=>(rnd(Math.floor(F/2)*13+i)-.5)*2*a,sn=(p,o=0)=>Math.sin(F/p+o),seq=n=>[...Array(n).keys()];
+const g=(s,t='',x='')=>`<g transform="${t}" ${x}>${s}</g>`,L=(p,c,w=8,f='none',x='')=>`<path d="${p}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const tx=(x,y,s,z,c,e='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="middle" ${e}>${s}</text>`,full=(c,o=1)=>`<rect x="-80" y="-80" width="1240" height="2080" fill="${c}" opacity="${o}"/>`,circ=(x,y,r,c,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`;
+let talk={};
+function fig(n,x,y,s,o={}){const[w,h]=Z[n];let k='c'+n;if(talk[n]&&!o.hold)k=talk[n](o.a??A);const v=o.still?0:(o.a??A),b=1+sn(14,n)*.007;return g(`<image href="${k}.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}" ${o.f?`style="filter:${o.f}"`:''}/>`,`translate(${x+J(1,v*(o.j??2))} ${y-v*(o.b??8)}) rotate(${(o.r||0)+sn(23,n)*.7}) scale(${s*(o.flip?-1:1)} ${s*b*(o.sy||1)})`,o.op!=null?`opacity="${o.op}"`:'')}
+const phone=(x,y,s,r,fr='#f4f1ea')=>g(`<rect x="-262" y="-512" width="524" height="1066" rx="60" fill="#000" stroke="${fr}" stroke-width="16"/><image href="../screen.png" x="-246" y="-497" width="492" height="1040" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>`,`translate(${x} ${y}) rotate(${r}) scale(${s})`);
+const cx_=document.createElement('canvas').getContext('2d'),fit=(f,s,z,m=980)=>{cx_.font=`100px ${f}`;const w=cx_.measureText(s).width*z/100;return w>m?z*m/w:z};
+const APP='แอปออมที จอจริง · ข้อมูลตัวอย่าง';
+function go(o){window.R=f=>{F=f;const s=f/30;let i=T.q.length-1;while(i&&T.q[i].a>s+.001)i--;const q=T.q[i],d=q.z-q.a,t=s-q.a,k=cl(t/d);A=T.amp[f]||0;
+ document.getElementById('v').innerHTML=`<defs><clipPath id="pc"><rect x="-246" y="-497" width="492" height="1040" rx="46"/></clipPath>${o.defs()}</defs>`+g(o.S[i](t,k,q),o.cam?o.cam(i,t,k):'')+(o.post?o.post(i,t,k):'')+o.cap(q,t,i,k)};
+ window.COV=()=>{F=20;A=1;document.getElementById('v').innerHTML=`<defs><clipPath id="pc"><rect x="-246" y="-497" width="492" height="1040" rx="46"/></clipPath>${o.defs()}</defs>`+o.cov()};
+ Promise.all([fetch('tl.json').then(r=>r.json()),fetch('sz.json').then(r=>r.json()),...o.fonts.map(f=>document.fonts.load('80px '+f,'ก')),...['../screen',...o.im].map(s=>{const i=new Image;i.src=s.includes('.jpg')?s:s+'.png';(window.K=window.K||[]).push(i);return i.decode()})]).then(async a=>{T=a[0];Z=a[1];for(const q of T.q)for(const z of'st')q[z]=(o.show||{})[q[z]]||q[z];window.N=T.N;if(o.S.length!=T.q.length)console.log('scenes',o.S.length,T.q.length);R(0);await new Promise(r=>setTimeout(r,300));window.ok=1})}
