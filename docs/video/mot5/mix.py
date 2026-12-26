@@ -119,6 +119,30 @@ elif D=='w1-last':
     for k in(0,.5,1.):kick(fx,A[15]+.7+k*.5,.45);kick(fx,A[15]+.86+k*.5,.3)
     for i in range(7):t=T(.3);add(fx,A[18]+.05+i*.07,(nz(.3)-low(nz(.3),3))*np.exp(-t/.04),.35)
     tick(A[22]+.25,.3);bell(A[23]+.75,.25,(1568,2093));horn(A[25]+.2,.5,.16)
+elif D=='w2-steps':
+    cp=base+',acompressor=threshold=0.10:ratio=3:attack=4:release=120:makeup=1.4';v=dec(cp);bg=who('B');sh=who('S');E_=who('E');lo=dec(cp+',asetrate=43680,aresample=48000,atempo=1.0989011')
+    v=v*(1-bg)*(1-sh)+lo*bg+v*sh*2.3+verb(v*E_,1.4,.35)*.12;v=v+verb(v*(1-E_),.8,.18,3)*.08;mg,fg,dk,LU=.36,.36,.5,-14
+    def taiko(a,g):t=T(.7);add(mu,a,np.tanh(2*np.sin(2*np.pi*(58*t+50*.05*(1-np.exp(-t/.05))))*np.exp(-t/.17))+low(nz(.7),10)*np.exp(-t/.03)*.6,g)
+    def strs(a0,a1,ns,g,st):
+        i=0
+        while a0+i*st<a1:
+            t=T(st*.95);w=f(ns[i%len(ns)]);add(mu,a0+i*st,sum(np.sin(2*np.pi*w*k*t+k)/k for k in range(1,9))*np.exp(-t*5)*np.clip(t/.006,0,1),g);i+=1
+    for a0,a1,g in((A[3],A[8],.55),(A[15],A[19],.85),(A[19],A[20],1.)):
+        n=0
+        while a0+n*.17<a1:
+            taiko(a0+n*.17,g*(1 if n%8 in(0,3,6) else .3)) if n%8 in(0,3,6) or n%2==0 else 0;n+=1
+    strs(A[3],A[8],(45,45,52,45,48,45,52,55),.09,.17);strs(A[15],A[19],(45,52,57,52,48,53,60,57),.13,.17);strs(A[19],A[20],(50,57,62,66),.13,.085)
+    pad(0,A[3],(33,45,46),.18,.2,.4);pad(A[3],A[8]-A[3],(45,52,57),.12,.3,.1);pad(A[9],A[13]-A[9]+.2,(45,48,52,57),.14,1.,.4);[piano(A[9]+.2+i*.62,m,.13) for i,m in enumerate((76,72,71,69,72,71,67))];pad(A[13],A[15]-A[13],(41,48,53,56),.25,1.2,.05)
+    pad(A[15],A[19]-A[15],(45,52,57,60),.2,.1,.2);pad(A[19],A[20]-A[19]+.6,(50,57,62,66,69),.45,.1,.6);pad(A[20],A[25]-A[20],(43,50,55,59,62),.15,.6,.4);[piano(A[20]+.1+i*.5,m,.15) for i,m in enumerate((74,71,67,71,74,79,78,74,76,79,83,81,79)) if A[20]+.1+i*.5<A[25]]
+    pad(A[25],END-A[25],(38,50,57,62,66,69),.32,.3,1.);[taiko(A[25]+i*.68,.7) for i in range(6) if A[25]+i*.68<END-.5]
+    t=T(A[13]-A[9]);x=nz(A[13]-A[9]);add(fx,A[9],(x-low(x,12))*np.clip(t/.3,0,1)*np.clip((t[-1]-t)/.3,0,1),.07)
+    def foot(a,g):kick(fx,a,.7*g);t=T(.16);add(fx,a,low(nz(.16),5)*np.exp(-t/.022),.8*g)
+    for i,j,g in((4,5,.6),(6,8,.9),(17,19,1.)):
+        a=A[i]+.1
+        while a<A[j]-.05:foot(a,g);a+=.34
+    foot(A[5]+.5,.8);foot(A[16]+1.1,.5);foot(A[16]+1.5,.5)
+    for i in(1,3,5,6,9,11,13,15,16,17,20,21,23,25,27):swish(A[i]-.15,.4,.32)
+    [hit(A[i]+d,g) for i,d,g in((0,.05,.7),(2,0,.6),(6,0,.7),(8,.12,1.2),(13,0,.6),(15,.03,1.3),(17,0,.8),(19,.55,1.5),(27,0,.9))];slide(A[8],.9,900,160,.14);swish(A[8]+.1,.9,.9);swish(A[19],.9,.55);bell(A[23],.22,(587,880,1175));bell(A[27]+.7,.2,(1175,1568))
 else:
     v=dec(base+',acompressor=threshold=0.12:ratio=3:attack=4:release=120:makeup=1.4');mg,fg,dk,LU=.32,.36,.55,-14
     b=60/116;n=0;bl=(40,40,43,45,40,47,45,43)
