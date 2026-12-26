@@ -5,9 +5,28 @@
 const ALLOW = [
   "https://chwratnsrisa-cloud.github.io",
 ];
-const MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash", "gemini-2.5-flash-lite"]; // ลองตามลำดับ ถ้าตัวแรกใช้ไม่ได้
-const THINK = [{ thinkingBudget: 0 }, { thinkingLevel: "low" }, null]; // ปิดการคิดนานเพื่อให้ตอบเร็ว
-let good = null; // จำรุ่นที่ใช้ได้ไว้
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-flash-latest"]; // รุ่นที่ลองก่อน
+const THINK = [{ thinkingLevel: "minimal" }, { thinkingLevel: "low" }, { thinkingBudget: 0 }, null]; // ให้ตอบเร็ว ไม่คิดนาน
+let good = null;      // จำรุ่นที่ใช้ได้ไว้
+let found = null, foundAt = 0; // รายชื่อรุ่นที่ Google เปิดให้ใช้ (ค้นเองอัตโนมัติ ไม่ต้องแก้โค้ดเมื่อ Google เปลี่ยนรุ่น)
+
+async function listModels(key) {
+  if (found && Date.now() - foundAt < 6 * 3600e3) return found;
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": key } });
+    if (!r.ok) return MODELS;
+    const d = await r.json();
+    const ver = n => parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1] || 0);
+    const names = (d.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map(m => String(m.name || "").replace(/^models\//, ""))
+      .filter(n => /^gemini-[\d.]+-flash/.test(n) && !/(image|tts|audio|live|exp|preview|thinking|embedding|vision)/.test(n))
+      .sort((a, b) => (ver(b) - ver(a)) || ((/lite/.test(b) ? 1 : 0) - (/lite/.test(a) ? 1 : 0)));
+    found = [...new Set([...MODELS.filter(m => names.includes(m)), ...names.slice(0, 4), ...MODELS])];
+    foundAt = Date.now();
+    return found;
+  } catch (e) { return MODELS; }
+}
 const MAX_LEN = 40000;   // ความยาวข้อความสูงสุดต่อครั้ง
 const PER_MIN = 12;      // ข้อความสูงสุดต่อคนต่อนาที
 const TIMEOUT = 20000;   // รอ Gemini ไม่เกิน 20 วินาทีต่อครั้ง
@@ -68,14 +87,15 @@ export default {
       const u = new URL(req.url);
       if (u.searchParams.get("test") === "1" && env.GEMINI_KEY && !tooMany("test")) {
         const out = [];
-        outer: for (const m of MODELS) for (const t of THINK) {
+        const list = await listModels(env.GEMINI_KEY);
+        outer: for (const m of list.slice(0, 4)) for (const t of THINK) {
           const t0 = Date.now(); const r = await askGemini(env.GEMINI_KEY, "ตอบคำเดียว: สวัสดี", m, t);
           out.push({ model: m, think: t, status: r.status, ms: Date.now() - t0, ok: !!r.text, msg: r.msg || "" });
           if (r.text) break outer;
         }
-        return json({ ok: true, test: out }, 200);
+        return json({ ok: true, models: list, test: out }, 200);
       }
-      return json({ ok: true, name: "kcs-ai", v: 2, key: !!env.GEMINI_KEY, using: good }, 200, allowed ? origin : "");
+      return json({ ok: true, name: "kcs-ai", v: 3, key: !!env.GEMINI_KEY, using: good }, 200, allowed ? origin : "");
     }
 
     if (!allowed) return json({ error: "origin" }, 403);
@@ -90,14 +110,18 @@ export default {
 
     const tries = [];
     if (good) tries.push(good);
-    for (const m of (env.GEMINI_MODEL ? [env.GEMINI_MODEL] : MODELS)) for (const t of THINK) tries.push({ m, t });
-    let last = 0, n = 0;
+    const list = env.GEMINI_MODEL ? [env.GEMINI_MODEL] : await listModels(env.GEMINI_KEY);
+    for (const m of list.slice(0, 4)) for (const t of THINK) tries.push({ m, t });
+    let last = 0, n = 0, bad = new Set();
+    const t0 = Date.now();
     for (const x of tries) {
-      if (++n > 6) break;
+      if (++n > 10 || Date.now() - t0 > 40000) break;
+      if (bad.has(x.m)) continue;
       const r = await askGemini(env.GEMINI_KEY, prompt, x.m, x.t);
       if (r.status === 200 && r.text) { good = x; return json({ text: r.text, model: x.m }, 200, origin); }
       last = r.status;
       if (good === x) good = null;
+      if (r.status === 404 || r.status === 503 || r.status === 504) bad.add(x.m); // รุ่นนี้ไม่มี/คนใช้เยอะ ข้ามไปรุ่นอื่น
       if (r.status === 429 || r.status === 401 || r.status === 403) break; // โควตาหมดหรือรหัสผิด ลองต่อไม่ช่วย
     }
     return json({ error: "ai", status: last }, last === 429 ? 429 : 502, origin);
