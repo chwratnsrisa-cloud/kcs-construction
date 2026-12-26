@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>คลังคลิปพร้อมโพสต์</title>
+<meta name="claude:search" content="คลังคลิปวิดีโอสั้นของ K.C.S ช่างก่อสร้าง และแอปออมที (Aom-T) เรียงตามลำดับ กดโหลดคลิป โหลดหน้าปก และคัดลอกแคปชันได้ทีละตอน พื้นเหลืองดำ เป็นรายการมีภาพปก คล้ายคลังสื่อหรือ media library">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Kanit:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16150f);--ink:light-dark(#17150c,#f6f2e2);--soft:light-dark(#5b5746,#b9b39a);--line:light-dark(#dedac9,#3a3729);--fill:light-dark(#f4f1e4,#232117);--y:#ffd400;--warn:light-dark(#a32a10,#ff9d80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+header{background:var(--y);color:#17150c;padding:28px 16px 24px}
+header>div,main{max-width:1180px;margin:auto}
+h1{font:700 clamp(32px,8vw,48px)/1.2 Kanit,Anuphan,sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:60ch}
+nav{position:sticky;top:0;z-index:2;background:#17150c;overflow-x:auto;display:flex;gap:4px;padding:6px 12px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:9px 14px;min-height:44px;border-radius:6px}
+nav a:hover{background:#3a3729}
+main{padding:0 16px 64px}
+h2{font:700 26px/1.35 Kanit,Anuphan,sans-serif;margin:40px 0 4px}
+section>p{margin:0 0 12px;color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:32px}
+article{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.pic{position:relative;padding:0;border:0;background:var(--fill);border-radius:8px;overflow:hidden;aspect-ratio:9/16;cursor:pointer;width:112px;min-height:0}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic span{position:absolute;inset:auto 0 0;background:#17150cd9;color:#fff;font-size:14px;padding:4px}
+h3{font-size:18px;line-height:1.45;margin:0 0 10px}
+h3 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+button{font:600 16px/1.3 Anuphan,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;cursor:pointer}
+button:active{transform:translateY(1px)}button[disabled]{opacity:.7;cursor:progress}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.b .v{grid-column:1/-1;background:var(--y);border-color:var(--y);color:#17150c}
+.warn{color:var(--warn);font-size:14px;margin:10px 0 0}
+details{margin-top:8px}summary{cursor:pointer;padding:8px 0;min-height:44px}
+.cap{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fill);padding:12px;border-radius:8px;font-size:15px;user-select:text}
+.pin{margin-top:12px}.pin b{display:block}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:#17150c;color:#fff;border:1px solid #fff5;padding:14px 16px;border-radius:8px;z-index:9}
+dialog{border:0;padding:0;background:#000;border-radius:8px;max-width:96vw}dialog::backdrop{background:#000c}
+dialog video{display:block;max-width:96vw;max-height:80vh}dialog button{width:100%;border-radius:0}
+</style></head><body>
+<header><div><h1>คลังคลิปพร้อมโพสต์</h1><p>กดปุ่มเหลืองเพื่อโหลดคลิป แล้วเก็บหน้าปกกับแคปชันของตอนเดียวกันได้ตรงนั้นเลย คลิป K.C.S ยังไม่มีเพลง ให้ใส่เพลงตอนโพสต์</p></div></header>
+<nav id="nav" aria-label="หมวดคลิป"></nav><main id="main"></main>
+<div id="msg" role="status" hidden></div>
+<dialog id="dlg"><video id="vid" controls playsinline></video><button id="cls">ปิด</button></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const G=[['s20','K.C.S 20 ตอน','ซีรีส์หลัก ตอนละราว 80 วินาที โพสต์เรียงจาก EP.1'],['kad','K.C.S โฆษณา','คลิปขายงานและแนะนำแอป'],['k30','K.C.S สั้น 30 วิ','ชุดเก่า 5 คลิป เนื้อหาบางส่วนซ้ำกับชุด 20 ตอน'],['ao','ออมที สอนใช้','แนะนำแอปและฟีเจอร์'],['aa','ออมที หุ้น AI','ชุดจากบทความของ อ.Shay ขออนุญาตเจ้าของบทความก่อนโพสต์'],['ap','ออมที คนเล่า','คลิปที่ถ่ายคนจริง']];
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),mb=n=>Math.round(n/1048576),t=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('nav').innerHTML=G.map(g=>`<a href="#${g[0]}">${g[1]}</a>`).join('');
+$('main').innerHTML=G.map(g=>`<section id="${g[0]}"><h2>${g[1]}</h2><p>${g[2]}</p><div class="list">`+D.map((c,i)=>c.g!==g[0]?'':`<article data-i="${i}"><button class="pic" data-a="play" aria-label="เปิดดู ${e(c.t)}"><img src="c/${c.k}.jpg" alt="" loading="lazy" width="300" height="534"><span>เปิดดู ${t(c.d)}</span></button><div><h3>${e(c.t)}<small>${mb(c.n)} MB</small></h3><div class="b"><button class="v" data-a="vid">โหลดคลิป</button><button data-a="cov">โหลดหน้าปก</button><button data-a="cap">ก๊อปแคปชัน</button></div>${c.warn?`<p class="warn">${e(c.warn)}</p>`:''}${c.small?'<p class="warn">ไฟล์นี้ย่อขนาดลงจากต้นฉบับเพื่อให้โหลดได้</p>':''}<details><summary>ดูแคปชัน</summary><div class="cap">${e(c.cap)}</div>${c.pin?`<div class="pin"><b>คอมเมนต์ปักหมุด</b><div class="cap">${e(c.pin)}</div><button data-a="pin">ก๊อปคอมเมนต์</button></div>`:''}</details></div></article>`).join('')+'</div></section>').join('');
+let tm;const say=(s,k)=>{clearTimeout(tm);$('msg').textContent=s;$('msg').hidden=false;if(!k)tm=setTimeout(()=>$('msg').hidden=true,6000)};
+const dl=(async()=>window.claude?.use?await claude.use('downloads'):null)().catch(()=>null);
+const ERR={declined:'ยังไม่ได้บันทึก กดโหลดอีกครั้งได้เลย',rate_limited:'มีหน้าต่างบันทึกเปิดอยู่ รอสักครู่แล้วกดใหม่',host_unavailable:'แอปนี้บันทึกไฟล์ไม่ได้ เปิดหน้านี้ใน Chrome หรือ Safari แล้วกดใหม่'};
+const ready={};
+async function get(u,b,name){const r=await fetch(u);if(!r.ok)throw Error('โหลดไฟล์ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดใหม่');const n=+b.dataset.n||0;if(!r.body||!n)return r.blob();const rd=r.body.getReader(),p=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;p.push(value);g+=value.length;b.textContent=`${name} ${Math.min(99,Math.round(g/n*100))}%`}return new Blob(p,{type:'video/mp4'})}
+async function save(b,u,f,n){const old=b.dataset.t||(b.dataset.t=b.textContent);b.disabled=true;b.dataset.n=n;b.textContent='กำลังโหลด';
+ try{const blob=ready[f]||await get(u,b,'กำลังโหลด');ready[f]=blob;b.textContent='ยืนยันการบันทึก';const d=await dl;if(!d)throw{code:'host_unavailable'};await d.save({filename:f,data:blob});delete ready[f];b.textContent='โหลดแล้ว';say('บันทึก '+f+' แล้ว')}
+ catch(x){b.textContent=old;say(ERR[x?.code]||(x instanceof Error?x.message:'บันทึกไม่ได้ ลองเปิดหน้านี้ใน Chrome หรือ Safari'))}
+ b.disabled=false}
+async function copy(s,b){try{await navigator.clipboard.writeText(s);say('ก๊อปแล้ว ไปวางในแอปที่โพสต์ได้เลย')}catch{const d=b.closest('article').querySelector('details');d.open=true;const r=document.createRange();r.selectNodeContents(b.dataset.a==='pin'?d.querySelector('.pin .cap'):d.querySelector('.cap'));const q=getSelection();q.removeAllRanges();q.addRange(r);say('ก๊อปอัตโนมัติไม่ได้ เลือกข้อความไว้ให้แล้ว กดคัดลอกได้เลย')}}
+$('main').addEventListener('click',v=>{const b=v.target.closest('[data-a]');if(!b)return;const c=D[b.closest('article').dataset.i],a=b.dataset.a;
+ if(a==='vid')save(b,c.u,c.k+'.mp4',c.n);if(a==='cov')save(b,`c/${c.k}.jpg`,c.k+'-cover.jpg',0);if(a==='cap')copy(c.cap,b);if(a==='pin')copy(c.pin,b);
+ if(a==='play'){$('vid').src=c.u;$('dlg').showModal();$('vid').play().catch(()=>{})}});
+$('cls').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{$('vid').pause();$('vid').removeAttribute('src');$('vid').load()});
+}</script></body></html>
