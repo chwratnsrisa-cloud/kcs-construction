@@ -120,6 +120,8 @@ async function handleDb(req, env, origin) {
     return json(r ? { exists: true, data: JSON.parse(r.data) } : { exists: false }, 200, origin);
   }
   if (op === "set") {
+    const had = await env.DB.prepare("SELECT 1 FROM docs WHERE path = ?").bind(path).first();
+    if (!had) { const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM docs").first(); if (c && c.n >= 5000) return json({ error: "full" }, 507, origin); }
     const text = JSON.stringify(cleanChat(b.data));
     if (text.length > 900000) return json({ error: "big" }, 413, origin);
     await env.DB.prepare("INSERT OR REPLACE INTO docs (path, data, at) VALUES (?, ?, ?)").bind(path, text, Date.now()).run();
