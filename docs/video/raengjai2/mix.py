@@ -3,11 +3,15 @@ import json,subprocess,numpy as np
 S='/tmp/claude-0/s/186562664521/scratchpad/';src=open('../kcs-s20/mix.py').read();J=json.load(open('tl.json'));Q=J['q']
 SR=48000;rg=np.random.default_rng(5)
 def dec(f):return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i','vo.mp3','-af',f,'-ac','1','-ar','48000','-f','f32le','-']),np.float32)
-m=dec('aresample=48000');lo=dec('aresample=48000,asetrate=43200,aresample=48000,atempo=0.9,bass=g=4:f=140');N=int(J['N']/30*SR)
+m=dec('aresample=48000');lo=dec('aresample=48000,asetrate=43200,aresample=48000,atempo=1.1111111,bass=g=4:f=140');N=int(J['N']/30*SR)
 fit=lambda x:np.pad(x,(0,max(0,N-len(x))))[:N]
+assert abs(len(lo)-len(m))<2400,(len(lo),len(m))  # the lowered voice must stay in time
 m=fit(m);lo=fit(lo);k=np.zeros(N)
 for q in Q:
     if q['w']=='S':k[int(q['a']*SR):int(q['z']*SR)]=1
+env=lambda x:np.sqrt((x[:N//480*480].reshape(-1,480)**2).mean(1))
+a_,b_=env(m),env(lo);lag=max(range(-30,31),key=lambda d:(a_[40:-40]*np.roll(b_,d)[40:-40]).sum());print('lag ms',lag*10)
+if lag:lo=np.roll(lo,lag*480)
 k=np.convolve(k,np.ones(960)/960,'same');st=lo*k
 ir=rg.normal(0,1,int(1.1*SR))*np.exp(-np.arange(int(1.1*SR))/SR/.22);ir[:900]=0;ir=np.convolve(ir,np.ones(9)/9,'same');ir/=np.sqrt((ir**2).sum())
 n=2**int(np.ceil(np.log2(N+len(ir))));wet=np.fft.irfft(np.fft.rfft(st,n)*np.fft.rfft(ir,n),n)[:N]

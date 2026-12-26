@@ -81,7 +81,7 @@ const S=[
 (t,k)=>halo(540,1100,760)+S_(t,{s:mix(1.1,1.16,k),y:1960,d:0}),
 (t,k)=>halo(540,1100,800,RD,mix(.1,.6,k))+eyes(mix(1.1,2.5,cl(k)**2),t)];
 window.R=f=>{F=f;const s=f/30;let i=T.q.length-1;while(i&&T.q[i].a>s+.001)i--;const q=T.q[i],t=s-q.a,k=cl(t/(q.z-q.a));A=T.amp[f]||0;
- const b=S[i](t,k),n=q.t.length,big=n>14?118:n>11?138:n>8?160:n>5?196:230,z=.7+.3*sp(t*4.6+.12);
+ const b=S[i](t,k),n=q.t.length,big=i==11?116:n>14?118:n>11?138:n>8?160:n>5?196:230,z=.7+.3*sp(t*4.6+.12);
  const hot={1:RD,3:Y,7:RD,11:RD,16:Y,19:RD,22:Y,25:RD,30:RD,32:Y,33:Y,37:Y,39:Y,42:RD}[i]||(q.w=='M'?'#fff':C);
  const j=[0,1,2,4,7,22,28,30,37].includes(i)?`translate(${Math.sin(f*2.7)*20*Math.exp(-t*7)} ${Math.cos(f*3.3)*16*Math.exp(-t*7)})`:'',p=1+.05*(1-eo(t*4));
  const y=q.s?500:450;
